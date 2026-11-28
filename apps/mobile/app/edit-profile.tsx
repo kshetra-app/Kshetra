@@ -23,6 +23,7 @@ import { PROFILE_PHOTO_MAX_BYTES, removeReplacedProfilePhoto, uploadProfilePhoto
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../lib/theme';
 import DiscoveryHubSheet from '../components/DiscoveryHubSheet';
+import { PeopleDiscoverability } from '../components/PeopleDiscoverability';
 
 const INTEREST_OPTIONS = [
   'Elections',
@@ -57,6 +58,7 @@ function EditProfile({ userId }: { userId?: string }) {
   const [isSaving, setIsSaving] = useState(false);
   const [helpVisible, setHelpVisible] = useState(false);
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [isPersonalProfile, setIsPersonalProfile] = useState(false);
   const [retry, setRetry] = useState(0);
   const [photo, setPhoto] = useState<string | null>(null);
   const [savedPhoto, setSavedPhoto] = useState<string | null>(null);
@@ -75,6 +77,7 @@ function EditProfile({ userId }: { userId?: string }) {
         return;
       }
       const row = result.profile;
+      setIsPersonalProfile(row.role !== 'party');
       const avatar = typeof row.avatar_url === 'string' ? row.avatar_url : null;
       setDisplayName(typeof row.display_name === 'string' ? row.display_name : '');
       setBio(typeof row.bio === 'string' ? row.bio : '');
@@ -208,6 +211,8 @@ function EditProfile({ userId }: { userId?: string }) {
             </Pressable>
           )}
         </View>
+
+        {userId && isPersonalProfile && <PeopleDiscoverability key={userId} userId={userId} />}
 
         {/* Display Name */}
         <View style={styles.field}>

@@ -594,6 +594,14 @@ export default function PagesScreen() {
                 <Text style={styles.btnActionPrimaryText}>{authUser ? t('pages.openMyPage') : t('auth.signIn')}</Text>
                 <Ionicons name="arrow-forward" size={16} color="#FFFFFF" />
               </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                style={styles.peopleLink}
+                onPress={() => router.push({ pathname: '/search', params: { scope: 'people' } })}
+              >
+                <Ionicons name="people-outline" size={18} color={colors.primary} />
+                <Text style={[styles.peopleLinkLabel, { color: colors.primary }]}>{t('peopleSearch.title')}</Text>
+              </Pressable>
             </View>
             {!authUser ? null : aspirantProfileStatus === 'loading' ? (
               <View style={[styles.createPromptCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
@@ -761,6 +769,8 @@ export default function PagesScreen() {
 }
 
 const styles = StyleSheet.create({
+  peopleLink: { flexDirection: 'row', alignItems: 'center', minHeight: 44, gap: 8, alignSelf: 'flex-start' },
+  peopleLinkLabel: { flexShrink: 1, fontSize: 14, fontWeight: '700' },
   container: { flex: 1 },
   personalPageCard: { padding: 16, borderRadius: 18, borderWidth: 1, gap: 14, marginBottom: 16 },
   personalPageIntro: { flexDirection: 'row', alignItems: 'center', gap: 12 },

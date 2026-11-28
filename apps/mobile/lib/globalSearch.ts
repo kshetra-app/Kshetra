@@ -28,6 +28,7 @@ export interface SearchResult {
   route: string;
   /** Relevance score (higher = better) */
   score: number;
+  avatarUrl?: string | null;
   /** Extra metadata */
   meta?: {
     party?: string;

@@ -2044,6 +2044,17 @@ const en =  {
     "issues": "Issues",
     "resultCount": "{{count}} results"
   },
+  "peopleSearch": {
+    "title": "People",
+    "byName": "Search by display name",
+    "allow": "Appear in People search",
+    "privacy": "Signed-in members can find you by name in People and New Message. Your posts and profile links keep their existing visibility.",
+    "enterName": "Enter at least two characters of a name.",
+    "unavailable": "People search is temporarily unavailable.",
+    "empty": "No matching members.",
+    "signIn": "Sign in to search for people",
+    "more": "Show more people"
+  },
   "analytics": {
     "title": "Election Analytics",
     "subtitle": "Cross-state analysis, party strength & trends",

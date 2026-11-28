@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -18,11 +18,10 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../lib/theme';
 import { useAuthStore } from '../../stores/auth';
 import { useDMStore } from '../../stores/dmStore';
-import {
-  type DMConversationItem,
-  searchUsersForDM,
-  type DMUserSearchResult,
-} from '../../lib/supabaseDataService';
+import type { DMConversationItem } from '../../lib/supabaseDataService';
+import { useIsFocused } from '@react-navigation/native';
+import { PEOPLE_QUERY_MAX_LENGTH, type DirectoryPerson } from '../../lib/peopleDirectory';
+import { usePeopleSearch } from '../../lib/usePeopleSearch';
 import { useTimeAgo } from '../../lib/useTimeAgo';
 import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
 import { useForegroundChatRefresh } from '../../lib/useForegroundChatRefresh';
@@ -49,8 +48,6 @@ export default function MessagesInboxScreen() {
   // New Chat Modal & User Search State
   const [newChatModalVisible, setNewChatModalVisible] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [searchResults, setSearchResults] = useState<DMUserSearchResult[]>([]);
-  const [searchLoading, setSearchLoading] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('all');
   const [startingChatId, setStartingChatId] = useState<string | null>(null);
   const [startError, setStartError] = useState(false);
@@ -62,6 +59,9 @@ export default function MessagesInboxScreen() {
   const loadInbox = useDMStore((s) => s.loadInbox);
 
   const userId = user?.id;
+  const focused = useIsFocused();
+  const lookup = usePeopleSearch(searchQuery, userId, newChatModalVisible && focused);
+  const searchResults = lookup.people;
   const chats = userId === inboxOwner ? savedChats : [];
   const requests = userId === inboxOwner ? savedRequests : [];
   useForegroundChatRefresh(useCallback(async () => {
@@ -76,32 +76,6 @@ export default function MessagesInboxScreen() {
     setStartError(false);
     setNewChatModalVisible(true);
   };
-
-  // Load contacts whenever the "New Message" modal opens or search query changes
-  useEffect(() => {
-    let active = true;
-    if (!newChatModalVisible || !userId) return;
-
-    const fetchContacts = async () => {
-      setSearchLoading(true);
-      try {
-        const results = await searchUsersForDM(searchQuery, userId);
-        if (active) {
-          setSearchResults(results);
-        }
-      } catch {
-        if (active) setSearchResults([]);
-      } finally {
-        if (active) setSearchLoading(false);
-      }
-    };
-
-    const timer = setTimeout(fetchContacts, searchQuery ? 250 : 0);
-    return () => {
-      active = false;
-      clearTimeout(timer);
-    };
-  }, [newChatModalVisible, searchQuery, userId]);
 
   const handleRefresh = async () => {
     if (!userId) return;
@@ -135,7 +109,7 @@ export default function MessagesInboxScreen() {
     return searchResults;
   }, [searchResults, selectedCategory]);
 
-  const handleStartConversation = async (contact: DMUserSearchResult) => {
+  const handleStartConversation = async (contact: DirectoryPerson) => {
     if (!userId || startingChat.current) return;
     startingChat.current = true;
     try {
@@ -416,6 +390,7 @@ export default function MessagesInboxScreen() {
                 placeholder={t('messages.searchPlaceholder', { defaultValue: 'Search citizens, leaders, or aspirants...' })}
                 placeholderTextColor={colors.textMuted}
                 value={searchQuery}
+              maxLength={PEOPLE_QUERY_MAX_LENGTH}
                 onChangeText={setSearchQuery}
                 autoCorrect={false}
               />
@@ -472,7 +447,7 @@ export default function MessagesInboxScreen() {
           </View>
 
           {/* Contact List */}
-          {searchLoading ? (
+          {lookup.status === 'loading' ? (
             <View style={styles.modalLoading}>
               <ActivityIndicator size="small" color={colors.primary} />
               <Text style={[styles.modalLoadingText, { color: colors.textMuted }]}>
@@ -483,10 +458,19 @@ export default function MessagesInboxScreen() {
             <FlatList
               data={filteredContacts}
               keyExtractor={(item) => item.id}
+              keyboardShouldPersistTaps="handled"
+              ListFooterComponent={
+                lookup.status === 'loadingMore' ? <ActivityIndicator color={colors.primary} /> :
+                lookup.hasMore ? (
+                  <Pressable accessibilityRole="button" onPress={lookup.loadMore} style={styles.directoryAction}>
+                    <Text style={{ color: colors.primary }}>{t(lookup.status === 'moreError' ? 'common.retry' : 'peopleSearch.more')}</Text>
+                  </Pressable>
+                ) : null
+              }
               contentContainerStyle={[styles.contactsList, { paddingBottom: insets.bottom + 24 }]}
               renderItem={({ item }) => {
                 const isSelected = startingChatId === item.id;
-                const localizedDisplayName = getLocalizedContactName(item.displayName, i18n.language);
+                const localizedDisplayName = item.displayName;
                 const localizedRole = getLocalizedContactRole(item.role || 'Citizen', i18n.language);
                 const isOfficialOrLeader =
                   item.role?.toLowerCase().includes('minister') ||
@@ -528,7 +512,7 @@ export default function MessagesInboxScreen() {
                         )}
                       </View>
                       <Text style={[styles.contactRole, { color: colors.textMuted }]} numberOfLines={1}>
-                        {localizedRole} {item.stateCode ? `• ${item.stateCode}` : ''}
+                        {localizedRole}
                       </Text>
                     </View>
 
@@ -556,14 +540,16 @@ export default function MessagesInboxScreen() {
               ListEmptyComponent={
                 <View style={styles.emptyContactsContainer}>
                   <Ionicons name="person-outline" size={40} color={colors.textMuted} />
-                  <Text style={[styles.emptyTitle, { color: colors.text }]}>
-                    {t('messages.noContactsFound', { defaultValue: 'No contacts found' })}
-                  </Text>
                   <Text style={[styles.emptySubtitle, { color: colors.textMuted }]}>
-                    {searchQuery
-                      ? t('messages.noContactsMatch', { defaultValue: 'Try searching with a different name' })
-                      : t('messages.noContactsAvailable', { defaultValue: 'No registered contacts match this filter' })}
+                    {lookup.status === 'error' ? t('peopleSearch.unavailable')
+                      : searchQuery.trim().length < 2 ? t('peopleSearch.enterName')
+                      : t('peopleSearch.empty')}
                   </Text>
+                  {lookup.status === 'error' && (
+                    <Pressable accessibilityRole="button" style={styles.directoryAction} onPress={lookup.retry}>
+                      <Text style={{ color: colors.primary }}>{t('common.retry')}</Text>
+                    </Pressable>
+                  )}
                 </View>
               }
             />
@@ -708,6 +694,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   categoryPillText: { fontSize: 12, fontWeight: '700' },
+  directoryAction: { alignItems: 'center', padding: 14 },
   contactsList: { paddingHorizontal: 16, paddingTop: 8, gap: 10 },
   contactRow: {
     flexDirection: 'row',

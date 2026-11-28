@@ -51,6 +51,14 @@ export default function MoreScreen() {
             </Text>
           </View>
           <Pressable
+            style={[styles.helpTrigger, { backgroundColor: colors.surface, borderColor: colors.border }]}
+            onPress={() => router.push('/search')}
+            accessibilityRole="button"
+            accessibilityLabel={t('search.title')}
+          >
+            <Ionicons name="search" size={19} color={colors.primary} />
+          </Pressable>
+          <Pressable
             style={[
               styles.helpTrigger,
               { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },

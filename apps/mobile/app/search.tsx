@@ -9,11 +9,14 @@ import {
   Pressable,
   StatusBar,
   Keyboard,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useIsFocused } from '@react-navigation/native';
+import { Image } from 'expo-image';
 import { globalSearch, getSearchSuggestions, type SearchResult, type SearchResultType } from '../lib/globalSearch';
 import { useRecentsStore } from '../stores/recents';
 import MLACard from '../components/MLACard';
@@ -21,7 +24,10 @@ import MPCard from '../components/MPCard';
 import { getMLAProfileForState } from '../lib/stateDataDispatcher';
 import { getMPById } from '../lib/data';
 import { useTheme } from '../lib/theme';
-import { searchVerifiedProfiles } from '../lib/supabaseDataService';
+import { useAuthStore } from '../stores/auth';
+import { usePeopleSearch } from '../lib/usePeopleSearch';
+import { PEOPLE_QUERY_MAX_LENGTH } from '../lib/peopleDirectory';
+import { CompactToolbar, ToolbarButton } from '../components/CompactToolbar';
 import { searchDiscoveryCatalog } from '../lib/discoveryCatalog';
 import DiscoveryHubSheet from '../components/DiscoveryHubSheet';
 
@@ -41,8 +47,13 @@ export default function GlobalSearchScreen() {
   const router = useRouter();
   const { t } = useTranslation();
   const { colors } = useTheme();
+  const { scope: initialScope } = useLocalSearchParams<{ scope?: string }>();
+  const [scope, setScope] = useState<'all' | 'people'>(initialScope === 'people' ? 'people' : 'all');
+  const peopleOnly = scope === 'people';
+  const focused = useIsFocused();
+  const viewerId = useAuthStore((state) => state.user?.id);
   const [query, setQuery] = useState('');
-  const [personResults, setPersonResults] = useState<SearchResult[]>([]);
+  const directory = usePeopleSearch(query, viewerId, focused);
   const [showDiscoveryHub, setShowDiscoveryHub] = useState(false);
   const inputRef = useRef<TextInput>(null);
   const recents = useRecentsStore((s) => s.recents);
@@ -53,30 +64,19 @@ export default function GlobalSearchScreen() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Async query for verified people / pages from user_profiles (FIX-10)
   useEffect(() => {
-    let active = true;
-    if (query.trim().length >= 2) {
-      searchVerifiedProfiles(query).then((profiles) => {
-        if (!active) return;
-        const mapped: SearchResult[] = profiles.map((p) => ({
-          id: `person-${p.user_id}`,
-          type: 'person',
-          title: p.display_name,
-          subtitle: `${p.role.toUpperCase()} · Verified${p.state_code ? ` · ${p.state_code}` : ''}`,
-          route: `/user/${p.user_id}`,
-          score: 88,
-          meta: { status: 'verified' },
-        }));
-        setPersonResults(mapped);
-      });
-    } else {
-      setPersonResults([]);
-    }
-    return () => {
-      active = false;
-    };
-  }, [query]);
+    setScope(initialScope === 'people' ? 'people' : 'all');
+  }, [initialScope]);
+
+  const personResults = useMemo<SearchResult[]>(() => directory.people.map((person) => ({
+    id: `person-${person.id}`,
+    type: 'person',
+    title: person.displayName,
+    subtitle: t(person.isVerified ? 'profile.verified' : 'pages.personalPageTitle'),
+    avatarUrl: person.avatarUrl,
+    route: `/user/${person.id}`,
+    score: 88,
+  })), [directory.people, t]);
 
   const localResults = useMemo(() => globalSearch(query), [query]);
 
@@ -109,9 +109,10 @@ export default function GlobalSearchScreen() {
   }, [query, t]);
 
   const results = useMemo(() => {
+    if (peopleOnly) return personResults;
     const combined = [...featureResults, ...personResults, ...localResults];
     return combined.sort((a, b) => b.score - a.score);
-  }, [featureResults, personResults, localResults]);
+  }, [featureResults, personResults, localResults, peopleOnly]);
   const suggestions = useMemo(() => getSearchSuggestions(), []);
 
   const handleSelect = useCallback((item: SearchResult) => {
@@ -157,22 +158,51 @@ export default function GlobalSearchScreen() {
     // ── Default: flat row for constituency/issue/post/promise ────────
     const config = TYPE_CONFIG[item.type] ?? TYPE_CONFIG.constituency;
     return (
-      <Pressable style={styles.resultCard} onPress={() => handleSelect(item)}>
+      <Pressable accessibilityRole="button" style={[styles.resultCard, { backgroundColor: colors.surface, borderColor: colors.border }]} onPress={() => handleSelect(item)}>
         <View style={[styles.resultIcon, { backgroundColor: config.color + '20' }]}>
-          <Ionicons name={config.icon as any} size={16} color={config.color} />
+          {item.avatarUrl
+            ? <Image source={item.avatarUrl} style={styles.resultPhoto} contentFit="cover" />
+            : <Ionicons name={config.icon as any} size={16} color={config.color} />}
         </View>
         <View style={styles.resultContent}>
-          <Text style={styles.resultTitle} numberOfLines={1}>{item.title}</Text>
-          <Text style={styles.resultSub} numberOfLines={1}>{item.subtitle}</Text>
+          <Text style={[styles.resultTitle, { color: colors.text }]} numberOfLines={2}>{item.title}</Text>
+          <Text style={[styles.resultSub, { color: colors.textSecondary }]} numberOfLines={2}>{item.subtitle}</Text>
         </View>
         <View style={[styles.typeBadge, { backgroundColor: config.color + '15' }]}>
           <Text style={[styles.typeBadgeText, { color: config.color }]}>{t(config.label)}</Text>
         </View>
       </Pressable>
     );
-  }, [handleSelect]);
+  }, [colors, handleSelect, t]);
 
-  const showResults = query.trim().length >= 1;
+  const showResults = peopleOnly || query.trim().length >= 1;
+
+  const resultStatus = () => {
+    if (peopleOnly && !viewerId) return (
+      <Pressable accessibilityRole="button" style={styles.resultStatus} onPress={() => router.push('/auth/sign-in')}>
+        <Text style={{ color: colors.primary }}>{t('peopleSearch.signIn')}</Text>
+      </Pressable>
+    );
+    if (directory.status === 'loading' || directory.status === 'loadingMore') return (
+      <ActivityIndicator accessibilityLabel={t('common.loading')} style={styles.resultStatus} color={colors.primary} />
+    );
+    if (directory.status === 'error' || directory.status === 'moreError') return (
+      <Pressable accessibilityRole="button" style={styles.resultStatus} onPress={
+        directory.status === 'moreError' ? directory.loadMore : directory.retry
+      }>
+        <Text style={{ color: colors.primary }}>{t('peopleSearch.unavailable')} {t('common.retry')}</Text>
+      </Pressable>
+    );
+    if (peopleOnly && query.trim().length < 2) return (
+      <Text style={[styles.resultStatus, { color: colors.textSecondary }]}>{t('peopleSearch.enterName')}</Text>
+    );
+    if (directory.hasMore) return (
+      <Pressable accessibilityRole="button" style={styles.resultStatus} onPress={directory.loadMore}>
+        <Text style={{ color: colors.primary }}>{t('peopleSearch.more')}</Text>
+      </Pressable>
+    );
+    return null;
+  };
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
@@ -183,17 +213,19 @@ export default function GlobalSearchScreen() {
         <Pressable onPress={() => router.back()} style={[styles.backBtn, { backgroundColor: colors.primaryLight, borderColor: colors.goldBorder || colors.border }]}>
           <Ionicons name="arrow-back" size={20} color={colors.primary} />
         </Pressable>
-        <View style={styles.inputWrap}>
+        <View style={[styles.inputWrap, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Ionicons name="search" size={16} color="#6B7280" />
           <TextInput
             ref={inputRef}
-            style={styles.input}
-            placeholder={t('search.placeholder')}
-            placeholderTextColor="#4B5563"
+            style={[styles.input, { color: colors.text }]}
+            accessibilityLabel={t(peopleOnly ? 'peopleSearch.byName' : 'search.title')}
+            placeholder={t(peopleOnly ? 'peopleSearch.byName' : 'search.placeholder')}
+            placeholderTextColor={colors.textMuted}
             value={query}
             onChangeText={setQuery}
             autoCapitalize="none"
             autoCorrect={false}
+            maxLength={PEOPLE_QUERY_MAX_LENGTH}
             returnKeyType="search"
             onSubmitEditing={() => Keyboard.dismiss()}
             blurOnSubmit={false}
@@ -206,6 +238,19 @@ export default function GlobalSearchScreen() {
         </View>
       </View>
 
+      <CompactToolbar>
+        <ToolbarButton label={t('common.all')} value={t('common.all')} selected={!peopleOnly} onPress={() => setScope('all')} />
+        <ToolbarButton label={t('peopleSearch.title')} value={t('peopleSearch.title')} selected={peopleOnly} onPress={() => setScope('people')} />
+        <ToolbarButton
+          value={t('partyRegistry.title')}
+          label={t('partyRegistry.title')}
+          onPress={() => {
+            Keyboard.dismiss();
+            router.push('/parties');
+          }}
+        />
+      </CompactToolbar>
+
       {showResults ? (
         <View style={styles.resultsList}>
           {results.length > 0 ? (
@@ -217,12 +262,17 @@ export default function GlobalSearchScreen() {
                 keyExtractor={(item) => item.id}
                 keyboardShouldPersistTaps="handled"
                 keyboardDismissMode="on-drag"
+                refreshing={false}
+                onRefresh={viewerId && query.trim().length >= 2 ? directory.retry : undefined}
+                ListFooterComponent={resultStatus()}
               />
             </>
-          ) : (
+          ) : resultStatus() ?? (
             <View style={styles.emptyState}>
               <Ionicons name="search" size={40} color="#374151" />
-              <Text style={styles.emptyText}>{t('search.noResults')} "{query}"</Text>
+              <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
+                {peopleOnly ? t('peopleSearch.empty') : t('search.noResults')}
+              </Text>
             </View>
           )}
         </View>
@@ -312,11 +362,12 @@ export default function GlobalSearchScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1 },
   searchBar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, gap: 8 },
-  backBtn: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  backBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
   inputWrap: { flex: 1, flexDirection: 'row', alignItems: 'center', borderRadius: 12, paddingHorizontal: 12, gap: 8, borderWidth: 1 },
   input: { flex: 1, fontSize: 15, paddingVertical: 12 },
 
-  resultsList: { flex: 1, paddingHorizontal: 12 },
+  resultsList: { flex: 1, paddingHorizontal: 12, paddingTop: 8 },
+  resultStatus: { padding: 16, textAlign: 'center', alignItems: 'center' },
   resultCount: { fontSize: 11, fontWeight: '600', marginBottom: 8, marginLeft: 4 },
 
   // Rich card wrapper (MLA / MP results)
@@ -335,6 +386,7 @@ const styles = StyleSheet.create({
   // Flat row (other result types)
   resultCard: { flexDirection: 'row', alignItems: 'center', borderRadius: 10, padding: 10, marginBottom: 4, gap: 10, borderWidth: 1 },
   resultIcon: { width: 32, height: 32, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  resultPhoto: { width: 32, height: 32, borderRadius: 8 },
   resultContent: { flex: 1 },
   resultTitle: { fontSize: 14, fontWeight: '700' },
   resultSub: { fontSize: 11, marginTop: 1 },
