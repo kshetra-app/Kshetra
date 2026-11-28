@@ -301,7 +301,12 @@ export default function PostDetailModal({
       >
         {/* Header */}
         <View style={[styles.header, { borderBottomColor: colors.border }]}>
-          <Pressable onPress={onClose} hitSlop={10}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('common.close')}
+            onPress={onClose}
+            style={styles.closeButton}
+          >
             <Ionicons name="chevron-down" size={24} color={colors.text} />
           </Pressable>
           <Text style={[styles.headerTitle, { color: colors.text }]}>
@@ -683,10 +688,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
-    paddingTop: 14,
-    paddingBottom: 12,
+    paddingVertical: 3,
     borderBottomWidth: 0.5,
   },
+  closeButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   headerTitle: {
     fontSize: 17,
     fontWeight: '800',

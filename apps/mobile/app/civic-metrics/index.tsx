@@ -207,7 +207,7 @@ export default function CivicMetricsScreen() {
 
       <CompactToolbar>
         <View style={{ flex: 1, minWidth: 0 }}>
-          <StateSwitcher />
+          <StateSwitcher allowWideLabel />
         </View>
         <ChoiceMenu
           label={t('civicMetrics.screenTitle')}

@@ -15,6 +15,7 @@ import GrassrootsBooths from '../../components/campaign/GrassrootsBooths';
 import GrassrootsWorkers from '../../components/campaign/GrassrootsWorkers';
 import CampaignAds from '../../components/campaign/CampaignAds';
 import CreateCampaignModal from '../../components/campaign/CreateCampaignModal';
+import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
 
 export type MainCampaignTab = 'overview' | 'outreach' | 'booths' | 'workers' | 'ads';
 
@@ -131,6 +132,11 @@ export default function CampaignManagerScreen() {
         visible={createCampaignVisible}
         onClose={() => setCreateCampaignVisible(false)}
         onCreated={onCampaignCreated}
+      />
+      <DiscoveryHubSheet
+        visible={helpVisible}
+        onClose={() => setHelpVisible(false)}
+        sourceScreen="campaign_manager"
       />
     </View>
   );

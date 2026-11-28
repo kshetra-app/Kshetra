@@ -28,7 +28,9 @@ export default function CampaignAds() {
   const [formError, setFormError] = useState<string | null>(null);
 
   const campaign = useCampaignStore((state) => state.campaigns.find((item) => item.id === state.selectedCampaignId));
-  const ads = useCampaignStore((state) => state.ads.filter((ad) => ad.campaignId === state.selectedCampaignId));
+  const selectedCampaignId = useCampaignStore((state) => state.selectedCampaignId);
+  const storedAds = useCampaignStore((state) => state.ads);
+  const ads = storedAds.filter((ad) => ad.campaignId === selectedCampaignId);
   const adsLoading = useCampaignStore((state) => state.adsLoading);
   const adsAvailable = useCampaignStore((state) => state.adsAvailable);
   const adsError = useCampaignStore((state) => state.adsError);

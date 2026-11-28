@@ -337,8 +337,8 @@ function DashboardContent() {
       </View>
 
       <CompactToolbar>
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <StateSwitcher onStateSelected={selectDashboardState} />
+        <View style={{ flex: 1.3, minWidth: 0 }}>
+          <StateSwitcher allowWideLabel onStateSelected={selectDashboardState} />
         </View>
         <ChoiceMenu
           label={t('feed.selectRegion')}
