@@ -16,7 +16,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../lib/theme';
 import { getConstituenciesForState } from '../lib/stateDataAdapter';
-import { useMyConstituencyStore } from '../stores/myConstituency';
+import { homeConstituencyBelongsToState, useMyConstituencyStore } from '../stores/myConstituency';
 import type { ConstituencyBrief } from '@kshetra/shared';
 import { getLocalizedStateName } from '../lib/seedTranslations';
 import {
@@ -30,6 +30,7 @@ interface ConstituencySelectorSheetProps {
   stateCode: string;
   stateName: string;
   selectedAcNo?: number;
+  allowSetHome?: boolean;
   onClose: () => void;
   onSelect: (constituency: { id: string; acNo: number; name: string }) => void;
 }
@@ -39,6 +40,7 @@ export default function ConstituencySelectorSheet({
   stateCode,
   stateName,
   selectedAcNo,
+  allowSetHome = true,
   onClose,
   onSelect,
 }: ConstituencySelectorSheetProps) {
@@ -52,6 +54,7 @@ export default function ConstituencySelectorSheet({
   const constituencies = useMemo(() => {
     return getConstituenciesForState(stateCode);
   }, [stateCode]);
+  const homeBelongsToState = homeConstituencyBelongsToState(home, stateCode, constituencies);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -154,7 +157,7 @@ export default function ConstituencySelectorSheet({
           keyboardDismissMode="on-drag"
           contentContainerStyle={styles.listContent}
           renderItem={({ item }) => {
-            const isHome = home?.acNo === item.acNo;
+            const isHome = homeBelongsToState && home?.acNo === item.acNo;
             const isSelected = selectedAcNo === item.acNo;
 
             return (
@@ -190,7 +193,7 @@ export default function ConstituencySelectorSheet({
                 </View>
 
                 <View style={styles.itemActions}>
-                  {!isHome && (
+                  {allowSetHome && !isHome && (
                     <Pressable
                       style={[styles.setHomeButton, { borderColor: colors.goldBorder || colors.border }]}
                       onPress={(e) => {

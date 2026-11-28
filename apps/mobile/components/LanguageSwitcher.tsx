@@ -19,9 +19,11 @@ import {
 
 interface LanguageSwitcherProps {
   compact?: boolean;
+  iconOnly?: boolean;
+  toolbar?: boolean;
 }
 
-export default function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
+export default function LanguageSwitcher({ compact = false, iconOnly = false, toolbar = false }: LanguageSwitcherProps) {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const [visible, setVisible] = useState(false);
@@ -46,18 +48,23 @@ export default function LanguageSwitcher({ compact = false }: LanguageSwitcherPr
           styles.trigger,
           { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
           compact && styles.compactTrigger,
+          toolbar && styles.toolbarTrigger,
+          iconOnly && styles.iconTrigger,
         ]}
+        accessibilityRole="button"
+        accessibilityLabel={currentLang?.nativeLabel ?? t('language.en')}
+        accessibilityHint={t('language.title')}
         onPress={() => setVisible(true)}
       >
         <Ionicons name="language" size={compact ? 14 : 16} color={colors.primary} />
-        <Text
+        {!iconOnly && <Text
           style={[styles.triggerText, { color: colors.text }, compact && styles.compactTriggerText]}
           numberOfLines={1}
           ellipsizeMode="tail"
         >
           {currentLang?.nativeLabel ?? t("language.en")}
-        </Text>
-        <Ionicons name="chevron-down" size={compact ? 10 : 12} color={colors.textMuted} />
+        </Text>}
+        {!iconOnly && <Ionicons name="chevron-down" size={compact ? 10 : 12} color={colors.textMuted} />}
       </Pressable>
 
       {visible && (
@@ -138,6 +145,8 @@ const styles = StyleSheet.create({
     gap: 3,
     maxWidth: 95,
   },
+  toolbarTrigger: { minHeight: 44 },
+  iconTrigger: { width: 44, justifyContent: 'center' },
   triggerText: {
     fontSize: 12,
     fontWeight: '700',

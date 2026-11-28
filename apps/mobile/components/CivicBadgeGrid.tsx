@@ -2,10 +2,11 @@
  * CivicBadgeGrid — Displays earned and locked badges in a grid layout.
  */
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { BADGE_CONFIG, type BadgeType, type CivicBadge } from '../lib/aspirantTypes';
+import { useTheme } from '../lib/theme';
 
 interface CivicBadgeGridProps {
   earned: CivicBadge[];
@@ -16,6 +17,8 @@ const ALL_BADGE_TYPES: BadgeType[] = Object.keys(BADGE_CONFIG) as BadgeType[];
 
 export default React.memo(function CivicBadgeGrid({ earned, compact }: CivicBadgeGridProps) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const { width, fontScale } = useWindowDimensions();
   const earnedSet = new Set(earned.map((b) => b.type));
 
   if (compact) {
@@ -46,19 +49,22 @@ export default React.memo(function CivicBadgeGrid({ earned, compact }: CivicBadg
             key={type}
             style={[
               styles.badge,
-              isEarned ? { backgroundColor: config.color + '15', borderColor: config.color + '40' } : styles.lockedBadge,
+              (width < 360 || fontScale > 1.25) && styles.wideBadge,
+              isEarned
+                ? { backgroundColor: config.color + '15', borderColor: config.color + '40' }
+                : { backgroundColor: colors.surface, borderColor: colors.border },
             ]}
           >
             <Ionicons
               name={config.icon as any}
               size={22}
-              color={isEarned ? config.color : '#374151'}
+              color={isEarned ? config.color : colors.textSecondary}
             />
-            <Text style={[styles.badgeLabel, isEarned && { color: '#FFFFFF' }]} numberOfLines={1}>
+            <Text style={[styles.badgeLabel, { color: colors.text }]}>
               {t(`leadershipAcademy.badges.${type}`, { defaultValue: config.label })}
             </Text>
             {!isEarned && (
-              <Ionicons name="lock-closed" size={10} color="#374151" style={styles.lockIcon} />
+              <Ionicons name="lock-closed" size={10} color={colors.textSecondary} style={styles.lockIcon} />
             )}
           </View>
         );
@@ -79,16 +85,11 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#1F2937',
   },
-  lockedBadge: {
-    backgroundColor: '#111827',
-    opacity: 0.5,
-  },
+  wideBadge: { width: '47%' },
   badgeLabel: {
     fontSize: 10,
     fontWeight: '700',
-    color: '#6B7280',
     marginTop: 4,
     textAlign: 'center',
   },

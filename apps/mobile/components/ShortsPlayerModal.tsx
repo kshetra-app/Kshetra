@@ -28,8 +28,9 @@ import { WebView } from 'react-native-webview';
 import type { PoliticalShort } from '../data/politicalShortsData';
 import { formatCount } from '../data/politicalShortsData';
 import { usePoliticalShortsStore } from '../stores/politicalShorts';
-import { useMyConstituencyStore } from '../stores/myConstituency';
 import { useActiveStateStore } from '../stores/activeState';
+import { resolveConstituencyForState, useMyConstituencyStore } from '../stores/myConstituency';
+import { getUnifiedConstituenciesForState } from '../lib/stateDataAdapter';
 import { useAuthStore } from '../stores/auth';
 import { gateContentAction, logContentAction } from '../lib/contentAccountability';
 import { addShortComment, fetchShortComments } from '../lib/supabaseDataService';
@@ -56,9 +57,13 @@ export default function ShortsPlayerModal({
   // State from stores
   const authUser = useAuthStore((s) => s.user);
   const userId = authUser?.id || 'anon-user';
-  const myHome = useMyConstituencyStore((s) => s.home);
-  const activeStateCode = useActiveStateStore((s) => s.stateCode);
-  const userConstituencyId = myHome ? `${activeStateCode}-AC-${myHome.acNo}` : undefined;
+  const activeStateCode = useActiveStateStore((state) => state.stateCode);
+  const home = useMyConstituencyStore((state) => state.home);
+  const homeSeat = useMemo(() => resolveConstituencyForState(
+    activeStateCode, null, home,
+    activeStateCode === 'IN' ? [] : getUnifiedConstituenciesForState(activeStateCode),
+  ), [activeStateCode, home]);
+  const userConstituencyId = homeSeat ? `${activeStateCode}-AC-${homeSeat.acNo}` : undefined;
 
   const approveShort = usePoliticalShortsStore((s) => s.approveShort);
   const flagShort = usePoliticalShortsStore((s) => s.flagShort);

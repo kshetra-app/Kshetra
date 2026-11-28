@@ -1,28 +1,25 @@
+import CommunityGeographySelector from '../../components/CommunityGeographySelector';
+import { useCommunityGeography } from '../../lib/useCommunityGeography';
 import { ChoiceList, ChoiceMenu, CompactToolbar, ToolbarButton, ToolbarSheet } from '../../components/CompactToolbar';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
-import React, { useState, useCallback, useMemo, useEffect } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import {
   AppState,
   View,
   Text,
   StyleSheet,
   FlatList,
-  ScrollView,
   Pressable,
   Share,
   RefreshControl,
   Alert,
   TextInput,
-  Modal,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { tapLight } from '../../lib/haptics';
 import { useFeedStore } from '../../stores/feed';
 import { useAuthStore } from '../../stores/auth';
-import { useActiveStateStore } from '../../stores/activeState';
-import { resolveConstituencyForState, useMyConstituencyStore } from '../../stores/myConstituency';
-import { getUnifiedConstituenciesForState } from '../../lib/stateDataAdapter';
 import { getFeedReadScope } from '../../lib/feedReadScope';
 import PostCard from '../../components/PostCard';
 import PollCard from '../../components/PollCard';
@@ -32,19 +29,16 @@ import TrendingHashtags from '../../components/TrendingHashtags';
 import PostDetailModal from '../../components/PostDetailModal';
 import AdCard from '../../components/AdCard';
 import { AD_INSERT_INTERVAL } from '../../lib/adConfig';
-import ConstituencySelectorSheet from '../../components/ConstituencySelectorSheet';
 import StateSwitcher from '../../components/StateSwitcher';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
 import {
   getLocalizedPosts,
-  getLocalizedStateName,
   getLocalizedHashtag,
 } from '../../lib/seedTranslations';
-import type { Post, PostType, FeedScope, SortOrder } from '../../lib/feedTypes';
+import type { Post, PostType, SortOrder } from '../../lib/feedTypes';
 import { isInContentPeriod, type ContentPeriod } from '@kshetra/shared';
 import { rankPostsV1 } from '../../lib/feedRanking';
 import { useTranslation } from 'react-i18next';
-import { STATES } from '@kshetra/shared';
 import { useContentPromotionStore } from '../../stores/contentPromotion';
 import { useTheme } from '../../lib/theme';
 import { gateContentAction, logContentAction } from '../../lib/contentAccountability';
@@ -57,12 +51,6 @@ const FILTER_TAB_KEYS: { key: PostType | 'all'; tKey: string; icon: string }[] =
   { key: 'poll', tKey: 'feed.filters.poll', icon: 'stats-chart' },
   { key: 'opinion', tKey: 'feed.filters.opinion', icon: 'megaphone' },
   { key: 'alert', tKey: 'feed.filters.alert', icon: 'alert-circle' },
-];
-
-const SCOPE_OPTIONS: { key: FeedScope; icon: string; tKey: string }[] = [
-  { key: 'constituency', icon: 'location', tKey: 'common.scopes.myConstituency' },
-  { key: 'state', icon: 'map', tKey: 'common.scopes.state' },
-  { key: 'national', icon: 'globe', tKey: 'common.scopes.national' },
 ];
 
 const SORT_OPTIONS: { key: SortOrder; icon: string; tKey: string }[] = [
@@ -85,17 +73,13 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
   const [refreshing, setRefreshing] = useState(false);
   const [editingPost, setEditingPost] = useState<Post | undefined>(undefined);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [constituencySheetVisible, setConstituencySheetVisible] = useState(false);
   const [detailPost, setDetailPost] = useState<Post | null>(null);
   const [autoFocusReply, setAutoFocusReply] = useState(false);
-  const [showScopeModal, setShowScopeModal] = useState(false);
   const [filterPanel, setFilterPanel] = useState<'filters' | 'sort' | 'type' | null>(null);
 
   // Store selectors
   const allPosts = useFeedStore((s) => s.posts);
   const feedFilter = useFeedStore((s) => s.feedFilter);
-  const scopeFilter = useFeedStore((s) => s.scopeFilter);
-  const selectedConstituency = useFeedStore((s) => s.selectedConstituency);
   const selectedHashtag = useFeedStore((s) => s.selectedHashtag);
   const searchQuery = useFeedStore((s) => s.searchQuery);
   const sortBy = useFeedStore((s) => s.sortBy);
@@ -105,8 +89,6 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
   const feedLoadingMore = useFeedStore((s) => s.feedLoadingMore);
 
   const setFilter = useFeedStore((s) => s.setFilter);
-  const setScopeFilter = useFeedStore((s) => s.setScopeFilter);
-  const setSelectedConstituency = useFeedStore((s) => s.setSelectedConstituency);
   const setHashtagFilter = useFeedStore((s) => s.setHashtagFilter);
   const setSearchQuery = useFeedStore((s) => s.setSearchQuery);
   const setSortBy = useFeedStore((s) => s.setSortBy);
@@ -126,19 +108,7 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
   const user = useAuthStore((s) => s.user);
   const userId = user?.id ?? 'anon';
 
-  const stateCode = useActiveStateStore((s) => s.stateCode);
-  const setStateCode = useActiveStateStore((s) => s.setStateCode);
-  const rawStateName = (STATES as Record<string, { name: string }>)[stateCode]?.name ?? stateCode;
-  const stateName = getLocalizedStateName(stateCode, i18n.language, rawStateName);
-  const myHome = useMyConstituencyStore((s) => s.home);
-
-  const activeConstituency = useMemo(() => resolveConstituencyForState(
-    stateCode, selectedConstituency, myHome,
-    stateCode === 'IN' ? [] : getUnifiedConstituenciesForState(stateCode),
-  ), [stateCode, selectedConstituency, myHome]);
-  const effectiveConstituencyId = activeConstituency
-    ? `${stateCode}-AC-${activeConstituency.acNo}` : undefined;
-  const effectiveConstituencyName = activeConstituency?.name;
+  const { stateCode, scope: scopeFilter, constituencyId: effectiveConstituencyId } = useCommunityGeography();
   const { stateCode: feedState, constituencyId: feedConstituency } = getFeedReadScope(
     scopeFilter, stateCode, effectiveConstituencyId,
   );
@@ -158,14 +128,6 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
       return () => appStateSubscription.remove();
     }, [feedConstituency, feedPeriod, refreshFeedIfStale, feedState, userId]),
   );
-
-  useEffect(() => {
-    if (stateCode === 'IN') {
-      if (scopeFilter === 'state' || scopeFilter === 'constituency') {
-        setScopeFilter('national');
-      }
-    }
-  }, [stateCode, scopeFilter, setScopeFilter]);
 
   // Derive filtered and sorted posts
   const posts = useMemo(() => {
@@ -276,17 +238,6 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
     i18n.language,
   ]);
 
-  // Unified Location / Region label in header
-  const unifiedLocationLabel = useMemo(() => {
-    if (scopeFilter === 'constituency') {
-      return `📍 ${effectiveConstituencyName || t('common.scopes.myConstituency', { defaultValue: 'My Area' })}`;
-    }
-    if (scopeFilter === 'state') {
-      return `🏛️ ${stateName}`;
-    }
-    return t('common.scopes.allIndia', { defaultValue: '🇮🇳 All India' });
-  }, [scopeFilter, effectiveConstituencyName, stateName, t]);
-
   const handleRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
@@ -353,17 +304,6 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
     [editPostAction],
   );
 
-  const handleScopePress = (key: FeedScope) => {
-    if (key === 'constituency') {
-      setScopeFilter('constituency');
-      if (!effectiveConstituencyId) {
-        setConstituencySheetVisible(true);
-      }
-    } else {
-      setScopeFilter(key);
-    }
-  };
-
   const handleCardPress = useCallback((post: Post) => {
     setDetailPost(post);
     setAutoFocusReply(false);
@@ -397,13 +337,7 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
       )}
 
       <CompactToolbar>
-        <ToolbarButton
-          label={t('feed.selectRegion')}
-          value={unifiedLocationLabel}
-          expanded={showScopeModal}
-          selected={scopeFilter !== 'national'}
-          onPress={() => { tapLight(); setShowScopeModal(true); }}
-        />
+        <CommunityGeographySelector />
         <ChoiceMenu<ContentPeriod>
           label={t('common.archive')}
           value={feedPeriod}
@@ -601,23 +535,6 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
         />
       )}
 
-      {/* Constituency Selector Sheet */}
-      <ConstituencySelectorSheet
-        visible={constituencySheetVisible}
-        stateCode={stateCode}
-        stateName={stateName}
-        selectedAcNo={
-          selectedConstituency
-            ? parseInt(selectedConstituency.id.split('-AC-')[1] || '0', 10)
-            : myHome?.acNo
-        }
-        onClose={() => setConstituencySheetVisible(false)}
-        onSelect={(c) => {
-          setSelectedConstituency({ id: c.id, name: c.name });
-          setScopeFilter('constituency');
-        }}
-      />
-
       {/* Floating Action Button (FAB) for Compose */}
       <Pressable
         style={[
@@ -634,120 +551,6 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
       >
         <Ionicons name="create" size={22} color="#FFFFFF" />
       </Pressable>
-
-      {/* Modal: Unified Feed Region & Location Selector */}
-      <Modal
-        visible={showScopeModal}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setShowScopeModal(false)}
-      >
-        <Pressable style={styles.modalBackdrop} onPress={() => setShowScopeModal(false)}>
-          <View style={[styles.modalSheet, { backgroundColor: colors.surface, borderColor: colors.border, maxHeight: '82%' }]}>
-            <View style={styles.modalHeader}>
-              <Text style={[styles.modalTitle, { color: colors.text }]}>
-                {t('feed.selectRegion', { defaultValue: 'Select Feed Location' })}
-              </Text>
-              <Pressable onPress={() => setShowScopeModal(false)} hitSlop={10}>
-                <Ionicons name="close" size={20} color={colors.textMuted} />
-              </Pressable>
-            </View>
-
-            <ScrollView showsVerticalScrollIndicator={false} style={{ maxHeight: 400 }}>
-              <View style={styles.modalList}>
-                {/* 1. All India */}
-                <Pressable
-                  style={[
-                    styles.modalOption,
-                    { borderColor: colors.border },
-                    scopeFilter === 'national' && { backgroundColor: colors.primary + '15', borderColor: colors.primary },
-                  ]}
-                  onPress={() => {
-                    tapLight();
-                    setScopeFilter('national');
-                    setShowScopeModal(false);
-                  }}
-                >
-                  <View style={styles.modalOptionLeft}>
-                    <Ionicons name="globe-outline" size={18} color={scopeFilter === 'national' ? colors.primary : colors.textSecondary} />
-                    <View style={{ marginLeft: 10 }}>
-                      <Text style={[styles.modalOptionText, { color: scopeFilter === 'national' ? colors.primary : colors.text, fontWeight: scopeFilter === 'national' ? '700' : '500' }]}>
-                        {t('common.scopes.allIndia', { defaultValue: '🇮🇳 All India (National)' })}
-                      </Text>
-                      <Text style={{ fontSize: 12, color: colors.textMuted }}>{t('feed.nationalFeedHint')}</Text>
-                    </View>
-                  </View>
-                  {scopeFilter === 'national' && <Ionicons name="checkmark-circle" size={18} color={colors.primary} />}
-                </Pressable>
-
-                {/* 2. State Feed Selector */}
-                <View style={{ marginTop: 10, marginBottom: 4 }}>
-                  <Text style={{ fontSize: 11, fontWeight: '700', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
-                    {t('common.scopes.state', { defaultValue: '🏛️ State Discussions & Feeds' })}
-                  </Text>
-                  {Object.values(STATES).map((st) => {
-                    const isCurrent = stateCode === st.code && scopeFilter === 'state';
-                    return (
-                      <Pressable
-                        key={st.code}
-                        style={[
-                          styles.modalOption,
-                          { borderColor: colors.border, paddingVertical: 10 },
-                          isCurrent && { backgroundColor: colors.primary + '15', borderColor: colors.primary },
-                        ]}
-                        onPress={() => {
-                          tapLight();
-                          setStateCode(st.code);
-                          setScopeFilter('state');
-                          setShowScopeModal(false);
-                        }}
-                      >
-                        <View style={styles.modalOptionLeft}>
-                          <Ionicons name="map-outline" size={16} color={isCurrent ? colors.primary : colors.textSecondary} />
-                          <Text style={[styles.modalOptionText, { color: isCurrent ? colors.primary : colors.text, marginLeft: 10, fontWeight: isCurrent ? '700' : '500' }]}>
-                            {st.name}
-                          </Text>
-                        </View>
-                        {isCurrent && <Ionicons name="checkmark-circle" size={16} color={colors.primary} />}
-                      </Pressable>
-                    );
-                  })}
-                </View>
-
-                {/* 3. My Constituency */}
-                <Pressable
-                  style={[
-                    styles.modalOption,
-                    { borderColor: colors.border, marginTop: 6 },
-                    scopeFilter === 'constituency' && { backgroundColor: colors.primary + '15', borderColor: colors.primary },
-                  ]}
-                  onPress={() => {
-                    tapLight();
-                    setShowScopeModal(false);
-                    if (!effectiveConstituencyId) {
-                      setConstituencySheetVisible(true);
-                    } else {
-                      setScopeFilter('constituency');
-                    }
-                  }}
-                >
-                  <View style={styles.modalOptionLeft}>
-                    <Ionicons name="location-outline" size={18} color={scopeFilter === 'constituency' ? colors.primary : colors.textSecondary} />
-                    <View style={{ marginLeft: 10 }}>
-                      <Text style={[styles.modalOptionText, { color: scopeFilter === 'constituency' ? colors.primary : colors.text, fontWeight: scopeFilter === 'constituency' ? '700' : '500' }]}>
-                        📍 {effectiveConstituencyName || t('common.scopes.myConstituency', { defaultValue: 'My Constituency / Local Area' })}
-                      </Text>
-                      <Text style={{ fontSize: 12, color: colors.textMuted }}>{t('feed.localFeedHint')}</Text>
-                    </View>
-                  </View>
-                  {scopeFilter === 'constituency' && <Ionicons name="checkmark-circle" size={18} color={colors.primary} />}
-                </Pressable>
-              </View>
-            </ScrollView>
-          </View>
-        </Pressable>
-      </Modal>
-
 
     </View>
   );
@@ -782,59 +585,6 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     elevation: 8,
     zIndex: 90,
-  },
-  modalBackdrop: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-  },
-  modalSheet: {
-    width: '100%',
-    maxWidth: 380,
-    borderRadius: 20,
-    padding: 18,
-    borderWidth: 1,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
-    elevation: 10,
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 14,
-    paddingBottom: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255, 255, 255, 0.08)',
-  },
-  modalTitle: {
-    fontSize: 16,
-    fontWeight: '800',
-  },
-  modalList: {
-    gap: 8,
-  },
-  modalOption: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: 12,
-    borderWidth: 1,
-  },
-  modalOptionLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  modalOptionText: {
-    fontSize: 14,
-    fontWeight: '600',
   },
   header: {
     flexDirection: 'row',

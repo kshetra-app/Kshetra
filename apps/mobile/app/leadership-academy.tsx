@@ -5,7 +5,7 @@
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, ScrollView, Pressable, Platform, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, Alert, ActivityIndicator, RefreshControl } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useRouter } from 'expo-router';
 import { useResponsive } from '../lib/responsive';
@@ -16,7 +16,8 @@ import CivicScoreCard from '../components/CivicScoreCard';
 import CivicBadgeGrid from '../components/CivicBadgeGrid';
 import ChallengeCard from '../components/ChallengeCard';
 import ModuleDetailModal from '../components/ModuleDetailModal';
-import RegisterAspirantModal from '../components/RegisterAspirantModal';
+import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../components/CompactToolbar';
+import { useActiveStateStore } from '../stores/activeState';
 import {
   BADGE_CONFIG,
   MODULE_CATEGORY_CONFIG,
@@ -33,11 +34,11 @@ import { isAspirantMetricAvailable } from '../lib/aspirantTypes';
 
 type AcademyTab = 'modules' | 'challenges' | 'badges' | 'community';
 
-const TAB_KEYS: { key: AcademyTab; tKey: string; icon: string }[] = [
+const TAB_KEYS: { key: AcademyTab; tKey: string; icon: keyof typeof Ionicons.glyphMap }[] = [
   { key: 'modules', tKey: 'leadershipAcademy.tabs.modules', icon: 'school' },
   { key: 'challenges', tKey: 'leadershipAcademy.tabs.challenges', icon: 'flash' },
   { key: 'badges', tKey: 'leadershipAcademy.badges', icon: 'ribbon' },
-  { key: 'community', tKey: 'leadershipAcademy.becomeAspirant', icon: 'people' },
+  { key: 'community', tKey: 'leadershipAcademy.aspiringLeaders', icon: 'people' },
 ];
 
 export default function LeadershipAcademyScreen() {
@@ -47,11 +48,11 @@ export default function LeadershipAcademyScreen() {
   const { colors } = useTheme();
   const [activeTab, setActiveTab] = useState<AcademyTab>('modules');
   const [selectedModule, setSelectedModule] = useState<LeadershipModule | null>(null);
-  const [registerVisible, setRegisterVisible] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const stateCode = useActiveStateStore((state) => state.stateCode);
   const profile = useAspirantStore((s: any) => s.profile) as AspirantProfile | null;
   const modules = useAspirantStore((s: any) => s.modules) as LeadershipModule[];
   const academyStatus = useAspirantStore((s: any) => s.academyStatus) as 'idle' | 'loading' | 'ready' | 'error';
-  const academyError = useAspirantStore((s: any) => s.academyError) as string | undefined;
   const academyBadgesStatus = useAspirantStore((s: any) => s.academyBadgesStatus) as 'idle' | 'loading' | 'ready' | 'error';
   const academyChallengesStatus = useAspirantStore((s: any) => s.academyChallengesStatus) as 'idle' | 'loading' | 'ready' | 'error';
   const authUserId = useAuthStore((s) => s.user?.id);
@@ -62,7 +63,7 @@ export default function LeadershipAcademyScreen() {
   const startModule = useAspirantStore((s: any) => s.startModule) as (id: string) => Promise<void>;
   const completeModule = useAspirantStore((s: any) => s.completeModule) as (id: string, quizScore?: number) => Promise<void>;
   const submitModuleQuiz = useAspirantStore((s: any) => s.submitModuleQuiz) as (id: string, answers: Array<{ questionId: string; selectedIndex: number }>) => Promise<any>;
-  const hydrateAcademy = useAspirantStore((s: any) => s.hydrateAcademy) as () => Promise<void>;
+  const hydrateAcademy = useAspirantStore((s: any) => s.hydrateAcademy) as (state?: string) => Promise<void>;
   const hydrateAcademyBadges = useAspirantStore((s: any) => s.hydrateAcademyBadges) as () => Promise<void>;
   const hydrateAspirantProfile = useAspirantStore((s: any) => s.hydrateAspirantProfile) as () => Promise<void>;
   const joinChallenge = useAspirantStore((s: any) => s.joinChallenge) as (id: string) => Promise<void>;
@@ -78,12 +79,23 @@ export default function LeadershipAcademyScreen() {
   const completedModuleIds = getCompletedModules();
   const activeChallenges = getActiveChallenges();
 
+  const refreshModules = () => hydrateAcademy(stateCode === 'IN' ? undefined : stateCode);
+
   useEffect(() => {
-    void hydrateAcademy();
+    void hydrateAcademy(stateCode === 'IN' ? undefined : stateCode);
     void hydrateAcademyBadges();
     void hydrateAspirantProfile();
     void hydrateAspirants();
-  }, [hydrateAcademy, hydrateAcademyBadges, hydrateAspirantProfile, hydrateAspirants, authUserId, profile?.stateCode]);
+  }, [hydrateAcademy, hydrateAcademyBadges, hydrateAspirantProfile, hydrateAspirants, authUserId, stateCode]);
+
+  const refresh = async () => {
+    setRefreshing(true);
+    try {
+      await Promise.all([refreshModules(), hydrateAcademyBadges(), hydrateAspirantProfile(), hydrateAspirants()]);
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   const openModule = async (mod: LeadershipModule) => {
     try {
@@ -122,65 +134,50 @@ export default function LeadershipAcademyScreen() {
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <Pressable onPress={() => router.back()} hitSlop={8}>
+          <Pressable onPress={() => router.canGoBack() ? router.back() : router.replace('/(tabs)/more')} accessibilityRole="button" accessibilityLabel={t('common.back')} style={styles.backButton}>
             <Ionicons name="arrow-back" size={22} color={colors.primary} />
           </Pressable>
           <Text style={[styles.headerTitle, { color: colors.text }]}>{t('leadershipAcademy.title')}</Text>
         </View>
-        <Text style={[styles.headerSubtitle, { color: colors.textMuted, marginLeft: 34 }]}>{t('leadershipAcademy.subtitle')}</Text>
+        <Text style={[styles.headerSubtitle, { color: colors.textSecondary, marginLeft: 52 }]}>{t('leadershipAcademy.subtitle')}</Text>
       </View>
 
-      {/* Civic Score (if registered) */}
-      {civicScore ? (
-        <View style={styles.scoreSection}>
-          <CivicScoreCard score={civicScore} displayName={profile?.displayName} />
-        </View>
-      ) : profile ? (
-        <View style={styles.scoreSection}>
-          <Text style={styles.emptyText}>{unavailableLabel}</Text>
-        </View>
-      ) : (
-        <Pressable style={styles.registerCta} onPress={() => setRegisterVisible(true)}>
-          <View style={styles.registerIcon}>
-            <Ionicons name="rocket" size={20} color="#06B6D4" />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.registerTitle}>{t('leadershipAcademy.becomeAspirant')}</Text>
-            <Text style={styles.registerSub}>{t('leadershipAcademy.aspirantDesc')}</Text>
-          </View>
-          <Ionicons name="chevron-forward" size={18} color="#6B7280" />
-        </Pressable>
-      )}
+      <CompactToolbar>
+        <ChoiceMenu<AcademyTab>
+          label={t('leadershipAcademy.title')}
+          value={activeTab}
+          selected
+          onChange={setActiveTab}
+          options={TAB_KEYS.map((tab) => ({ value: tab.key, label: t(tab.tKey), icon: tab.icon }))}
+        />
+      </CompactToolbar>
 
-      {/* Tab bar */}
-      <View style={styles.tabRow}>
-        {TAB_KEYS.map((tab) => {
-          const active = activeTab === tab.key;
-          return (
-            <Pressable
-              key={tab.key}
-              style={[styles.tab, active && styles.tabActive]}
-              onPress={() => setActiveTab(tab.key)}
-            >
-              <Ionicons name={tab.icon as any} size={15} color={active ? '#FFFFFF' : '#6B7280'} />
-              <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>{t(tab.tKey)}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      <ScrollView
+        key={activeTab}
+        style={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={colors.primary} />}
+      >
+        {activeTab === 'modules' && civicScore && (
+          <View style={styles.scoreSection}>
+            <CivicScoreCard score={civicScore} displayName={profile?.displayName} />
+          </View>
+        )}
 
-      <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
         {/* MODULES TAB */}
         {activeTab === 'modules' && (
           <View style={styles.tabContent}>
-            {academyStatus === 'loading' && (
-              <View style={styles.empty}><ActivityIndicator color="#4F8EF7" /><Text style={styles.emptyText}>{translateScreenLabel("screenLabels.leadershipAcademy.loadingModules")}</Text></View>
+            {(academyStatus === 'idle' || academyStatus === 'loading') && (
+              <View style={styles.empty}><ActivityIndicator color="#4F8EF7" /><Text style={[styles.emptyText, { color: colors.textSecondary }]}>{translateScreenLabel("screenLabels.leadershipAcademy.loadingModules")}</Text></View>
             )}
             {academyStatus === 'error' && (
-              <View style={styles.empty}><Ionicons name="cloud-offline-outline" size={40} color="#6B7280" /><Text style={styles.emptyText}>{academyError || translateScreenLabel("screenLabels.leadershipAcademy.leadershipAcademyIsCurrentlyUnavailable")}</Text></View>
+              <View style={styles.empty}><Ionicons name="cloud-offline-outline" size={40} color="#6B7280" /><Text style={[styles.emptyText, { color: colors.textSecondary }]}>{translateScreenLabel("screenLabels.leadershipAcademy.leadershipAcademyIsCurrentlyUnavailable")}</Text>
+                <View style={styles.retryRow}>
+                  <ToolbarButton label={t('common.retry')} value={t('common.retry')} onPress={() => void refreshModules()} />
+                </View></View>
             )}
             {academyStatus === 'ready' && modules.length === 0 && (
-              <View style={styles.empty}><Ionicons name="school-outline" size={40} color="#6B7280" /><Text style={styles.emptyText}>{translateScreenLabel("screenLabels.leadershipAcademy.noPublishedModulesAreAvailable")}</Text></View>
+              <View style={styles.empty}><Ionicons name="school-outline" size={40} color="#6B7280" /><Text style={[styles.emptyText, { color: colors.textSecondary }]}>{translateScreenLabel("screenLabels.leadershipAcademy.noPublishedModulesAreAvailable")}</Text></View>
             )}
             {academyStatus === 'ready' && moduleGroups.map(([category, mods]) => {
               const catConfig = MODULE_CATEGORY_CONFIG[category];
@@ -191,7 +188,7 @@ export default function LeadershipAcademyScreen() {
                     <Text style={[styles.moduleGroupTitle, { color: catConfig.color }]}>
                       {t(`leadershipAcademy.categories.${category}`, { defaultValue: catConfig.label })}
                     </Text>
-                    <Text style={styles.moduleGroupCount}>{t('leadershipAcademy.moduleCount', { count: mods.length })}</Text>
+                    <Text style={[styles.moduleGroupCount, { color: colors.textSecondary }]}>{t('leadershipAcademy.moduleCount', { count: mods.length })}</Text>
                   </View>
                   {mods.map((mod) => {
                     const isCompleted = completedModuleIds.includes(mod.id);
@@ -209,7 +206,7 @@ export default function LeadershipAcademyScreen() {
                     return (
                       <Pressable
                         key={mod.id}
-                        style={[styles.moduleCard, isCompleted && styles.moduleCardComplete]}
+                        style={[styles.moduleCard, { backgroundColor: colors.surface, borderColor: colors.border }, isCompleted && styles.moduleCardComplete]}
                         onPress={() => { void openModule(mod); }}
                       >
                         <View style={styles.moduleLeft}>
@@ -220,8 +217,8 @@ export default function LeadershipAcademyScreen() {
                           />
                         </View>
                         <View style={styles.moduleInfo}>
-                          <Text style={styles.moduleTitle}>{localizedTitle}</Text>
-                          <Text style={styles.moduleMeta}>
+                          <Text style={[styles.moduleTitle, { color: colors.text }]}>{localizedTitle}</Text>
+                          <Text style={[styles.moduleMeta, { color: colors.textSecondary }]}>
                             {mod.durationMinutes} {t('leadershipAcademy.min', { defaultValue: 'min' })} · {localizedType} · {localizedDiff}
                           </Text>
                         </View>
@@ -242,18 +239,18 @@ export default function LeadershipAcademyScreen() {
         {/* CHALLENGES TAB */}
         {activeTab === 'challenges' && (
           <View style={styles.tabContent}>
-            {academyChallengesStatus === 'loading' ? (
-              <View style={styles.empty}><ActivityIndicator color="#4F8EF7" /><Text style={styles.emptyText}>{t('leadershipAcademy.loadingChallenges')}</Text></View>
+            {(academyChallengesStatus === 'idle' || academyChallengesStatus === 'loading') ? (
+              <View style={styles.empty}><ActivityIndicator color="#4F8EF7" /><Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('leadershipAcademy.loadingChallenges')}</Text></View>
             ) : academyChallengesStatus === 'error' ? (
               <View style={styles.empty}>
                 <Ionicons name="cloud-offline-outline" size={40} color="#6B7280" />
-                <Text style={styles.emptyText}>{t('leadershipAcademy.challengesUnavailable')}</Text>
-                <Pressable onPress={() => void hydrateAcademy()}><Text style={styles.emptyText}>{t('common.retry')}</Text></Pressable>
+                <Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('leadershipAcademy.challengesUnavailable')}</Text>
+                <Pressable onPress={() => void refreshModules()}><Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('common.retry')}</Text></Pressable>
               </View>
             ) : activeChallenges.length === 0 ? (
               <View style={styles.empty}>
                 <Ionicons name="flash-outline" size={48} color="#1F2937" />
-                <Text style={styles.emptyText}>
+                <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
                   {t('leadershipAcademy.noActiveChallenges')}
                 </Text>
               </View>
@@ -273,17 +270,17 @@ export default function LeadershipAcademyScreen() {
         {/* BADGES TAB */}
         {activeTab === 'badges' && (
           <View style={styles.tabContent}>
-            {academyBadgesStatus === 'loading' ? (
-              <View style={styles.empty}><ActivityIndicator color="#4F8EF7" /><Text style={styles.emptyText}>{t('leadershipAcademy.loadingBadges')}</Text></View>
+            {(academyBadgesStatus === 'idle' || academyBadgesStatus === 'loading') ? (
+              <View style={styles.empty}><ActivityIndicator color="#4F8EF7" /><Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('leadershipAcademy.loadingBadges')}</Text></View>
             ) : academyBadgesStatus === 'error' ? (
               <View style={styles.empty}>
                 <Ionicons name="cloud-offline-outline" size={40} color="#6B7280" />
-                <Text style={styles.emptyText}>{t('leadershipAcademy.badgesUnavailable')}</Text>
-                <Pressable onPress={() => void hydrateAcademyBadges()}><Text style={styles.emptyText}>{t('common.retry')}</Text></Pressable>
+                <Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('leadershipAcademy.badgesUnavailable')}</Text>
+                <Pressable onPress={() => void hydrateAcademyBadges()}><Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('common.retry')}</Text></Pressable>
               </View>
             ) : (
               <>
-                <Text style={styles.badgeHeader}>
+                <Text style={[styles.badgeHeader, { color: colors.textSecondary }]}>
                   {badges.length} {t('leadershipAcademy.earned')} · {Math.max(0, Object.keys(BADGE_CONFIG).length - badges.length)} {t('leadershipAcademy.locked')}
                 </Text>
                 <CivicBadgeGrid earned={badges} />
@@ -297,16 +294,28 @@ export default function LeadershipAcademyScreen() {
           <View style={styles.tabContent}>
             <View style={styles.communityHeader}>
               <Ionicons name="people" size={18} color="#8B5CF6" />
-              <Text style={styles.communityTitle}>{t('leadershipAcademy.aspiringLeaders')}</Text>
+              <Text style={[styles.communityTitle, { color: colors.text }]}>{t('leadershipAcademy.aspiringLeaders')}</Text>
             </View>
-            {publicAspirantsStatus === 'loading' ? (
-              <View style={styles.empty}><ActivityIndicator color="#4F8EF7" /><Text style={styles.emptyText}>{t('leadershipAcademy.loadingAspirants')}</Text></View>
+            <View style={styles.directoryAction}>
+              <ToolbarButton
+                label={t('pages.tabAspirants')}
+                value={t('pages.tabAspirants')}
+                icon="people-outline"
+                onPress={() => router.push({ pathname: '/pages', params: { tab: 'aspirants' } })}
+              />
+            </View>
+            {(publicAspirantsStatus === 'idle' || publicAspirantsStatus === 'loading') ? (
+              <View style={styles.empty}><ActivityIndicator color="#4F8EF7" /><Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('leadershipAcademy.loadingAspirants')}</Text></View>
             ) : publicAspirantsStatus === 'error' ? (
-              <View style={styles.empty}><Ionicons name="cloud-offline-outline" size={40} color="#6B7280" /><Text style={styles.emptyText}>{t('leadershipAcademy.aspirantsUnavailable')}</Text></View>
+              <View style={styles.empty}><Ionicons name="cloud-offline-outline" size={40} color="#6B7280" /><Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('leadershipAcademy.aspirantsUnavailable')}</Text>
+                <View style={styles.retryRow}>
+                  <ToolbarButton label={t('common.retry')} value={t('common.retry')} onPress={() => void hydrateAspirants()} />
+                </View>
+              </View>
             ) : publicAspirants.length === 0 ? (
               <View style={styles.empty}>
                 <Ionicons name="people-outline" size={48} color="#1F2937" />
-                <Text style={styles.emptyText}>{t('leadershipAcademy.noPublicAspirants')}</Text>
+                <Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('leadershipAcademy.noPublicAspirants')}</Text>
               </View>
             ) : (
               publicAspirants.map((asp) => {
@@ -320,17 +329,17 @@ export default function LeadershipAcademyScreen() {
                 ];
                 const isEndorsed = endorsedIds.includes(asp.id);
                 return (
-                  <View key={asp.id} style={styles.aspirantCard}>
+                  <View key={asp.id} style={[styles.aspirantCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
                     <View style={styles.aspirantRow}>
                       <View style={[styles.aspirantAvatar, { backgroundColor: levelConfig.color + '30' }]}>
                         <Ionicons name={levelConfig.icon as any} size={20} color={levelConfig.color} />
                       </View>
                       <View style={styles.aspirantInfo}>
-                        <Text style={styles.aspirantName}>{asp.displayName}</Text>
-                        <Text style={styles.aspirantBio} numberOfLines={2}>{asp.bio}</Text>
+                        <Text style={[styles.aspirantName, { color: colors.text }]}>{asp.displayName}</Text>
+                        <Text style={[styles.aspirantBio, { color: colors.textSecondary }]} numberOfLines={2}>{asp.bio}</Text>
                         <View style={styles.aspirantMeta}>
                           {asp.targetConstituencyName && (
-                            <Text style={styles.aspirantTarget}>
+                            <Text style={[styles.aspirantTarget, { color: colors.textSecondary }]}>
                               {asp.targetConstituencyName} · {asp.targetElectionYear}
                             </Text>
                           )}
@@ -347,11 +356,11 @@ export default function LeadershipAcademyScreen() {
                         <Text style={[styles.aspirantScoreValue, { color: levelConfig.color }]}>
                           {scoreAvailable ? asp.civicScore : unavailableLabel}
                         </Text>
-                        <Text style={styles.aspirantScoreLabel}>{t('leadershipAcademy.civicScore')}</Text>
+                        <Text style={[styles.aspirantScoreLabel, { color: colors.textSecondary }]}>{t('leadershipAcademy.civicScore')}</Text>
                       </View>
                     </View>
                     <Pressable
-                      style={[styles.endorseBtn, isEndorsed && styles.endorseBtnDone]}
+                      style={[styles.endorseBtn, { borderColor: colors.border }]}
                       onPress={() => !isEndorsed && endorseAspirant(asp.id)}
                       disabled={isEndorsed}
                     >
@@ -360,10 +369,10 @@ export default function LeadershipAcademyScreen() {
                         size={15}
                         color={isEndorsed ? '#EF4444' : '#9CA3AF'}
                       />
-                      <Text style={[styles.endorseText, isEndorsed && { color: '#EF4444' }]}>
+                      <Text style={[styles.endorseText, { color: isEndorsed ? '#B91C1C' : colors.text }]}>
                         {isEndorsed ? t('leadershipAcademy.endorsed') : t('leadershipAcademy.endorse')}
                       </Text>
-                      <Text style={styles.endorseCount}>
+                      <Text style={[styles.endorseCount, { color: colors.textSecondary }]}>
                         · {isAspirantMetricAvailable(asp, 'communityEndorsements')
                           ? asp.communityEndorsements
                           : unavailableLabel}
@@ -394,11 +403,6 @@ export default function LeadershipAcademyScreen() {
           : Promise.reject(new Error('No module is selected'))}
       />
 
-      {/* Aspirant registration */}
-      <RegisterAspirantModal
-        visible={registerVisible}
-        onClose={() => setRegisterVisible(false)}
-      />
     </View>
   );
 }
@@ -409,30 +413,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingBottom: 12,
   },
-  headerTitle: { fontSize: 28, fontWeight: '800' },
+  headerTitle: { flex: 1, minWidth: 0, fontSize: 22, fontWeight: '800' },
+  backButton: { width: 44, minHeight: 44, justifyContent: 'center' },
   headerSubtitle: { fontSize: 14, marginTop: 2 },
   scoreSection: { paddingHorizontal: 16, marginBottom: 12 },
-  tabRow: {
-    flexDirection: 'row',
-    marginHorizontal: 16,
-    marginBottom: 10,
-    borderRadius: 14,
-    padding: 4,
-    borderWidth: 1,
-  },
-  tab: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 10,
-    borderRadius: 12,
-    gap: 4,
-  },
-  tabActive: {},
-  tabLabel: { fontSize: 12, fontWeight: '700' },
-  tabLabelActive: { color: '#FFFFFF' },
-  scroll: { flex: 1 },
+  scroll: { flex: 1, paddingTop: 12 },
   tabContent: { paddingHorizontal: 16 },
   // Modules
   moduleGroup: { marginBottom: 20 },
@@ -486,29 +471,8 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
   },
-  endorseBtnDone: {},
   endorseText: { fontSize: 12, fontWeight: '700' },
   endorseCount: { fontSize: 11 },
-  // Register CTA
-  registerCta: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    marginHorizontal: 16,
-    marginBottom: 12,
-    borderRadius: 14,
-    padding: 14,
-    borderWidth: 1,
-  },
-  registerIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  registerTitle: { fontSize: 15, fontWeight: '800' },
-  registerSub: { fontSize: 12, marginTop: 2 },
   aspirantAvatar: {
     width: 44,
     height: 44,
@@ -520,7 +484,7 @@ const styles = StyleSheet.create({
   aspirantInfo: { flex: 1 },
   aspirantName: { fontSize: 14, fontWeight: '800' },
   aspirantBio: { fontSize: 11, marginTop: 2 },
-  aspirantMeta: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
+  aspirantMeta: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 4 },
   aspirantTarget: { fontSize: 10 },
   levelTag: { borderRadius: 4, paddingHorizontal: 6, paddingVertical: 1 },
   levelTagText: { fontSize: 9, fontWeight: '700' },
@@ -532,5 +496,7 @@ const styles = StyleSheet.create({
   badgeHeader: { fontSize: 13, marginBottom: 12 },
   // Empty
   empty: { alignItems: 'center', paddingTop: 60 },
-  emptyText: { fontSize: 16, fontWeight: '700', marginTop: 8 },
+  retryRow: { flexDirection: 'row', maxWidth: 180, marginTop: 12 },
+  directoryAction: { flexDirection: 'row', marginBottom: 12 },
+  emptyText: { textAlign: 'center', fontSize: 16, fontWeight: '700', marginTop: 8 },
 });

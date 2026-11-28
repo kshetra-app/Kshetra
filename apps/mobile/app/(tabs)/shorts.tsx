@@ -1,3 +1,5 @@
+import CommunityGeographySelector from '../../components/CommunityGeographySelector';
+import { useCommunityGeography } from '../../lib/useCommunityGeography';
 import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -16,12 +18,9 @@ import { formatCount, formatDuration } from '../../data/politicalShortsData';
 import ShortsPlayerModal from '../../components/ShortsPlayerModal';
 import ComposeSheet from '../../components/ComposeSheet';
 import { usePoliticalShortsStore } from '../../stores/politicalShorts';
-import { useActiveStateStore } from '../../stores/activeState';
-import { useMyConstituencyStore } from '../../stores/myConstituency';
 import { useTheme } from '../../lib/theme';
 import { isInContentPeriod, type ContentPeriod } from '@kshetra/shared';
 
-type ShortsScope = 'constituency' | 'state' | 'national';
 
 export interface ShortsScreenProps {
   hideHeader?: boolean;
@@ -40,19 +39,16 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
   const shortsLoadingMore = usePoliticalShortsStore((s) => s.shortsLoadingMore);
   const hydrateShorts = usePoliticalShortsStore((s) => s.hydrateShorts);
   const loadMoreShorts = usePoliticalShortsStore((s) => s.loadMoreShorts);
-  const stateCode = useActiveStateStore((s) => s.stateCode);
-  const myHome = useMyConstituencyStore((s) => s.home);
-  const userConstituencyId = myHome ? `${stateCode}-AC-${myHome.acNo}` : undefined;
-
-  const [scope, setScope] = useState<ShortsScope>(stateCode === 'IN' ? 'national' : 'state');
+  const { stateCode, scope, constituencyId } = useCommunityGeography();
+  const shortStateCode = scope === 'national' ? 'IN' : stateCode;
   const [period, setPeriod] = useState<ContentPeriod>('recent');
   const [playerVisible, setPlayerVisible] = useState(false);
   const [uploadVisible, setUploadVisible] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   useEffect(() => {
-    void hydrateShorts(stateCode, period);
-  }, [hydrateShorts, period, stateCode]);
+    void hydrateShorts(shortStateCode, period);
+  }, [hydrateShorts, period, shortStateCode]);
 
   // Preserve the original targeting/visibility logic from the feed carousel.
   const shorts = useMemo(() => {
@@ -66,8 +62,8 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
       return true;
     });
     if (scope === 'constituency') {
-      if (!userConstituencyId) return [];
-      list = list.filter((s) => s.constituencyId === userConstituencyId);
+      if (!constituencyId) return [];
+      list = list.filter((s) => s.constituencyId === constituencyId);
     } else if (scope === 'state') {
       list = list.filter((s) => s.stateCode === stateCode && s.visibilityLevel !== 'constituency');
     } else {
@@ -85,7 +81,7 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
       );
     }
     return list;
-  }, [archivedShorts, recentShorts, scope, stateCode, userConstituencyId, searchQuery, period]);
+  }, [archivedShorts, recentShorts, scope, stateCode, constituencyId, searchQuery, period]);
 
   const openShort = useCallback((index: number) => {
     setSelectedIndex(index);
@@ -95,12 +91,6 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
   const cardWidth = (width - 16 * 2 - 10) / 2;
   const cardHeight = cardWidth * 1.55;
 
-  const SCOPES: { key: ShortsScope; label: string; icon: string; disabled: boolean }[] = [
-    { key: 'national', label: t('additionalScreenLabels.shorts.national'), icon: 'globe', disabled: false },
-    { key: 'state', label: t('additionalScreenLabels.shorts.state'), icon: 'map', disabled: stateCode === 'IN' },
-    { key: 'constituency', label: myHome?.name ?? t('additionalScreenLabels.shorts.area'), icon: 'location', disabled: !myHome || stateCode === 'IN' },
-  ];
-
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {!hideHeader && (
@@ -109,12 +99,7 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
         </View>
       )}
       <CompactToolbar>
-        <ChoiceMenu
-          label={t('feed.selectRegion')}
-          value={scope}
-          options={SCOPES.map((item) => ({ value: item.key, label: item.label, disabled: item.disabled }))}
-          onChange={setScope}
-        />
+        <CommunityGeographySelector />
         <ChoiceMenu<ContentPeriod>
           label={t('common.archive')}
           value={period}
@@ -137,7 +122,7 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
         contentContainerStyle={{ gap: 10, paddingBottom: 100, paddingTop: 4 }}
         onEndReached={() => {
           if (shortsHasMore[period] && shortsLoadingMore === null) {
-            void loadMoreShorts(stateCode, period);
+            void loadMoreShorts(shortStateCode, period);
           }
         }}
         onEndReachedThreshold={0.5}

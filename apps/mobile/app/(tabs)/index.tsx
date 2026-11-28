@@ -11,6 +11,7 @@ import {
   Animated,
   Linking,
   Share,
+  useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -1263,6 +1264,8 @@ function FullMapScreen() {
 
   const { insets } = useResponsive();
   const mapTopOffset = Math.max(insets.top, 24);
+  const { width: mapWidth, fontScale } = useWindowDimensions();
+  const compactMapHeader = mapWidth < 370 || fontScale > 1.25;
 
   return (
     <View style={styles.container}>
@@ -1560,7 +1563,7 @@ function FullMapScreen() {
           }}
         >
           <View style={styles.headerTop}>
-            <View style={styles.headerBrand}>
+            <View style={[styles.headerBrand, compactMapHeader && styles.headerBrandCompact]}>
               <View style={styles.headerLogoPlate}>
                 <Image
                   source={require('../../assets/poligram_logo_lockup_transparent.png')}
@@ -1613,15 +1616,17 @@ function FullMapScreen() {
                 </Text>
               </Pressable>
               */}
-              <StateSwitcher />
-              <LanguageSwitcher compact />
+              <View style={styles.headerState}>
+                <StateSwitcher fitToolbar />
+              </View>
+              <LanguageSwitcher compact toolbar iconOnly={compactMapHeader} />
               {/* Discovery & Guidance Hub trigger */}
               <Pressable
                 style={{
                   backgroundColor: 'rgba(15, 23, 42, 0.92)',
                   borderRadius: 15,
-                  width: 30,
-                  height: 30,
+                  width: 44,
+                  height: 44,
                   justifyContent: 'center',
                   alignItems: 'center',
                   borderWidth: 1.5,

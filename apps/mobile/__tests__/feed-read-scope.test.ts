@@ -1,4 +1,4 @@
-import { getFeedReadScope } from '../lib/feedReadScope';
+import { getFeedReadScope, resolveCommunityScope } from '../lib/feedReadScope';
 
 describe('Feed read scope', () => {
   it('loads the state feed during startup even when a home constituency is available', () => {
@@ -20,5 +20,15 @@ describe('Feed read scope', () => {
       stateCode: 'IN',
       constituencyId: null,
     });
+  });
+
+  it('falls back to the selected state when a local choice no longer belongs there', () => {
+    expect(resolveCommunityScope('constituency', 'KA')).toBe('state');
+    expect(resolveCommunityScope('constituency', 'TS', 62)).toBe('constituency');
+  });
+
+  it('uses the nationwide scope on the India map and honors an explicit nationwide choice', () => {
+    expect(resolveCommunityScope('constituency', 'IN', 62)).toBe('national');
+    expect(resolveCommunityScope('national', 'TS', 62)).toBe('national');
   });
 });

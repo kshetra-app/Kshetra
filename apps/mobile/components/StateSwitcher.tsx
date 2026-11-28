@@ -18,9 +18,11 @@ import { getLocalizedStateName } from '../lib/seedTranslations';
 
 export default function StateSwitcher({
   allowWideLabel = false,
+  fitToolbar = false,
   onStateSelected,
 }: {
   allowWideLabel?: boolean;
+  fitToolbar?: boolean;
   onStateSelected?: (code: string) => void;
 }) {
   const { t, i18n } = useTranslation();
@@ -49,14 +51,14 @@ export default function StateSwitcher({
   return (
     <>
       <Pressable
-        style={[styles.trigger, allowWideLabel && styles.wideTrigger, { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]}
+        style={[styles.trigger, allowWideLabel && styles.wideTrigger, fitToolbar && styles.toolbarTrigger, { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]}
         onPress={() => setVisible(true)}
         accessibilityRole="button"
         accessibilityLabel={triggerLabel}
         accessibilityHint={t('stateSwitcher.selectState')}
       >
         <Ionicons name="location" size={14} color={colors.primary} />
-        <Text style={[styles.triggerText, allowWideLabel && styles.wideTriggerText, { color: colors.text }]} numberOfLines={allowWideLabel ? undefined : 1}>{triggerLabel}</Text>
+        <Text style={[styles.triggerText, allowWideLabel && styles.wideTriggerText, fitToolbar && styles.toolbarLabel, { color: colors.text }]} numberOfLines={allowWideLabel ? undefined : 1}>{triggerLabel}</Text>
         <Ionicons name="chevron-down" size={12} color={colors.textSecondary} />
       </Pressable>
 
@@ -182,6 +184,8 @@ const styles = StyleSheet.create({
   },
   wideTrigger: { maxWidth: '100%', minHeight: 44 },
   wideTriggerText: { maxWidth: undefined, flexShrink: 1 },
+  toolbarTrigger: { maxWidth: '100%', minHeight: 44, paddingHorizontal: 6, gap: 3 },
+  toolbarLabel: { maxWidth: undefined, flex: 1, minWidth: 0 },
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',

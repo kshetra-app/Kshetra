@@ -1,5 +1,8 @@
+import CommunityGeographySelector from '../../components/CommunityGeographySelector';
+import { useCommunityGeography } from '../../lib/useCommunityGeography';
+import { fetchLiveEvents } from '../../lib/supabaseDataService';
 import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -12,7 +15,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
 import { useTranslation } from 'react-i18next';
-import { useLiveExchangeStore } from '../../stores/liveExchange';
+import { mapDbEventToLiveEvent, useLiveExchangeStore } from '../../stores/liveExchange';
 import { useAuthStore } from '../../stores/auth';
 import { LiveStreamCard } from '../../components/LiveStreamCard';
 import type { IssueCategory, LiveEvent } from '../../lib/lmxTypes';
@@ -48,6 +51,10 @@ export default function LiveTabScreen({ hideHeader = false, searchQuery = '' }: 
   // render produces a new reference and React infinite-loops (crashes in release).
   const events = useLiveExchangeStore(useShallow((s) => s.getLiveTabFeed()));
   const refreshEvents = useLiveExchangeStore((s) => s.refreshEvents);
+  const { stateCode, scope, constituency } = useCommunityGeography();
+  const liveState = scope === 'national' ? undefined : stateCode;
+  const [stateResults, setStateResults] = useState<{ state: string; events: LiveEvent[] }>();
+  const requestSequence = useRef(0);
   const role = useAuthStore((s) => s.user?.app_metadata?.role);
   const canReview = ['moderator', 'admin', 'super_admin', 'compliance_officer'].includes(role);
 
@@ -58,21 +65,41 @@ export default function LiveTabScreen({ hideHeader = false, searchQuery = '' }: 
   const [feedError, setFeedError] = useState(false);
 
   const refresh = useCallback(async () => {
+    const request = ++requestSequence.current;
     setRefreshing(true);
+    setFeedError(false);
     try {
-      await refreshEvents();
-      setFeedError(false);
+      if (liveState) {
+        const rows = await fetchLiveEvents({ stateCode: liveState });
+        if (request === requestSequence.current) {
+          setStateResults({ state: liveState, events: rows.map(mapDbEventToLiveEvent) });
+        }
+      } else {
+        await refreshEvents();
+      }
     } catch {
-      setFeedError(true);
+      if (request === requestSequence.current) setFeedError(true);
     } finally {
-      setRefreshing(false);
+      if (request === requestSequence.current) setRefreshing(false);
     }
-  }, [refreshEvents]);
+  }, [liveState, refreshEvents]);
 
-  useFocusEffect(useCallback(() => { void refresh(); }, [refresh]));
+  useFocusEffect(useCallback(() => {
+    void refresh();
+    return () => { requestSequence.current++; };
+  }, [refresh]));
+
+  const scopedEvents = useMemo(() => {
+    if (!liveState) return events;
+    if (stateResults?.state !== liveState) return [];
+    return stateResults.events.filter((event) =>
+      event.stateCode === liveState &&
+      (scope !== 'constituency' || event.constituencyAcNo === constituency?.acNo),
+    );
+  }, [constituency?.acNo, events, liveState, scope, stateResults]);
 
   const filtered = useMemo(() => {
-    const matches = events.filter((e) => {
+    const matches = scopedEvents.filter((e) => {
       if (category !== 'all' && e.issueCategory !== category) return false;
       const archived = e.status === 'archived' ||
         (e.status === 'ended' && !isInContentPeriod(e.endedAt ?? e.startedAt, 'recent'));
@@ -103,9 +130,9 @@ export default function LiveTabScreen({ hideHeader = false, searchQuery = '' }: 
       }
       return bDate - aDate;
     });
-  }, [events, category, freshness, verifiedOnly, searchQuery]);
+  }, [scopedEvents, category, freshness, verifiedOnly, searchQuery]);
 
-  const liveCount = events.filter((e) => e.status === 'live').length;
+  const liveCount = scopedEvents.filter((e) => e.status === 'live').length;
 
   const openEvent = (e: LiveEvent) => router.push(`/live/${e.id}` as any);
 
@@ -117,6 +144,7 @@ export default function LiveTabScreen({ hideHeader = false, searchQuery = '' }: 
         </View>
       )}
       <CompactToolbar>
+        <CommunityGeographySelector />
         <ChoiceMenu
           label={t('lmx.goLiveScreen.category')}
           valueLabel={category === 'all' ? t('lmx.goLiveScreen.category') : undefined}

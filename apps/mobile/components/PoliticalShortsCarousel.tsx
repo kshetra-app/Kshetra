@@ -15,9 +15,7 @@ import { formatCount, formatDuration } from '../data/politicalShortsData';
 import ShortsPlayerModal from './ShortsPlayerModal';
 import ComposeSheet from './ComposeSheet';
 import { usePoliticalShortsStore } from '../stores/politicalShorts';
-import { useFeedStore } from '../stores/feed';
-import { useActiveStateStore } from '../stores/activeState';
-import { useMyConstituencyStore } from '../stores/myConstituency';
+import { useCommunityGeography } from '../lib/useCommunityGeography';
 import { isInContentPeriod } from '@kshetra/shared';
 
 export default function PoliticalShortsCarousel() {
@@ -29,10 +27,7 @@ export default function PoliticalShortsCarousel() {
 
   // Stores
   const allShorts = usePoliticalShortsStore((s) => s.shorts);
-  const scopeFilter = useFeedStore((s) => s.scopeFilter);
-  const stateCode = useActiveStateStore((s) => s.stateCode);
-  const myHome = useMyConstituencyStore((s) => s.home);
-  const userConstituencyId = myHome ? `${stateCode}-AC-${myHome.acNo}` : undefined;
+  const { scope: scopeFilter, stateCode, constituencyId: userConstituencyId } = useCommunityGeography();
 
   // Filter shorts based on active scope and targeting rules
   const filteredShorts = useMemo(() => {

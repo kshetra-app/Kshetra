@@ -49,7 +49,9 @@ describe('W011 Mobile Mutations & Lifecycle Audit', () => {
       expect(regModal).toContain("useState<'independent' | 'party' | null>(null)");
       expect(regModal).toContain('const [isPublic, setIsPublic] = useState(false)');
       expect(regModal).toContain("const [displayName, setDisplayName] = useState('')");
-      expect(regModal).toContain('if (!myHome?.acNo || !myHome.name.trim())');
+      expect(regModal).toContain('if (!stateCode || !constituency)');
+      expect(regModal).toContain('targetConstituencyAcNo: constituency.acNo');
+      expect(regModal).toContain('if (code !== stateCode) setConstituency(null)');
       expect(regModal).toContain('if (year === null)');
       expect(regModal).toContain('if (affiliation === null)');
     });

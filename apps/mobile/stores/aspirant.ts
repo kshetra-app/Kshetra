@@ -24,6 +24,8 @@ import { SequenceGuard } from '../lib/staleResponseGuard';
 
 const profileReadGuard = new SequenceGuard();
 const directoryReadGuard = new SequenceGuard();
+const academyReadGuard = new SequenceGuard();
+const badgesReadGuard = new SequenceGuard();
 
 interface AspirantState {
   // Current user aspirant profile (null if not registered)
@@ -63,7 +65,7 @@ interface AspirantState {
   hydrateAspirantProfile: () => Promise<void>;
   setProfileVisibility: (isPublic: boolean) => Promise<boolean>;
   hydrateAcademyBadges: () => Promise<void>;
-  hydrateAcademy: () => Promise<void>;
+  hydrateAcademy: (stateCode?: string) => Promise<void>;
   submitModuleQuiz: (moduleId: string, answers: Array<{ questionId: string; selectedIndex: number }>) => Promise<any>;
   endorsedIds: string[];
 }
@@ -535,6 +537,7 @@ export const useAspirantStore = create<AspirantState>()((set, get) => ({
 
   hydrateAcademyBadges: async () => {
     const userId = useAuthStore.getState().user?.id;
+    const request = badgesReadGuard.startRequest(userId ?? 'signed-out');
     if (!IS_LIVE_ENVIRONMENT) {
       set({ academyBadgesStatus: 'ready' });
       return;
@@ -546,11 +549,13 @@ export const useAspirantStore = create<AspirantState>()((set, get) => ({
 
     set({ academyBadgesStatus: 'loading' });
     const badges = await dataService.fetchAcademyBadges();
+    if (request.isStale()) return;
     if (badges) set({ badges, academyBadgesStatus: 'ready' });
     else set({ badges: [], academyBadgesStatus: 'error' });
   },
 
-  hydrateAcademy: async () => {
+  hydrateAcademy: async (stateCode) => {
+    const request = academyReadGuard.startRequest(JSON.stringify([useAuthStore.getState().user?.id, stateCode]));
     set({
       academyStatus: 'loading',
       academyError: undefined,
@@ -558,12 +563,11 @@ export const useAspirantStore = create<AspirantState>()((set, get) => ({
     });
     try {
       const remoteModules = await dataService.fetchLeadershipModules();
+      if (request.isStale()) return;
       if (!remoteModules) throw new Error('Leadership Academy data is unavailable');
-      const modules = remoteModules.flatMap((remote: any) => {
-        const local = SEED_MODULES.find((module) => module.id === remote.id);
-        if (!local) return [];
-        const { quiz: _bundledQuiz, ...presentationContent } = MODULE_CONTENT[local.id] ?? {};
-        return [{ ...local, ...presentationContent, ...remote, quiz: remote.quiz ?? [] } as LeadershipModule];
+      const modules = remoteModules.map((remote: LeadershipModule) => {
+        const { quiz: _bundledQuiz, ...presentationContent } = MODULE_CONTENT[remote.id] ?? {};
+        return { ...presentationContent, ...remote, quiz: remote.quiz ?? [] };
       });
       const moduleProgress = remoteModules.map((module: any) => ({
         moduleId: module.id,
@@ -573,15 +577,17 @@ export const useAspirantStore = create<AspirantState>()((set, get) => ({
       }));
       set({ modules, moduleProgress, academyStatus: 'ready', academyError: undefined });
     } catch (error: any) {
+      if (request.isStale()) return;
       if (IS_LIVE_ENVIRONMENT) {
-        set({ modules: [], moduleProgress: [], challenges: [], academyStatus: 'error', academyError: error?.message || 'Leadership Academy is unavailable' });
+        set({ modules: [], moduleProgress: [], academyStatus: 'error', academyError: error?.message || 'Leadership Academy is unavailable' });
       } else {
         set({ academyStatus: 'error', academyError: error?.message || 'Leadership Academy refresh failed' });
       }
     }
 
     if (IS_LIVE_ENVIRONMENT) {
-      const challengeData = await dataService.fetchAcademyChallenges();
+      const challengeData = await dataService.fetchAcademyChallenges(stateCode);
+      if (request.isStale()) return;
 
       if (challengeData) {
         set({

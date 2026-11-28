@@ -218,10 +218,20 @@ export default function PagesScreen() {
               </View>
               <Pressable
                 style={[styles.btnRegister, { backgroundColor: colors.primary }]}
-                onPress={() => setActiveTab('my_page')}
+                accessibilityRole="button"
+                disabled={Boolean(authUser && (aspirantProfileStatus === 'idle' || aspirantProfileStatus === 'loading'))}
+                onPress={() => {
+                  if (!authUser) router.push('/auth/sign-in');
+                  else if (aspirantProfile) setMyPageModalVisible(true);
+                  else if (aspirantProfileStatus === 'error') void hydrateAspirantProfile();
+                  else setRegisterVisible(true);
+                }}
               >
                 <Text style={styles.btnRegisterText}>
-                  {aspirantProfile ? t('pages.aspirantProfileTitle') : t('pages.registerAsAspirantBtn')}
+                  {aspirantProfile ? t('pages.openAspirantProfile')
+                    : authUser && aspirantProfileStatus === 'error' ? t('common.retry')
+                    : authUser && (aspirantProfileStatus === 'idle' || aspirantProfileStatus === 'loading') ? t('common.loading')
+                    : t('pages.registerAsAspirantBtn')}
                 </Text>
               </Pressable>
             </View>
@@ -718,25 +728,7 @@ export default function PagesScreen() {
 
                     </View>
               </>
-            ) : (
-              <View style={[styles.createPromptCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-                <Ionicons name="flag-outline" size={32} color={colors.primary} />
-                <Text style={[styles.promptTitle, { color: colors.text }]}>
-                  {t('pages.aspirantProfileTitle')}
-                </Text>
-                <Text style={[styles.promptDesc, { color: colors.textSecondary }]}>
-                  {t('pages.aspirantOptInDescription')}
-                </Text>
-                <Pressable
-                  style={[styles.btnActionPrimary, { backgroundColor: colors.primary }]}
-                  onPress={() => setRegisterVisible(true)}
-                >
-                  <Text style={styles.btnActionPrimaryText}>
-                    {t('pages.registerAsAspirantBtn', { defaultValue: 'Register as Civic Aspirant' })}
-                  </Text>
-                </Pressable>
-              </View>
-            )}
+            ) : null}
           </View>
         )}
 

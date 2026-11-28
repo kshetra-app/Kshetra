@@ -4,7 +4,7 @@
  */
 import { WritingKeyboardButton } from './WritingTools';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   View,
@@ -23,11 +23,16 @@ import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAspirantStore } from '../stores/aspirant';
 import { useActiveStateStore } from '../stores/activeState';
-import { useMyConstituencyStore } from '../stores/myConstituency';
+import { resolveConstituencyForState, useMyConstituencyStore } from '../stores/myConstituency';
 import { useAuthStore } from '../stores/auth';
 import { STATES } from '@kshetra/shared';
 import PartyDirectory from './PartyDirectory';
 import type { RegistryParty } from '../lib/partyRegistry';
+import { ChoiceMenu, ToolbarButton } from './CompactToolbar';
+import ConstituencySelectorSheet from './ConstituencySelectorSheet';
+import { getUnifiedConstituenciesForState } from '../lib/stateDataAdapter';
+import { getLocalizedStateName } from '../lib/seedTranslations';
+import { getLocalizedConstituencyName } from '../lib/stateTranslations';
 
 interface RegisterAspirantModalProps {
   visible: boolean;
@@ -39,24 +44,28 @@ const ELECTION_YEARS = [CURRENT_YEAR + 1, CURRENT_YEAR + 2, CURRENT_YEAR + 3, CU
 
 export default function RegisterAspirantModal({ visible, onClose }: RegisterAspirantModalProps) {
   const { t: translateScreenLabel } = useScreenTranslation();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
 
   const registerAsAspirant = useAspirantStore((s: any) => s.registerAsAspirant);
-  const stateCode = useActiveStateStore((s: any) => s.stateCode) as string;
-  const myHome = useMyConstituencyStore((s: any) => s.home) as
-    | { acNo: number; name: string; district?: string }
-    | null;
+  const activeState = useActiveStateStore((state) => state.stateCode);
+  const home = useMyConstituencyStore((state) => state.home);
   const authUser = useAuthStore((s) => s.user);
-
-  const stateName = useMemo(
-    () => (STATES as Record<string, { name: string }>)[stateCode]?.name ?? stateCode,
-    [stateCode],
+  const [stateCode, setStateCode] = useState(() =>
+    STATES[activeState] ? activeState : home?.stateCode ?? '',
   );
+  const [constituency, setConstituency] = useState(() => resolveConstituencyForState(
+    stateCode, null, home, stateCode ? getUnifiedConstituenciesForState(stateCode) : [],
+  ));
+  const [choosingConstituency, setChoosingConstituency] = useState(false);
+  const stateNameFor = (code: string, name: string) => getLocalizedStateName(code, i18n.language, name);
+  const stateName = stateNameFor(stateCode, STATES[stateCode]?.name ?? stateCode);
+  const constituencyName = constituency
+    ? getLocalizedConstituencyName(constituency.acNo, stateCode, constituency.name, i18n.language)
+    : t('feed.selectConstituency');
 
   const [displayName, setDisplayName] = useState('');
   const [bio, setBio] = useState('');
-  const constituency = myHome?.name ?? '';
   const [year, setYear] = useState<number | null>(null);
   const [affiliation, setAffiliation] = useState<'independent' | 'party' | null>(null);
   const isIndependent = affiliation === 'independent';
@@ -75,13 +84,8 @@ export default function RegisterAspirantModal({ visible, onClose }: RegisterAspi
       Alert.alert(t('aspirantReg.bioRequired'), t('aspirantReg.bioRequiredMsg'));
       return;
     }
-    if (!myHome?.acNo || !myHome.name.trim()) {
-      Alert.alert(
-        t('aspirantReg.targetConstituency'),
-        t('aspirantReg.homeConstituencyRequired', {
-          defaultValue: 'Set your home constituency in Profile before registering.',
-        }),
-      );
+    if (!stateCode || !constituency) {
+      Alert.alert(t('aspirantReg.targetConstituency'), t('feed.selectConstituency'));
       return;
     }
     if (year === null) {
@@ -116,8 +120,8 @@ export default function RegisterAspirantModal({ visible, onClose }: RegisterAspi
         displayName: displayName.trim(),
         bio: bio.trim(),
         stateCode,
-        targetConstituencyAcNo: myHome.acNo,
-        targetConstituencyName: constituency,
+        targetConstituencyAcNo: constituency.acNo,
+        targetConstituencyName: constituency.name,
         targetElectionYear: year,
         isIndependent,
         partyId: isIndependent ? undefined : party?.id,
@@ -138,7 +142,7 @@ export default function RegisterAspirantModal({ visible, onClose }: RegisterAspi
     } finally {
       setIsSubmitting(false);
     }
-  }, [displayName, bio, isIndependent, isPartyMember, affiliation, party, registerAsAspirant, authUser, stateCode, myHome, constituency, year, isPublic, onClose, t]);
+  }, [displayName, bio, isIndependent, isPartyMember, affiliation, party, registerAsAspirant, authUser, stateCode, constituency, year, isPublic, onClose, t]);
 
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
@@ -194,22 +198,45 @@ export default function RegisterAspirantModal({ visible, onClose }: RegisterAspi
           />
           <Text style={styles.charCount}>{bio.length}/180</Text>
 
-          {/* Constituency (from home) */}
-          <Text style={styles.label}>{t('aspirantReg.targetConstituency')}</Text>
-          <TextInput
-            style={styles.input}
-            value={constituency}
-            editable={false}
-            placeholder={t('aspirantReg.homeConstituencyRequired', {
-              defaultValue: 'Set your home constituency in Profile',
-            })}
-            placeholderTextColor="#4B5563"
-          />
-          <Text style={styles.hint}>
-            {myHome ? `${t('aspirantReg.stateLabel')}: ${stateName}` : t('aspirantReg.homeConstituencyRequired', {
-              defaultValue: 'Set your home constituency in Profile before registering.',
-            })}
-          </Text>
+          <Text style={styles.label}>{t('aspirantReg.stateLabel')}</Text>
+          <View style={styles.pickerRow}>
+            <ChoiceMenu
+              label={t('stateSwitcher.selectState')}
+              value={stateCode}
+              options={Object.values(STATES).map((state) => ({
+                value: state.code, label: stateNameFor(state.code, state.name),
+              }))}
+              onChange={(code) => {
+                if (code !== stateCode) setConstituency(null);
+                setStateCode(code);
+              }}
+              searchable
+            />
+          </View>
+          {Boolean(stateCode) && (
+            <>
+              <Text style={styles.label}>{t('aspirantReg.targetConstituency')}</Text>
+              <View style={styles.pickerRow}>
+                <ToolbarButton
+                  label={t('feed.selectConstituency')}
+                  value={constituencyName}
+                  expanded={choosingConstituency}
+                  onPress={() => setChoosingConstituency(true)}
+                />
+              </View>
+            </>
+          )}
+          {choosingConstituency && (
+            <ConstituencySelectorSheet
+              visible
+              stateCode={stateCode}
+              stateName={stateName}
+              selectedAcNo={constituency?.acNo}
+              allowSetHome={false}
+              onClose={() => setChoosingConstituency(false)}
+              onSelect={({ acNo, name }) => setConstituency({ acNo, name })}
+            />
+          )}
 
           {/* Election year */}
           <Text style={styles.label}>{t('aspirantReg.targetYear')}</Text>
@@ -309,6 +336,7 @@ export default function RegisterAspirantModal({ visible, onClose }: RegisterAspi
 }
 
 const styles = StyleSheet.create({
+  pickerRow: { flexDirection: 'row', marginBottom: 8 },
   container: { flex: 1, backgroundColor: '#F5EFE4' },
   header: {
     flexDirection: 'row',

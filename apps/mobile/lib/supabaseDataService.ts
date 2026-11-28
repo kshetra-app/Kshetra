@@ -1206,12 +1206,12 @@ export async function fetchLeadershipModules(): Promise<any[] | null> {
   }
 }
 
-export async function fetchAcademyChallenges(): Promise<{
+export async function fetchAcademyChallenges(stateCode?: string): Promise<{
   challenges: CommunityChallenge[];
   participation: ChallengeParticipation[];
 } | null> {
   try {
-    const result = await apiClient.aspirant.listChallenges();
+    const result = await apiClient.aspirant.listChallenges(stateCode);
     if (!result.success) throw new Error('Challenge data is unavailable');
     return { challenges: result.challenges, participation: result.participation };
   } catch (err) {
