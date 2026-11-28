@@ -286,20 +286,6 @@ export default function PostCard({
           </View>
         </View>
 
-        {/* Quick Comment Tap Bar */}
-        <Pressable
-          style={[
-            styles.quickCommentBar,
-            { backgroundColor: colors.background, borderColor: colors.goldBorder || colors.border },
-          ]}
-          onPress={onReply}
-        >
-          <Ionicons name="chatbox-ellipses-outline" size={14} color={colors.primary} />
-          <Text style={[styles.quickCommentPlaceholder, { color: colors.textMuted }]} numberOfLines={1}>
-            {t('feed.writeAComment', 'Add a comment or thought...')}
-          </Text>
-          <Ionicons name="arrow-forward-circle" size={16} color={colors.primary} />
-        </Pressable>
       </Pressable>
 
       {/* 3-Dots Action Sheet */}
@@ -492,23 +478,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-  },
-  quickCommentBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginHorizontal: 12,
-    marginBottom: 10,
-    marginTop: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 20,
-    borderWidth: 1,
-    gap: 8,
-  },
-  quickCommentPlaceholder: {
-    flex: 1,
-    fontSize: 12,
-    fontWeight: '500',
   },
   actionText: {
     fontSize: 13,

@@ -4,20 +4,20 @@ import path from 'path';
 describe('Mobile UX Remediation Specification Verification (Batches 1-7)', () => {
   const mobileRoot = path.join(__dirname, '..');
 
-  it('verifies explore.tsx includes DiscoveryHubSheet, active filter chips, and Help trigger', () => {
+  it('keeps Explore help and exposes applied filters and reset through one control', () => {
     const exploreCode = fs.readFileSync(path.join(mobileRoot, 'app/(tabs)/explore.tsx'), 'utf-8');
     expect(exploreCode).toContain('DiscoveryHubSheet');
     expect(exploreCode).toContain('showDiscoveryHub');
     expect(exploreCode).toContain('activeFilterCount > 0');
-    expect(exploreCode).toContain('activeChip');
-    expect(exploreCode).toContain('clearChip');
+    expect(exploreCode).toContain('count={activeFilterCount}');
+    expect(exploreCode).toContain("label: t('explore.clearFilters')");
   });
 
   it('verifies community.tsx embeds DiscoveryHubSheet and contextual help trigger without duplicate header', () => {
     const communityCode = fs.readFileSync(path.join(mobileRoot, 'app/(tabs)/community.tsx'), 'utf-8');
     expect(communityCode).toContain('DiscoveryHubSheet');
     expect(communityCode).toContain('showDiscoveryHub');
-    expect(communityCode).toContain('POLIGRAM');
+    expect(communityCode).toContain("t('tabs.community')");
     expect(communityCode).toContain('sourceScreen="community"');
   });
 

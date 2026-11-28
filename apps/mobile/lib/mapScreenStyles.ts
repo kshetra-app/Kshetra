@@ -46,7 +46,6 @@ export const styles = StyleSheet.create({
     aspectRatio: 3,
     backgroundColor: '#FFF8EA',
     borderRadius: 8,
-    marginBottom: 4,
     overflow: 'hidden',
   },
   headerLogo: {

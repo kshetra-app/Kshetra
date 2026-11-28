@@ -76,7 +76,7 @@ describe('Search UX & Keyboard Persistence Engine (DEC-202)', () => {
 
       // 1. TextInput is mounted in persistent header
       expect(exploreCode).toContain('<TextInput');
-      expect(exploreCode).toContain('placeholder={t(\'explore.searchPlaceholder\')}');
+      expect(exploreCode).toContain('accessibilityLabel={t(\'explore.searchPlaceholder\')}');
 
       // 2. FlashList has keyboard configuration
       expect(exploreCode).toContain('keyboardShouldPersistTaps="handled"');

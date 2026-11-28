@@ -1,3 +1,4 @@
+import { ChoiceList, ChoiceMenu, CompactToolbar, ToolbarButton, ToolbarSheet } from '../../components/CompactToolbar';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { apiClient } from '../../lib/api';
 import { validWebLink } from '../../lib/feedAttachments';
@@ -294,6 +295,7 @@ function DashboardContent() {
   }, [issues]);
 
   const { insets } = useResponsive();
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -309,15 +311,11 @@ function DashboardContent() {
         </Pressable>
         <View style={styles.dashboardHeading}>
           <Text style={[styles.headerTitle, { color: colors.text }]}>{t('dashboard.title')}</Text>
-          <View style={styles.scopeIndicator}>
-            <Ionicons name="funnel" size={10} color={colors.textMuted} />
+          {activeTab === 'issues' && issueCount !== null && (
             <Text style={[styles.scopeIndicatorText, { color: colors.textMuted }]}>
-              {scopeLabel}
-              {activeTab === 'issues' && issueCount !== null
-                ? ` · ${issueCount} ${t(issueCount === 1 ? 'common.item' : 'common.items')}`
-                : ''}
+              {issueCount} {t(issueCount === 1 ? 'common.item' : 'common.items')}
             </Text>
-          </View>
+          )}
         </View>
         <View style={styles.headerActions}>
           <Pressable
@@ -338,71 +336,44 @@ function DashboardContent() {
         </View>
       </View>
 
-      <View style={styles.statePicker}>
-        <StateSwitcher allowWideLabel onStateSelected={selectDashboardState} />
-      </View>
+      <CompactToolbar>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <StateSwitcher onStateSelected={selectDashboardState} />
+        </View>
+        <ChoiceMenu
+          label={t('feed.selectRegion')}
+          value={displayedScope}
+          onChange={selectDisplayedScope}
+          options={SCOPE_OPTIONS.map((option) => ({
+            value: option.key,
+            label: t(option.tKey),
+            detail: option.key === 'state' && stateCode !== 'IN' ? currentStateName : option.key === 'constituency' ? myHome?.name : undefined,
+            disabled: (option.key === 'constituency' && !home) || (stateCode === 'IN' && option.key !== 'national'),
+          }))}
+        />
+        <ChoiceMenu
+          label={t('dashboard.title')}
+          value={activeTab}
+          onChange={setActiveTab}
+          options={TAB_KEYS.map((tab) => ({ value: tab.key, label: t(tab.tKey) }))}
+        />
+        <ToolbarButton icon="ellipsis-horizontal" label={t('tabs.more')} onPress={() => setShortcutsOpen(true)} />
+      </CompactToolbar>
 
-      {/* ── Scope Toggle (horizontal scroll) ── */}
-      <ScrollView horizontal showsHorizontalScrollIndicator style={styles.scopeScroll} contentContainerStyle={styles.scopeScrollContent}>
-        {SCOPE_OPTIONS.map((opt) => {
-          const active = displayedScope === opt.key;
-          const disabled = (opt.key === 'constituency' && !home) || (stateCode === 'IN' && (opt.key === 'state' || opt.key === 'constituency'));
-          return (
-            <Pressable
-              key={opt.key}
-              style={[
-                styles.scopeChip,
-                { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
-                active && { backgroundColor: colors.primary, borderColor: colors.primary },
-                disabled && styles.scopeChipDisabled,
-              ]}
-              accessibilityRole="button"
-              accessibilityState={{ selected: active, disabled }}
-              disabled={disabled}
-              onPress={() => selectDisplayedScope(opt.key)}
-            >
-              <Ionicons
-                name={opt.icon as any}
-                size={12}
-                color={active ? '#FFF' : disabled ? colors.textMuted : colors.textSecondary}
-              />
-              <Text
-                style={[
-                  styles.scopeChipText,
-                  { color: colors.textSecondary },
-                  active && styles.scopeChipTextActive,
-                  disabled && { color: colors.textMuted },
-                ]}
-              >
-                {opt.key === 'state'
-                  ? stateCode === 'IN' ? t(opt.tKey) : currentStateName
-                  : opt.key === 'constituency' && myHome
-                    ? myHome.name
-                    : t(opt.tKey)}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
-
-      {/* ── Tab Bar ── */}
-      <View style={[styles.tabRow, { backgroundColor: colors.surfaceElevated, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]}>
-        {TAB_KEYS.map((tab) => {
-          const active = activeTab === tab.key;
-          return (
-            <Pressable
-              key={tab.key}
-              style={[styles.tab, active && { backgroundColor: colors.primary }]}
-              onPress={() => setActiveTab(tab.key)}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: active }}
-            >
-              <Ionicons name={tab.icon as any} size={15} color={active ? '#FFF' : colors.textSecondary} />
-              <Text style={[styles.tabLabel, { color: colors.textSecondary }, active && styles.tabLabelActive]}>{t(tab.tKey, tab.key === 'activity' ? { defaultValue: 'Activity' } : {})}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      {shortcutsOpen && (
+        <ToolbarSheet title={t('tabs.more')} onClose={() => setShortcutsOpen(false)}>
+          <ChoiceList
+            options={[
+              { value: '/civic-metrics', label: t('dashboardExtended.civicMetrics'), icon: 'bar-chart-outline' },
+              { value: '/live-election', label: t('more.tiles.electionResults'), icon: 'stats-chart-outline' },
+            ]}
+            onChange={(route) => {
+              setShortcutsOpen(false);
+              router.push(route);
+            }}
+          />
+        </ToolbarSheet>
+      )}
 
       {/* ── Content ── */}
       <ScrollView
@@ -421,26 +392,6 @@ function DashboardContent() {
           />
         ) : undefined}
       >
-        <View style={styles.quickLinks}>
-          {[
-            { tKey: 'dashboardExtended.civicMetrics', icon: 'bar-chart', color: colors.teal, route: '/civic-metrics' },
-            { tKey: 'more.tiles.electionResults', icon: 'stats-chart', color: colors.primary, route: '/live-election' },
-          ].map((item) => (
-            <Pressable
-              key={item.route}
-              style={[styles.quickLink, {
-                backgroundColor: colors.surface,
-                borderColor: colors.goldBorder || colors.border,
-              }]}
-              accessibilityRole="button"
-              onPress={() => router.push(item.route as any)}
-            >
-              <Ionicons name={item.icon as any} size={16} color={item.color} />
-              <Text style={[styles.quickLinkLabel, { color: colors.text }]}>{t(item.tKey)}</Text>
-            </Pressable>
-          ))}
-        </View>
-
         {activeTab === 'issues' && (
           <View style={styles.tabContent}>
             {(issueRefreshing || issueRefreshError) && (
@@ -512,75 +463,35 @@ function DashboardContent() {
               </Text>
             )}
 
-            {/* Category + Status filters (single scrollable row) */}
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.filterScroll} contentContainerStyle={styles.filterScrollContent}>
-              {STATUS_FILTER_KEYS.map((sf) => {
-                const active = statusFilter === sf.key;
-                return (
-                  <Pressable
-                    key={sf.key}
-                    style={[styles.filterChip, active && styles.filterChipActive]}
-                    onPress={() => setStatusFilter(sf.key)}
-                  >
-                    <Text style={[styles.filterChipText, active && styles.filterChipTextActive]}>
-                      {t(sf.tKey)}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-              <View style={styles.filterDivider} />
-              {topCategories.slice(0, 5).map(({ category, count }) => {
-                const config = ISSUE_CATEGORY_CONFIG[category];
-                const active = issueFilter === category;
-                return (
-                  <Pressable
-                    key={category}
-                    style={[styles.filterChip, active && { backgroundColor: config.color + '20', borderColor: config.color + '40' }]}
-                    onPress={() => setIssueFilter(active ? 'all' : category)}
-                  >
-                    <Ionicons name={config.icon as any} size={11} color={active ? config.color : '#6B7280'} />
-                    <Text style={[styles.filterChipText, active && { color: config.color }]}>
-                      {config.label} ({count})
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </ScrollView>
-
-            {/* Active Filter Chips */}
-            {(statusFilter !== 'all' || (issueFilter && issueFilter !== 'all')) && (
-              <View style={styles.activeFiltersRow}>
-                {statusFilter !== 'all' && (
-                  <Pressable
-                    style={[styles.activeFilterChip, { backgroundColor: colors.primary + '18', borderColor: colors.primary }]}
-                    onPress={() => setStatusFilter('all')}
-                  >
-                    <Text style={[styles.activeFilterChipText, { color: colors.primary }]}>
-                      {t(`dashboard.statusFilters.${statusFilter === 'in_progress' ? 'inProgress' : statusFilter}`)} ✕
-                    </Text>
-                  </Pressable>
-                )}
-                {issueFilter && issueFilter !== 'all' && (
-                  <Pressable
-                    style={[styles.activeFilterChip, { backgroundColor: colors.gold + '18', borderColor: colors.gold }]}
-                    onPress={() => setIssueFilter('all')}
-                  >
-                    <Text style={[styles.activeFilterChipText, { color: colors.gold }]}>
-                      {ISSUE_CATEGORY_CONFIG[issueFilter]?.label || issueFilter} ✕
-                    </Text>
-                  </Pressable>
-                )}
-                <Pressable
-                  style={styles.clearAllFilterButton}
-                  onPress={() => {
-                    setStatusFilter('all');
-                    setIssueFilter('all');
-                  }}
-                >
-                  <Text style={[styles.clearAllFilterText, { color: colors.textMuted }]}>{t('common.clear', { defaultValue: 'Clear' })}</Text>
-                </Pressable>
-              </View>
-            )}
+            <CompactToolbar>
+              <ChoiceMenu<IssueStatus | 'all'>
+                label={t('representative.status')}
+                valueLabel={statusFilter === 'all' ? t('representative.status') : undefined}
+                value={statusFilter}
+                selected={statusFilter !== 'all'}
+                onChange={setStatusFilter}
+                options={STATUS_FILTER_KEYS.map(({ key, tKey }) => ({ value: key, label: t(tKey) }))}
+              />
+              <ChoiceMenu<IssueCategory | 'all'>
+                label={t('reportIssue.category')}
+                valueLabel={!issueFilter || issueFilter === 'all' ? t('reportIssue.category') : undefined}
+                value={issueFilter ?? 'all'}
+                selected={!!issueFilter && issueFilter !== 'all'}
+                onChange={setIssueFilter}
+                options={[
+                  { value: 'all', label: t('common.all') },
+                  ...topCategories.map(({ category, count }) => ({
+                    value: category,
+                    label: t(`reportIssue.categories.${category}`, { defaultValue: ISSUE_CATEGORY_CONFIG[category].label }),
+                    detail: String(count),
+                  })),
+                ]}
+              />
+              {(statusFilter !== 'all' || (issueFilter && issueFilter !== 'all')) && (
+                <ToolbarButton icon="refresh-outline" label={t('common.resetFilters')}
+                  onPress={() => { setStatusFilter('all'); setIssueFilter('all'); }} />
+              )}
+            </CompactToolbar>
 
             {/* Issue list */}
             {issues.length === 0 && IS_LIVE_ENVIRONMENT && hasMoreIssues &&
@@ -863,91 +774,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     elevation: 3,
   },
-  scopeScroll: {
-    flexGrow: 0,
-    marginBottom: 6,
-  },
-  scopeScrollContent: {
-    paddingHorizontal: 16,
-    gap: 6,
-  },
-  scopeChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 18,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#D8BC7E',
-    gap: 4,
-  },
   scopeChipActive: {
     backgroundColor: '#A8201A',
     borderColor: '#A8201A',
-  },
-  scopeChipDisabled: {
-    opacity: 0.35,
-  },
-  scopeChipText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#6D5549',
-  },
-  scopeChipTextActive: {
-    color: '#FFFFFF',
-  },
-  scopeIndicator: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 3,
-    marginTop: 2,
   },
   scopeIndicatorText: {
     fontSize: 11,
     color: '#8E7B6F',
     fontWeight: '600',
   },
-  tabRow: {
-    flexDirection: 'row',
-    marginHorizontal: 16,
-    marginBottom: 8,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    padding: 3,
-    borderWidth: 1,
-    borderColor: '#E8DED1',
-  },
-  tab: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 8,
-    borderRadius: 10,
-    gap: 4,
-  },
   tabActive: {
     backgroundColor: '#A8201A',
   },
-  tabLabel: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#6D5549',
-    textAlign: 'center',
-    paddingHorizontal: 3,
-  },
   dashboardHeading: { flex: 1, minWidth: 0 },
   dashboardBack: { width: 44, minHeight: 44, justifyContent: 'center' },
-  statePicker: { alignItems: 'flex-start', marginHorizontal: 16, marginBottom: 4 },
-  quickLinks: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginHorizontal: 12, marginBottom: 8 },
-  quickLink: {
-    flexGrow: 1, flexBasis: '42%', flexDirection: 'row', alignItems: 'center', gap: 8,
-    minHeight: 44, paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1,
-  },
-  quickLinkLabel: { flex: 1, fontSize: 12, fontWeight: '700' },
-  tabLabelActive: {
-    color: '#FFFFFF',
-  },
   scroll: {
     flex: 1,
   },
@@ -981,43 +821,6 @@ const styles = StyleSheet.create({
     color: '#8E7B6F',
     fontWeight: '600',
     marginTop: 1,
-  },
-  filterScroll: {
-    maxHeight: 36,
-    marginBottom: 10,
-  },
-  filterScrollContent: {
-    paddingHorizontal: 16,
-    gap: 6,
-    alignItems: 'center',
-  },
-  filterChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 16,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E8DED1',
-    gap: 4,
-  },
-  filterChipActive: {
-    backgroundColor: '#A8201A',
-    borderColor: '#A8201A',
-  },
-  filterChipText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#6D5549',
-  },
-  filterChipTextActive: {
-    color: '#FFFFFF',
-  },
-  filterDivider: {
-    width: 1,
-    height: 20,
-    backgroundColor: '#E8DED1',
   },
   emptyState: {
     alignItems: 'center',
@@ -1077,34 +880,5 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#8E7B6F',
     marginTop: 1,
-  },
-  activeFiltersRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: 8,
-    marginHorizontal: 16,
-    marginBottom: 10,
-  },
-  activeFilterChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 12,
-    borderWidth: 1,
-  },
-  activeFilterChipText: {
-    fontSize: 12,
-    fontWeight: '700',
-  },
-  clearAllFilterButton: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-  },
-  clearAllFilterText: {
-    fontSize: 12,
-    fontWeight: '600',
-    textDecorationLine: 'underline',
   },
 });

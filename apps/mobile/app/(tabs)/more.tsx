@@ -24,6 +24,7 @@ export default function MoreScreen() {
   const userId = useAuthStore((s) => s.user?.id ?? null);
   const unread = useNotificationsStore((s) => selectOwnedUnreadCount(s, userId));
   const [showDiscoveryHub, setShowDiscoveryHub] = useState(false);
+  const [expandedSection, setExpandedSection] = useState<string | null>(null);
 
   const featuredPagesAndLeaders = getFeaturedMoreItem();
   const moreSections = getMoreMenuSections().map(({ category, items }) => ({
@@ -87,7 +88,6 @@ export default function MoreScreen() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.featuredTitle}>{t(featuredPagesAndLeaders.titleKey)}</Text>
-                <Text style={styles.featuredSub}>{t(featuredPagesAndLeaders.descKey)}</Text>
               </View>
               <Ionicons name="chevron-forward" size={18} color="#FFFFFF" />
             </View>
@@ -99,6 +99,8 @@ export default function MoreScreen() {
             key={section.key}
             title={section.title}
             items={section.items}
+            expanded={expandedSection === section.key}
+            onToggle={() => setExpandedSection((current) => current === section.key ? null : section.key)}
             onPress={go}
             unread={unread}
           />
@@ -117,11 +119,15 @@ export default function MoreScreen() {
 function GroupedSection({
   title,
   items,
+  expanded,
+  onToggle,
   onPress,
   unread,
 }: {
   title: string;
   items: FeatureDirectoryItem[];
+  expanded: boolean;
+  onToggle: () => void;
   onPress: (item: FeatureDirectoryItem) => void;
   unread: number;
 }) {
@@ -130,8 +136,16 @@ function GroupedSection({
 
   return (
     <View style={styles.sectionWrap}>
-      <Text style={[styles.sectionTitle, { color: colors.primary }]}>{title}</Text>
-      <View
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded }} style={[styles.groupTrigger, { backgroundColor: colors.surface, borderColor: colors.border }]} onPress={onToggle}>
+        <Text style={[styles.rowTitle, styles.rowTextWrap, { color: colors.text }]}>{title}</Text>
+        {!expanded && unread > 0 && items.some((item) => item.id === 'notifications') && (
+          <View style={[styles.badgePill, { backgroundColor: colors.primary }]}>
+            <Text style={styles.badgeText}>{unread > 9 ? '9+' : unread}</Text>
+          </View>
+        )}
+        <Ionicons name={expanded ? 'chevron-up' : 'chevron-down'} size={17} color={colors.textSecondary} />
+      </Pressable>
+      {expanded && <View
         style={[
           styles.cardContainer,
           { backgroundColor: colors.surface, borderColor: colors.border },
@@ -139,7 +153,6 @@ function GroupedSection({
       >
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
-          const subtitle = t(item.descKey, { defaultValue: '' });
           const badge = item.id === 'notifications' && unread > 0 ? unread : undefined;
           return (
             <Pressable
@@ -161,9 +174,6 @@ function GroupedSection({
 
               <View style={styles.rowTextWrap}>
                 <Text style={[styles.rowTitle, { color: colors.text }]}>{t(item.titleKey)}</Text>
-                {subtitle ? (
-                  <Text style={[styles.rowSubtitle, { color: colors.textMuted }]}>{subtitle}</Text>
-                ) : null}
               </View>
 
               <View style={styles.rowRight}>
@@ -178,7 +188,7 @@ function GroupedSection({
             </Pressable>
           );
         })}
-      </View>
+      </View>}
     </View>
   );
 }
@@ -223,8 +233,8 @@ const styles = StyleSheet.create({
   featuredCard: {
     marginHorizontal: 16,
     marginBottom: 12,
-    borderRadius: 16,
-    padding: 14,
+    borderRadius: 12,
+    padding: 8,
     borderWidth: 1,
     overflow: 'hidden',
     shadowColor: '#000',
@@ -250,33 +260,32 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: '#FFFFFF',
   },
-  featuredSub: {
-    fontSize: 13,
-    color: 'rgba(255, 255, 255, 0.9)',
-    marginTop: 2,
-  },
   sectionWrap: {
-    marginBottom: 14,
+    marginBottom: 6,
     marginHorizontal: 16,
   },
-  sectionTitle: {
-    fontSize: 11.5,
-    fontWeight: '800',
-    marginBottom: 6,
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
-    paddingLeft: 4,
+  groupTrigger: {
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderWidth: 1,
+    borderRadius: 10,
   },
   cardContainer: {
-    borderRadius: 16,
+    borderRadius: 10,
     borderWidth: 1,
     overflow: 'hidden',
+    marginTop: 4,
   },
   rowItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 14,
+    minHeight: 44,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
     gap: 12,
   },
   rowIconWrap: {
@@ -294,10 +303,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
     textAlignVertical: 'center',
-  },
-  rowSubtitle: {
-    fontSize: 13,
-    marginTop: 1,
   },
   rowRight: {
     flexDirection: 'row',

@@ -1570,11 +1570,6 @@ function FullMapScreen() {
                   accessible
                 />
               </View>
-              <Text style={styles.headerSubtitle}>
-                {stateCode === 'IN'
-                  ? t('mapExtended.nationalOverview')
-                  : getLocalizedStateName(stateCode, i18n.language) || currentState?.name || stateCode}
-              </Text>
             </View>
             <View style={styles.headerControls}>
               {/* Archived until further notice: Full/UI toggle (screen touch auto-hide replaces manual toggle) */}
@@ -1648,31 +1643,6 @@ function FullMapScreen() {
               </Pressable>
             </View>
           </View>
-
-          {/* National India Instruction Chip */}
-          {stateCode === 'IN' && !hideOverlays && (
-            <View
-              style={{
-                marginTop: 6,
-                marginRight: 54,
-                paddingVertical: 5,
-                paddingHorizontal: 10,
-                borderRadius: 12,
-                backgroundColor: 'rgba(15, 23, 42, 0.88)',
-                borderWidth: 1,
-                borderColor: 'rgba(197, 160, 89, 0.45)',
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: 6,
-                alignSelf: 'flex-start',
-              }}
-            >
-              <Ionicons name="finger-print" size={14} color="#FCD34D" />
-              <Text style={{ fontSize: 11, fontWeight: '700', color: '#F1F5F9' }}>
-                {translateScreenLabel("screenLabels.tabs.tapAnyStateToExploreItsAssemblyConstituencies")}
-              </Text>
-            </View>
-          )}
 
           {/* Prime Minister (National) / Chief Minister (State) Leader badge */}
           {!hideOverlays && !selected && (

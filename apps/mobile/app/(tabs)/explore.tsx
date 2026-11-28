@@ -1,3 +1,4 @@
+import { ChoiceList, ToolbarButton, ToolbarSheet } from '../../components/CompactToolbar';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -7,7 +8,6 @@ import {
   StyleSheet,
   Pressable,
   Platform,
-  ScrollView,
   Image,
   Keyboard,
 } from 'react-native';
@@ -61,7 +61,7 @@ export default function ExploreScreen() {
   const [query, setQuery] = useState('');
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [showAISearch, setShowAISearch] = useState(false);
-  const [showFilters, setShowFilters] = useState(false);
+  const [filterPanel, setFilterPanel] = useState<'all' | 'sort' | 'party' | 'district' | 'type' | null>(null);
   const [showDiscoveryHub, setShowDiscoveryHub] = useState(false);
   const [partyFilter, setPartyFilter] = useState<string | null>(null);
   const [districtFilter, setDistrictFilter] = useState<string | null>(null);
@@ -115,6 +115,11 @@ export default function ExploreScreen() {
   }, [allConstituencies]);
 
   const activeFilterCount = [partyFilter, districtFilter, typeFilter].filter(Boolean).length;
+  const partyLabel = (party: string) => getLocalizedPartyName(party, i18n.language) || party;
+  const districtLabel = (district: string) => getLocalizedDistrictName(district, i18n.language) || district;
+  const typeLabel = (type: string) => getLocalizedReservation(type, i18n.language) || type;
+  const sortOptions = SORT_OPTION_KEYS.filter((option) => !IS_LIVE_ENVIRONMENT || option.key === 'acNo' || option.key === 'name')
+    .map((option) => ({ value: option.key, label: t(option.tKey) }));
 
   const clearAllFilters = useCallback(() => {
     setPartyFilter(null);
@@ -349,9 +354,6 @@ export default function ExploreScreen() {
           <Text style={[styles.emptyText, { color: colors.textMuted }]}>
             {t('exploreExtended.pleaseSelectState')}
           </Text>
-          <View style={{ marginTop: 16 }}>
-            <StateSwitcher />
-          </View>
         </View>
       );
     }
@@ -431,11 +433,13 @@ export default function ExploreScreen() {
                 {t('explore.title')}
               </Text>
             </View>
-            <Text style={[styles.subtitle, { color: colors.textMuted }]} numberOfLines={1} ellipsizeMode="tail">
-              {query.trim()
-                ? `${filtered.length} ${t('explore.constituencies')}`
-                : `${filtered.length} / ${allConstituencies.length} ${t('explore.constituencies')}${showFavoritesOnly ? ` (${t('explore.favoritesOnly')})` : ''}`}
-            </Text>
+            {stateCode !== 'IN' && (
+              <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+                {query.trim()
+                  ? `${filtered.length} ${t('explore.constituencies')}`
+                  : `${filtered.length} / ${allConstituencies.length} ${t('explore.constituencies')}${showFavoritesOnly ? ` (${t('explore.favoritesOnly')})` : ''}`}
+              </Text>
+            )}
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 0 }}>
             <StateSwitcher />
@@ -469,62 +473,6 @@ export default function ExploreScreen() {
           </View>
         </View>
 
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push('/parties')}
-          style={{ minHeight: 44, paddingHorizontal: 16, justifyContent: 'center' }}
-        >
-          <Text style={{ color: colors.primary, fontWeight: '700' }}>{t('partyRegistry.title', { defaultValue: 'Political parties' })}</Text>
-        </Pressable>
-
-        {/* Platform Discovery & Directory Card */}
-        <Pressable
-          style={{
-            marginHorizontal: 16,
-            marginBottom: 10,
-            padding: 12,
-            borderRadius: 14,
-            backgroundColor: colors.surfaceElevated || colors.surface,
-            borderWidth: 1,
-            borderColor: colors.goldBorder || '#C5A05950',
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: 12,
-            shadowColor: '#000000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.15,
-            shadowRadius: 4,
-            elevation: 3,
-          }}
-          onPress={() => setShowDiscoveryHub(true)}
-          accessibilityRole="button"
-          accessibilityLabel={t('discovery.hubTitle', { defaultValue: 'Platform Feature Directory & Guide' })}
-        >
-          <View
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: 18,
-              backgroundColor: '#C5A05925',
-              borderWidth: 1,
-              borderColor: '#C5A059',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Ionicons name="compass" size={20} color="#FCD34D" />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 13, fontWeight: '700', color: colors.text }}>
-              {t('discovery.hubTitle', { defaultValue: 'Platform Feature Directory & Guide' })}
-            </Text>
-            <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 1 }}>
-              {t('discovery.hubSubtitle', { defaultValue: 'Explore all 25+ political intelligence tools, maps & guides' })}
-            </Text>
-          </View>
-          <Ionicons name="chevron-forward" size={16} color="#C5A059" />
-        </Pressable>
-
         {/* Persistent Search Bar: Permanently mounted outside virtualized list so keyboard never dismisses on typing */}
         <View style={styles.searchRow}>
           <View style={[styles.searchContainer, { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border }]}>
@@ -536,7 +484,8 @@ export default function ExploreScreen() {
             />
             <TextInput
               style={[styles.searchInput, { color: colors.text }]}
-              placeholder={t('explore.searchPlaceholder')}
+              accessibilityLabel={t('explore.searchPlaceholder')}
+              placeholder={t('common.search')}
               placeholderTextColor={colors.textMuted}
               value={query}
               onChangeText={setQuery}
@@ -552,185 +501,58 @@ export default function ExploreScreen() {
               </Pressable>
             )}
           </View>
-          <Pressable
-            style={[
-              styles.filterToggle,
-              { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
-              showFilters && { backgroundColor: colors.primaryLight, borderColor: colors.primary },
-            ]}
-            onPress={() => setShowFilters((v) => !v)}
-          >
-            <Ionicons name="options" size={18} color={showFilters ? colors.primary : colors.textMuted} />
-            {activeFilterCount > 0 && (
-              <View style={[styles.filterBadge, { backgroundColor: colors.primary }]}>
-                <Text style={styles.filterBadgeText}>{activeFilterCount}</Text>
-              </View>
-            )}
-          </Pressable>
+          <ToolbarButton label={t('partyRegistry.title')} icon="people-outline" onPress={() => router.push('/parties')} />
+          <ToolbarButton label={t('explore.filters')} icon="options-outline" count={activeFilterCount}
+            selected={activeFilterCount > 0 || sortKey !== 'acNo'} onPress={() => {
+              Keyboard.dismiss();
+              setFilterPanel('all');
+            }} />
         </View>
-
-        {/* Active Filter Chips */}
-        {activeFilterCount > 0 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 2, marginBottom: 6, maxHeight: 36 }}>
-            <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
-              {partyFilter && (
-                <Pressable
-                  style={[styles.activeChip, { borderColor: getPartyColor(partyFilter) }]}
-                  onPress={() => setPartyFilter(null)}
-                >
-                  <Text style={{ fontSize: 11, fontWeight: '700', color: getPartyColor(partyFilter) }}>
-                    {getLocalizedPartyName(partyFilter, i18n.language) || partyFilter}
-                  </Text>
-                  <Ionicons name="close" size={12} color={getPartyColor(partyFilter)} />
-                </Pressable>
-              )}
-              {districtFilter && (
-                <Pressable
-                  style={[styles.activeChip, { borderColor: colors.primary }]}
-                  onPress={() => setDistrictFilter(null)}
-                >
-                  <Text style={{ fontSize: 11, fontWeight: '700', color: colors.primary }}>
-                    {getLocalizedDistrictName(districtFilter, i18n.language) || districtFilter}
-                  </Text>
-                  <Ionicons name="close" size={12} color={colors.primary} />
-                </Pressable>
-              )}
-              {typeFilter && (
-                <Pressable
-                  style={[styles.activeChip, { borderColor: colors.gold }]}
-                  onPress={() => setTypeFilter(null)}
-                >
-                  <Text style={{ fontSize: 11, fontWeight: '700', color: colors.gold }}>
-                    {getLocalizedReservation(typeFilter, i18n.language) || typeFilter}
-                  </Text>
-                  <Ionicons name="close" size={12} color={colors.gold} />
-                </Pressable>
-              )}
-              <Pressable style={styles.clearChip} onPress={clearAllFilters}>
-                <Text style={{ fontSize: 11, fontWeight: '700', color: '#EF4444' }}>{t('explore.clearFilters')}</Text>
-              </Pressable>
-            </View>
-          </ScrollView>
-        )}
-
-        {/* Filters Panel (collapsible) */}
-        {showFilters && (
-          <View style={styles.filtersPanel}>
-            {/* Sort */}
-            <View style={styles.filterSection}>
-              <Text style={styles.filterLabel}>{t('explore.sortBy')}</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                <View style={styles.chipRow}>
-                  {SORT_OPTION_KEYS.filter((opt) => !IS_LIVE_ENVIRONMENT || opt.key === 'acNo' || opt.key === 'name').map((opt) => (
-                    <Pressable
-                      key={opt.key}
-                      style={[styles.chip, sortKey === opt.key && styles.chipActive]}
-                      onPress={() => setSortKey(opt.key)}
-                    >
-                      <Text style={[styles.chipText, sortKey === opt.key && styles.chipTextActive]}>
-                        {t(opt.tKey)}
-                      </Text>
-                    </Pressable>
-                  ))}
-                </View>
-              </ScrollView>
-            </View>
-
-            {/* Party filter */}
-            <View style={styles.filterSection}>
-              <Text style={styles.filterLabel}>{t('explore.party')}</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                <View style={styles.chipRow}>
-                  <Pressable
-                    style={[styles.chip, !partyFilter && styles.chipActive]}
-                    onPress={() => setPartyFilter(null)}
-                  >
-                    <Text style={[styles.chipText, !partyFilter && styles.chipTextActive]}>{t('common.all')}</Text>
-                  </Pressable>
-                  {parties.map((p) => (
-                    <Pressable
-                      key={p}
-                      style={[
-                        styles.chip,
-                        partyFilter === p && { backgroundColor: getPartyColor(p) + '30', borderColor: getPartyColor(p) },
-                      ]}
-                      onPress={() => setPartyFilter(partyFilter === p ? null : p)}
-                    >
-                      <View style={[styles.partyDot, { backgroundColor: getPartyColor(p) }]} />
-                      <Text style={[styles.chipText, partyFilter === p && { color: getPartyColor(p) }]}>
-                        {getLocalizedPartyName(p, i18n.language) || p}
-                      </Text>
-                    </Pressable>
-                  ))}
-                </View>
-              </ScrollView>
-            </View>
-
-            {/* District filter */}
-            <View style={styles.filterSection}>
-              <Text style={styles.filterLabel}>{t('explore.district')}</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                <View style={styles.chipRow}>
-                  <Pressable
-                    style={[styles.chip, !districtFilter && styles.chipActive]}
-                    onPress={() => setDistrictFilter(null)}
-                  >
-                    <Text style={[styles.chipText, !districtFilter && styles.chipTextActive]}>{t('common.all')}</Text>
-                  </Pressable>
-                  {districts.map((d) => (
-                    <Pressable
-                      key={d}
-                      style={[styles.chip, districtFilter === d && styles.chipActive]}
-                      onPress={() => setDistrictFilter(districtFilter === d ? null : d)}
-                    >
-                      <Text style={[styles.chipText, districtFilter === d && styles.chipTextActive]}>
-                        {getLocalizedDistrictName(d, i18n.language) || d}
-                      </Text>
-                    </Pressable>
-                  ))}
-                </View>
-              </ScrollView>
-            </View>
-
-            {/* Type filter */}
-            <View style={styles.filterSection}>
-              <Text style={styles.filterLabel}>{t('explore.type')}</Text>
-              <View style={styles.chipRow}>
-                <Pressable
-                  style={[styles.chip, !typeFilter && styles.chipActive]}
-                  onPress={() => setTypeFilter(null)}
-                >
-                  <Text style={[styles.chipText, !typeFilter && styles.chipTextActive]}>{t('common.all')}</Text>
-                </Pressable>
-                {['GEN', 'SC', 'ST'].map((tp) => (
-                  <Pressable
-                    key={tp}
-                    style={[styles.chip, typeFilter === tp && styles.chipActive]}
-                    onPress={() => setTypeFilter(typeFilter === tp ? null : tp)}
-                  >
-                    <Text style={[styles.chipText, typeFilter === tp && styles.chipTextActive]}>
-                      {getLocalizedReservation(tp, i18n.language) || tp}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-            </View>
-
-            {activeFilterCount > 0 && (
-              <Pressable style={styles.clearButton} onPress={clearAllFilters}>
-                <Ionicons name="close" size={14} color="#EF4444" />
-                <Text style={styles.clearButtonText}>{t('explore.clearFilters')}</Text>
-              </Pressable>
-            )}
-          </View>
-        )}
       </View>
+
+      {filterPanel && (
+        <ToolbarSheet title={t(filterPanel === 'all' ? 'explore.filters' : filterPanel === 'sort' ? 'explore.sortBy' : `explore.${filterPanel}`)}
+          onClose={() => setFilterPanel(null)}>
+          {filterPanel === 'sort' ? (
+            <ChoiceList key="sort" options={sortOptions} value={sortKey} onChange={(value) => { setSortKey(value); setFilterPanel('all'); }} />
+          ) : filterPanel === 'party' ? (
+            <ChoiceList key="party" searchable value={partyFilter}
+              options={[{ value: null, label: t('common.all') }, ...parties.map((value) => ({ value, label: partyLabel(value) }))]}
+              onChange={(value) => { setPartyFilter(value); setFilterPanel('all'); }} />
+          ) : filterPanel === 'district' ? (
+            <ChoiceList key="district" searchable value={districtFilter}
+              options={[{ value: null, label: t('common.all') }, ...districts.map((value) => ({ value, label: districtLabel(value) }))]}
+              onChange={(value) => { setDistrictFilter(value); setFilterPanel('all'); }} />
+          ) : filterPanel === 'type' ? (
+            <ChoiceList key="type" value={typeFilter}
+              options={[{ value: null, label: t('common.all') }, ...['GEN', 'SC', 'ST'].map((value) => ({ value, label: typeLabel(value) }))]}
+              onChange={(value) => { setTypeFilter(value); setFilterPanel('all'); }} />
+          ) : (
+            <ChoiceList
+              options={[
+                { value: 'sort', label: t('explore.sortBy'), detail: sortOptions.find((option) => option.value === sortKey)?.label },
+                { value: 'party', label: t('explore.party'), detail: partyFilter ? partyLabel(partyFilter) : t('common.all') },
+                { value: 'district', label: t('explore.district'), detail: districtFilter ? districtLabel(districtFilter) : t('common.all') },
+                { value: 'type', label: t('explore.type'), detail: typeFilter ? typeLabel(typeFilter) : t('common.all') },
+                { value: 'reset', label: t('explore.clearFilters'), icon: 'refresh-outline' },
+              ]}
+              onChange={(action) => {
+                if (action === 'reset') {
+                  clearAllFilters();
+                  return;
+                }
+                setFilterPanel(action);
+              }}
+            />
+          )}
+        </ToolbarSheet>
+      )}
 
       {/* Permanently Mounted Virtualized List */}
       <FlashList
         key={stateCode}
         data={stateCode === 'IN' ? [] : filtered}
-        extraData={{ stateCode, favoriteIds, showAISearch, showFilters, query, sortKey, partyFilter, districtFilter, typeFilter }}
+        extraData={{ stateCode, favoriteIds, showAISearch, query, sortKey, partyFilter, districtFilter, typeFilter }}
         renderItem={renderItem}
         keyExtractor={(item) => `${stateCode}-${item.acNo}`}
         ListHeaderComponent={renderListHeader}
@@ -1009,111 +831,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#D8BC7E',
   },
-  filterToggle: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#D8BC7E',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   filterToggleActive: {
     backgroundColor: '#FBE8E7',
     borderColor: '#A8201A',
-  },
-  filterBadge: {
-    position: 'absolute',
-    top: 4,
-    right: 4,
-    backgroundColor: '#A8201A',
-    borderRadius: 8,
-    width: 16,
-    height: 16,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  filterBadgeText: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: '#FFFFFF',
-  },
-  activeChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 12,
-    borderWidth: 1,
-    backgroundColor: 'rgba(255,255,255,0.05)',
-  },
-  clearChip: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 12,
-  },
-  filtersPanel: {
-    paddingHorizontal: 16,
-    paddingBottom: 8,
-  },
-  filterSection: {
-    marginBottom: 10,
-  },
-  filterLabel: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#6D5549',
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-    marginBottom: 6,
-  },
-  chipRow: {
-    flexDirection: 'row',
-    gap: 6,
-  },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderWidth: 1,
-    borderColor: '#E8DED1',
-    gap: 4,
-  },
-  chipActive: {
-    backgroundColor: '#FBE8E7',
-    borderColor: '#A8201A',
-  },
-  chipText: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#6D5549',
-  },
-  chipTextActive: {
-    color: '#A8201A',
-    fontWeight: '700',
-  },
-  partyDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-  },
-  clearButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: 4,
-    marginTop: 4,
-    paddingVertical: 4,
-  },
-  clearButtonText: {
-    fontSize: 12,
-    color: '#A8201A',
-    fontWeight: '600',
   },
   searchIcon: {
     marginRight: 8,

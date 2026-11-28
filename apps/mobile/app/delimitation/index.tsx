@@ -1,3 +1,4 @@
+import { ChoiceMenu, CompactToolbar } from '../../components/CompactToolbar';
 import { useEffect, useMemo, useState, useCallback } from 'react';
 import {
   ActivityIndicator,
@@ -396,41 +397,18 @@ export default function DelimitationHub() {
         </View>
       </View>
 
-      {/* Tabs */}
-      <View style={[styles.tabRow, { backgroundColor: colors.surface, borderBottomColor: colors.border, borderBottomWidth: 1 }]}>
-        {TABS.map((tab) => {
-          const isActive = activeTab === tab.key;
-          return (
-            <Pressable
-              key={tab.key}
-              style={[
-                styles.tab,
-                {
-                  backgroundColor: isActive ? colors.primary : colors.surfaceElevated,
-                  borderColor: isActive ? colors.primary : colors.border,
-                  borderWidth: 1,
-                },
-              ]}
-              onPress={() => setActiveTab(tab.key)}
-            >
-              <Ionicons
-                name={tab.icon as any}
-                size={16}
-                color={isActive ? '#FFFFFF' : colors.textMuted}
-              />
-              <Text
-                style={[
-                  styles.tabLabel,
-                  { color: isActive ? '#FFFFFF' : colors.textSecondary },
-                  isActive && styles.tabLabelActive,
-                ]}
-              >
-                {t(tab.i18nKey)}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      <CompactToolbar>
+        <ChoiceMenu
+          label={t('delimitation.hubTitle')}
+          value={activeTab}
+          onChange={setActiveTab}
+          options={TABS.map((tab) => ({
+            value: tab.key,
+            label: t(tab.i18nKey),
+            icon: tab.icon as keyof typeof Ionicons.glyphMap,
+          }))}
+        />
+      </CompactToolbar>
 
       {/* Content */}
       <ScrollView
@@ -486,19 +464,6 @@ const styles = StyleSheet.create({
   },
   liveDot: { width: 6, height: 6, borderRadius: 3 },
   liveText: { fontSize: 10, fontWeight: '800' },
-
-  tabRow: {
-    flexDirection: 'row',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    gap: 6,
-  },
-  tab: {
-    flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    paddingVertical: 7, borderRadius: 8, gap: 4,
-  },
-  tabLabel: { fontSize: 11, fontWeight: '600' },
-  tabLabelActive: { color: '#FFFFFF', fontWeight: '800' },
 
   scroll: { flex: 1 },
   scrollContent: { padding: 16 },

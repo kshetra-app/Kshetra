@@ -1,3 +1,4 @@
+import { ChoiceList, ChoiceMenu, CompactToolbar, ToolbarButton, ToolbarSheet } from '../../components/CompactToolbar';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import {
@@ -88,7 +89,7 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
   const [detailPost, setDetailPost] = useState<Post | null>(null);
   const [autoFocusReply, setAutoFocusReply] = useState(false);
   const [showScopeModal, setShowScopeModal] = useState(false);
-  const [showSortModal, setShowSortModal] = useState(false);
+  const [filterPanel, setFilterPanel] = useState<'filters' | 'sort' | 'type' | null>(null);
 
   // Store selectors
   const allPosts = useFeedStore((s) => s.posts);
@@ -381,6 +382,8 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
 
   const router = useRouter();
   const { insets } = useResponsive();
+  const typeOptions = FILTER_TAB_KEYS.map((option) => ({ value: option.key, label: t(option.tKey), icon: option.icon as keyof typeof Ionicons.glyphMap }));
+  const sortOptions = SORT_OPTIONS.map((option) => ({ value: option.key, label: t(option.tKey), icon: option.icon as keyof typeof Ionicons.glyphMap }));
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -393,244 +396,71 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
         </View>
       )}
 
-      {/* Sliding Control Strip (Horizontally scrollable — handles Telugu, long labels, and multiple items smoothly) */}
-      <View style={{ backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.border }}>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={[
-            styles.compactControlStrip,
-            {
-              paddingTop: hideHeader ? 6 : 8,
-              backgroundColor: colors.surface,
-            },
+      <CompactToolbar>
+        <ToolbarButton
+          label={t('feed.selectRegion')}
+          value={unifiedLocationLabel}
+          expanded={showScopeModal}
+          selected={scopeFilter !== 'national'}
+          onPress={() => { tapLight(); setShowScopeModal(true); }}
+        />
+        <ChoiceMenu<ContentPeriod>
+          label={t('common.archive')}
+          value={feedPeriod}
+          selected={feedPeriod === 'archive'}
+          onChange={changeFeedPeriod}
+          options={[
+            { value: 'recent', label: t('feed.sort.latest'), detail: t('feed.archiveRecentHint'), icon: 'time-outline' },
+            { value: 'archive', label: t('common.archive'), detail: t('feed.archiveOlderHint'), icon: 'archive-outline' },
           ]}
+        />
+        <ToolbarButton
+          label={t('explore.filters')}
+          icon="options-outline"
+          selected={hasActiveCustomFilters || sortBy !== 'ranked'}
+          onPress={() => setFilterPanel('filters')}
+        />
+      </CompactToolbar>
+
+      {filterPanel && (
+        <ToolbarSheet
+          title={t(filterPanel === 'sort' ? 'common.sortBy' : filterPanel === 'type' ? 'explore.type' : 'explore.filters')}
+          onClose={() => setFilterPanel(null)}
         >
-          {/* Unified Location & Scope Selector Pill */}
-          <Pressable
-            style={[
-              styles.scopePill,
-              { backgroundColor: colors.background, borderColor: colors.goldBorder || colors.border },
-              scopeFilter !== 'national' && { borderColor: colors.primary, backgroundColor: colors.primary + '18' },
-            ]}
-            onPress={() => {
-              tapLight();
-              setShowScopeModal(true);
-            }}
-            accessibilityRole="button"
-            accessibilityLabel={t('feed.selectRegion')}
-          >
-            <Ionicons
-              name={scopeFilter === 'national' ? 'globe-outline' : scopeFilter === 'state' ? 'map-outline' : 'location-outline'}
-              size={13}
-              color={scopeFilter !== 'national' ? colors.primary : colors.textSecondary}
-            />
-            <Text
-              style={[
-                styles.scopePillText,
-                { color: scopeFilter !== 'national' ? colors.primary : colors.textSecondary },
+          {filterPanel === 'sort' ? (
+            <ChoiceList options={sortOptions} value={sortBy}
+              onChange={(value) => { tapLight(); setSortBy(value); setFilterPanel(null); }} />
+          ) : filterPanel === 'type' ? (
+            <ChoiceList options={typeOptions} value={feedFilter}
+              onChange={(value) => { tapLight(); setFilter(value); setFilterPanel(null); }} />
+          ) : (
+            <ChoiceList
+              value={verifiedOnly ? 'verified' : undefined}
+              options={[
+                { value: 'type', label: t('explore.type'), detail: typeOptions.find((option) => option.value === feedFilter)?.label, icon: 'grid-outline' },
+                { value: 'sort', label: t('common.sortBy'), detail: sortOptions.find((option) => option.value === sortBy)?.label, icon: 'swap-vertical-outline' },
+                { value: 'verified', label: t('feed.sort.verifiedOnly'), icon: 'shield-checkmark-outline' },
+                ...(selectedHashtag ? [{ value: 'hashtag', label: `#${selectedHashtag}`, icon: 'close' as const }] : []),
+                ...(searchQuery.trim() ? [{ value: 'search', label: searchQuery, icon: 'close' as const }] : []),
+                { value: 'reset', label: t('feed.clearFilter'), icon: 'refresh-outline' },
+                { value: 'pages', label: translateScreenLabel('pages.screenTitle'), icon: 'people-outline' },
               ]}
-              numberOfLines={1}
-            >
-              {unifiedLocationLabel}
-            </Text>
-            <Ionicons name="chevron-down" size={10} color={colors.textMuted} />
-          </Pressable>
-
-          {/* Sort Selector Pill */}
-          <Pressable
-            style={[
-              styles.sortPill,
-              { backgroundColor: colors.background, borderColor: colors.border },
-              sortBy !== 'ranked' && { borderColor: colors.primary, backgroundColor: colors.primary + '18' },
-            ]}
-            onPress={() => {
-              tapLight();
-              setShowSortModal(true);
-            }}
-            accessibilityRole="button"
-            accessibilityLabel={t('common.sortBy')}
-          >
-            <Ionicons
-              name={
-                sortBy === 'ranked'
-                  ? 'sparkles-outline'
-                  : sortBy === 'latest'
-                  ? 'time-outline'
-                  : sortBy === 'top'
-                  ? 'flame-outline'
-                  : sortBy === 'polls'
-                  ? 'stats-chart-outline'
-                  : 'chatbubbles-outline'
-              }
-              size={13}
-              color={sortBy !== 'ranked' ? colors.primary : colors.textSecondary}
+              onChange={(action) => {
+                tapLight();
+                if (action === 'sort' || action === 'type') {
+                  setFilterPanel(action);
+                  return;
+                }
+                if (action === 'verified') setVerifiedOnly(!verifiedOnly);
+                if (action === 'hashtag') setHashtagFilter(null);
+                if (action === 'search') setSearchQuery('');
+                if (action === 'reset') clearAllFilters();
+                setFilterPanel(null);
+                if (action === 'pages') router.push('/pages');
+              }}
             />
-            <Text
-              style={[
-                styles.sortPillText,
-                { color: sortBy !== 'ranked' ? colors.primary : colors.textSecondary },
-              ]}
-              numberOfLines={1}
-            >
-              {t(SORT_OPTIONS.find((s) => s.key === sortBy)?.tKey ?? 'feed.sort.forYou')}
-            </Text>
-            <Ionicons name="chevron-down" size={10} color={colors.textMuted} />
-          </Pressable>
-
-          {/* Verified Authors Toggle */}
-          <Pressable
-            style={[
-              styles.iconBtnSmall,
-              { backgroundColor: colors.background, borderColor: colors.border },
-              verifiedOnly && { borderColor: '#10B981', backgroundColor: '#10B98120' },
-            ]}
-            onPress={() => {
-              tapLight();
-              setVerifiedOnly(!verifiedOnly);
-            }}
-            accessibilityRole="button"
-            accessibilityLabel={t('feed.sort.verifiedOnly')}
-          >
-            <Ionicons
-              name={verifiedOnly ? 'checkmark-circle' : 'shield-checkmark-outline'}
-              size={15}
-              color={verifiedOnly ? '#10B981' : colors.textMuted}
-            />
-          </Pressable>
-
-          {/* Pages & Leaders Shortcut (Moved here where Search was) */}
-          <Pressable
-            style={[
-              styles.iconBtnSmall,
-              { backgroundColor: colors.background, borderColor: colors.goldBorder || colors.border },
-            ]}
-            onPress={() => {
-              tapLight();
-              router.push('/pages' as any);
-            }}
-            accessibilityRole="button"
-            accessibilityLabel={translateScreenLabel("pages.screenTitle")}
-          >
-            <Ionicons name="people-outline" size={15} color={colors.primary} />
-          </Pressable>
-        </ScrollView>
-      </View>
-
-      {/* Single Clean Post Type Category Rail */}
-      <View style={styles.categoryRailContainer}>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={styles.filterScroll}
-          contentContainerStyle={styles.filterContent}
-        >
-          {FILTER_TAB_KEYS.map((tab) => {
-            const active = feedFilter === tab.key;
-            return (
-              <Pressable
-                key={tab.key}
-                style={[
-                  styles.filterTab,
-                  { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
-                  active && { backgroundColor: colors.primary, borderColor: colors.primary },
-                ]}
-                onPress={() => {
-                  tapLight();
-                  setFilter(tab.key);
-                }}
-              >
-                <Ionicons
-                  name={tab.icon as any}
-                  size={12}
-                  color={active ? '#FFFFFF' : colors.textSecondary}
-                />
-                <Text
-                  numberOfLines={1}
-                  allowFontScaling={false}
-                  style={[
-                    styles.filterLabel,
-                    { color: colors.textSecondary },
-                    active && styles.filterLabelActive,
-                  ]}
-                >
-                  {t(tab.tKey)}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
-      </View>
-
-      <View style={[styles.archiveRail, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
-        {(['recent', 'archive'] as ContentPeriod[]).map((period) => {
-          const active = feedPeriod === period;
-          return (
-            <Pressable
-              key={period}
-              accessibilityRole="button"
-              accessibilityState={{ selected: active }}
-              onPress={() => changeFeedPeriod(period)}
-              style={[
-                styles.archiveTab,
-                { backgroundColor: colors.background, borderColor: colors.border },
-                active && { backgroundColor: colors.primary, borderColor: colors.primary },
-              ]}
-            >
-              <Ionicons
-                name={period === 'recent' ? 'time-outline' : 'archive-outline'}
-                size={13}
-                color={active ? '#FFFFFF' : colors.textSecondary}
-              />
-              <Text style={[styles.archiveTabText, { color: colors.textSecondary }, active && styles.filterLabelActive]}>
-                {period === 'recent'
-                  ? t('feed.sort.latest', { defaultValue: 'Recent' })
-                  : t('common.archive', { defaultValue: 'Archive' })}
-              </Text>
-            </Pressable>
-          );
-        })}
-        <Text style={[styles.archiveHint, { color: colors.textMuted }]}>
-          {feedPeriod === 'recent'
-            ? t('feed.archiveRecentHint', { defaultValue: 'Last 30 days' })
-            : t('feed.archiveOlderHint', { defaultValue: 'Older posts' })}
-        </Text>
-      </View>
-
-      {/* Active Custom Filter Feedback Banner */}
-      {hasActiveCustomFilters && (
-        <View style={[styles.activeFilterBanner, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
-          <Text style={[styles.activeFilterBannerText, { color: colors.textMuted }]}>
-            {t('feed.activeFilters', 'Active Filters')}:
-          </Text>
-          {selectedHashtag && (
-            <Pressable
-              style={[styles.filterPill, { backgroundColor: colors.primaryLight }]}
-              onPress={() => setHashtagFilter(null)}
-            >
-              <Text style={[styles.filterPillText, { color: colors.primary }]}>
-                #{selectedHashtag}
-              </Text>
-              <Ionicons name="close" size={12} color={colors.primary} />
-            </Pressable>
           )}
-          {searchQuery.trim().length > 0 && (
-            <Pressable
-              style={[styles.filterPill, { backgroundColor: colors.primaryLight }]}
-              onPress={() => setSearchQuery('')}
-            >
-              <Text style={[styles.filterPillText, { color: colors.primary }]} numberOfLines={1}>
-                "{searchQuery}"
-              </Text>
-              <Ionicons name="close" size={12} color={colors.primary} />
-            </Pressable>
-          )}
-          <Pressable onPress={clearAllFilters} style={styles.clearAllBtn} hitSlop={6}>
-            <Text style={[styles.clearAllText, { color: colors.primary }]}>
-              {t('feed.clearFilter', 'Clear All')}
-            </Text>
-          </Pressable>
-        </View>
+        </ToolbarSheet>
       )}
 
       {/* Posts list */}
@@ -918,62 +748,7 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
         </Pressable>
       </Modal>
 
-      {/* Modal: Sort Selector */}
-      <Modal
-        visible={showSortModal}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setShowSortModal(false)}
-      >
-        <Pressable style={styles.modalBackdrop} onPress={() => setShowSortModal(false)}>
-          <View style={[styles.modalSheet, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-            <View style={styles.modalHeader}>
-              <Text style={[styles.modalTitle, { color: colors.text }]}>{t('common.sortBy')}</Text>
-              <Pressable onPress={() => setShowSortModal(false)} hitSlop={10}>
-                <Ionicons name="close" size={20} color={colors.textMuted} />
-              </Pressable>
-            </View>
-            <View style={styles.modalList}>
-              {SORT_OPTIONS.map((s) => {
-                const isSelected = sortBy === s.key;
-                return (
-                  <Pressable
-                    key={s.key}
-                    style={[
-                      styles.modalOption,
-                      { borderColor: colors.border },
-                      isSelected && { backgroundColor: colors.primary + '15', borderColor: colors.primary },
-                    ]}
-                    onPress={() => {
-                      tapLight();
-                      setSortBy(s.key);
-                      setShowSortModal(false);
-                    }}
-                  >
-                    <View style={styles.modalOptionLeft}>
-                      <Ionicons
-                        name={s.icon as any}
-                        size={18}
-                        color={isSelected ? colors.primary : colors.textSecondary}
-                      />
-                      <Text
-                        style={[
-                          styles.modalOptionText,
-                          { color: isSelected ? colors.primary : colors.text },
-                          isSelected && { fontWeight: '700' },
-                        ]}
-                      >
-                        {t(s.tKey)}
-                      </Text>
-                    </View>
-                    {isSelected && <Ionicons name="checkmark-circle" size={18} color={colors.primary} />}
-                  </Pressable>
-                );
-              })}
-            </View>
-          </View>
-        </Pressable>
-      </Modal>
+
     </View>
   );
 }
@@ -987,56 +762,10 @@ const styles = StyleSheet.create({
     paddingBottom: 6,
     borderBottomWidth: 0.5,
   },
-  compactControlStrip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 12,
-    paddingBottom: 6,
-    borderBottomWidth: 1,
-  },
-  scopePill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 8,
-    paddingVertical: 5,
-    borderRadius: 14,
-    borderWidth: 1,
-    maxWidth: 135,
-  },
-  scopePillText: {
-    fontSize: 11,
-    fontWeight: '700',
-  },
   stripActions: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-  },
-  sortPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 8,
-    paddingVertical: 5,
-    borderRadius: 14,
-    borderWidth: 1,
-  },
-  sortPillText: {
-    fontSize: 11,
-    fontWeight: '600',
-  },
-  iconBtnSmall: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-  },
-  categoryRailContainer: {
-    paddingVertical: 4,
   },
   composeFab: {
     position: 'absolute',
@@ -1202,61 +931,6 @@ const styles = StyleSheet.create({
   scopeChipTextActive: {
     color: '#FFFFFF',
   },
-  filterScroll: {
-    flexGrow: 0,
-    flexShrink: 0,
-    height: 44,
-    borderBottomWidth: 0.5,
-    zIndex: 5,
-  },
-  filterContent: {
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 6,
-    gap: 6,
-  },
-  filterTab: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    height: 30,
-    paddingHorizontal: 10,
-    borderRadius: 15,
-    borderWidth: 1,
-    gap: 4,
-  },
-  filterLabel: {
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  filterLabelActive: {
-    color: '#FFFFFF',
-  },
-  archiveRail: {
-    minHeight: 42,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 16,
-    borderBottomWidth: 0.5,
-  },
-  archiveTab: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 11,
-    paddingVertical: 6,
-    borderRadius: 15,
-    borderWidth: 1,
-  },
-  archiveTabText: {
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  archiveHint: {
-    marginLeft: 'auto',
-    fontSize: 11,
-    fontWeight: '600',
-  },
   archiveFooter: {
     paddingVertical: 14,
     textAlign: 'center',
@@ -1283,38 +957,6 @@ const styles = StyleSheet.create({
   sortChipText: {
     fontSize: 11,
     fontWeight: '600',
-  },
-  activeFilterBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 6,
-    borderBottomWidth: 0.5,
-    gap: 8,
-  },
-  activeFilterBannerText: {
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  filterPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 10,
-    gap: 4,
-  },
-  filterPillText: {
-    fontSize: 11,
-    fontWeight: '700',
-    maxWidth: 120,
-  },
-  clearAllBtn: {
-    marginLeft: 'auto',
-  },
-  clearAllText: {
-    fontSize: 11,
-    fontWeight: '700',
   },
   list: {
     flex: 1,

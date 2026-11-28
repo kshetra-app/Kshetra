@@ -1,3 +1,4 @@
+import { ChoiceMenu, CompactToolbar } from '../../components/CompactToolbar';
 import React, { useCallback, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, Text, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
@@ -101,38 +102,18 @@ export default function CampaignManagerScreen() {
         }}
       />
 
-      {/* ─── 4 Clear Top Navigation Tabs ─── */}
-      <View style={[styles.tabBar, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
-        {TABS.map((tab) => {
-          const isActive = activeTab === tab.key;
-          return (
-            <Pressable
-              key={tab.key}
-              style={[
-                styles.tabItem,
-                isActive && { borderBottomColor: colors.primary, borderBottomWidth: 3 },
-              ]}
-              onPress={() => setActiveTab(tab.key)}
-            >
-              <Ionicons
-                name={(isActive ? tab.icon : `${tab.icon}-outline`) as any}
-                size={20}
-                color={isActive ? colors.primary : colors.textSecondary}
-              />
-              <Text
-                style={[
-                  styles.tabLabel,
-                  { color: isActive ? colors.primary : colors.textSecondary },
-                  isActive && { fontWeight: '800' },
-                ]}
-                numberOfLines={1}
-              >
-                {t(tab.labelKey, { defaultValue: tab.defaultLabel })}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      <CompactToolbar>
+        <ChoiceMenu
+          label={t('campaignManager.screenTitle')}
+          value={activeTab}
+          onChange={setActiveTab}
+          options={TABS.map((tab) => ({
+            value: tab.key,
+            label: t(tab.labelKey, { defaultValue: tab.defaultLabel }),
+            icon: tab.icon as keyof typeof Ionicons.glyphMap,
+          }))}
+        />
+      </CompactToolbar>
 
       {/* ─── Active Tab Content ─── */}
       <View style={styles.content}>
@@ -157,21 +138,6 @@ export default function CampaignManagerScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  tabBar: {
-    flexDirection: 'row',
-    borderBottomWidth: 1,
-  },
-  tabItem: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 12,
-    gap: 4,
-  },
-  tabLabel: {
-    fontSize: 10,
-    fontWeight: '600',
-  },
   content: {
     flex: 1,
   },

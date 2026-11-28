@@ -1,3 +1,4 @@
+import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
 import { useCallback, useMemo, useState } from 'react';
 import {
   View,
@@ -5,7 +6,6 @@ import {
   StyleSheet,
   FlatList,
   Pressable,
-  ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -111,106 +111,42 @@ export default function LiveTabScreen({ hideHeader = false, searchQuery = '' }: 
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      {/* Header */}
-      <View style={[styles.header, { paddingTop: hideHeader ? 8 : (insets.top + 8), borderBottomColor: colors.border }]}>
-        <View style={styles.headerRow}>
-          <View>
-            {!hideHeader && (
-              <Text style={[styles.title, { color: colors.text }]}>{t('lmx.screenTitle')}</Text>
-            )}
-            <View style={[styles.subRow, hideHeader && { marginTop: 0 }]}>
-              <View style={[styles.liveDot, { backgroundColor: colors.primary }]} />
-              <Text style={[styles.subtitle, { color: colors.textMuted }]}>{t('lmx.liveNow', { count: liveCount })}</Text>
-            </View>
-          </View>
-          <Pressable style={[styles.goLive, { backgroundColor: colors.primary }]} onPress={() => router.push('/live/go-live' as any)}>
-            <Ionicons name="radio" size={16} color="#FFFFFF" />
-            <Text style={styles.goLiveText}>{t('lmx.goLive')}</Text>
-          </Pressable>
+      {!hideHeader && (
+        <View style={[styles.header, { paddingTop: insets.top + 8, borderBottomColor: colors.border }]}>
+          <Text style={[styles.title, { color: colors.text }]}>{t('lmx.screenTitle')}</Text>
         </View>
-      </View>
-
-      {/* Filters */}
-      <View style={styles.filters}>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.chipRow}
-        >
-          {CATEGORY_ORDER.map((c) => {
-            const active = category === c;
-            const cfg = c === 'all' ? null : ISSUE_CATEGORY_CONFIG[c];
-            const color = cfg?.color ?? colors.primary;
-            return (
-              <Pressable
-                key={c}
-                onPress={() => setCategory(c)}
-                style={[
-                  styles.chip,
-                  { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
-                  active && { backgroundColor: color + '22', borderColor: color },
-                ]}
-              >
-                {cfg && <Ionicons name={cfg.icon as any} size={12} color={active ? color : colors.textMuted} />}
-                <Text style={[styles.chipText, { color: colors.textSecondary }, active && { color, fontWeight: '800' }]}>
-                  {c === 'all' ? t('lmx.filters.all') : t(cfg!.labelKey)}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
-
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.chipRow}
-        >
-          {(['recent', 'live', 'replay', 'archive'] as FreshnessFilter[]).map((f) => (
-            <Pressable
-              key={f}
-              onPress={() => setFreshness(f)}
-              style={[
-                styles.chip,
-                { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
-                freshness === f && { backgroundColor: colors.primary, borderColor: colors.primary },
-              ]}
-            >
-              <Text style={[styles.chipText, { color: colors.textSecondary }, freshness === f && styles.chipTextActive]}>
-                {f === 'recent'
-                  ? t('feed.sort.latest', { defaultValue: 'Recent' })
-                  : f === 'live'
-                    ? t('lmx.filters.liveNow')
-                    : f === 'replay'
-                      ? t('lmx.filters.replays')
-                      : t('common.archive', { defaultValue: 'Archive' })}
-              </Text>
-            </Pressable>
-          ))}
-          <Pressable
-            onPress={() => setVerifiedOnly((v) => !v)}
-            style={[
-              styles.chip,
-              { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
-              verifiedOnly && { backgroundColor: colors.teal, borderColor: colors.teal },
-            ]}
-          >
-            <Ionicons
-              name="shield-checkmark"
-              size={12}
-              color={verifiedOnly ? '#FFFFFF' : colors.textMuted}
-            />
-            <Text style={[styles.chipText, { color: colors.textSecondary }, verifiedOnly && styles.chipTextActive]}>{t('lmx.filters.verified')}</Text>
-          </Pressable>
-        </ScrollView>
-      </View>
-
-      {/* Feed */}
-      {canReview && (
-        <Pressable accessibilityRole="button" onPress={() => router.push('/live/moderation-queue')} style={[styles.reviewLink, { borderColor: colors.border }]}>
-          <Ionicons name="shield-checkmark-outline" size={18} color={colors.primary} />
-          <Text style={{ color: colors.primary, fontWeight: '700' }}>{t('lmx.moderation.title')}</Text>
-        </Pressable>
       )}
+      <CompactToolbar>
+        <ChoiceMenu
+          label={t('lmx.goLiveScreen.category')}
+          valueLabel={category === 'all' ? t('lmx.goLiveScreen.category') : undefined}
+          value={category}
+          selected={category !== 'all'}
+          onChange={setCategory}
+          options={CATEGORY_ORDER.map((value) => ({
+            value,
+            label: value === 'all' ? t('lmx.filters.all') : t(ISSUE_CATEGORY_CONFIG[value].labelKey),
+          }))}
+        />
+        <ChoiceMenu<FreshnessFilter>
+          label={t('common.archive')}
+          value={freshness}
+          selected={freshness !== 'recent'}
+          onChange={setFreshness}
+          options={[
+            { value: 'recent', label: t('feed.sort.latest'), icon: 'time-outline' },
+            { value: 'live', label: t('lmx.filters.liveNow'), detail: t('lmx.liveNow', { count: liveCount }), icon: 'radio-outline' },
+            { value: 'replay', label: t('lmx.filters.replays'), icon: 'play-circle-outline' },
+            { value: 'archive', label: t('common.archive'), icon: 'archive-outline' },
+          ]}
+        />
+        <ToolbarButton label={t('lmx.filters.verified')} icon="shield-checkmark-outline" selected={verifiedOnly} onPress={() => setVerifiedOnly((value) => !value)} />
+        {canReview && (
+          <ToolbarButton label={t('lmx.moderation.title')} icon="checkmark-done-outline" onPress={() => router.push('/live/moderation-queue')} />
+        )}
+        <ToolbarButton label={t('lmx.goLive')} icon="radio" primary onPress={() => router.push('/live/go-live')} />
+      </CompactToolbar>
+
       <FlatList
         data={filtered}
         keyExtractor={(e) => e.id}
@@ -254,29 +190,10 @@ export default function LiveTabScreen({ hideHeader = false, searchQuery = '' }: 
 }
 
 const styles = StyleSheet.create({
-  reviewLink: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, borderBottomWidth: StyleSheet.hairlineWidth },
   container: { flex: 1 },
   header: { paddingHorizontal: 16, paddingBottom: 10 },
-  headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
   title: { fontSize: 26, fontWeight: '800' },
-  subRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
-  liveDot: { width: 8, height: 8, borderRadius: 4 },
-  subtitle: { fontSize: 12, fontWeight: '600' },
-  goLive: {
-    flexDirection: 'row', alignItems: 'center', gap: 6,
-    paddingHorizontal: 14, paddingVertical: 9, borderRadius: 22,
-  },
-  goLiveText: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' },
-  filters: { gap: 8, paddingBottom: 6 },
-  chipRow: { paddingHorizontal: 16, gap: 8 },
-  chip: {
-    flexDirection: 'row', alignItems: 'center', gap: 4,
-    borderWidth: 1,
-    paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16,
-  },
   chipActive: {},
-  chipText: { fontSize: 12, fontWeight: '700' },
-  chipTextActive: { color: '#FFFFFF' },
   list: { padding: 16, paddingBottom: 120 },
   empty: { alignItems: 'center', paddingTop: 80, gap: 8 },
   emptyTitle: { fontSize: 15, fontWeight: '700' },

@@ -54,7 +54,8 @@ export default function CommunityScreen() {
   const [activeSegment, setActiveSegment] = useState<CommunitySegment>('feed');
   const [showDiscoveryHub, setShowDiscoveryHub] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [universalSearchQuery, setUniversalSearchQuery] = useState('');
+  const universalSearchQuery = useFeedStore((state) => state.searchQuery);
+  const setSearchQuery = useFeedStore((state) => state.setSearchQuery);
 
   // Live count for real-time red dot badge
   const liveEvents = useLiveExchangeStore(useShallow((s) => s.getLiveTabFeed()));
@@ -109,12 +110,6 @@ export default function CommunityScreen() {
     return t('lmx.searchPlaceholder', { defaultValue: 'Search live rooms, issues, speakers...' });
   }, [effectiveSegment, t]);
 
-  const handleSearchChange = (text: string) => {
-    setUniversalSearchQuery(text);
-    if (effectiveSegment === 'feed') {
-      useFeedStore.getState().setSearchQuery(text);
-    }
-  };
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -129,21 +124,15 @@ export default function CommunityScreen() {
           },
         ]}
       >
-        <View style={styles.brandRow}>
-          <Text style={[styles.brandText, { color: colors.primary }]}>POLIGRAM</Text>
-          <View style={[styles.communityBadge, { backgroundColor: colors.border }]}>
-            <Text style={[styles.communityBadgeText, { color: colors.textSecondary }]}>
-              {t('tabs.community', { defaultValue: 'Community' })}
-            </Text>
-          </View>
-        </View>
+        <Text accessibilityRole="header" style={[styles.brandText, { color: colors.text }]}>
+          {t('tabs.community')}
+        </Text>
 
         <View style={styles.headerIconsRow}>
           {/* Guide & Discovery Hub button */}
           <Pressable
             style={[styles.headerIconButton, { backgroundColor: colors.background, borderColor: colors.goldBorder || colors.border }]}
             onPress={() => setShowDiscoveryHub(true)}
-            hitSlop={8}
             accessibilityLabel={t('discovery.tabs.guide', { defaultValue: 'Community Guide' })}
           >
             <Ionicons name="sparkles-outline" size={19} color={colors.gold || colors.primary} />
@@ -153,7 +142,6 @@ export default function CommunityScreen() {
           <Pressable
             style={[styles.headerIconButton, { backgroundColor: colors.background, borderColor: colors.border }]}
             onPress={() => router.push('/notifications')}
-            hitSlop={8}
             accessibilityLabel={t('more.tiles.notifications', { defaultValue: 'Notifications' })}
           >
             <Ionicons name="notifications-outline" size={19} color={colors.text} />
@@ -174,7 +162,6 @@ export default function CommunityScreen() {
               (searchOpen || universalSearchQuery.length > 0) && { borderColor: colors.primary, backgroundColor: colors.primary + '18' },
             ]}
             onPress={() => setSearchOpen((v) => !v)}
-            hitSlop={8}
               accessibilityLabel={t('common.search')}
           >
             <Ionicons
@@ -188,7 +175,6 @@ export default function CommunityScreen() {
           <Pressable
             style={[styles.headerIconButton, { backgroundColor: colors.background, borderColor: colors.border }]}
             onPress={() => router.push('/messages' as any)}
-            hitSlop={8}
             accessibilityLabel={t('more.tiles.messages', { defaultValue: 'Direct Messages' })}
           >
             <Ionicons name="paper-plane-outline" size={19} color={colors.text} />
@@ -212,12 +198,12 @@ export default function CommunityScreen() {
             placeholder={searchPlaceholder}
             placeholderTextColor={colors.textMuted}
             value={universalSearchQuery}
-            onChangeText={handleSearchChange}
+            onChangeText={setSearchQuery}
             autoFocus
             clearButtonMode="while-editing"
           />
           {universalSearchQuery.length > 0 && (
-            <Pressable onPress={() => handleSearchChange('')} hitSlop={6}>
+            <Pressable accessibilityLabel={t('common.clear')} onPress={() => setSearchQuery('')} hitSlop={6}>
               <Ionicons name="close-circle" size={16} color={colors.textMuted} />
             </Pressable>
           )}
@@ -307,21 +293,22 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   segmentedContainer: {
-    paddingHorizontal: 16,
-    paddingBottom: 8,
+    paddingHorizontal: 12,
+    paddingBottom: 4,
     borderBottomWidth: 1,
     zIndex: 20,
   },
   pillTrack: {
     flexDirection: 'row',
     borderRadius: 24,
-    padding: 3,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
   },
   pillButton: {
     flex: 1,
-    paddingVertical: 7,
-    borderRadius: 20,
+    minHeight: 44,
+    paddingVertical: 4,
+    paddingHorizontal: 6,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -336,11 +323,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
+    gap: 4,
+    width: '100%',
   },
   pillText: {
+    flexShrink: 1,
     fontSize: 13,
     fontWeight: '600',
+    textAlign: 'center',
   },
   pillTextActive: {
     fontWeight: '800',
@@ -371,40 +361,28 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingBottom: 10,
+    paddingHorizontal: 12,
+    paddingBottom: 4,
+    gap: 8,
     borderBottomWidth: StyleSheet.hairlineWidth,
     zIndex: 25,
   },
-  brandRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
   brandText: {
-    fontSize: 18,
-    fontWeight: '900',
-    letterSpacing: 1.5,
-  },
-  communityBadge: {
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 4,
-  },
-  communityBadgeText: {
-    fontSize: 10,
-    fontWeight: '700',
-    textTransform: 'uppercase',
+    flex: 1,
+    minWidth: 0,
+    fontSize: 20,
+    fontWeight: '800',
   },
   headerIconsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 2,
+    flexShrink: 0,
   },
   headerIconButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 44,
+    height: 44,
+    borderRadius: 14,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',

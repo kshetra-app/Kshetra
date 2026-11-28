@@ -1,3 +1,4 @@
+import { ToolbarButton } from '../../components/CompactToolbar';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import PodiumHistoryCard from '../../components/PodiumHistoryCard';
 import {
@@ -646,17 +647,6 @@ export default function ConstituencyDetailScreen() {
               >
                 <Ionicons name="share-outline" size={18} color={colors.textSecondary} />
               </Pressable>
-              <Pressable
-                style={[styles.heroButton, { borderColor: isFavorite ? '#EF4444' : (colors.goldBorder || colors.border), backgroundColor: colors.surface }]}
-                onPress={() => toggleFavorite(acNo)}
-                hitSlop={8}
-              >
-                <Ionicons
-                  name={isFavorite ? 'heart' : 'heart-outline'}
-                  size={19}
-                  color={isFavorite ? '#EF4444' : colors.textSecondary}
-                />
-              </Pressable>
             </View>
           </View>
         </View>
@@ -719,73 +709,38 @@ export default function ConstituencyDetailScreen() {
           </View>
         )}
 
-        {/* ── Unified Action Row: Set as Home Constituency + Follow ── */}
-        <View style={styles.actionRow}>
-          <Pressable
-            style={[
-              styles.homeButton,
-              isMyHome && styles.homeButtonActive,
-            ]}
-            onPress={() => {
-              if (isMyHome) {
-                clearHome();
-              } else {
-                setHome({
-                  stateCode,
-                  acNo: acNo,
-                  name: effectiveConstituencyName,
-                  district: effectiveDistrict,
-                  party: currentRepresentativeParty || effectiveWinnerParty,
-                });
-                if (!isFavorite) {
-                  toggleFavorite(acNo);
-                }
-              }
-            }}
-          >
-            <Ionicons
-              name={isMyHome ? 'home' : 'home-outline'}
-              size={22}
-              color={isMyHome ? '#047857' : '#002B7F'}
-            />
-            <Text
-              style={[styles.homeButtonText, isMyHome && styles.homeButtonTextActive]}
-              numberOfLines={1}
-              ellipsizeMode="tail"
-            >
-              {isMyHome ? t('constituency.myHome') : t('constituency.setAsHome')}
-            </Text>
-          </Pressable>
-
-          <Pressable
-            style={[
-              styles.followButton,
-              isFavorite && styles.followButtonActive,
-            ]}
-            onPress={() => toggleFavorite(acNo)}
-          >
-            <Ionicons
-              name={isFavorite ? 'checkmark-circle' : 'notifications-outline'}
-              size={18}
-              color={isFavorite ? '#FFFFFF' : '#002B7F'}
-            />
-            <Text
-              style={[styles.followButtonText, isFavorite && styles.followButtonTextActive]}
-              numberOfLines={1}
-            >
-              {isFavorite ? t('constituency.following', { defaultValue: 'Following' }) : t('constituency.follow', { defaultValue: 'Follow' })}
-            </Text>
-          </Pressable>
-        </View>
-
-        {/* ═══ Tab Bar ═══ */}
         <ConstituencyTabBar
           activeTab={activeTab}
           onTabChange={handleTabChange}
           issueBadge={constituencyIssues.length}
-          pulseBadge={constituencyPosts.length}
           newsBadge={constituencyHeadlines.length}
-        />
+        >
+          <ToolbarButton
+            label={isMyHome ? t('constituency.myHome') : t('constituency.setAsHome')}
+            icon={isMyHome ? 'home' : 'home-outline'}
+            selected={isMyHome}
+            onPress={() => {
+              if (isMyHome) {
+                clearHome();
+                return;
+              }
+              setHome({
+                stateCode,
+                acNo,
+                name: effectiveConstituencyName,
+                district: effectiveDistrict,
+                party: currentRepresentativeParty || effectiveWinnerParty,
+              });
+              if (!isFavorite) toggleFavorite(acNo);
+            }}
+          />
+          <ToolbarButton
+            label={isFavorite ? t('constituency.following') : t('constituency.follow')}
+            icon={isFavorite ? 'notifications' : 'notifications-outline'}
+            selected={isFavorite}
+            onPress={() => toggleFavorite(acNo)}
+          />
+        </ConstituencyTabBar>
 
         {/* ═══════════════════════════════════════════════════════════════ */}
         {/* ═══ TAB: OVERVIEW ═══ */}
@@ -1884,69 +1839,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     includeFontPadding: false,
     textAlignVertical: 'center',
-  },
-  actionRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginHorizontal: 16,
-    marginVertical: 10,
-  },
-  homeButton: {
-    flex: 1,
-    minWidth: 0,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: '#CBD5E1',
-    backgroundColor: '#F8FAFC',
-    gap: 8,
-  },
-  homeButtonActive: {
-    borderColor: '#10B981',
-    backgroundColor: '#ECFDF5',
-  },
-  homeButtonText: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: '#0F172A',
-    flexShrink: 1,
-    includeFontPadding: false,
-    textAlignVertical: 'center',
-  },
-  homeButtonTextActive: {
-    color: '#047857',
-  },
-  followButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: 14,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1.5,
-    borderColor: '#002B7F',
-    gap: 6,
-    minWidth: 90,
-  },
-  followButtonActive: {
-    backgroundColor: '#002B7F',
-    borderColor: '#002B7F',
-  },
-  followButtonText: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: '#002B7F',
-    includeFontPadding: false,
-    textAlignVertical: 'center',
-  },
-  followButtonTextActive: {
-    color: '#FFFFFF',
   },
   section: {
     paddingHorizontal: 20,

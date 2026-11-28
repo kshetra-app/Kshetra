@@ -1,3 +1,4 @@
+import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
 /**
  * Parliament Screen — Shows Lok Sabha/Rajya Sabha MPs, party strength at centre,
  * state-wise parliamentary representation, and interactive MP profiles.
@@ -205,15 +206,13 @@ export default function ParliamentScreen() {
               defaultValue: 'Members as of {{date}}',
             })}
           </Text>
-          {tab !== 'overview' && (
-            <Pressable accessibilityRole="link" onPress={() => {
-              const house = tab === 'lok_sabha' ? 'ls' : 'rs';
-              void Linking.openURL(`https://sansad.in/${house}/members`).catch(() => undefined);
-            }}>
-              <Text style={[styles.headerSubtitle, { color: colors.primary }]}>{t('parliament.officialRoster', { defaultValue: 'Official member list' })} ↗</Text>
-            </Pressable>
-          )}
         </View>
+        {tab !== 'overview' && (
+          <ToolbarButton icon="open-outline" label={t('parliament.officialRoster')} onPress={() => {
+            const house = tab === 'lok_sabha' ? 'ls' : 'rs';
+            void Linking.openURL(`https://sansad.in/${house}/members`).catch(() => undefined);
+          }} />
+        )}
         <Pressable
           accessibilityLabel={t('discovery.pageHelp.openHelp', { defaultValue: 'Page Help' })}
           style={[styles.backBtn, { backgroundColor: colors.surfaceElevated }]}
@@ -223,57 +222,45 @@ export default function ParliamentScreen() {
         </Pressable>
       </View>
 
-      {/* Scope Selector (All India / States) */}
-      <View style={[styles.scopeBar, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.scopeScroll}>
-          {parliamentScopes.map((s) => {
-            const isSelected = selectedScope === s.code;
-            return (
-              <Pressable
-                key={s.code}
-                style={[
-                  styles.scopeChip,
-                  { backgroundColor: isSelected ? colors.primary : colors.surfaceElevated, borderColor: isSelected ? colors.primary : colors.border },
-                ]}
-                onPress={() => {
-                  setSelectedScope(s.code);
-                  setSelectedPartyFilter('ALL');
-                }}
-              >
-                <Text style={[styles.scopeChipText, { color: isSelected ? '#FFFFFF' : colors.textSecondary }]}>
-                  {s.label}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
-      </View>
-
-      {/* Tabs */}
-      <View style={[styles.tabRow, { backgroundColor: colors.surface, borderBottomColor: colors.border, borderBottomWidth: 1 }]}>
-        {(['overview', 'lok_sabha', 'rajya_sabha'] as TabType[]).map((tabKey) => (
-          <Pressable
-            key={tabKey}
-            style={[
-              styles.tabBtn,
-              { backgroundColor: tab === tabKey ? colors.primary : colors.surfaceElevated, borderColor: tab === tabKey ? colors.primary : colors.border, borderWidth: 1 },
-            ]}
-            onPress={() => {
-              setTab(tabKey);
-              setSearchQuery('');
-              setSelectedPartyFilter('ALL');
-            }}
-          >
-            <Text style={[styles.tabText, { color: tab === tabKey ? '#FFFFFF' : colors.textSecondary }, tab === tabKey && styles.tabTextActive]}>
-              {tabKey === 'overview'
-                ? t('parliament.tabOverview')
-                : tabKey === 'lok_sabha'
-                ? `${t('parliament.tabLokSabha')} (${lokSabhaMPs.length})`
-                : `${t('parliament.tabRajyaSabha')} (${rajyaSabhaMPs.length})`}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+      <CompactToolbar>
+        <ChoiceMenu
+          label={t('stateSwitcher.selectState')}
+          value={selectedScope}
+          searchable
+          options={parliamentScopes.map(({ code, label }) => ({ value: code, label }))}
+          onChange={(value) => {
+            setSelectedScope(value);
+            setSelectedPartyFilter('ALL');
+          }}
+        />
+        <ChoiceMenu<TabType>
+          label={t('parliament.screenTitle')}
+          value={tab}
+          onChange={(value) => {
+            setTab(value);
+            setSearchQuery('');
+            setSelectedPartyFilter('ALL');
+          }}
+          options={[
+            { value: 'overview', label: t('parliament.tabOverview') },
+            { value: 'lok_sabha', label: t('parliament.tabLokSabha'), detail: String(lokSabhaMPs.length) },
+            { value: 'rajya_sabha', label: t('parliament.tabRajyaSabha'), detail: String(rajyaSabhaMPs.length) },
+          ]}
+        />
+        {tab !== 'overview' && (
+          <ChoiceMenu
+            label={t('explore.party')}
+            value={selectedPartyFilter}
+            selected={selectedPartyFilter !== 'ALL'}
+            searchable
+            options={['ALL', 'BJP', 'INC', 'SP', 'AITC', 'DMK', 'TDP', 'JD(U)', 'SHS', 'AAP', 'CPI(M)'].map((value) => ({
+              value,
+              label: value === 'ALL' ? t('common.all') : value,
+            }))}
+            onChange={setSelectedPartyFilter}
+          />
+        )}
+      </CompactToolbar>
 
       {/* Search Bar for Lok Sabha & Rajya Sabha */}
       {tab !== 'overview' && (
@@ -297,40 +284,6 @@ export default function ParliamentScreen() {
             </Pressable>
           )}
         </View>
-      )}
-
-      {/* Party Filter Chips for House Member lists */}
-      {tab !== 'overview' && (
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-          style={{ maxHeight: 38, borderBottomWidth: 1, borderBottomColor: colors.border, backgroundColor: colors.surface }}
-          contentContainerStyle={{ paddingHorizontal: 16, gap: 6, alignItems: 'center' }}
-        >
-          {['ALL', 'BJP', 'INC', 'SP', 'AITC', 'DMK', 'TDP', 'JD(U)', 'SHS', 'AAP', 'CPI(M)'].map((p) => {
-            const isSelected = selectedPartyFilter === p;
-            return (
-              <Pressable
-                key={p}
-                style={[
-                  styles.scopeChip,
-                  {
-                    backgroundColor: isSelected ? (p === 'ALL' ? colors.primary : getPartyColor(p)) : colors.surfaceElevated,
-                    borderColor: isSelected ? (p === 'ALL' ? colors.primary : getPartyColor(p)) : colors.border,
-                    paddingVertical: 3,
-                    paddingHorizontal: 10,
-                  },
-                ]}
-                onPress={() => setSelectedPartyFilter(p)}
-              >
-                <Text style={{ fontSize: 11, fontWeight: '700', color: isSelected ? '#FFFFFF' : colors.textSecondary }}>
-                  {p}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
       )}
 
       {tab === 'overview' ? (
@@ -646,48 +599,6 @@ const styles = StyleSheet.create({
   },
   headerTitle: { fontSize: 18, fontWeight: '800' },
   headerSubtitle: { fontSize: 11, marginTop: 1, fontWeight: '500' },
-
-  scopeBar: {
-    paddingVertical: 8,
-    borderBottomWidth: 1,
-  },
-  scopeScroll: {
-    paddingHorizontal: 16,
-    gap: 8,
-  },
-  scopeChip: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 16,
-    borderWidth: 1,
-  },
-  scopeChipText: {
-    fontSize: 12,
-    fontWeight: '700',
-  },
-
-  tabRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    gap: 8,
-  },
-  tabBtn: {
-    flexGrow: 1,
-    flexBasis: 84,
-    paddingVertical: 8,
-    borderRadius: 10,
-    alignItems: 'center',
-  },
-  tabText: {
-    fontSize: 12,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  tabTextActive: {
-    fontWeight: '800',
-  },
 
   searchBarContainer: {
     flexDirection: 'row',

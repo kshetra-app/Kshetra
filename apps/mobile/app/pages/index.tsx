@@ -1,3 +1,4 @@
+import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import {
   View,
@@ -181,88 +182,19 @@ export default function PagesScreen() {
         }}
       />
 
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => router.push('/parties')}
-        style={{ minHeight: 44, paddingHorizontal: 16, justifyContent: 'center' }}
-      >
-        <Text style={{ color: '#002B7F', fontWeight: '700' }}>{t('partyRegistry.title', { defaultValue: 'Political parties' })}</Text>
-      </Pressable>
-
-      {/* Tabs in Navy Blue & White */}
-      <View style={[styles.tabBar, { backgroundColor: '#FFFFFF', borderBottomColor: '#E2E8F0' }]}>
-        <Pressable
-          accessibilityRole="tab"
-          accessibilityState={{ selected: activeTab === 'aspirants' }}
-          style={[
-            styles.tab,
-            activeTab === 'aspirants' && { borderBottomColor: '#002B7F', borderBottomWidth: 2.5 },
+      <CompactToolbar>
+        <ChoiceMenu<PageTab>
+          label={t('pages.screenTitle')}
+          value={activeTab}
+          onChange={setActiveTab}
+          options={[
+            { value: 'aspirants', label: t('pages.tabAspirants'), icon: 'rocket-outline' },
+            { value: 'politicians', label: t('pages.tabPoliticians'), icon: 'people-outline' },
+            { value: 'my_page', label: t('pages.tabMyPage'), icon: 'person-circle-outline' },
           ]}
-          onPress={() => setActiveTab('aspirants')}
-        >
-          <Ionicons
-            name={activeTab === 'aspirants' ? 'rocket' : 'rocket-outline'}
-            size={18}
-            color={activeTab === 'aspirants' ? '#002B7F' : '#64748B'}
-          />
-          <Text
-            style={[
-              styles.tabLabel,
-              { color: activeTab === 'aspirants' ? '#002B7F' : '#64748B', fontWeight: activeTab === 'aspirants' ? '900' : '600' },
-            ]}
-          >
-            {t('pages.tabAspirants', { defaultValue: 'Civic Aspirants' })}
-          </Text>
-        </Pressable>
-
-        <Pressable
-          accessibilityRole="tab"
-          accessibilityState={{ selected: activeTab === 'politicians' }}
-          style={[
-            styles.tab,
-            activeTab === 'politicians' && { borderBottomColor: '#002B7F', borderBottomWidth: 2.5 },
-          ]}
-          onPress={() => setActiveTab('politicians')}
-        >
-          <Ionicons
-            name={activeTab === 'politicians' ? 'people' : 'people-outline'}
-            size={18}
-            color={activeTab === 'politicians' ? '#002B7F' : '#64748B'}
-          />
-          <Text
-            style={[
-              styles.tabLabel,
-              { color: activeTab === 'politicians' ? '#002B7F' : '#64748B', fontWeight: activeTab === 'politicians' ? '900' : '600' },
-            ]}
-          >
-            {t('pages.tabPoliticians', { defaultValue: 'Representatives' })}
-          </Text>
-        </Pressable>
-
-        <Pressable
-          accessibilityRole="tab"
-          accessibilityState={{ selected: activeTab === 'my_page' }}
-          style={[
-            styles.tab,
-            activeTab === 'my_page' && { borderBottomColor: '#002B7F', borderBottomWidth: 2.5 },
-          ]}
-          onPress={() => setActiveTab('my_page')}
-        >
-          <Ionicons
-            name={activeTab === 'my_page' ? 'person-circle' : 'person-circle-outline'}
-            size={18}
-            color={activeTab === 'my_page' ? '#002B7F' : '#64748B'}
-          />
-          <Text
-            style={[
-              styles.tabLabel,
-              { color: activeTab === 'my_page' ? '#002B7F' : '#64748B', fontWeight: activeTab === 'my_page' ? '900' : '600' },
-            ]}
-          >
-            {t('pages.tabMyPage', { defaultValue: 'My Page' })}
-          </Text>
-        </Pressable>
-      </View>
+        />
+        <ToolbarButton label={t('partyRegistry.title')} value={t('partyRegistry.title')} onPress={() => router.push('/parties')} />
+      </CompactToolbar>
 
       <ScrollView
         style={styles.content}
@@ -843,27 +775,6 @@ const styles = StyleSheet.create({
   personalPageText: { flex: 1, gap: 5 },
   personalPageDescription: { fontSize: 14, lineHeight: 20 },
   visibilityCard: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderRadius: 14, borderWidth: 1, marginBottom: 12 },
-  tabBar: {
-    flexDirection: 'row',
-    borderBottomWidth: 1,
-  },
-  tab: {
-    flex: 1,
-    minWidth: 0,
-    minHeight: 48,
-    paddingVertical: 10,
-    paddingHorizontal: 5,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-  },
-  tabLabel: {
-    minWidth: 0,
-    flexShrink: 1,
-    fontSize: 11,
-    fontWeight: '700',
-    textAlign: 'center',
-  },
   content: { flex: 1 },
   tabContent: { padding: 16 },
   heroCard: {

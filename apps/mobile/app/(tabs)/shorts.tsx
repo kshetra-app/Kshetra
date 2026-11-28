@@ -1,4 +1,4 @@
-import { useTranslation as useScreenTranslation } from 'react-i18next';
+import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   View,
@@ -6,7 +6,6 @@ import {
   StyleSheet,
   Pressable,
   FlatList,
-  ScrollView,
   useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -30,7 +29,6 @@ export interface ShortsScreenProps {
 }
 
 export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: ShortsScreenProps = {}) {
-  const { t: translateScreenLabel } = useScreenTranslation();
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -105,83 +103,30 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      {/* Header */}
-      <View style={[styles.header, { paddingTop: hideHeader ? 8 : (insets.top + 8), borderBottomColor: colors.border }]}>
-        <View style={styles.headerLeft}>
-          <View style={[styles.iconBg, { backgroundColor: colors.primaryLight }]}>
-            <Ionicons name="play-circle" size={20} color={colors.primary} />
-          </View>
-          <View>
-            {!hideHeader && (
-              <Text style={[styles.title, { color: colors.text }]}>{t('tabs.shorts', { defaultValue: 'Shorts' })}</Text>
-            )}
-            <Text style={[styles.subtitle, { color: colors.textMuted }]}>{translateScreenLabel("screenLabels.shorts.shortCount", { count: shorts.length })}</Text>
-          </View>
+      {!hideHeader && (
+        <View style={[styles.header, { paddingTop: insets.top + 8, borderBottomColor: colors.border }]}>
+          <Text style={[styles.title, { color: colors.text }]}>{t('tabs.shorts')}</Text>
         </View>
-        <Pressable style={[styles.uploadBtn, { backgroundColor: colors.primary }]} onPress={() => setUploadVisible(true)}>
-          <Ionicons name="add" size={18} color="#FFFFFF" />
-          <Text style={styles.uploadText}>{t('shorts.upload', { defaultValue: 'Upload' })}</Text>
-        </Pressable>
-      </View>
-
-      {/* Scope selector */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.railWrap} contentContainerStyle={styles.railContent}>
-        {SCOPES.map((s) => (
-          <Pressable
-            key={s.key}
-            style={[
-              styles.chip,
-              { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
-              scope === s.key && { backgroundColor: colors.primary, borderColor: colors.primary },
-              s.disabled && styles.chipDisabled,
-            ]}
-            onPress={() => !s.disabled && setScope(s.key)}
-          >
-            <Ionicons
-              name={s.icon as any}
-              size={12}
-              color={scope === s.key ? '#FFF' : s.disabled ? colors.textMuted : colors.textSecondary}
-            />
-            <Text
-              style={[
-                styles.chipText,
-                { color: colors.textSecondary },
-                scope === s.key && styles.chipTextActive,
-                s.disabled && { color: colors.textMuted },
-              ]}
-            >
-              {s.label}
-            </Text>
-          </Pressable>
-        ))}
-      </ScrollView>
-
-      <View style={styles.periodRail}>
-        {(['recent', 'archive'] as ContentPeriod[]).map((value) => {
-          const active = period === value;
-          return (
-            <Pressable
-              key={value}
-              accessibilityRole="button"
-              accessibilityState={{ selected: active }}
-              onPress={() => setPeriod(value)}
-              style={[
-                styles.periodChip,
-                { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
-                active && { backgroundColor: colors.primary, borderColor: colors.primary },
-              ]}
-            >
-              <Ionicons name={value === 'recent' ? 'time-outline' : 'archive-outline'} size={12} color={active ? '#FFF' : colors.textSecondary} />
-              <Text style={[styles.chipText, { color: colors.textSecondary }, active && styles.chipTextActive]}>
-                {value === 'recent' ? t('feed.sort.latest', { defaultValue: 'Recent' }) : t('common.archive', { defaultValue: 'Archive' })}
-              </Text>
-            </Pressable>
-          );
-        })}
-        <Text style={[styles.periodHint, { color: colors.textMuted }]}>
-          {period === 'recent' ? t('feed.archiveRecentHint') : t('shorts.archiveOlderHint')}
-        </Text>
-      </View>
+      )}
+      <CompactToolbar>
+        <ChoiceMenu
+          label={t('feed.selectRegion')}
+          value={scope}
+          options={SCOPES.map((item) => ({ value: item.key, label: item.label, disabled: item.disabled }))}
+          onChange={setScope}
+        />
+        <ChoiceMenu<ContentPeriod>
+          label={t('common.archive')}
+          value={period}
+          selected={period === 'archive'}
+          onChange={setPeriod}
+          options={[
+            { value: 'recent', label: t('feed.sort.latest'), detail: t('feed.archiveRecentHint'), icon: 'time-outline' },
+            { value: 'archive', label: t('common.archive'), detail: t('shorts.archiveOlderHint'), icon: 'archive-outline' },
+          ]}
+        />
+        <ToolbarButton label={t('shorts.upload')} icon="add" primary onPress={() => setUploadVisible(true)} />
+      </CompactToolbar>
 
       {/* Grid */}
       <FlatList
@@ -267,22 +212,9 @@ function ShortCard({ item, width, height, onPress }: { item: PoliticalShort; wid
 const styles = StyleSheet.create({
   container: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingBottom: 8 },
-  headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  iconBg: { width: 34, height: 34, borderRadius: 10, justifyContent: 'center', alignItems: 'center' },
   title: { fontSize: 22, fontWeight: '800' },
-  subtitle: { fontSize: 11, fontWeight: '600' },
-  uploadBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20 },
-  uploadText: { color: '#FFFFFF', fontSize: 13, fontWeight: '700' },
-  railWrap: { maxHeight: 40, marginBottom: 6 },
-  railContent: { paddingHorizontal: 16, gap: 6, alignItems: 'center' },
-  periodRail: { minHeight: 40, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, marginBottom: 4 },
-  periodChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 11, paddingVertical: 6, borderRadius: 18, borderWidth: 1 },
   periodHint: { marginLeft: 'auto', fontSize: 11, fontWeight: '600', textAlign: 'center' },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 18, borderWidth: 1 },
   chipActive: {},
-  chipDisabled: { opacity: 0.4 },
-  chipText: { fontSize: 12, fontWeight: '700' },
-  chipTextActive: { color: '#FFFFFF' },
   card: { borderRadius: 16, overflow: 'hidden', borderWidth: 1 },
   durationBadge: { position: 'absolute', top: 8, right: 8, flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.6)', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8, gap: 3, zIndex: 5 },
   durationText: { fontSize: 10, fontWeight: '700', color: '#FFFFFF' },

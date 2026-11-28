@@ -1,3 +1,4 @@
+import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AppState,
@@ -218,144 +219,31 @@ export default function NewsScreen() {
         </View>
 
         <View style={styles.headerRight}>
-          {/* Scope Selector Pill */}
-          <Pressable
-            style={[
-              styles.filterPill,
-              { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
-              scope !== 'national' && { borderColor: colors.primary, backgroundColor: colors.primary + '18' },
-            ]}
-            onPress={() => {
+          {filtered.length > 0 && hasContentFilters && (
+            <ToolbarButton label={t('common.resetFilters')} icon="refresh-outline" onPress={() => {
               tapLight();
-              setStateSearch('');
-              setShowScopeModal(true);
-            }}
-            accessibilityRole="button"
-            accessibilityLabel={t('news.selectReach')}
-          >
-            <Ionicons
-              name={scope === 'national' ? 'globe-outline' : scope === 'state' ? 'map-outline' : 'location-outline'}
-              size={13}
-              color={scope !== 'national' ? colors.primary : colors.textSecondary}
-            />
-            <Text
-              style={[
-                styles.filterPillText,
-                { color: scope !== 'national' ? colors.primary : colors.textSecondary },
-              ]}
-              numberOfLines={1}
-            >
-              {currentScopeLabel}
-            </Text>
-            <Ionicons name="chevron-down" size={11} color={colors.textMuted} />
-          </Pressable>
-
-          {/* Language Selector Pill */}
-          <Pressable
-            style={[
-              styles.filterPill,
-              { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
-              language !== null && { borderColor: colors.gold || colors.primary, backgroundColor: (colors.gold || '#C5A059') + '18' },
-            ]}
-            onPress={() => {
-              tapLight();
-              setShowLanguageModal(true);
-            }}
-            accessibilityRole="button"
-            accessibilityLabel={t('news.selectNewsLanguage')}
-          >
-            <Ionicons
-              name="language"
-              size={13}
-              color={language !== null ? (colors.gold || colors.primary) : colors.textSecondary}
-            />
-            <Text
-              style={[
-                styles.filterPillText,
-                { color: language !== null ? (colors.gold || colors.primary) : colors.textSecondary },
-              ]}
-              numberOfLines={1}
-            >
-              {currentLangLabel}
-            </Text>
-            <Ionicons name="chevron-down" size={11} color={colors.textMuted} />
-          </Pressable>
-
-          {/* Bookmarks Toggle */}
-          <Pressable
-            style={[
-              styles.iconBtn,
-              { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
-              showBookmarks && { backgroundColor: colors.goldLight, borderColor: colors.gold },
-            ]}
-            onPress={() => {
-              tapLight();
-              setShowBookmarks((v) => !v);
-            }}
-            accessibilityRole="button"
-            accessibilityLabel={t('news.savedStories')}
-          >
-            <Ionicons
-              name={showBookmarks ? 'bookmark' : 'bookmark-outline'}
-              size={17}
-              color={showBookmarks ? colors.gold : colors.textMuted}
-            />
-          </Pressable>
-
-          {/* Discovery / Page Guidance */}
-          <Pressable
-            style={[
-              styles.iconBtn,
-              { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
-            ]}
-            onPress={() => {
-              tapLight();
-              setShowDiscoveryHub(true);
-            }}
-            accessibilityRole="button"
-            accessibilityLabel={t('discovery.screenHelp')}
-          >
-            <Ionicons name="sparkles-outline" size={17} color={colors.gold || colors.primary} />
-          </Pressable>
+              setLanguage(null);
+              setCategory('top');
+              setShowBookmarks(false);
+            }} />
+          )}
+          <ToolbarButton label={t('news.savedStories')} icon={showBookmarks ? 'bookmark' : 'bookmark-outline'}
+            selected={showBookmarks} onPress={() => { tapLight(); setShowBookmarks((value) => !value); }} />
+          <ToolbarButton label={t('discovery.screenHelp')} icon="sparkles-outline" onPress={() => setShowDiscoveryHub(true)} />
         </View>
       </View>
 
-      {/* Single Clean Category Rail (120px+ Reclaimed Real Estate) */}
-      <View style={styles.categoryRailContainer}>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={styles.railWrap}
-          contentContainerStyle={styles.railContent}
-        >
-          {NEWS_CATEGORIES.map((c) => (
-            <Chip
-              key={c.key}
-              label={t(['common', 'newsCategories', c.key].join('.'), { defaultValue: c.label })}
-              icon={c.icon}
-              active={category === c.key}
-              onPress={() => {
-                tapLight();
-                setCategory(c.key);
-              }}
-            />
-          ))}
-          {/* Active filter reset pill if custom language or bookmarks active */}
-          {(language !== null || showBookmarks) && (
-            <Pressable
-              style={styles.clearFiltersPill}
-              onPress={() => {
-                tapLight();
-                setLanguage(null);
-                setShowBookmarks(false);
-              }}
-            >
-              <Ionicons name="close-circle" size={13} color="#EF4444" />
-              <Text style={styles.clearFiltersText}>{t('common.resetFilters')}</Text>
-            </Pressable>
-          )}
-        </ScrollView>
-      </View>
+      <CompactToolbar>
+        <ToolbarButton label={t('news.selectReach')} value={currentScopeLabel} expanded={showScopeModal}
+          selected={scope !== 'national'} onPress={() => { tapLight(); setStateSearch(''); setShowScopeModal(true); }} />
+        <ToolbarButton label={t('news.selectNewsLanguage')} value={currentLangLabel} expanded={showLanguageModal}
+          selected={language !== null} onPress={() => { tapLight(); setShowLanguageModal(true); }} />
+        <ChoiceMenu label={t('reportIssue.category')} value={category} selected={category !== 'top'} onChange={setCategory}
+          options={NEWS_CATEGORIES.map((item) => ({
+            value: item.key,
+            label: t(`common.newsCategories.${item.key}`, { defaultValue: item.label }),
+          }))} />
+      </CompactToolbar>
 
       {/* News Feed Content - Front & Center Immediately */}
       <FlatList
@@ -608,64 +496,18 @@ export default function NewsScreen() {
   );
 }
 
-function Chip({
-  label, active, onPress, icon, disabled,
-}: { label: string; active: boolean; onPress: () => void; icon?: string; disabled?: boolean }) {
-  const { colors } = useTheme();
-  return (
-    <Pressable
-      style={[
-        styles.chip,
-        { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border },
-        active && { backgroundColor: colors.primary, borderColor: colors.primary },
-        disabled && styles.chipDisabled,
-      ]}
-      onPress={onPress}
-    >
-      {icon && (
-        <Ionicons
-          name={icon as any}
-          size={12}
-          color={active ? '#FFF' : disabled ? colors.textMuted : colors.textSecondary}
-        />
-      )}
-      <Text
-        numberOfLines={1}
-        style={[
-          styles.chipText,
-          { color: colors.textSecondary },
-          active && styles.chipTextActive,
-          disabled && { color: colors.textMuted },
-        ]}
-      >
-        {label}
-      </Text>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   container: { flex: 1 },
   header: {
-    flexDirection: 'column',
-    alignItems: 'stretch',
-    gap: 8,
-    paddingHorizontal: 16,
-    paddingBottom: 8,
-    borderBottomWidth: 1,
-  },
-  headerLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     gap: 8,
+    paddingHorizontal: 12,
+    paddingBottom: 4,
+    borderBottomWidth: StyleSheet.hairlineWidth,
   },
-  headerRight: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 6,
-  },
+  headerLeft: { flex: 1, minWidth: 0 },
+  headerRight: { flexDirection: 'row', alignItems: 'center', flexShrink: 0, gap: 4 },
   title: {
     fontSize: 22,
     fontWeight: '800',
@@ -686,77 +528,7 @@ const styles = StyleSheet.create({
     fontSize: 10.5,
     fontWeight: '600',
     flexShrink: 1,
-    textAlign: 'right',
-  },
-  filterPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 8,
-    paddingVertical: 5,
-    borderRadius: 14,
-    borderWidth: 1,
-    maxWidth: 105,
-  },
-  filterPillText: {
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  iconBtn: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-  },
-  categoryRailContainer: {
-    paddingVertical: 4,
-  },
-  railWrap: {
-    maxHeight: 38,
-  },
-  railContent: {
-    paddingHorizontal: 16,
-    gap: 6,
-    alignItems: 'center',
-  },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 11,
-    paddingVertical: 6,
-    borderRadius: 16,
-    borderWidth: 1,
-    minHeight: 30,
-  },
-  chipDisabled: {
-    opacity: 0.4,
-  },
-  chipText: {
-    fontSize: 12,
-    fontWeight: '700',
-    lineHeight: 16,
-    includeFontPadding: false,
-    textAlignVertical: 'center',
-  },
-  chipTextActive: {
-    color: '#FFFFFF',
-  },
-  clearFiltersPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 8,
-    paddingVertical: 5,
-    borderRadius: 14,
-    backgroundColor: 'rgba(239, 68, 68, 0.1)',
-  },
-  clearFiltersText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#EF4444',
+    textAlign: 'left',
   },
   empty: {
     alignItems: 'center',

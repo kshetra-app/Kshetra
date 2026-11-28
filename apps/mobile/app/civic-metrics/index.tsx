@@ -1,3 +1,4 @@
+import { ChoiceMenu, CompactToolbar } from '../../components/CompactToolbar';
 import { useState, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import StateSwitcher from '../../components/StateSwitcher';
@@ -194,7 +195,6 @@ export default function CivicMetricsScreen() {
         </Pressable>
         <View style={{ flex: 1 }}>
           <Text style={[styles.headerTitle, { color: colors.text }]}>{t('civicMetrics.screenTitle')}</Text>
-          <Text style={[styles.headerSub, { color: colors.textMuted }]}>{t('civicMetrics.screenSubtitle')}</Text>
         </View>
         <Pressable
           accessibilityLabel={t('discovery.pageHelp.openHelp', { defaultValue: 'Page Help' })}
@@ -205,30 +205,17 @@ export default function CivicMetricsScreen() {
         </Pressable>
       </View>
 
-      <View style={styles.statePicker}>
-        <StateSwitcher allowWideLabel />
-      </View>
-
-      {/* Tab Bar */}
-      <ScrollView horizontal showsHorizontalScrollIndicator keyboardShouldPersistTaps="handled"
-        style={[styles.tabBar, { borderBottomColor: colors.border }]} contentContainerStyle={styles.tabBarContent}>
-        {TAB_KEYS.map((tab) => (
-          <Pressable 
-            key={tab.key} 
-            style={[
-              styles.tab, 
-              { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 },
-              activeTab === tab.key && { backgroundColor: colors.primary, borderColor: colors.primary }
-            ]} 
-            onPress={() => setActiveTab(tab.key)}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: activeTab === tab.key }}
-          >
-            <Ionicons name={(activeTab === tab.key ? tab.icon : `${tab.icon}-outline`) as any} size={15} color={activeTab === tab.key ? '#FFFFFF' : colors.textMuted} />
-            <Text style={[styles.tabLabel, { color: colors.textSecondary }, activeTab === tab.key && { color: '#FFFFFF', fontWeight: '700' }]}>{t(tab.i18nKey)}</Text>
-          </Pressable>
-        ))}
-      </ScrollView>
+      <CompactToolbar>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <StateSwitcher />
+        </View>
+        <ChoiceMenu
+          label={t('civicMetrics.screenTitle')}
+          value={activeTab}
+          onChange={setActiveTab}
+          options={TAB_KEYS.map((item) => ({ value: item.key, label: t(item.i18nKey) }))}
+        />
+      </CompactToolbar>
 
       <ScrollView
         style={styles.content}
@@ -566,13 +553,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 8, paddingBottom: 8, gap: 10 },
   backBtn: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   headerTitle: { fontSize: 18, fontWeight: '900' },
-  headerSub: { fontSize: 11, fontWeight: '600' },
-  statePicker: { alignItems: 'flex-start', marginHorizontal: 16, marginBottom: 6 },
-  tabBar: { flexGrow: 0, borderBottomWidth: 1 },
-  tabBarContent: { paddingHorizontal: 12, gap: 4, alignItems: 'center' },
-  tab: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20 },
   tabActive: {},
-  tabLabel: { fontSize: 11, fontWeight: '600' },
   tabLabelActive: { fontWeight: '700' },
   content: { flex: 1 },
   sectionTitle: { fontSize: 16, fontWeight: '800', marginHorizontal: 16, marginTop: 16, marginBottom: 10 },

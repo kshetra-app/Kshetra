@@ -229,10 +229,6 @@ function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
               <Ionicons name="chevron-forward" size={20} color={colors.primary} />
             </Pressable>
 
-            <View style={s.stateSwitcherRow}>
-              <Text style={[s.stateSwitcherHint, { color: colors.textMuted }]}>{t('localBodies.chooseAnotherState', { defaultValue: 'Or choose another state:' })}</Text>
-              <StateSwitcher />
-            </View>
           </View>
         </ScrollView>
       </View>
@@ -265,51 +261,16 @@ function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
               >
                 <Ionicons name="help-circle-outline" size={20} color={colors.text} />
               </Pressable>
-              <StateSwitcher />
+              <StateSwitcher onStateSelected={goDistricts} />
             </View>
           ),
         }}
       />
 
-      {/* State Switcher Bar: 1-tap toggle between Telangana and Andhra Pradesh */}
-      <View style={[s.stateTabsBar, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
-        <Pressable
-          style={[
-            s.stateTabBtn,
-            stateCode === 'TS' && [s.stateTabBtnActive, { borderColor: colors.primary, backgroundColor: colors.primary + '14' }],
-          ]}
-          onPress={() => {
-            setStateCode('TS');
-            goDistricts();
-          }}
-        >
-          <Text style={[s.stateTabBtnText, { color: stateCode === 'TS' ? colors.primary : colors.textSecondary }]}>
-            {t('localBodies.telanganaName', { defaultValue: 'Telangana' })}
-          </Text>
-          {stateCode === 'TS' && <View style={[s.activeDot, { backgroundColor: colors.primary }]} />}
-        </Pressable>
-
-        <Pressable
-          style={[
-            s.stateTabBtn,
-            stateCode === 'AP' && [s.stateTabBtnActive, { borderColor: colors.primary, backgroundColor: colors.primary + '14' }],
-          ]}
-          onPress={() => {
-            setStateCode('AP');
-            goDistricts();
-          }}
-        >
-          <Text style={[s.stateTabBtnText, { color: stateCode === 'AP' ? colors.primary : colors.textSecondary }]}>
-            {t('localBodies.andhraPradeshName', { defaultValue: 'Andhra Pradesh' })}
-          </Text>
-          {stateCode === 'AP' && <View style={[s.activeDot, { backgroundColor: colors.primary }]} />}
-        </Pressable>
-      </View>
-
-      {/* Breadcrumb */}
+      {level !== 'districts' && (
       <View style={[s.breadcrumbBar, { borderBottomColor: colors.border }]}>
         <ScrollView horizontal showsHorizontalScrollIndicator contentContainerStyle={s.breadcrumb}>
-          <Crumb colors={colors} label={stateName} active={level === 'districts'} onPress={goDistricts} />
+          <Crumb colors={colors} label={stateName} active={false} onPress={goDistricts} />
           {district && (
             <>
               <Chevron colors={colors} />
@@ -330,6 +291,8 @@ function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
           )}
         </ScrollView>
       </View>
+
+      )}
 
       {/* Search (list levels only) */}
       {level !== 'gp' && (
@@ -621,13 +584,6 @@ function makeStyles(colors: any) {
     verifiedPillText: { fontSize: 10, fontWeight: '700', flexShrink: 1 },
     stateLaunchSubtitle: { fontSize: 12, fontWeight: '600', marginTop: 2 },
     stateLaunchDesc: { fontSize: 11, marginTop: 2 },
-    stateSwitcherRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 24 },
-    stateSwitcherHint: { fontSize: 13, fontWeight: '600' },
-    stateTabsBar: { flexDirection: 'row', borderBottomWidth: 1, paddingHorizontal: 12, paddingVertical: 8, gap: 8 },
-    stateTabBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 8, paddingHorizontal: 10, borderRadius: 8, borderWidth: 1, borderColor: 'transparent' },
-    stateTabBtnActive: { borderWidth: 1 },
-    stateTabBtnText: { fontSize: 12, fontWeight: '700' },
-    activeDot: { width: 6, height: 6, borderRadius: 3 },
     centerWrap: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
     retryBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 20, paddingVertical: 12, borderRadius: 10, marginTop: 16 },
     retryBtnText: { color: '#fff', fontSize: 14, fontWeight: '700' },

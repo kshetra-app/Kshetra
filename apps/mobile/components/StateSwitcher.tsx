@@ -176,6 +176,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
     maxWidth: 90,
+    flexShrink: 1,
     includeFontPadding: false,
     textAlignVertical: 'center',
   },
