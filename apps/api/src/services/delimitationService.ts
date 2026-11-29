@@ -30,9 +30,8 @@ import {
 } from '../../../../data/census/india-district-population-2011';
 import { getConstituencies as getStateConstituencies, getConstituency } from './stateData';
 import {
+  buildDelimitationTimeline,
   getCanonicalDelimitationStatus,
-  getCanonicalDelimitationTimeline,
-  getCanonicalDelimitationTimelineProvenance,
 } from './delimitationTruth';
 import type {
   DelimitationLegalRegime,
@@ -1967,25 +1966,8 @@ export class DelimitationService {
   }
 
   /** Returns the canonical source-backed legal and Census timeline. */
-  public getTimeline(): DelimitationTimelineDTO {
-    const events = getCanonicalDelimitationTimeline();
-    const latestEvent = [...events].sort((a, b) => b.date.localeCompare(a.date))[0];
-    if (!latestEvent) throw new Error('Canonical delimitation timeline has no events');
-
-    return {
-      status: 'census_underway',
-      totalEvents: events.length,
-      verifiedEvents: events.filter((event) => event.verified).length,
-      latestEvent: {
-        title: latestEvent.title,
-        date: latestEvent.date,
-        type: latestEvent.category ?? 'statutory_event',
-        verified: latestEvent.verified,
-        source: latestEvent.authority ?? 'Official record',
-      },
-      events,
-      provenance: getCanonicalDelimitationTimelineProvenance(),
-    };
+  public getTimeline(milestones: DelimitationTimelineDTO['events'] = []): DelimitationTimelineDTO {
+    return buildDelimitationTimeline(milestones);
   }
 
   public getStatus(): DelimitationStatusDTO {

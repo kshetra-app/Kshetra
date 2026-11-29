@@ -37,9 +37,9 @@ type HubSection = 'guide' | 'goals' | 'directory' | 'search';
 const GUIDE_ALIASES: Record<string, string> = {
   'delimitation': 'delimitation_index',
   'delimitation-index': 'delimitation_index',
-  'delimitation-impact': 'delimitation_impact',
-  'delimitation-simulator': 'delimitation_simulator',
-  'delimitation-state': 'delimitation_state',
+  'delimitation-impact': 'delimitation_index',
+  'delimitation-simulator': 'delimitation_index',
+  'delimitation-state': 'delimitation_index',
   'civic-metrics': 'civic_metrics',
   'local-bodies': 'local_bodies',
   'pages': 'pages_leaders',

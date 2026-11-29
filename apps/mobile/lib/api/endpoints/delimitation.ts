@@ -1,4 +1,5 @@
 import type {
+  DelimitationExplainerDTO,
   DelimitationStatusDTO,
   DelimitationTimelineDTO,
 } from '@kshetra/shared';
@@ -66,8 +67,38 @@ function validateTimelineEvent(value: unknown, index: number): void {
   }
 }
 
+function validateTimeline(data: DelimitationTimelineDTO): void {
+  if (
+    !Array.isArray(data.events) ||
+    typeof data.totalEvents !== 'number' ||
+    typeof data.verifiedEvents !== 'number' ||
+    data.totalEvents !== data.events.length
+  ) {
+    throw new ApiValidationError('Invalid delimitation timeline response: malformed events or counts');
+  }
+
+  data.events.forEach(validateTimelineEvent);
+  const actualVerifiedCount = data.events.filter((event) => isRecord(event) && event.verified === true).length;
+  if (actualVerifiedCount !== data.verifiedEvents) {
+    throw new ApiValidationError('Invalid delimitation timeline response: verified-event count does not match events');
+  }
+}
+
 export class DelimitationEndpoint {
   constructor(private readonly client: ApiClient) {}
+
+  async getExplainer(): Promise<DelimitationExplainerDTO> {
+    const response = await this.client.get<unknown>('/api/v1/delimitation/explainer', {
+      authPolicy: 'public',
+    });
+    const data = validateEnvelope<DelimitationExplainerDTO>(response.data, 'delimitation explainer');
+    if (!Array.isArray(data.rows) || !Array.isArray(data.calendar) || !Array.isArray(data.coverage) || !data.parliament ||
+        !data.timeline || !Array.isArray(data.parliament.milestones) || typeof data.increasePercent !== 'number') {
+      throw new ApiValidationError('Invalid delimitation explainer response');
+    }
+    validateTimeline(data.timeline);
+    return data;
+  }
 
   async getTimeline(): Promise<DelimitationTimelineDTO> {
     const response = await this.client.get<unknown>('/api/v1/delimitation/timeline', {
@@ -75,20 +106,7 @@ export class DelimitationEndpoint {
     });
     const data = validateEnvelope<DelimitationTimelineDTO>(response.data, 'delimitation timeline');
 
-    if (
-      !Array.isArray(data.events) ||
-      typeof data.totalEvents !== 'number' ||
-      typeof data.verifiedEvents !== 'number' ||
-      data.totalEvents !== data.events.length
-    ) {
-      throw new ApiValidationError('Invalid delimitation timeline response: malformed events or counts');
-    }
-
-    data.events.forEach(validateTimelineEvent);
-    const actualVerifiedCount = data.events.filter((event) => isRecord(event) && event.verified === true).length;
-    if (actualVerifiedCount !== data.verifiedEvents) {
-      throw new ApiValidationError('Invalid delimitation timeline response: verified-event count does not match events');
-    }
+    validateTimeline(data);
 
     return data;
   }

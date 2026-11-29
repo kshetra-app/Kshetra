@@ -9,12 +9,16 @@
  * - Statutory Section 127A RPA 1951 Disclaimers
  */
 
-import type { PoligramEmbedWidgetType } from '@kshetra/shared';
+import type { DelimitationExplainerDTO, PoligramEmbedWidgetType } from '@kshetra/shared';
 
 export class EmbedService {
   // --- 1. EMBED HTML GENERATORS ---
 
-  static renderWidgetHtml(type: PoligramEmbedWidgetType, entityId: string): string {
+  static renderWidgetHtml(
+    type: PoligramEmbedWidgetType,
+    entityId: string,
+    explainer?: DelimitationExplainerDTO,
+  ): string {
     const safeId = this.escapeHtml(entityId);
 
     let title = '';
@@ -35,18 +39,43 @@ export class EmbedService {
         `;
         break;
 
-      case 'delimitation':
-        title = `2026 Delimitation Shift: ${safeId}`;
+      case 'delimitation': {
+        const row = explainer?.rows.find((item) => item.code === entityId.split('-')[0]);
+        title = row
+          ? `Delimitation proposal · ${this.escapeHtml(row.name)}`
+          : 'Delimitation proposal';
+        if (!row || !explainer) {
+          bodyContent = '<p>Seat comparison unavailable.</p>';
+          break;
+        }
+        const seatRow = (house: string, count: typeof row.lokSabha) =>
+          `<tr><th scope="row">${house}</th><td>${count.current}</td><td>${count.draftArithmetic}</td></tr>`;
+        const link = (url: string, label: string) =>
+          `<a href="${this.escapeHtml(url)}" target="_blank" rel="noopener">${this.escapeHtml(label)}</a>`;
+        const latest = [...explainer.parliament.milestones]
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .slice(0, 3);
         bodyContent = `
-          <div class="stat-row">
-            <div><strong>2008 Baseline:</strong> 2,95,000 voters</div>
-            <div><strong>2026 Model:</strong> 4,12,000 voters</div>
-          </div>
-          <div style="background: #0284c7; color: white; padding: 0.5rem; border-radius: 6px; margin: 0.5rem 0; font-size: 0.85rem; text-align: center;">
-            Boundary Parity: +1 Proposed Additional Seat Partition
-          </div>
+          <p>Statewide comparison under the 27 November 2026 draft.</p>
+          <table>
+            <thead><tr><th scope="col">House</th><th scope="col">Current</th><th scope="col">Draft +${explainer.increasePercent}%</th></tr></thead>
+            <tbody>${seatRow('Lok Sabha', row.lokSabha)}${row.assembly ? seatRow('Assembly', row.assembly) : ''}</tbody>
+          </table>
+          <p>The draft links the increase to the first delimitation after commencement. The figures apply the draft percentage arithmetically. Whole-seat rounding and constituency boundaries require official decisions.</p>
+          <p>${link(explainer.baselineUrl, 'Election Commission seat counts')} · ${link(explainer.draftUrl, 'Read the November draft')}</p>
+          ${
+            latest.length
+              ? `<h2>Latest Parliament records</h2><ul>${latest
+                  .map(
+                    (event) =>
+                      `<li>${this.escapeHtml(event.date)} · ${event.sourceUrl ? link(event.sourceUrl, event.title) : this.escapeHtml(event.title)}</li>`,
+                  )
+                  .join('')}</ul>`
+              : ''
+          }
         `;
         break;
+      }
 
       case 'election':
         title = `Election Results Tally: ${safeId}`;
@@ -119,12 +148,16 @@ export class EmbedService {
   <title>${title}</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 12px; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; overflow: hidden; }
+    body { margin: 0; padding: 12px; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; ${type === 'delimitation' ? '' : 'overflow: hidden;'} }
     .widget-box { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 12px; }
     .widget-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .widget-title { font-size: 0.9rem; font-weight: 700; color: #38bdf8; }
     .stat-row { display: flex; justify-content: space-between; font-size: 0.85rem; margin-top: 6px; color: #cbd5e1; }
     .highlight { color: #34d399; font-weight: 700; }
+    a { color: #7dd3fc; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; border-bottom: 1px solid #334155; padding: 6px; }
+    h2 { font-size: 1rem; }
     .attribution-pill { margin-top: 10px; padding-top: 8px; border-top: 1px solid #334155; font-size: 0.72rem; color: #94a3b8; text-align: center; }
   </style>
 </head>
@@ -136,7 +169,7 @@ export class EmbedService {
     </div>
     ${bodyContent}
     <div class="attribution-pill">
-      Powered by POLIGRAM Civic Tech &middot; RPA 1951 Sec 127A Disclosed
+      Powered by POLIGRAM Civic Tech${type === 'delimitation' ? '' : ' &middot; RPA 1951 Sec 127A Disclosed'}
     </div>
   </div>
   <script>

@@ -123,4 +123,24 @@ describe('delimitation official data wiring', () => {
     expect(state.statusAvailable).toBe(false);
     expect(state.isLoadingEvents).toBe(false);
   });
+
+  it('loads the proposal, seats and official history from one public response', async () => {
+    const { DelimitationEndpoint } = require('../lib/api/endpoints/delimitation');
+    const payload = {
+      rows: [{ code: 'TS', lokSabha: { current: 17, draftArithmetic: 25.5 } }],
+      increasePercent: 50,
+      calendar: [],
+      coverage: [],
+      parliament: { milestones: [] },
+      timeline: timelinePayload,
+    };
+    const get = jest.fn().mockResolvedValue({ data: { success: true, data: payload } });
+    const endpoint = new DelimitationEndpoint({ get });
+    await expect(endpoint.getExplainer()).resolves.toEqual(payload);
+    expect(get).toHaveBeenCalledTimes(1);
+    expect(get).toHaveBeenCalledWith('/api/v1/delimitation/explainer', { authPolicy: 'public' });
+
+    get.mockResolvedValueOnce({ data: { success: true, data: { ...payload, timeline: { ...timelinePayload, totalEvents: 3 } } } });
+    await expect(endpoint.getExplainer()).rejects.toThrow('malformed events or counts');
+  });
 });

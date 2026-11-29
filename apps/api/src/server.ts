@@ -21,6 +21,7 @@ import { stateRoutes } from './routes/states';
 import { delimitationRoutes } from './routes/delimitation';
 import { delimitationShareRoutes } from './routes/delimitationShare';
 import { delimitationWatchRoutes } from './routes/delimitationWatch';
+import { delimitationParliamentMonitor } from './services/delimitationParliamentMonitor';
 import { journalistRoutes } from './routes/journalist';
 import { politicianRoutes } from './routes/politician';
 import { campaignRoutes } from './routes/campaign';
@@ -254,6 +255,7 @@ export async function buildApp(): Promise<FastifyInstance> {
   await app.register(delimitationRoutes);
   await app.register(delimitationShareRoutes);
   await app.register(delimitationWatchRoutes);
+  await app.register(delimitationParliamentMonitor);
   await app.register(journalistRoutes);
   await app.register(politicianRoutes);
   await app.register(campaignRoutes);

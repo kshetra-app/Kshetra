@@ -29,6 +29,8 @@
  */
 
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import { readDelimitationParliament } from '../services/delimitationParliamentMonitor';
+import { getDelimitationExplainer } from '../services/delimitationTruth';
 import type {
   ApiSuccessEnvelope,
   MonitorWebhookPayloadDTO,
@@ -285,9 +287,15 @@ export async function delimitationRoutes(app: FastifyInstance) {
    * 3. GET /api/v1/delimitation/timeline
    * Source-backed statutory, parliamentary, and Census timeline events.
    */
+  app.get('/api/v1/delimitation/explainer', async (request, reply) => {
+    const { parliament, coverage } = await readDelimitationParliament();
+    return sendSuccess(reply, request, getDelimitationExplainer(parliament, coverage));
+  });
+
   app.get('/api/v1/delimitation/timeline', async (request, reply) => {
     try {
-      const result = delimitationService.getTimeline();
+      const { parliament } = await readDelimitationParliament();
+      const result = delimitationService.getTimeline(parliament.milestones);
       return sendSuccess(reply, request, result);
     } catch (err: any) {
       return sendApiError(

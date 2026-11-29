@@ -53,6 +53,31 @@ export type LegislativeEventType = 'INTRODUCTION' | 'LEGISLATIVE_ACTION' | 'TERM
 export type LegislativeEventOutcome =
   'INTRODUCED' | 'DEFEATED' | 'INFRUCTUOUS' | 'ENACTED' | 'WITHDRAWN' | 'PENDING' | 'NOT_PASSED';
 
+export interface DelimitationProposalComparison {
+  code: string;
+  name: string;
+  lokSabha: { current: number; draftArithmetic: number };
+  assembly: { current: number; draftArithmetic: number } | null;
+}
+
+export interface DelimitationExplainerDTO {
+  billTitle: string;
+  draftUrl: string;
+  baselineUrl: string;
+  ordersUrl: string;
+  reviewedOn: string;
+  increasePercent: number;
+  rows: DelimitationProposalComparison[];
+  calendar: { date: string; house: 'lok_sabha' | 'rajya_sabha'; sourceUrl: string }[];
+  parliament: {
+    checkedAt: string | null;
+    status: 'checked' | 'unavailable' | 'awaiting_check';
+    milestones: TimelineEventItem[];
+  };
+  coverage: { title: string; url: string; publishedAt: string }[];
+  timeline: DelimitationTimelineDTO;
+}
+
 // ─── ORTHOGONAL TAXONOMY DIMENSIONS (Directive G5-17) ───
 
 /**

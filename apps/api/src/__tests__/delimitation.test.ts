@@ -153,6 +153,30 @@ describe('Delimitation Engine Foundation Routes (W020-G5)', () => {
       expect(currentPhaseTwoSchedule.verified).toBe(true);
       expect(currentPhaseTwoSchedule.sourceUrl).toContain('PRID=2337054');
       expect(currentPhaseTwoSchedule.description).toContain('25 January to 28 February');
+
+      const draft = json.data.events.find((event: any) => event.id === 'LEG-2026-11-27-BILL-158-DRAFT');
+      expect(draft).toMatchObject({
+        date: '2026-11-27',
+        verified: true,
+        classification: 'PROPOSED_LEGISLATIVE',
+      });
+      expect(draft.sourceUrl).toMatch(/^https:\/\/sansad\.in\//);
+    });
+  });
+
+  describe('GET /api/v1/delimitation/explainer', () => {
+    it('uses the same timeline as the public history endpoint and keeps the schedule separate', async () => {
+      const response = await app.inject({ method: 'GET', url: '/api/v1/delimitation/explainer' });
+      const history = await app.inject({ method: 'GET', url: '/api/v1/delimitation/timeline' });
+      expect(response.statusCode).toBe(200);
+      expect(history.statusCode).toBe(200);
+      const data = response.json().data;
+      expect(data.timeline.events).toEqual(history.json().data.events);
+      expect(data.rows).toHaveLength(36);
+      expect(data.calendar.map((sitting: { date: string }) => sitting.date)).toEqual([
+        '2026-11-30', '2026-12-02',
+      ]);
+      expect(data.timeline.events.find((event: { date: string }) => event.date === '2026-11-30')).toBeUndefined();
     });
   });
 
@@ -169,8 +193,8 @@ describe('Delimitation Engine Foundation Routes (W020-G5)', () => {
       expect(json.data.nationalStatus).toBe('census_underway');
       expect(json.data.censusTracking).toBeDefined();
       expect(json.data.censusTracking.finalPopulationAvailable).toBe(false);
-      expect(json.data.lastUpdated).toBe('2026-11-18T00:00:00.000Z');
-      expect(json.data.description).toContain('Official sources reviewed on 18 November 2026');
+      expect(json.data.lastUpdated).toBe('2026-11-29T00:00:00.000Z');
+      expect(json.data.description).toContain('27 November draft proposes a 50% increase');
       expect(json.data.provenance.outputClassification).toBe('STATUTORY_FACT');
       expect(json.data.provenance.dataStatus).toBe('OFFICIAL');
       expect(json.data.censusTracking.paninFutureAnticipatedRegime).toBeUndefined();

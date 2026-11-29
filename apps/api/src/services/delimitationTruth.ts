@@ -1,8 +1,54 @@
 import type {
+  DelimitationExplainerDTO,
   DelimitationStatusDTO,
+  DelimitationTimelineDTO,
   MathematicalProvenance,
   TimelineEventItem,
 } from '@kshetra/shared';
+import { STATES } from '@kshetra/shared';
+
+export const DELIMITATION_DRAFT_SOURCE =
+  'https://sansad.in/getFile/dms/fetch/9b7e1bac-fcc7-41ea-851d-3d369a0d0ee1?source=dsp2';
+export const DELIMITATION_BILL_TITLE = 'Constitution (132nd Amendment) Bill, 2026';
+const DELIMITATION_REVIEW_DATE = '2026-11-29';
+const SITTING_SOURCE =
+  'https://newsonair.gov.in/parliament-to-reconvene-from-november-30-for-essential-government-business/';
+export const DELIMITATION_SITTING_NEWS =
+  'https://newsonair.gov.in/govt-to-introduce-constitution-amendment-delimitation-and-uts-laws-bills-during-special-lok-sabha-sitting/';
+export const DELIMITATION_SITTING_START = '2026-11-30';
+export const DELIMITATION_SITTING_END = '2026-12-03';
+const DELIMITATION_SITTINGS: DelimitationExplainerDTO['calendar'] = [
+  { date: DELIMITATION_SITTING_START, house: 'lok_sabha', sourceUrl: SITTING_SOURCE },
+  { date: '2026-12-02', house: 'rajya_sabha', sourceUrl: SITTING_SOURCE },
+];
+const INCREASE_PERCENT = 50;
+const comparison = (current: number) => ({ current, draftArithmetic: current + current / 2 });
+
+export function getDelimitationExplainer(
+  parliament: DelimitationExplainerDTO['parliament'],
+  coverage: DelimitationExplainerDTO['coverage'] = [],
+): DelimitationExplainerDTO {
+  return {
+    billTitle: DELIMITATION_BILL_TITLE,
+    draftUrl: DELIMITATION_DRAFT_SOURCE,
+    baselineUrl: 'https://www.eci.gov.in/term-of-the-houses',
+    ordersUrl: 'https://www.eci.gov.in/delimitation/',
+    reviewedOn: DELIMITATION_REVIEW_DATE,
+    increasePercent: INCREASE_PERCENT,
+    rows: Object.values(STATES)
+      .map((state) => ({
+        code: state.code,
+        name: state.name,
+        lokSabha: comparison(state.parliamentarySeats),
+        assembly: state.assemblySeats ? comparison(state.assemblySeats) : null,
+      }))
+      .sort((left, right) => left.name.localeCompare(right.name, 'en')),
+    calendar: DELIMITATION_SITTINGS,
+    parliament,
+    coverage,
+    timeline: buildDelimitationTimeline(parliament.milestones),
+  };
+}
 
 /**
  * Curated timeline of source-backed delimitation and Census milestones.
@@ -186,10 +232,74 @@ const CANONICAL_TIMELINE: TimelineEventItem[] = [
     sourceReference:
       'Press Information Bureau, Ministry of Home Affairs, release PRID 2337054, published 2026-11-16',
   },
+  {
+    id: 'LEG-2026-11-27-BILL-158-DRAFT',
+    date: '2026-11-27',
+    title: 'Draft Constitution (132nd Amendment) Bill, 2026',
+    significance: 'critical',
+    verified: true,
+    category: 'parliamentary_debate',
+    sourceUrl: DELIMITATION_DRAFT_SOURCE,
+    authority: 'Lok Sabha Secretariat',
+    billNumber: '158 of 2026',
+    classification: 'PROPOSED_LEGISLATIVE',
+    description:
+      'The draft proposes a 50% increase in allocated Lok Sabha seats and in Assembly seats where applicable at the first delimitation after commencement. It ties that exercise to the implementation of women’s reservation. The draft does not publish new constituency boundaries.',
+  },
+  {
+    id: 'LEG-2026-11-27-WITHDRAWAL-PROPOSAL',
+    date: '2026-11-27',
+    title: 'Withdrawal memorandum published for the April Delimitation Bill',
+    significance: 'informational',
+    verified: true,
+    category: 'parliamentary_debate',
+    sourceUrl:
+      'https://sansad.in/getFile/dms/fetch/81aab012-c5f0-4653-997b-a57eb5415033?source=dsp2',
+    authority: 'Lok Sabha Secretariat',
+    classification: 'PROPOSED_LEGISLATIVE',
+    description:
+      'The memorandum proposes withdrawing the April bill and replacing it with the Delimitation (Second) Bill, 2026.',
+  },
+  {
+    id: 'LEG-2026-11-29-SPECIAL-SITTINGS',
+    date: '2026-11-29',
+    title: 'Special sittings announced for Lok Sabha and Rajya Sabha',
+    significance: 'high',
+    verified: true,
+    category: 'parliamentary_debate',
+    sourceUrl: DELIMITATION_SITTING_NEWS,
+    authority: 'Akashvani News',
+    classification: 'HISTORICAL_FACT',
+    description:
+      'Introduction of the three bills was scheduled for the Lok Sabha sitting beginning 30 November. The Rajya Sabha sitting was scheduled to start on 2 December. These are published plans for the sittings.',
+  },
 ];
 
 export function getCanonicalDelimitationTimeline(): TimelineEventItem[] {
   return CANONICAL_TIMELINE.map((event) => ({ ...event }));
+}
+
+export function buildDelimitationTimeline(
+  milestones: TimelineEventItem[],
+): DelimitationTimelineDTO {
+  const events = [...getCanonicalDelimitationTimeline(), ...milestones];
+  const latestEvent = [...events].sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (!latestEvent) throw new Error('Canonical delimitation timeline has no events');
+
+  return {
+    status: 'census_underway',
+    totalEvents: events.length,
+    verifiedEvents: events.filter((event) => event.verified).length,
+    latestEvent: {
+      title: latestEvent.title,
+      date: latestEvent.date,
+      type: latestEvent.category ?? 'statutory_event',
+      verified: latestEvent.verified,
+      source: latestEvent.authority ?? 'Official record',
+    },
+    events,
+    provenance: getCanonicalDelimitationTimelineProvenance(),
+  };
 }
 
 export function getCanonicalDelimitationTimelineProvenance(): MathematicalProvenance {
@@ -208,16 +318,15 @@ export function getCanonicalDelimitationTimelineProvenance(): MathematicalProven
 
 export function getCanonicalDelimitationStatus(): DelimitationStatusDTO {
   const now = new Date().toISOString();
-  const lastReviewedAt = '2026-11-18T00:00:00.000Z';
+  const lastReviewedAt = `${DELIMITATION_REVIEW_DATE}T00:00:00.000Z`;
 
   return {
     nationalStatus: 'census_underway',
-    statusLabel: 'Census 2027 operations',
+    statusLabel: 'November package: draft published',
     description:
-      'The current constituency framework remains under the constitutional freeze until the first census taken after 2026 has been completed and its relevant figures officially published. Official sources reviewed on 18 November 2026: Census 2027 Phase-II self-enumeration is open through 30 November in Goa, Punjab, Uttar Pradesh, and non-snow-bound Uttarakhand. House-to-house population enumeration in those areas is scheduled for 1 December 2026–4 January 2027, followed by a revisional round on 5–9 January. The remaining States and Union Territories are scheduled for self-enumeration on 10–24 January 2027, population enumeration on 25 January–28 February, and a revisional round on 1–5 March. Final population results have not been published.',
+      'The 27 November draft proposes a 50% increase in seats at the first delimitation after commencement and ties it to women’s reservation. Current constituency arrangements remain in force. Census 2027 population enumeration is in progress.',
     constitutionalFramework: 'Constitution of India Articles 81, 82, 170, 330, and 332',
-    nextMilestone:
-      'Completion of Census 2027 population enumeration and official publication of final results',
+    nextMilestone: 'Check the official parliamentary record for introduction and subsequent action',
     censusTracking: {
       constitutionalTrigger: 'First census taken after 2026 (Articles 82 and 170)',
       currentExpectedCensusOperation:
@@ -229,10 +338,10 @@ export function getCanonicalDelimitationStatus(): DelimitationStatusDTO {
       inputDatasetVersions: [
         {
           datasetId: 'official_delimitation_census_and_parliamentary_records',
-          versionTag: 'source-review-2026-11-18',
+          versionTag: `source-review-${DELIMITATION_REVIEW_DATE}`,
           sourceAuthority:
             'Election Commission of India; Legislative Department; Census of India; Lok Sabha Secretariat; Ministry of Home Affairs',
-          publicationDate: '2026-11-18',
+          publicationDate: DELIMITATION_REVIEW_DATE,
           evidenceStatus:
             'Linked claims use official publications; repository-only items are explicitly marked unverified.',
         },
@@ -244,6 +353,8 @@ export function getCanonicalDelimitationStatus(): DelimitationStatusDTO {
       outputClassification: 'STATUTORY_FACT',
       dataStatus: 'OFFICIAL',
       evidenceReferences: [
+        DELIMITATION_DRAFT_SOURCE,
+        SITTING_SOURCE,
         'https://censusindia.gov.in/census.website/en',
         'https://censusindia.gov.in/nada/index.php/catalog/47179/study-description',
         'https://elibrary.sansad.in/items/74504ab2-6fce-4a36-9444-7d3bb041af84',

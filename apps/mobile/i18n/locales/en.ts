@@ -1926,6 +1926,22 @@ const en =  {
       "content": "Which newly elected INC MLA has been most active in their constituency so far?"
     }
   },
+  "delimitationProposal": {
+    "title": "November 2026 draft",
+    "seats": "Seat comparison",
+    "allStates": "All states and union territories",
+    "explanation": "The draft proposes {{percent}}% more Lok Sabha and Assembly seats at the first delimitation after it comes into force. Women’s seat reservation would take effect after that exercise.",
+    "boundaries": "The draft uses the latest published census available at commencement to redraw boundaries. Today’s boundaries apply until new ones take effect.",
+    "arithmetic": "The right-hand number adds {{percent}}% to the current count under the 27 November draft. Whole-seat rounding and final allocations require official decisions.",
+    "draftSource": "Read the amendment draft",
+    "seatSource": "Election Commission seat counts",
+    "currentOrders": "Current and historical boundary orders",
+    "assembly": "Assembly",
+    "schedule": "Announced sittings",
+    "scheduleNote": "The dates are from the published schedule. Confirmed developments appear below.",
+    "checked": "Parliament records last checked · {{date}} (IST)",
+    "checkFailed": "The latest Parliament check failed. Previously verified developments are still shown."
+  },
   "delimitation": {
     "title": "Delimitation",
     "hubTitle": "Delimitation Hub",

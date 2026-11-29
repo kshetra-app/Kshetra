@@ -37,7 +37,6 @@ describe('<AdaptiveFloatingControls /> Component Behavioral Specs', () => {
     mapCompareActive: false,
     focusedDistrict: '',
     is3DMode: false,
-    showDelimitation: false,
     locating: false,
     isImmersive: false,
     onOpenSearch: jest.fn(),
@@ -45,7 +44,7 @@ describe('<AdaptiveFloatingControls /> Component Behavioral Specs', () => {
     onReset: jest.fn(),
     onToggle3D: jest.fn(),
     onToggleDistrict: jest.fn(),
-    onToggleDelimitation: jest.fn(),
+    onOpenDelimitation: jest.fn(),
     onLocateMe: jest.fn(),
   };
 
@@ -60,19 +59,18 @@ describe('<AdaptiveFloatingControls /> Component Behavioral Specs', () => {
     expect(screen.queryByText('common.search')).toBeNull();
     expect(screen.queryByText('Compare')).toBeNull();
     expect(screen.queryByText('District')).toBeNull();
-    expect(screen.queryByText('Density')).toBeNull();
+    expect(screen.queryByText('delimitationProposal.seats')).toBeNull();
     expect(screen.queryByText('Reset')).toBeNull();
   });
 
   it('renders full suite of controls on state overview (e.g. TS / AP)', () => {
     render(<AdaptiveFloatingControls {...defaultProps} stateCode="TS" />);
 
-    // Search, Compare, Reset, 3D View, Density, Locate should be present
     expect(screen.getByText('common.search')).toBeTruthy();
     expect(screen.getByText('Compare')).toBeTruthy();
     expect(screen.getByText('Reset')).toBeTruthy();
     expect(screen.getByText('3D View')).toBeTruthy();
-    expect(screen.getByText('Density')).toBeTruthy();
+    expect(screen.getByText('delimitationProposal.seats')).toBeTruthy();
     expect(screen.getByText('Locate')).toBeTruthy();
   });
 
@@ -89,6 +87,14 @@ describe('<AdaptiveFloatingControls /> Component Behavioral Specs', () => {
     expect(expandControls).toBeTruthy();
     fireEvent.press(expandControls);
     expect(screen.getByText('District')).toBeTruthy();
+  });
+
+  it('opens the state seat comparison from the map', () => {
+    const onOpenDelimitation = jest.fn();
+    render(<AdaptiveFloatingControls {...defaultProps} stateCode="TS" onOpenDelimitation={onOpenDelimitation} />);
+
+    fireEvent.press(screen.getByRole('button', { name: 'delimitationProposal.seats' }));
+    expect(onOpenDelimitation).toHaveBeenCalledTimes(1);
   });
 
   it('shows glowing reset button when 3D mode is active on National Overview', () => {

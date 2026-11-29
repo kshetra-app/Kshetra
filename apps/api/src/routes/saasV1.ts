@@ -48,6 +48,7 @@ import {
 import { canonicalGeographyService } from '../services/canonicalGeographyService';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { isProductionLikeRuntime } from '../lib/runtimeEnvironment';
+import { readDelimitationParliament } from '../services/delimitationParliamentMonitor';
 import { electionService } from '../services/electionService';
 import { politicalEntityService } from '../services/politicalEntityService';
 import {
@@ -956,7 +957,8 @@ export async function saasV1Routes(app: FastifyInstance): Promise<void> {
    */
   app.get('/api/vsaas/v1/delim/regimes', async (request, reply) => {
     try {
-      const timeline = delimitationService.getTimeline();
+      const { parliament } = await readDelimitationParliament();
+      const timeline = delimitationService.getTimeline(parliament.milestones);
       const status = delimitationService.getStatus();
 
       return sendSaasSuccess(reply, request, {

@@ -39,7 +39,6 @@ import { apiClient, type SpatialProvenance } from '../../lib/api';
 import type { ConstituencyDetailDTO } from '../../lib/api/endpoints/constituencies';
 import { telemetry } from '../../lib/telemetry';
 import { useEnrichedGeo } from '../../lib/useEnrichedGeo';
-import { computeDistrictDensityMap } from '../../lib/delimitationDensity';
 import {
   partyFillColor,
   marginFillColor,
@@ -79,7 +78,6 @@ import { useConstituencyDirectory } from '../../lib/useConstituencyDirectory';
 import { getTriviaForConstituencyInState, getAllTriviaForState } from '../../lib/stateTriviaAdapter';
 import { getHistoryForState, getMLAProfileForState } from '../../lib/stateDataDispatcher';
 import { selectFreshTrivia } from '../../lib/triviaSelector';
-import { computeAllSeatAllocations } from '../../lib/delimitation/seatCalculator';
 import { styles } from '../../lib/mapScreenStyles';
 import { getMapCameraForBounds, getMapCameraPadding } from '../../lib/mapCamera';
 import MapTimeSlider from '../../components/MapTimeSlider';
@@ -329,7 +327,6 @@ function FullMapScreen() {
 
   const [showSearch, setShowSearch] = useState(false);
   const [showCompare, setShowCompare] = useState(false);
-  const [showDelimitation, setShowDelimitation] = useState(false);
   const [showDiscoveryHub, setShowDiscoveryHub] = useState(false);
   const [photoViewer, setPhotoViewer] = useState<{ uri: string | null; name: string; party: string } | null>(null);
   const myHome = useMyConstituencyStore((s) => s.home);
@@ -346,26 +343,6 @@ function FullMapScreen() {
   const [selectedBooth, setSelectedBooth] = useState<any | null>(null);
   const [hideOverlays, setHideOverlays] = useState(false);
   const [headerOverlayHeight, setHeaderOverlayHeight] = useState(0);
-
-  /** Delimitation seat projections (computed once) */
-  const delimitationProjections = useMemo(() => computeAllSeatAllocations(), []);
-  const stateProjection = useMemo(
-    () => delimitationProjections.find((p) => p.stateCode === stateCode),
-    [delimitationProjections, stateCode],
-  );
-
-  /**
-   * District-level seat density for delimitation overlay.
-   * Maps modern districts → census districts, computes pop-per-seat ratio,
-   * assigns deviation % to each constituency district.
-   *
-   * Census 2011 used old district boundaries (e.g. 10 in Telangana),
-   * while seed data uses current 33. This map resolves that.
-   */
-  const districtDensityMap = useMemo(
-    () => computeDistrictDensityMap(stateCode, !!stateProjection),
-    [stateCode, stateProjection],
-  );
 
   /** Unified constituency list + lookup map for the active state */
   const {
@@ -542,34 +519,6 @@ function FullMapScreen() {
     };
   }, [activeGeoJSON, stateCode]);
 
-
-  /** Build delimitation GeoJSON — colours constituencies by district density */
-  const delimGeoJSON = useMemo(() => {
-    if (!activeGeoJSON || !showDelimitation || districtDensityMap.size === 0) return null;
-
-    return {
-      ...activeGeoJSON,
-      features: activeGeoJSON.features.map((f: any) => {
-        const district = f.properties?.DISTRICT || f.properties?.DIST_NAME || '';
-        const deviation = districtDensityMap.get(district) ?? 0;
-        let color: string;
-        if (deviation > 20) color = '#EF4444';
-        else if (deviation > 10) color = '#F97316';
-        else if (deviation > 0) color = '#FBBF24';
-        else if (deviation > -10) color = '#A3E635';
-        else color = '#22C55E';
-
-        return {
-          ...f,
-          properties: {
-            ...f.properties,
-            DELIM_COLOR: color,
-            DELIM_DEVIATION: Math.round(deviation),
-          },
-        };
-      }),
-    };
-  }, [activeGeoJSON, showDelimitation, districtDensityMap]);
 
   /** Random trivia for idle map — re-fetched when state changes */
   const stateIdleTrivia = useMemo(() => {
@@ -1468,26 +1417,6 @@ function FullMapScreen() {
               </MapboxGL.ShapeSource>
             )}
 
-            {/* ── Delimitation overlay: district-level population density ── */}
-            {showDelimitation && delimGeoJSON && (
-              <MapboxGL.ShapeSource id={`delim-overlay-${stateCode}`} shape={delimGeoJSON}>
-                <MapboxGL.FillLayer
-                  id={`delim-fill-${stateCode}`}
-                  style={{
-                    fillColor: ['get', 'DELIM_COLOR'],
-                    fillOpacity: 0.55,
-                  }}
-                />
-                <MapboxGL.LineLayer
-                  id={`delim-border-${stateCode}`}
-                  style={{
-                    lineColor: '#FFFFFF',
-                    lineWidth: 0.5,
-                    lineOpacity: 0.3,
-                  }}
-                />
-              </MapboxGL.ShapeSource>
-            )}
           </React.Fragment>
         )}
 
@@ -1854,7 +1783,6 @@ function FullMapScreen() {
           mapCompareActive={mapCompareActive}
           focusedDistrict={focusedDistrict}
           is3DMode={is3DMode}
-          showDelimitation={showDelimitation}
           locating={locating}
           isImmersive={isScreenImmersive}
           onOpenSearch={() => setShowSearch(true)}
@@ -1869,48 +1797,16 @@ function FullMapScreen() {
             tapLight();
             setFocusedDistrict((d) => (d === selected.district ? '' : selected.district));
           }}
-          onToggleDelimitation={() => setShowDelimitation((v) => !v)}
+          onOpenDelimitation={() => router.push({
+            pathname: '/delimitation',
+            params: { tab: 'seats', state: stateCode },
+          })}
           onLocateMe={handleLocateMe}
         />
       )}
 
-      {/* Delimitation overlay info bar */}
-      {!broadcastMode && mapChromeVisible && showDelimitation && stateProjection && (
-        <Animated.View style={[styles.delimBar, { opacity: immersiveAnim }]} pointerEvents={isScreenImmersive ? 'none' : 'box-none'}>
-          <View style={styles.delimBarTop}>
-            <Ionicons name="layers" size={14} color="#FCD34D" />
-            <Text style={styles.delimBarTitle}>{t('mapExtended.seatDensityOverlay')}</Text>
-            <Text style={styles.delimBarBadge}>{t('mapExtended.projected')}</Text>
-          </View>
-          <View style={styles.delimBarLegend}>
-            <View style={[styles.delimDot, { backgroundColor: '#EF4444' }]} />
-            <Text style={styles.delimBarLbl}>&gt;20%</Text>
-            <View style={[styles.delimDot, { backgroundColor: '#F97316' }]} />
-            <Text style={styles.delimBarLbl}>10-20%</Text>
-            <View style={[styles.delimDot, { backgroundColor: '#FBBF24' }]} />
-            <Text style={styles.delimBarLbl}>0-10%</Text>
-            <View style={[styles.delimDot, { backgroundColor: '#A3E635' }]} />
-            <Text style={styles.delimBarLbl}>-10-0%</Text>
-            <View style={[styles.delimDot, { backgroundColor: '#22C55E' }]} />
-            <Text style={styles.delimBarLbl}>&lt;-10%</Text>
-          </View>
-          <View style={styles.delimBarLegend}>
-            <Text style={[styles.delimBarLbl, { color: '#EF4444' }]}>{t('mapExtended.underRepresented')}</Text>
-            <View style={styles.delimBarSpacer} />
-            <Text style={styles.delimBarStat}>{stateProjection.currentSeats}</Text>
-            <Ionicons name="arrow-forward" size={12} color="#FCD34D" />
-            <Text style={[styles.delimBarStat, { color: '#10B981' }]}>{stateProjection.projectedSeats}</Text>
-            <View style={styles.delimBarSpacer} />
-            <Text style={[styles.delimBarLbl, { color: '#22C55E' }]}>{t('mapExtended.overRepresented')}</Text>
-          </View>
-          <Pressable onPress={() => router.push('/delimitation' as any)}>
-            <Text style={styles.delimBarLink}>{t('mapExtended.viewFullAnalysis')}</Text>
-          </Pressable>
-        </Animated.View>
-      )}
-
       {/* Spatial Hub Overlay (when mapOnlyMode is active and no selection is active) */}
-      {!broadcastMode && mapOnlyMode && !selected && !showDelimitation && !mapCompareActive && (
+      {!broadcastMode && mapOnlyMode && !selected && !mapCompareActive && (
         <Animated.View style={[styles.spatialHub, { opacity: immersiveAnim }]} pointerEvents={isScreenImmersive ? 'none' : 'box-none'}>
           {/* Spatial Hub Tabs */}
           <View style={styles.spatialHubTabs}>
@@ -2080,7 +1976,7 @@ function FullMapScreen() {
       )}
 
       {/* Bottom Dashboard: stacks idle trivia and home button dynamically (auto-hides with touch inactivity timer) */}
-      {!broadcastMode && !mapOnlyMode && !selected && !selectedBooth && !showDelimitation && !mapCompareActive && hasBottomContent && !hideOverlays && (
+      {!broadcastMode && !mapOnlyMode && !selected && !selectedBooth && !mapCompareActive && hasBottomContent && !hideOverlays && (
         <Animated.View
           style={[styles.bottomDashboardContainer, { opacity: immersiveAnim }]}
           pointerEvents={isScreenImmersive ? 'none' : 'box-none'}

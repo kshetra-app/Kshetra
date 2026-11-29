@@ -1,5 +1,4 @@
 import { useTranslation as useScreenTranslation } from 'react-i18next';
-import { useMemo } from 'react';
 import { View, Text, StyleSheet, Pressable, ScrollView, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -8,7 +7,6 @@ import { STATES } from '@kshetra/shared';
 import StateSwitcher from './StateSwitcher';
 import { getUnifiedConstituenciesForState } from '../lib/stateDataAdapter';
 import { useActiveStateStore } from '../stores/activeState';
-import { computeAllSeatAllocations } from '../lib/delimitation/seatCalculator';
 import { useResponsive } from '../lib/responsive';
 
 /**
@@ -22,12 +20,6 @@ export default function MapFallback() {
   const stateCode = useActiveStateStore((s) => s.stateCode);
   const currentState = STATES[stateCode];
   const constituencies = getUnifiedConstituenciesForState(stateCode);
-
-  const delimitationProjections = useMemo(() => computeAllSeatAllocations(), []);
-  const stateProjection = useMemo(
-    () => delimitationProjections.find((p) => p.stateCode === stateCode),
-    [delimitationProjections, stateCode],
-  );
 
   const partySummary = constituencies.reduce<Record<string, number>>(
     (acc, c) => {
@@ -85,25 +77,16 @@ export default function MapFallback() {
           ))}
         </View>
 
-        {/* Delimitation Projection */}
-        {stateProjection && (
-          <Pressable
-            style={styles.delimCard}
-            onPress={() => router.push('/delimitation' as any)}
-          >
-            <View style={styles.delimHeader}>
-              <Ionicons name="resize" size={16} color="#FCD34D" />
-              <Text style={styles.delimTitle}>{translateScreenLabel("screenLabels.MapFallback.delimitationProjection")}</Text>
-            </View>
-            <View style={styles.delimRow}>
-              <Text style={styles.delimCurrent}>{translateScreenLabel("screenLabels.state.value1Seats", { value1: stateProjection.currentSeats })}</Text>
-              <Ionicons name="arrow-forward" size={14} color="#FCD34D" />
-              <Text style={styles.delimProjected}>{translateScreenLabel("screenLabels.state.value1Seats", { value1: stateProjection.projectedSeats })}</Text>
-              <Text style={styles.delimGain}>+{stateProjection.seatChange}</Text>
-            </View>
-            <Text style={styles.delimRes}>{translateScreenLabel("screenLabels.MapFallback.genValue1ScValue2StValue3", { value1: stateProjection.general, value2: stateProjection.reservedSC, value3: stateProjection.reservedST })}</Text>
-          </Pressable>
-        )}
+        <Pressable
+          accessibilityRole="button"
+          style={styles.delimCard}
+          onPress={() => router.push({ pathname: '/delimitation', params: { tab: 'seats', state: stateCode } })}
+        >
+          <View style={styles.delimHeader}>
+            <Ionicons name="resize" size={16} color="#FCD34D" />
+            <Text style={styles.delimTitle}>{translateScreenLabel('delimitationProposal.seats')}</Text>
+          </View>
+        </Pressable>
 
         {/* Top constituencies */}
         <Text style={styles.sectionTitle}>
@@ -253,14 +236,4 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: '#FCD34D',
   },
-  delimRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    marginBottom: 6,
-  },
-  delimCurrent: { fontSize: 15, fontWeight: '700', color: '#9CA3AF' },
-  delimProjected: { fontSize: 15, fontWeight: '800', color: '#10B981' },
-  delimGain: { fontSize: 14, fontWeight: '800', color: '#10B981', marginLeft: 'auto' },
-  delimRes: { fontSize: 11, color: '#6B7280' },
 });

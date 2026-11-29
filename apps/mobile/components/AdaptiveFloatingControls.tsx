@@ -29,7 +29,6 @@ export interface AdaptiveFloatingControlsProps {
   mapCompareActive: boolean;
   focusedDistrict: string;
   is3DMode: boolean;
-  showDelimitation: boolean;
   locating: boolean;
   isImmersive: boolean;
   onOpenSearch: () => void;
@@ -37,7 +36,7 @@ export interface AdaptiveFloatingControlsProps {
   onReset: () => void;
   onToggle3D: () => void;
   onToggleDistrict: () => void;
-  onToggleDelimitation: () => void;
+  onOpenDelimitation: () => void;
   onLocateMe: () => void;
 }
 
@@ -49,7 +48,6 @@ export default function AdaptiveFloatingControls({
   mapCompareActive,
   focusedDistrict,
   is3DMode,
-  showDelimitation,
   locating,
   isImmersive,
   onOpenSearch,
@@ -57,7 +55,7 @@ export default function AdaptiveFloatingControls({
   onReset,
   onToggle3D,
   onToggleDistrict,
-  onToggleDelimitation,
+  onOpenDelimitation,
   onLocateMe,
 }: AdaptiveFloatingControlsProps) {
   const { t } = useTranslation();
@@ -491,33 +489,30 @@ export default function AdaptiveFloatingControls({
           </View>
         )}
 
-        {/* Delimitation / Seat Density Toggle (State View) */}
+        {/* State seat comparison */}
         {stateCode !== 'IN' && (
           <View style={styles.actionItem}>
             <Pressable
               style={styles.actionItemPressable}
               onPress={() => {
                 tapLight();
-                onToggleDelimitation();
+                onOpenDelimitation();
               }}
               accessibilityRole="button"
-              accessibilityLabel={t('mapExtended.density', { defaultValue: 'Density' })}
+              accessibilityLabel={t('delimitationProposal.seats')}
             >
-              <View style={[styles.actionButton, showDelimitation && styles.delimButtonActive]}>
+              <View style={styles.actionButton}>
                 <Ionicons
                   name="layers"
                   size={19}
-                  color={showDelimitation ? '#34D399' : '#FFFFFF'}
+                  color="#FFFFFF"
                 />
               </View>
               <Text
-                style={[
-                  styles.actionButtonLabel,
-                  showDelimitation && { color: '#34D399' },
-                ]}
+                style={styles.actionButtonLabel}
                 numberOfLines={1}
               >
-                {t('mapExtended.density', { defaultValue: 'Density' })}
+                {t('delimitationProposal.seats')}
               </Text>
             </Pressable>
           </View>
@@ -695,11 +690,6 @@ const styles = StyleSheet.create({
   activeButton: {
     backgroundColor: '#B45309',
     borderColor: '#FCD34D',
-    borderWidth: 2,
-  },
-  delimButtonActive: {
-    backgroundColor: '#065F46',
-    borderColor: '#34D399',
     borderWidth: 2,
   },
   locateButton: {

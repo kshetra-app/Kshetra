@@ -10,6 +10,8 @@
 
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { embedService } from '../services/embedService';
+import { getDelimitationExplainer } from '../services/delimitationTruth';
+import { readDelimitationParliament } from '../services/delimitationParliamentMonitor';
 import type { PoligramEmbedWidgetType } from '@kshetra/shared';
 
 function setEmbedHeaders(reply: FastifyReply) {
@@ -39,8 +41,17 @@ export async function embedRoutes(app: FastifyInstance) {
 
   // 3. GET /embed/delimitation/:acId
   app.get<{ Params: { acId: string } }>('/embed/delimitation/:acId', async (request, reply) => {
+    const id = request.params.acId.toUpperCase();
+    const stateCode = /^([A-Z]{2})(?:-AC-\d{1,3})?$/.exec(id)?.[1];
+    const { parliament, coverage } = await readDelimitationParliament();
+    const explainer = getDelimitationExplainer(parliament, coverage);
+    if (!explainer.rows.some((row) => row.code === stateCode)) {
+      return reply
+        .code(404)
+        .send({ message: 'Select a state or union territory for this comparison.' });
+    }
     setEmbedHeaders(reply);
-    return reply.send(embedService.renderWidgetHtml('delimitation', request.params.acId));
+    return reply.send(embedService.renderWidgetHtml('delimitation', id, explainer));
   });
 
   // 4. GET /embed/election/:id
