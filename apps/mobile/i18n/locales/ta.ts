@@ -813,7 +813,7 @@ const ta = {
     "allLanguages": "அனைத்து மொழிகளும்",
     "resetFilters": "வடிப்பான்களை மீட்டமைக்கவும்",
     "more": "மேலும்",
-    "openSource": "திறந்த மூல",
+    "openSource": "ஆதாரத்தைப் பார்க்கவும்",
     "limitReached": "பரிமிதி சேருகும்தி",
     "send": "அனுப்பு",
     "newsCategories": {
@@ -834,7 +834,7 @@ const ta = {
     "save": "சேமி",
     "done": "முடிந்தது",
     "next": "அடுத்து",
-    "back": "பின்னால்",
+    "back": "திரும்பிச் செல்",
     "search": "தேடு",
     "close": "மூடு",
     "delete": "நீக்கு",
@@ -1531,7 +1531,7 @@ const ta = {
     "qTurnoutAcross": "கத எந்நிகல்லோ ஓடிம்க் சாதாலநு போல்சம்டி"
   },
   "stateSwitcher": {
-    "selectState": "ராஷ்ட்ராந்நி எம்சுகோம்டி",
+    "selectState": "மாநிலத்தைத் தேர்ந்தெடுக்கவும்",
     "constituencies": "நியோஜகவர்க்கங்கள்",
     "full": "முழு",
     "comingSoon": "த்வரலோ அம்துபாடுலோகி"

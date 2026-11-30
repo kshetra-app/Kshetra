@@ -105,7 +105,7 @@ export default function DelimitationHub() {
       {view === 'seats' && data && (
         <CompactToolbar>
           <ChoiceMenu<string | null>
-            label={t('delimitationExtended.selectState')}
+            label={t('stateSwitcher.selectState')}
             icon="location-outline"
             value={current?.code ?? null}
             onChange={setSelectedCode}
