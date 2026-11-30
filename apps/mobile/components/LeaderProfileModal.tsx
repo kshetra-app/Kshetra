@@ -1,3 +1,4 @@
+import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useState, useMemo, useEffect } from 'react';
 import {
@@ -489,6 +490,7 @@ export default function LeaderProfileModal({
           {/* ═══════════════════════════════════════════════════════════════ */}
           {/* TAB 1: POSTS & ACTIVITY                                          */}
           {/* ═══════════════════════════════════════════════════════════════ */}
+          <DiscoveryGuideHint sourceScreen="pages_leaders" topic="leader_profile" />
           {activeSubTab === 'posts' && (
             <View style={styles.tabSection}>
               {aspirant.userId ? (

@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import DiscoveryHubSheet from '../components/DiscoveryHubSheet';
 import { SCREEN_GUIDES } from '../lib/discoveryCatalog';
 
@@ -36,7 +36,7 @@ describe('Screen Guidance Integration', () => {
     );
 
     expect(screen.getByText('Map Discovery Guide')).toBeTruthy();
-    expect(screen.getByText('Navigate constituencies across India')).toBeTruthy();
+    expect(screen.getByText(/Use the map to find your constituency/)).toBeTruthy();
   });
 
   it('renders Explore guidance when sourceScreen is explore', () => {
@@ -50,7 +50,7 @@ describe('Screen Guidance Integration', () => {
     );
 
     expect(screen.getByText('Explore Search Guide')).toBeTruthy();
-    expect(screen.getByText('Search and filter legislative assemblies')).toBeTruthy();
+    expect(screen.getByText(/Browse constituencies and open the related profiles/)).toBeTruthy();
   });
 
   it('verifies all screen guides specify valid verified routes', () => {
@@ -60,7 +60,36 @@ describe('Screen Guidance Integration', () => {
     for (const key of keys) {
       const entry = SCREEN_GUIDES[key];
       expect(entry.verifiedRoute.startsWith('/')).toBe(true);
-      expect(entry.stepsKeys.length).toBeGreaterThan(0);
+      expect(entry.topics.length).toBeGreaterThan(0);
     }
+  });
+
+  it('opens the active Civic Metrics section and switches to another topic in place', () => {
+    render(
+      <DiscoveryHubSheet
+        visible
+        onClose={jest.fn()}
+        sourceScreen="civic-metrics"
+        topic="hearings"
+      />,
+    );
+    expect(screen.getByText(/Switch between upcoming hearings/)).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: 'discoveryGuide.topics, Hearings' }));
+    fireEvent.press(screen.getByRole('button', { name: 'RTI' }));
+    expect(screen.getByText(/identify the right public authority/)).toBeOnTheScreen();
+  });
+
+  it('shows and opens a result found only in help and never silently switches to Map for unknown screens', () => {
+    render(<DiscoveryHubSheet visible onClose={jest.fn()} sourceScreen="unrecognized" />);
+    expect(screen.getByText('Feature Directory')).toBeOnTheScreen();
+    expect(screen.queryByText('Current Screen')).toBeNull();
+    fireEvent.press(screen.getByRole('tab', { name: 'Search' }));
+    fireEvent.changeText(
+      screen.getByPlaceholderText('Search features, goals, or help...'),
+      'original video',
+    );
+    fireEvent.press(screen.getByRole('button', { name: /Upload an original video/ }));
+    expect(screen.getByText(/choose a supported video from your device/)).toBeOnTheScreen();
+    expect(screen.queryByText('Current Screen')).toBeNull();
   });
 });

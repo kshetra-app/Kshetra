@@ -4144,6 +4144,14 @@ const en =  {
     "mediaLocked": "Media locked. Accept request to view.",
     "unlockMedia": "View media"
   },
+  "discoveryGuide": {
+    "topics": "Guide topics",
+    "openPage": "Open page",
+    "openStartingPage": "Open starting page",
+    "mainScreens": "Main screens",
+    "workflows": "Profiles and workflows",
+    "language": "Detailed instructions are available in English."
+  },
   "discovery": {
     "pageHelp": {
       "openHelp": "Page help"

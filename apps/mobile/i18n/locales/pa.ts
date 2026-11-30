@@ -4144,6 +4144,14 @@ const pa = {
     "mediaLocked": "ਮੀਡੀਆ ਲਾਕ ਹੈ।",
     "unlockMedia": "ਮੀਡੀਆ ਦੇਖੋ"
   },
+  "discoveryGuide": {
+    "topics": "ਗਾਈਡ ਦੇ ਵਿਸ਼ੇ",
+    "openPage": "ਪੰਨਾ ਖੋਲ੍ਹੋ",
+    "openStartingPage": "ਸ਼ੁਰੂਆਤੀ ਪੰਨਾ ਖੋਲ੍ਹੋ",
+    "mainScreens": "ਮੁੱਖ ਪੰਨੇ",
+    "workflows": "ਪ੍ਰੋਫ਼ਾਈਲ ਅਤੇ ਕੰਮ ਦੇ ਕਦਮ",
+    "language": "ਵਿਸਥਾਰ ਵਾਲੀਆਂ ਹਦਾਇਤਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਉਪਲਬਧ ਹਨ।"
+  },
   "discovery": {
     "pageHelp": {
       "openHelp": "ਪੰਨਾ ਮਦਦ"

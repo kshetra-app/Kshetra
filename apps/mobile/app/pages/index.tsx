@@ -752,6 +752,7 @@ export default function PagesScreen() {
         visible={helpVisible}
         onClose={() => setHelpVisible(false)}
         sourceScreen="pages"
+        topic={activeTab}
       />
 
       {/* Interactive Leader Dossier & Activity Modal */}

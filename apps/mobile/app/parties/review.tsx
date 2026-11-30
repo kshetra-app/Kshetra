@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Stack } from 'expo-router';
@@ -51,7 +52,7 @@ export default function PartyClaimReviewScreen() {
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.screen}>
-      <Stack.Screen options={{ headerShown: true, title: t('partyRegistry.review', { defaultValue: 'Review official Page claims' }) }} />
+      <Stack.Screen options={{ headerShown: true, title: t('partyRegistry.review', { defaultValue: 'Review official Page claims' }), headerRight: () => <DiscoveryGuideButton sourceScreen="party_review" /> }} />
       {claims.map((claim) => (
         <View key={claim.id} style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}>
           <Text style={[styles.heading, { color: colors.text }]}>{claim.political_organizations.name}</Text>

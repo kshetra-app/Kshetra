@@ -4144,6 +4144,14 @@ const ne = {
     "mediaLocked": "मिडिया लक छ।",
     "unlockMedia": "मिडिया हेर्नुहोस्"
   },
+  "discoveryGuide": {
+    "topics": "मार्गदर्शिकाका विषयहरू",
+    "openPage": "पृष्ठ खोल्नुहोस्",
+    "openStartingPage": "सुरुको पृष्ठ खोल्नुहोस्",
+    "mainScreens": "मुख्य पृष्ठहरू",
+    "workflows": "प्रोफाइल र कार्यप्रवाह",
+    "language": "विस्तृत निर्देशन अङ्ग्रेजीमा उपलब्ध छन्।"
+  },
   "discovery": {
     "pageHelp": {
       "openHelp": "पृष्ठ मद्दत"

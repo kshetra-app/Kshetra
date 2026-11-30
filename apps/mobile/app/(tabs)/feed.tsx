@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import CommunityGeographySelector from '../../components/CommunityGeographySelector';
 import { useCommunityGeography } from '../../lib/useCommunityGeography';
 import { ChoiceList, ChoiceMenu, CompactToolbar, ToolbarButton, ToolbarSheet } from '../../components/CompactToolbar';
@@ -337,6 +338,7 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
       )}
 
       <CompactToolbar>
+        {!hideHeader && <DiscoveryGuideButton sourceScreen="feed" topic="filters" />}
         <CommunityGeographySelector />
         <ChoiceMenu<ContentPeriod>
           label={t('common.archive')}

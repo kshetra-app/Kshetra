@@ -282,7 +282,7 @@ export default function CommunityScreen() {
       <DiscoveryHubSheet
         visible={showDiscoveryHub}
         onClose={() => setShowDiscoveryHub(false)}
-        sourceScreen="community"
+        sourceScreen={effectiveSegment === 'live' ? 'live_feed' : effectiveSegment}
       />
 </View>
   );

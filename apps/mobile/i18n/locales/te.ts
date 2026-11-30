@@ -4144,6 +4144,14 @@ const te = {
     "mediaLocked": "మీడియా లాక్ చేయబడింది.",
     "unlockMedia": "మీడియా చూడండి"
   },
+  "discoveryGuide": {
+    "topics": "మార్గదర్శక అంశాలు",
+    "openPage": "పేజీ తెరవండి",
+    "openStartingPage": "ప్రారంభ పేజీ తెరవండి",
+    "mainScreens": "ప్రధాన పేజీలు",
+    "workflows": "ప్రొఫైళ్లు, పని విధానాలు",
+    "language": "వివరణాత్మక సూచనలు ఆంగ్లంలో అందుబాటులో ఉన్నాయి."
+  },
   "discovery": {
     "pageHelp": {
       "openHelp": "పేజీ సహాయం"

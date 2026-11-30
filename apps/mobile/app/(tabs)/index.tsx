@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useCallback, useMemo, useRef, useState, useEffect } from 'react';
 import {
@@ -2309,6 +2310,7 @@ function FullMapScreen() {
                       </Pressable>
                     )}
                   </View>
+                  <DiscoveryGuideButton sourceScreen="map" topic="snapshot" />
                   <View style={styles.sheetLatestTag}>
                     <Text style={styles.sheetLatestTagLabel}>
                       {t('constituency.latestElection', { defaultValue: 'Latest Election' })}
@@ -2878,6 +2880,7 @@ function FullMapScreen() {
         visible={showDiscoveryHub}
         onClose={() => setShowDiscoveryHub(false)}
         sourceScreen="map"
+        topic={selected ? 'snapshot' : 'geography'}
       />
     </View>
   );

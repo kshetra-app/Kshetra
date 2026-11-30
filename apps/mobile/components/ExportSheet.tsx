@@ -1,3 +1,4 @@
+import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import { useState } from 'react';
 import { ActivityIndicator, Alert, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -42,6 +43,7 @@ export default function ExportSheet({ visible, onClose, issues, scopeLabel, cove
           <Text style={[styles.title, { color: colors.text }]}>{t('export.title')} · CSV</Text>
           <Text style={{ color: colors.text }}>{scopeLabel}</Text>
           <Text style={{ color: colors.textSecondary }}>{coverage}</Text>
+          <DiscoveryGuideHint sourceScreen="dashboard" topic="export" />
           <Pressable accessibilityRole="button" disabled={!issues.length || exporting}
             style={[styles.action, { backgroundColor: colors.primary, opacity: issues.length ? 1 : 0.5 }]} onPress={() => void shareCsv()}>
             {exporting ? <ActivityIndicator color="#fff" /> :

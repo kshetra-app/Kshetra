@@ -561,6 +561,7 @@ export default function MessagesInboxScreen() {
         visible={helpVisible}
         onClose={() => setHelpVisible(false)}
         sourceScreen="messages"
+        topic={activeTab}
       />
     </View>
   );

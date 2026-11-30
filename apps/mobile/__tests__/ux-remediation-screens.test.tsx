@@ -18,7 +18,7 @@ describe('Mobile UX Remediation Specification Verification (Batches 1-7)', () =>
     expect(communityCode).toContain('DiscoveryHubSheet');
     expect(communityCode).toContain('showDiscoveryHub');
     expect(communityCode).toContain("t('tabs.community')");
-    expect(communityCode).toContain('sourceScreen="community"');
+    expect(communityCode).toContain("sourceScreen={effectiveSegment === 'live' ? 'live_feed' : effectiveSegment}");
   });
 
   it('verifies news.tsx integrates DiscoveryHubSheet and help trigger', () => {

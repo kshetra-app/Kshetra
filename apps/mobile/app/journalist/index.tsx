@@ -158,6 +158,7 @@ export default function JournalistDashboardScreen() {
         visible={helpVisible}
         onClose={() => setHelpVisible(false)}
         sourceScreen="journalist"
+        topic={activeTab}
       />
     </View>
   );

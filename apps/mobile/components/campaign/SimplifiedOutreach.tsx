@@ -1,3 +1,4 @@
+import { DiscoveryGuideHint } from '../DiscoveryGuideButton';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import {
@@ -190,6 +191,7 @@ export default function SimplifiedOutreach() {
 
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      <DiscoveryGuideHint sourceScreen="campaign_manager" topic={activeService === 'meta' ? 'facebook' : activeService} />
       {/* ─── Campaign Wallet Bar ─── */}
       <View style={[styles.walletBar, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <View style={styles.walletLeft}>

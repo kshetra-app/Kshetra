@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../components/DiscoveryGuideButton';
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -18,7 +19,7 @@ export default function WelcomeScreen() {
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}
     >
-      <Stack.Screen options={{ headerShown: true, title: t('common.appName') }} />
+      <Stack.Screen options={{ headerShown: true, title: t('common.appName'), headerRight: () => <DiscoveryGuideButton sourceScreen="welcome" /> }} />
       <Ionicons name="people-circle-outline" size={54} color={colors.primary} />
       <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>
         {t('invite.welcome')}

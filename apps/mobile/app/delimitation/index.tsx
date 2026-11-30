@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useCallback, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
@@ -101,6 +102,7 @@ export default function DelimitationHub() {
             { value: 'timeline', label: t('delimitation.timeline') },
           ]}
         />
+        <DiscoveryGuideButton sourceScreen="delimitation_index" topic={view} />
       </CompactToolbar>
       {view === 'seats' && data && (
         <CompactToolbar>

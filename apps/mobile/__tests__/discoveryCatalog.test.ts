@@ -2,6 +2,8 @@ import {
   DISCOVERY_GOALS,
   FEATURE_DIRECTORY,
   SCREEN_GUIDES,
+  getDiscoveryGuide,
+  guideEntryRoute,
   searchDiscoveryCatalog,
 } from '../lib/discoveryCatalog';
 
@@ -50,9 +52,31 @@ describe('Discovery Catalog Specification Compliance', () => {
 
     for (const [key, guide] of Object.entries(SCREEN_GUIDES)) {
       expect(guide.screenKey).toBe(key);
-      expect(guide.stepsKeys.length).toBeGreaterThanOrEqual(1);
+      expect(guide.topics.length).toBeGreaterThanOrEqual(2);
       expect(guide.verifiedRoute).toBeTruthy();
     }
+  });
+
+  it('finds specific guide topics and resolves guide destinations without fake IDs', () => {
+    const untranslated = (key: string) => key;
+    const results = searchDiscoveryCatalog('follow a pledge', untranslated);
+    expect(results.guides).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          guide: expect.objectContaining({ screenKey: 'dashboard' }),
+          topic: expect.objectContaining({ id: 'promises' }),
+        }),
+      ]),
+    );
+    expect(getDiscoveryGuide('live-go-live')?.screenKey).toBe('go_live');
+    expect(getDiscoveryGuide('unknown_route')).toBeUndefined();
+    expect(guideEntryRoute(SCREEN_GUIDES.party_profile)).toBe('/parties');
+    expect(
+      guideEntryRoute(
+        SCREEN_GUIDES.delimitation_index,
+        SCREEN_GUIDES.delimitation_index.topics.find((topic) => topic.id === 'seats'),
+      ),
+    ).toBe('/delimitation?tab=seats');
   });
 
   it('searches the catalog locally and deterministically', () => {

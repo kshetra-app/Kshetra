@@ -137,6 +137,7 @@ export default function CampaignManagerScreen() {
         visible={helpVisible}
         onClose={() => setHelpVisible(false)}
         sourceScreen="campaign_manager"
+        topic={activeTab}
       />
     </View>
   );

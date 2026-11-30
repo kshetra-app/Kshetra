@@ -4144,6 +4144,14 @@ const kn = {
     "mediaLocked": "ಮಾಧ್ಯಮ ಲಾಕ್ ಆಗಿದೆ.",
     "unlockMedia": "ಮಾಧ್ಯಮವನ್ನು ವೀಕ್ಷಿಸಿ"
   },
+  "discoveryGuide": {
+    "topics": "ಮಾರ್ಗದರ್ಶಿಯ ವಿಷಯಗಳು",
+    "openPage": "ಪುಟ ತೆರೆಯಿರಿ",
+    "openStartingPage": "ಆರಂಭದ ಪುಟ ತೆರೆಯಿರಿ",
+    "mainScreens": "ಮುಖ್ಯ ಪುಟಗಳು",
+    "workflows": "ಪ್ರೊಫೈಲ್‌ಗಳು ಮತ್ತು ಕಾರ್ಯವಿಧಾನಗಳು",
+    "language": "ವಿವರವಾದ ಸೂಚನೆಗಳು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಲಭ್ಯವಿವೆ."
+  },
   "discovery": {
     "pageHelp": {
       "openHelp": "ಪುಟ ಸಹಾಯ"

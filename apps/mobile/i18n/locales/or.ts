@@ -4144,6 +4144,14 @@ const or = {
     "mediaLocked": "ମିଡିଆ ଲକ୍ ଅଛି।",
     "unlockMedia": "ମିଡିଆ ଦେଖନ୍ତୁ"
   },
+  "discoveryGuide": {
+    "topics": "ମାର୍ଗଦର୍ଶିକାର ବିଷୟ",
+    "openPage": "ପୃଷ୍ଠା ଖୋଲନ୍ତୁ",
+    "openStartingPage": "ଆରମ୍ଭ ପୃଷ୍ଠା ଖୋଲନ୍ତୁ",
+    "mainScreens": "ମୁଖ୍ୟ ପୃଷ୍ଠାଗୁଡ଼ିକ",
+    "workflows": "ପ୍ରୋଫାଇଲ୍ ଓ କାର୍ଯ୍ୟପ୍ରଣାଳୀ",
+    "language": "ବିସ୍ତୃତ ନିର୍ଦ୍ଦେଶ ଇଂରାଜୀରେ ଉପଲବ୍ଧ।"
+  },
   "discovery": {
     "pageHelp": {
       "openHelp": "ପୃଷ୍ଠା ସହାୟତା"

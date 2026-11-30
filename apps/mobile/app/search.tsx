@@ -354,6 +354,7 @@ export default function GlobalSearchScreen() {
         visible={showDiscoveryHub}
         onClose={() => setShowDiscoveryHub(false)}
         sourceScreen="search"
+        topic={scope === 'people' ? 'people' : 'query'}
       />
     </SafeAreaView>
   );

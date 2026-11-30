@@ -152,6 +152,7 @@ export default function SignInScreen() {
         visible={helpVisible}
         onClose={() => setHelpVisible(false)}
         sourceScreen="auth-signin"
+        topic={isSignUp ? 'sign_up' : 'sign_in'}
       />
     </View>
   );

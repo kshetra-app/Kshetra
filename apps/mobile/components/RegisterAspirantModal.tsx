@@ -1,3 +1,4 @@
+import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 /**
  * RegisterAspirantModal — registration form for the "Become an Aspirant" flow.
  * Collects a public civic profile and creates it via the aspirant store.
@@ -165,6 +166,7 @@ export default function RegisterAspirantModal({ visible, onClose }: RegisterAspi
           contentContainerStyle={{ padding: 18, paddingBottom: Math.max(insets.bottom, 16) + 40 }}
           showsVerticalScrollIndicator={false}
         >
+            <DiscoveryGuideHint sourceScreen="pages_leaders" topic="registration" />
           <View style={styles.introBox}>
             <Ionicons name="rocket" size={20} color="#06B6D4" />
             <Text style={styles.introText}>

@@ -4144,6 +4144,14 @@ const ta = {
     "mediaLocked": "மீடியா பூட்டப்பட்டுள்ளது.",
     "unlockMedia": "மீடியாவைப் பார்"
   },
+  "discoveryGuide": {
+    "topics": "வழிகாட்டித் தலைப்புகள்",
+    "openPage": "பக்கத்தைத் திறக்கவும்",
+    "openStartingPage": "தொடக்கப் பக்கத்தைத் திறக்கவும்",
+    "mainScreens": "முதன்மைப் பக்கங்கள்",
+    "workflows": "சுயவிவரங்களும் செயல்வழிகளும்",
+    "language": "விரிவான வழிமுறைகள் ஆங்கிலத்தில் உள்ளன."
+  },
   "discovery": {
     "pageHelp": {
       "openHelp": "பக்க உதவி"

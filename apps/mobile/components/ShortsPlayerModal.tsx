@@ -1,3 +1,4 @@
+import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import { WritingKeyboardButton } from './WritingTools';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { resolveOriginalShortVideo } from '../lib/originalShortVideo';
@@ -612,6 +613,7 @@ function ShortPageItem({
               </Pressable>
             </View>
 
+            <DiscoveryGuideHint sourceScreen="shorts" topic="comments" />
             <FlatList
               style={styles.commentsList}
               keyboardShouldPersistTaps="handled"

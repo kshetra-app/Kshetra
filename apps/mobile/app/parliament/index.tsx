@@ -576,6 +576,7 @@ export default function ParliamentScreen() {
         visible={helpVisible}
         onClose={() => setHelpVisible(false)}
         sourceScreen="parliament"
+        topic={tab}
       />
     </View>
   );

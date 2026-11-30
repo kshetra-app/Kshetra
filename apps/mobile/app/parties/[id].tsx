@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -185,7 +186,7 @@ export default function PartyProfileScreen() {
       keyboardShouldPersistTaps="handled"
       refreshControl={<RefreshControl refreshing={loading} onRefresh={() => setRevision(revision + 1)} />}
     >
-      <Stack.Screen options={{ headerShown: true, title: party?.short_name ?? t('partyRegistry.title', { defaultValue: 'Political parties' }) }} />
+      <Stack.Screen options={{ headerShown: true, title: party?.short_name ?? t('partyRegistry.title', { defaultValue: 'Political parties' }), headerRight: () => <DiscoveryGuideButton sourceScreen="party_profile" topic={expanded?.section} /> }} />
       {loading ? <ActivityIndicator color={colors.primary} /> : failed || !party ? (
         <PartyAction label={t('partyRegistry.retryProfile', { defaultValue: 'Could not load the party. Retry' })}
           onPress={() => setRevision(revision + 1)} />

@@ -4144,6 +4144,14 @@ const bn = {
     "mediaLocked": "মিডিয়া লক করা আছে।",
     "unlockMedia": "মিডিয়া দেখুন"
   },
+  "discoveryGuide": {
+    "topics": "সহায়িকার বিষয়",
+    "openPage": "পৃষ্ঠা খুলুন",
+    "openStartingPage": "শুরুর পৃষ্ঠা খুলুন",
+    "mainScreens": "প্রধান পৃষ্ঠা",
+    "workflows": "প্রোফাইল ও কাজের ধাপ",
+    "language": "বিস্তারিত নির্দেশনা ইংরেজিতে রয়েছে।"
+  },
   "discovery": {
     "pageHelp": {
       "openHelp": "পাতা সাহায্য"

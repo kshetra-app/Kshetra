@@ -1,3 +1,4 @@
+import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -128,6 +129,7 @@ export default function ReportSheet({
           </View>
         )}
 
+          <DiscoveryGuideHint sourceScreen="issue_detail" topic="report" />
         {/* Reason selection */}
         <Text style={styles.sectionLabel}>{t('reportSheet.whyReporting')}</Text>
         <View style={styles.reasonList}>

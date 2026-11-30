@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import CommunityGeographySelector from '../../components/CommunityGeographySelector';
 import { useCommunityGeography } from '../../lib/useCommunityGeography';
 import { fetchLiveEvents } from '../../lib/supabaseDataService';
@@ -144,6 +145,7 @@ export default function LiveTabScreen({ hideHeader = false, searchQuery = '' }: 
         </View>
       )}
       <CompactToolbar>
+        {!hideHeader && <DiscoveryGuideButton sourceScreen="live_feed" topic="browse" />}
         <CommunityGeographySelector />
         <ChoiceMenu
           label={t('lmx.goLiveScreen.category')}

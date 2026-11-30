@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import CommunityGeographySelector from '../../components/CommunityGeographySelector';
 import { useCommunityGeography } from '../../lib/useCommunityGeography';
 import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
@@ -99,6 +100,7 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
         </View>
       )}
       <CompactToolbar>
+        {!hideHeader && <DiscoveryGuideButton sourceScreen="shorts" topic="browse" />}
         <CommunityGeographySelector />
         <ChoiceMenu<ContentPeriod>
           label={t('common.archive')}

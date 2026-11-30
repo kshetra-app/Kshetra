@@ -1,3 +1,4 @@
+import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 /**
  * ModuleDetailModal — full reader for a Leadership Academy module.
  *
@@ -141,6 +142,7 @@ export default function ModuleDetailModal({
           contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 16) + 40 }}
           showsVerticalScrollIndicator={false}
         >
+            <DiscoveryGuideHint sourceScreen="leadership_academy" topic="lesson" />
           {/* Title + meta */}
           <Text style={styles.title}>{module.title}</Text>
           <Text style={styles.meta}>{translateScreenLabel("screenLabels.ModuleDetailModal.value1MinValue2Value3", { value1: module.durationMinutes, value2: module.contentType, value3: module.difficulty })}</Text>

@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { ToolbarButton } from '../../components/CompactToolbar';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import PodiumHistoryCard from '../../components/PodiumHistoryCard';
@@ -514,7 +515,7 @@ export default function ConstituencyDetailScreen() {
     return (
       <ScrollView style={[styles.container, { backgroundColor: colors.background }]}
         contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24 }}>
-        <Stack.Screen options={{ headerShown: true, title: archiveTitle }} />
+        <Stack.Screen options={{ headerShown: true, title: archiveTitle, headerRight: () => <DiscoveryGuideButton sourceScreen="constituency_detail" topic="history" /> }} />
         {archived ? (
           <>
             <Text style={[styles.sectionTitle, { color: colors.text, marginBottom: 12 }]}>
@@ -583,6 +584,7 @@ export default function ConstituencyDetailScreen() {
       <Stack.Screen
         options={{
           title: '', // Native header provides back button; in-page hero owns primary title (Batch 6)
+          headerRight: () => <DiscoveryGuideButton sourceScreen="constituency_detail" topic={activeTab} />,
           headerStyle: { backgroundColor: colors.surface },
           headerTintColor: colors.primary,
         }}

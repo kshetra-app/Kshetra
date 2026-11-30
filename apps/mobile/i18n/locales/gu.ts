@@ -4144,6 +4144,14 @@ const gu = {
     "mediaLocked": "મીડિયા લૉક છે.",
     "unlockMedia": "મીડિયા જુઓ"
   },
+  "discoveryGuide": {
+    "topics": "માર્ગદર્શિકાના વિષયો",
+    "openPage": "પાનું ખોલો",
+    "openStartingPage": "શરૂઆતનું પાનું ખોલો",
+    "mainScreens": "મુખ્ય પાનાં",
+    "workflows": "પ્રોફાઇલ અને કાર્યપ્રવાહ",
+    "language": "વિગતવાર સૂચનાઓ અંગ્રેજીમાં ઉપલબ્ધ છે."
+  },
   "discovery": {
     "pageHelp": {
       "openHelp": "પૃષ્ઠ સહાય"

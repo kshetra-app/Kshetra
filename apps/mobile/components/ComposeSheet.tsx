@@ -1,3 +1,4 @@
+import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import AttachmentToolbar from './AttachmentToolbar';
 import { ContentLanguagePicker, WritingKeyboardButton } from './WritingTools';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
@@ -483,6 +484,7 @@ export default function ComposeSheet({
           </View>
 
           <ScrollView style={styles.scroll} keyboardShouldPersistTaps="handled">
+            <DiscoveryGuideHint sourceScreen={kind === 'short' ? 'shorts' : 'feed'} topic={kind === 'short' ? 'upload' : postType === 'poll' ? 'poll' : 'compose'} />
             {publishingPage && (
               <Text style={{ color: colors.primary, fontWeight: '700', margin: 16 }}>
                 {t('partyRegistry.publishingAs', { defaultValue: 'Publishing as {{page}}', page: publishingPage.name })}

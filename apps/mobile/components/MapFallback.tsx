@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from './DiscoveryGuideButton';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { View, Text, StyleSheet, Pressable, ScrollView, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -43,6 +44,7 @@ export default function MapFallback() {
         <View style={styles.headerTop}>
           <Text style={styles.headerTitle}>POLIGRAM</Text>
           <StateSwitcher />
+          <DiscoveryGuideButton sourceScreen="map" topic="directory" />
         </View>
         <Text style={styles.headerSubtitle}>{translateScreenLabel("screenLabels.MapFallback.value1Value2Constituencies", { value1: currentState?.name ?? stateCode, value2: constituencies.length })}</Text>
       </View>

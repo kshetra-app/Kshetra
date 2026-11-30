@@ -119,6 +119,7 @@ export default function MoreScreen() {
         visible={showDiscoveryHub}
         onClose={() => setShowDiscoveryHub(false)}
         sourceScreen="more"
+        topic={expandedSection ?? undefined}
       />
     </View>
   );

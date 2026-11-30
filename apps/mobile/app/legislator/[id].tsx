@@ -743,6 +743,7 @@ export default function LegislatorProfileScreen() {
         visible={helpVisible}
         onClose={() => setHelpVisible(false)}
         sourceScreen="legislator"
+        topic={activeProfileTab}
       />
       <PhotoViewerModal
         visible={photoViewerVisible}

@@ -731,6 +731,7 @@ function DashboardContent() {
         visible={helpVisible}
         onClose={() => setHelpVisible(false)}
         sourceScreen="dashboard"
+        topic={activeTab}
       />
     </View>
   );

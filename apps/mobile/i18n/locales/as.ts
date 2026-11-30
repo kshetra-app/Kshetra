@@ -4144,6 +4144,14 @@ const as = {
     "mediaLocked": "মিডিয়া লক কৰা আছে।",
     "unlockMedia": "মিডিয়া চাওক"
   },
+  "discoveryGuide": {
+    "topics": "সহায়িকাৰ বিষয়সমূহ",
+    "openPage": "পৃষ্ঠা খোলক",
+    "openStartingPage": "আৰম্ভণিৰ পৃষ্ঠা খোলক",
+    "mainScreens": "মূল পৃষ্ঠাসমূহ",
+    "workflows": "প্ৰ’ফাইল আৰু কামৰ ধাপ",
+    "language": "বিতং নিৰ্দেশনা ইংৰাজীত উপলব্ধ।"
+  },
   "discovery": {
     "pageHelp": {
       "openHelp": "পেজৰ সহায়"

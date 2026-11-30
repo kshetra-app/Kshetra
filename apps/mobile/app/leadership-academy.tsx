@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../components/DiscoveryGuideButton';
 /**
  * LeadershipAcademy — Full screen for aspiring leaders.
  * Shows modules grouped by category, civic score, badges, challenges, and aspirant directory.
@@ -150,6 +151,7 @@ export default function LeadershipAcademyScreen() {
           onChange={setActiveTab}
           options={TAB_KEYS.map((tab) => ({ value: tab.key, label: t(tab.tKey), icon: tab.icon }))}
         />
+        <DiscoveryGuideButton sourceScreen="leadership_academy" topic={activeTab} />
       </CompactToolbar>
 
       <ScrollView

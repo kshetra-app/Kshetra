@@ -4144,6 +4144,14 @@ const hi = {
     "mediaLocked": "मीडिया लॉक है।",
     "unlockMedia": "मीडिया देखें"
   },
+  "discoveryGuide": {
+    "topics": "मार्गदर्शिका के विषय",
+    "openPage": "पेज खोलें",
+    "openStartingPage": "शुरुआती पेज खोलें",
+    "mainScreens": "मुख्य पेज",
+    "workflows": "प्रोफ़ाइल और काम के चरण",
+    "language": "विस्तृत निर्देश अंग्रेज़ी में उपलब्ध हैं।"
+  },
   "discovery": {
     "pageHelp": {
       "openHelp": "पेज सहायता"

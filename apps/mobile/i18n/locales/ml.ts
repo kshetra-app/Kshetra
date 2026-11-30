@@ -4144,6 +4144,14 @@ const ml = {
     "mediaLocked": "മീഡിയ ലോക്ക് ചെയ്തു.",
     "unlockMedia": "മീഡിയ കാണുക"
   },
+  "discoveryGuide": {
+    "topics": "സഹായവിഷയങ്ങൾ",
+    "openPage": "പേജ് തുറക്കുക",
+    "openStartingPage": "തുടക്കപ്പേജ് തുറക്കുക",
+    "mainScreens": "പ്രധാന പേജുകൾ",
+    "workflows": "പ്രൊഫൈലുകളും നടപടിക്രമങ്ങളും",
+    "language": "വിശദമായ നിർദേശങ്ങൾ ഇംഗ്ലീഷിൽ ലഭ്യമാണ്."
+  },
   "discovery": {
     "pageHelp": {
       "openHelp": "പേജ് സഹായം"

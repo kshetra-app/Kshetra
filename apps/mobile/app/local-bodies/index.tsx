@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, Keyboard, BackHandler } from 'react-native';
@@ -174,7 +175,12 @@ function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
         <Stack.Screen
           options={{
             title: t('localBodies.screenTitle', { defaultValue: 'Local Bodies' }),
-            headerRight: () => <StateSwitcher />,
+            headerRight: () => (
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <StateSwitcher />
+                <DiscoveryGuideButton sourceScreen="local_bodies" topic="districts" />
+              </View>
+            ),
           }}
         />
         <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 32 }}>
@@ -490,6 +496,7 @@ function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
         visible={helpVisible}
         onClose={() => setHelpVisible(false)}
         sourceScreen="local-bodies"
+        topic={level === 'gp' ? 'gp_detail' : level}
       />
     </View>
   );

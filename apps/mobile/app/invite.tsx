@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../components/DiscoveryGuideButton';
 import { useRef, useState } from 'react';
 import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -46,7 +47,7 @@ export default function InviteScreen() {
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={[styles.screen, { paddingBottom: insets.bottom + 24 }]}
     >
-      <Stack.Screen options={{ headerShown: true, title: t('invite.title') }} />
+      <Stack.Screen options={{ headerShown: true, title: t('invite.title'), headerRight: () => <DiscoveryGuideButton sourceScreen="invite" /> }} />
       <View style={[styles.icon, { backgroundColor: colors.primaryLight }]}>
         <Ionicons name="person-add-outline" size={28} color={colors.primary} />
       </View>

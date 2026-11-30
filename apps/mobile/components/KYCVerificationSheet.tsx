@@ -1,3 +1,4 @@
+import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -154,6 +155,7 @@ export default function KYCVerificationSheet() {
           </View>
         ) : (
           <ScrollView style={styles.scroll} keyboardShouldPersistTaps="handled">
+            <DiscoveryGuideHint sourceScreen="profile" topic={step === 'info' ? 'identity_details' : step} />
             {/* Why we need this */}
             <View style={styles.infoBox}>
               <Ionicons name="shield-checkmark" size={20} color="#4F8EF7" />

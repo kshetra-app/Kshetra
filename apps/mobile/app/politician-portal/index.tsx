@@ -190,6 +190,7 @@ export default function PoliticianPortalScreen() {
         visible={helpVisible}
         onClose={() => setHelpVisible(false)}
         sourceScreen="politician-portal"
+        topic={activeTab}
       />
     </View>
   );

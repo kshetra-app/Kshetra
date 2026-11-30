@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useState } from 'react';
 import {
   View,
@@ -132,6 +133,9 @@ export default function ProfileScreen() {
     >
       {/* Header */}
       <View style={styles.header}>
+        <View style={styles.guideButton}>
+          <DiscoveryGuideButton sourceScreen="profile" />
+        </View>
         <Pressable
           style={[styles.bellButton, { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]}
           onPress={() => router.push('/notifications')}
@@ -560,6 +564,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 28,
   },
+  guideButton: { position: 'absolute', top: 0, start: 0, zIndex: 5 },
   bellButton: {
     position: 'absolute',
     top: 0,

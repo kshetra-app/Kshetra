@@ -1,3 +1,4 @@
+import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import type { FeedCommentCursor } from '../lib/api/endpoints/feed';
 import { CONTENT_LIMITS } from '@kshetra/shared';
 import { ContentLanguagePicker, WritingKeyboardButton } from './WritingTools';
@@ -360,6 +361,7 @@ export default function PostDetailModal({
           contentContainerStyle={styles.listContent}
           ListHeaderComponent={
             <View style={styles.postBodyContainer}>
+            <DiscoveryGuideHint sourceScreen="feed" topic="comments" />
               {/* Author & Meta */}
               <View style={styles.authorRow}>
                 <View style={[styles.avatar, { backgroundColor: colors.primaryLight }]}>

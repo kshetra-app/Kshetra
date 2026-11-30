@@ -4144,6 +4144,14 @@ const mr = {
     "mediaLocked": "मीडिया लॉक आहे.",
     "unlockMedia": "मीडिया पहा"
   },
+  "discoveryGuide": {
+    "topics": "मार्गदर्शिकेतील विषय",
+    "openPage": "पृष्ठ उघडा",
+    "openStartingPage": "सुरुवातीचे पृष्ठ उघडा",
+    "mainScreens": "मुख्य पृष्ठे",
+    "workflows": "प्रोफाइल आणि कामाच्या पायऱ्या",
+    "language": "तपशीलवार सूचना इंग्रजीत उपलब्ध आहेत."
+  },
   "discovery": {
     "pageHelp": {
       "openHelp": "पृष्ठ मदत"

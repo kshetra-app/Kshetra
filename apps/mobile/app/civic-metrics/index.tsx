@@ -543,6 +543,7 @@ export default function CivicMetricsScreen() {
         visible={helpVisible}
         onClose={() => setHelpVisible(false)}
         sourceScreen="civic-metrics"
+        topic={activeTab}
       />
     </View>
   );

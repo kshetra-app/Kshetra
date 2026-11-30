@@ -1,3 +1,4 @@
+import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import { WritingKeyboardButton } from './WritingTools';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { CONTENT_LIMITS } from '@kshetra/shared';
@@ -236,6 +237,7 @@ export default function ReportIssueSheet({ visible, onClose, onSubmit, constitue
           </View>
 
           <ScrollView style={styles.scroll} keyboardShouldPersistTaps="handled">
+            <DiscoveryGuideHint sourceScreen="dashboard" topic="report" />
             {/* Constituency badge */}
             {target && (
               <View style={styles.constituencyBadge}>

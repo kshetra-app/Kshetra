@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Linking, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
@@ -47,7 +48,7 @@ export default function ElectionResultsScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      <Stack.Screen options={{ headerShown: true, title }} />
+      <Stack.Screen options={{ headerShown: true, title, headerRight: () => <DiscoveryGuideButton sourceScreen="live_election" /> }} />
       <View style={styles.controls}>
         <Pressable accessibilityRole="link" onPress={() => {
           void Linking.openURL('https://results.eci.gov.in/').catch(() => Alert.alert(t('common.error')));

@@ -1,3 +1,4 @@
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import React, { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
@@ -26,7 +27,7 @@ export default function PartyDirectoryScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      <Stack.Screen options={{ headerShown: true, title: t('partyRegistry.title', { defaultValue: 'Political parties' }) }} />
+      <Stack.Screen options={{ headerShown: true, title: t('partyRegistry.title', { defaultValue: 'Political parties' }), headerRight: () => <DiscoveryGuideButton sourceScreen="party_directory" /> }} />
       {account?.declaration && (
         <Pressable style={styles.shortcut} accessibilityRole="button" onPress={() => router.push({
           pathname: '/parties/[id]', params: { id: account.declaration!.organization_id },

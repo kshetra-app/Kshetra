@@ -1,760 +1,495 @@
-import { useTranslation as useScreenTranslation } from 'react-i18next';
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  View,
-  Text,
-  StyleSheet,
+  Keyboard,
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
+  StyleSheet,
+  Text,
   TextInput,
-  Platform,
+  View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { useTheme } from '../lib/theme';
 import {
   DISCOVERY_GOALS,
-  FEATURE_DIRECTORY,
   SCREEN_GUIDES,
+  getDiscoveryGuide,
+  guideEntryRoute,
   searchDiscoveryCatalog,
-  type GoalCard,
-  type FeatureDirectoryItem,
-  type ScreenGuideEntry,
+  type GuideMatch,
 } from '../lib/discoveryCatalog';
+
+type HubSection = 'guide' | 'goals' | 'directory' | 'search';
+type ScreenGroup = GuideMatch['guide']['category'];
+const directory = Object.values(SCREEN_GUIDES);
 
 export interface DiscoveryHubSheetProps {
   visible: boolean;
   onClose: () => void;
   sourceScreen?: string;
-  initialSection?: 'guide' | 'goals' | 'directory' | 'search';
+  topic?: string;
+  initialSection?: HubSection;
 }
-
-type HubSection = 'guide' | 'goals' | 'directory' | 'search';
-
-const GUIDE_ALIASES: Record<string, string> = {
-  'delimitation': 'delimitation_index',
-  'delimitation-index': 'delimitation_index',
-  'delimitation-impact': 'delimitation_index',
-  'delimitation-simulator': 'delimitation_index',
-  'delimitation-state': 'delimitation_index',
-  'civic-metrics': 'civic_metrics',
-  'local-bodies': 'local_bodies',
-  'pages': 'pages_leaders',
-  'politician-portal': 'politician_portal',
-  'live-election': 'live_election',
-  'live-player': 'live_player',
-  'go-live': 'go_live',
-  'live-distribution': 'live_distribution',
-  'live-moderation': 'live_moderation_queue',
-  'live_moderation': 'live_moderation_queue',
-  'live-moderation-queue': 'live_moderation_queue',
-  'campaign-manager': 'campaign_manager',
-  'issue': 'issue_detail',
-  'issue-detail': 'issue_detail',
-  'constituency': 'constituency_detail',
-  'constituency-detail': 'constituency_detail',
-  'legislator': 'legislator_profile',
-  'representative': 'representative_profile',
-  'representative-edit': 'representative_edit',
-  'candidate-xray': 'candidate_xray',
-  'user': 'user_profile',
-  'user-profile': 'user_profile',
-  'edit-profile': 'edit_profile',
-  'auth': 'auth_sign_in',
-  'auth-signin': 'auth_sign_in',
-  'auth_signin': 'auth_sign_in',
-  'messages': 'messages_index',
-  'messages-thread': 'messages_thread',
-  'message-thread': 'messages_thread',
-  'notification-settings': 'notification_settings',
-  'leadership-academy': 'leadership_academy',
-};
 
 export default function DiscoveryHubSheet({
   visible,
   onClose,
   sourceScreen = 'map',
+  topic,
   initialSection = 'guide',
 }: DiscoveryHubSheetProps) {
-  const { t: translateScreenLabel } = useScreenTranslation();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
-
-  let insets = { top: 0, bottom: 0, left: 0, right: 0 };
-  try {
-    insets = useSafeAreaInsets();
-  } catch {
-    // Graceful fallback for test environments or unmounted providers
-  }
-
-  const [activeSection, setActiveSection] = useState<HubSection>(initialSection);
-  const [searchQuery, setSearchQuery] = useState('');
+  const insets = useContext(SafeAreaInsetsContext) ?? { top: 0, bottom: 0 };
+  const context = getDiscoveryGuide(sourceScreen);
+  const [section, setSection] = useState<HubSection>(initialSection);
+  const [selection, setSelection] = useState<GuideMatch>();
+  const [showTopics, setShowTopics] = useState(false);
+  const [query, setQuery] = useState('');
+  const [openGroup, setOpenGroup] = useState<ScreenGroup | null>('primary');
+  const scroll = useRef<ScrollView>(null);
 
   useEffect(() => {
-    if (visible) {
-      setActiveSection(initialSection);
-    }
-  }, [visible, initialSection]);
+    if (!visible) return;
+    setSection(!context && initialSection === 'guide' ? 'directory' : initialSection);
+    setSelection(
+      context
+        ? { guide: context, topic: context.topics.find((item) => item.id === topic) }
+        : undefined,
+    );
+    setShowTopics(false);
+    setQuery('');
+    setOpenGroup('primary');
+  }, [visible, context, topic, initialSection]);
 
-  const currentGuide = useMemo<ScreenGuideEntry | undefined>(() => {
-    const key = sourceScreen;
-    const normalized = key.replace(/-/g, '_');
-    const alias = GUIDE_ALIASES[key] || GUIDE_ALIASES[normalized];
-    return SCREEN_GUIDES[key] || SCREEN_GUIDES[normalized] || (alias ? SCREEN_GUIDES[alias] : undefined) || SCREEN_GUIDES['map'];
-  }, [sourceScreen]);
+  const results = useMemo(() => searchDiscoveryCatalog(query, t), [query, t]);
+  const guide = selection?.guide ?? context;
+  const selectedTopic = selection?.topic ?? guide?.topics[0];
+  const translatedTitle = (entry: NonNullable<typeof guide>) =>
+    t(entry.titleKey, { defaultValue: entry.title });
+  const groupLabels = {
+    primary: t('discoveryGuide.mainScreens'),
+    civic: t('discovery.categories.civic'),
+    media: t('discovery.categories.media'),
+    workflow: t('discoveryGuide.workflows'),
+  };
 
-  const searchResults = useMemo(() => {
-    return searchDiscoveryCatalog(searchQuery, t);
-  }, [searchQuery, t]);
+  function changeSection(next: HubSection) {
+    Keyboard.dismiss();
+    setSection(next);
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }
 
-  const handleNavigate = useCallback(
-    (item: FeatureDirectoryItem | GoalCard) => {
-      const route = 'targetRoute' in item ? item.targetRoute : (item as FeatureDirectoryItem).route;
-      const isDynamic = 'isDynamic' in item && Boolean((item as FeatureDirectoryItem).isDynamic);
+  function select(match: GuideMatch) {
+    setSelection(match);
+    setShowTopics(false);
+    changeSection('guide');
+  }
 
-      if (!route || isDynamic) {
-        // Safe fail-closed: do not navigate to unresolved dynamic routes
-        return;
-      }
+  function openRoute(route: string) {
+    onClose();
+    router.push(route as Href);
+  }
 
-      onClose();
-      setTimeout(() => {
-        router.push(route as any);
-      }, 100);
+  function renderMatch(match: GuideMatch) {
+    return (
+      <Pressable
+        key={`${match.guide.screenKey}/${match.topic?.id ?? ''}`}
+        style={[styles.row, { borderBottomColor: colors.border }]}
+        onPress={() => select(match)}
+        accessibilityRole="button"
+      >
+        <View style={styles.textWrap}>
+          <Text style={[styles.rowTitle, { color: colors.text }]}>
+            {match.topic?.title ?? translatedTitle(match.guide)}
+          </Text>
+          <Text style={[styles.description, { color: colors.textSecondary }]}>
+            {match.topic ? translatedTitle(match.guide) : match.guide.purpose}
+          </Text>
+        </View>
+        <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
+      </Pressable>
+    );
+  }
+
+  const tabs: { value: HubSection; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+    {
+      value: 'guide',
+      label: t('discovery.tabs.guide', { defaultValue: 'Page Help' }),
+      icon: 'help-circle-outline',
     },
-    [onClose, router],
-  );
-
-  const categories = useMemo(() => {
-    const civic = FEATURE_DIRECTORY.filter((f) => f.category === 'civic');
-    const media = FEATURE_DIRECTORY.filter((f) => f.category === 'media');
-    const leadership = FEATURE_DIRECTORY.filter((f) => f.category === 'leadership');
-    const tools = FEATURE_DIRECTORY.filter((f) => f.category === 'tools');
-    return [
-      { key: 'civic', label: t('discovery.categories.civic', { defaultValue: 'Civic & Representation' }), items: civic },
-      { key: 'media', label: t('discovery.categories.media', { defaultValue: 'Community & Media' }), items: media },
-      { key: 'leadership', label: t('discovery.categories.leadership', { defaultValue: 'Leadership & Campaigns' }), items: leadership },
-      { key: 'tools', label: t('discovery.categories.tools', { defaultValue: 'Tools & Account' }), items: tools },
-    ];
-  }, [t]);
+    {
+      value: 'goals',
+      label: t('discovery.tabs.goals', { defaultValue: 'Goals' }),
+      icon: 'flag-outline',
+    },
+    {
+      value: 'directory',
+      label: t('discovery.tabs.directory', { defaultValue: 'Features' }),
+      icon: 'grid-outline',
+    },
+    {
+      value: 'search',
+      label: t('common.search', { defaultValue: 'Search' }),
+      icon: 'search-outline',
+    },
+  ];
+  const route = guide && guideEntryRoute(guide, selectedTopic);
+  const searchMatches = query.trim()
+    ? results.guides
+    : directory.slice(0, 5).map((entry) => ({ guide: entry }));
 
   if (!visible) return null;
-
   return (
-    <Modal
-      visible={visible}
-      animationType="slide"
-      transparent={true}
-      onRequestClose={onClose}
-    >
-      <View style={styles.backdrop}>
-        <Pressable style={styles.backdropDismiss} onPress={onClose} accessibilityLabel={translateScreenLabel("moderation.dismiss")} />
+    <Modal visible animationType="slide" transparent onRequestClose={onClose}>
+      <KeyboardAvoidingView
+        style={[styles.backdrop, { paddingTop: insets.top + 8 }]}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <Pressable accessible={false} style={StyleSheet.absoluteFill} onPress={onClose} />
         <View
-          style={[
-            styles.sheet,
-            {
-              backgroundColor: colors.surfaceElevated || colors.surface,
-              borderColor: colors.border,
-              paddingBottom: Math.max(insets.bottom, 16),
-            },
-          ]}
+          accessibilityViewIsModal
+          style={[styles.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom }]}
         >
-          {/* Sheet Handle */}
-          <View style={styles.handleBar}>
-            <View style={[styles.handle, { backgroundColor: colors.border }]} />
-          </View>
-
-          {/* Header */}
           <View style={[styles.header, { borderBottomColor: colors.border }]}>
-            <View style={{ flex: 1 }}>
-              <Text style={[styles.headerTitle, { color: colors.text }]}>
-                {t('discovery.hubTitle', { defaultValue: 'POLIGRAM Discovery & Guide' })}
-              </Text>
-              <Text style={[styles.headerSubtitle, { color: colors.textMuted }]}>
-                {t('discovery.hubSubtitle', { defaultValue: 'Explore goals, all features, and page guidance' })}
-              </Text>
-            </View>
+            <Text
+              accessibilityRole="header"
+              style={[styles.heading, styles.textWrap, { color: colors.text }]}
+            >
+              {t('discovery.hubTitle', { defaultValue: 'POLIGRAM Discovery & Guide' })}
+            </Text>
             <Pressable
-              style={[styles.closeButton, { backgroundColor: colors.border + '40' }]}
-              onPress={onClose}
-              hitSlop={8}
               accessibilityRole="button"
               accessibilityLabel={t('common.close', { defaultValue: 'Close' })}
+              style={styles.iconButton}
+              onPress={onClose}
             >
-              <Ionicons name="close" size={20} color={colors.text} />
+              <Ionicons name="close" size={23} color={colors.text} />
             </Pressable>
           </View>
-
-          {/* Navigation Tabs */}
-          <View style={[styles.tabBar, { borderBottomColor: colors.border }]}>
-            <TabButton
-              label={t('discovery.tabs.guide', { defaultValue: 'Page Help' })}
-              icon="help-circle"
-              active={activeSection === 'guide'}
-              onPress={() => setActiveSection('guide')}
-              color={colors.primary}
-            />
-            <TabButton
-              label={t('discovery.tabs.goals', { defaultValue: 'Goals' })}
-              icon="flag"
-              active={activeSection === 'goals'}
-              onPress={() => setActiveSection('goals')}
-              color={colors.primary}
-            />
-            <TabButton
-              label={t('discovery.tabs.directory', { defaultValue: 'Features' })}
-              icon="grid"
-              active={activeSection === 'directory'}
-              onPress={() => setActiveSection('directory')}
-              color={colors.primary}
-            />
-            <TabButton
-              label={t('common.search', { defaultValue: 'Search' })}
-              icon="search"
-              active={activeSection === 'search'}
-              onPress={() => setActiveSection('search')}
-              color={colors.primary}
-            />
+          <View style={[styles.tabs, { borderBottomColor: colors.border }]}>
+            {tabs.map((tab) => {
+              const active = section === tab.value;
+              const tint = active ? colors.primary : colors.textSecondary;
+              return (
+                <Pressable
+                  key={tab.value}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: active }}
+                  style={[
+                    styles.tab,
+                    { borderBottomColor: active ? colors.primary : 'transparent' },
+                  ]}
+                  onPress={() =>
+                    changeSection(tab.value === 'guide' && !guide ? 'directory' : tab.value)
+                  }
+                >
+                  <Ionicons name={tab.icon} size={16} color={tint} />
+                  <Text style={[styles.tabText, { color: tint }]}>{tab.label}</Text>
+                </Pressable>
+              );
+            })}
           </View>
 
-          {/* Content Area */}
           <ScrollView
-            style={styles.contentScroll}
-            contentContainerStyle={styles.contentContainer}
-            showsVerticalScrollIndicator={false}
+            ref={scroll}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={styles.content}
           >
-            {/* PAGE HELP / CONTEXTUAL GUIDE */}
-            {activeSection === 'guide' && (
-              <View style={styles.sectionWrap}>
-                <View style={styles.guideHeader}>
-                  <View style={[styles.guideBadge, { backgroundColor: colors.primary + '20' }]}>
-                    <Ionicons name="compass" size={16} color={colors.primary} />
-                    <Text style={[styles.guideBadgeText, { color: colors.primary }]}>
-                      {t('discovery.currentScreen', { defaultValue: 'Current Screen' })}
-                    </Text>
-                  </View>
-                  <Text style={[styles.guideTitle, { color: colors.text }]}>
-                    {t(currentGuide?.titleKey || 'discovery.guides.map.title', { defaultValue: 'Page Guide' })}
+            {section === 'guide' && guide && selectedTopic && (
+              <>
+                {guide === context && (
+                  <Text style={[styles.description, { color: colors.textSecondary }]}>
+                    {t('discovery.currentScreen', { defaultValue: 'Current Screen' })}
                   </Text>
-                  <Text style={[styles.guidePurpose, { color: colors.textSecondary }]}>
-                    {t(currentGuide?.purposeKey || 'discovery.guides.map.purpose', { defaultValue: '' })}
-                  </Text>
-                </View>
-
-                {/* Steps */}
-                <View style={[styles.guideCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-                  <Text style={[styles.guideSubheading, { color: colors.text }]}>
-                    {t('discovery.howToUse', { defaultValue: 'How to use this screen:' })}
-                  </Text>
-                  {currentGuide?.stepsKeys.map((stepKey, idx) => (
-                    <View key={stepKey} style={styles.stepRow}>
-                      <View style={[styles.stepNumber, { backgroundColor: colors.primary }]}>
-                        <Text style={styles.stepNumberText}>{idx + 1}</Text>
-                      </View>
-                      <Text style={[styles.stepText, { color: colors.textSecondary }]}>
-                        {t(stepKey, { defaultValue: '' })}
-                      </Text>
-                    </View>
-                  ))}
-                </View>
-
-                {/* Caveat if available */}
-                {currentGuide?.caveatKey && (
-                  <View style={[styles.caveatCard, { backgroundColor: '#F59E0B15', borderColor: '#F59E0B40' }]}>
-                    <Ionicons name="shield-checkmark" size={16} color="#D97706" />
-                    <Text style={[styles.caveatText, { color: colors.text }]}>
-                      {t(currentGuide.caveatKey, { defaultValue: 'Data provenance and civic trust are verified.' })}
-                    </Text>
-                  </View>
                 )}
-              </View>
-            )}
-
-            {/* GOALS SECTION */}
-            {activeSection === 'goals' && (
-              <View style={styles.sectionWrap}>
-                <Text style={[styles.sectionHeading, { color: colors.text }]}>
-                  {t('discovery.goalsHeading', { defaultValue: 'What would you like to do?' })}
+                <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>
+                  {translatedTitle(guide)}
                 </Text>
-                <View style={styles.goalsGrid}>
-                  {DISCOVERY_GOALS.map((goal) => (
+                <Text style={[styles.body, { color: colors.textSecondary }]}>{guide.purpose}</Text>
+                {i18n.language && !i18n.language.startsWith('en') && (
+                  <Text style={[styles.description, { color: colors.textSecondary }]}>
+                    {t('discoveryGuide.language')}
+                  </Text>
+                )}
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`${t('discoveryGuide.topics')}, ${selectedTopic.title}`}
+                  accessibilityState={{ expanded: showTopics }}
+                  onPress={() => setShowTopics((open) => !open)}
+                  style={[
+                    styles.topicToggle,
+                    { borderColor: colors.border, backgroundColor: colors.background },
+                  ]}
+                >
+                  <Text style={[styles.rowTitle, styles.textWrap, { color: colors.text }]}>
+                    {t('discoveryGuide.topics')}
+                  </Text>
+                  <Ionicons
+                    name={showTopics ? 'chevron-up' : 'chevron-down'}
+                    size={18}
+                    color={colors.textSecondary}
+                  />
+                </Pressable>
+                {showTopics &&
+                  guide.topics.map((item) => (
                     <Pressable
-                      key={goal.id}
-                      style={[
-                        styles.goalCard,
-                        {
-                          backgroundColor: colors.surface,
-                          borderColor: colors.border,
-                        },
-                      ]}
-                      onPress={() => handleNavigate(goal)}
+                      key={item.id}
                       accessibilityRole="button"
-                      accessibilityLabel={t(goal.titleKey, { defaultValue: goal.id })}
+                      accessibilityState={{ selected: item === selectedTopic }}
+                      style={[styles.row, { borderBottomColor: colors.border }]}
+                      onPress={() => select({ guide, topic: item })}
                     >
-                      <View style={[styles.goalIconWrap, { backgroundColor: goal.color + '15' }]}>
-                        <Ionicons name={goal.icon as any} size={22} color={goal.color} />
-                      </View>
-                      <View style={{ flex: 1 }}>
-                        <Text style={[styles.goalTitle, { color: colors.text }]}>
-                          {t(goal.titleKey, { defaultValue: goal.id })}
-                        </Text>
-                        <Text style={[styles.goalDesc, { color: colors.textMuted }]} numberOfLines={2}>
-                          {t(goal.descKey, { defaultValue: '' })}
-                        </Text>
-                      </View>
-                      <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
+                      <Text style={[styles.rowTitle, styles.textWrap, { color: colors.text }]}>
+                        {item.title}
+                      </Text>
+                      {item === selectedTopic && (
+                        <Ionicons name="checkmark" size={16} color={colors.primary} />
+                      )}
                     </Pressable>
                   ))}
+                <View
+                  style={[
+                    styles.article,
+                    { backgroundColor: colors.background, borderColor: colors.border },
+                  ]}
+                >
+                  <Text
+                    accessibilityRole="header"
+                    style={[styles.rowTitle, { color: colors.text }]}
+                  >
+                    {selectedTopic.title}
+                  </Text>
+                  <Text style={[styles.body, { color: colors.textSecondary }]}>
+                    {selectedTopic.body}
+                  </Text>
                 </View>
-              </View>
+                {route &&
+                  (guide !== context || (selectedTopic.route && selectedTopic.id !== topic)) && (
+                    <Pressable
+                      style={[styles.row, { borderBottomColor: colors.border }]}
+                      accessibilityRole="button"
+                      onPress={() => openRoute(route)}
+                    >
+                      <Text style={[styles.rowTitle, styles.textWrap, { color: colors.primary }]}>
+                        {t(
+                          guide.entryRoute
+                            ? 'discoveryGuide.openStartingPage'
+                            : 'discoveryGuide.openPage',
+                        )}
+                      </Text>
+                      <Ionicons name="arrow-forward" size={17} color={colors.primary} />
+                    </Pressable>
+                  )}
+              </>
             )}
 
-            {/* DIRECTORY SECTION */}
-            {activeSection === 'directory' && (
-              <View style={styles.sectionWrap}>
-                <Text style={[styles.sectionHeading, { color: colors.text }]}>
+            {section === 'goals' && (
+              <>
+                <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>
+                  {t('discovery.goalsHeading', { defaultValue: 'What would you like to do?' })}
+                </Text>
+                {DISCOVERY_GOALS.map((goal) => (
+                  <Pressable
+                    key={goal.id}
+                    accessibilityRole="button"
+                    style={[styles.row, { borderBottomColor: colors.border }]}
+                    onPress={() => {
+                      if (goal.targetRoute) openRoute(goal.targetRoute);
+                    }}
+                  >
+                    <Ionicons
+                      name={goal.icon as keyof typeof Ionicons.glyphMap}
+                      size={20}
+                      color={goal.color}
+                    />
+                    <View style={styles.textWrap}>
+                      <Text style={[styles.rowTitle, { color: colors.text }]}>
+                        {t(goal.titleKey)}
+                      </Text>
+                      <Text style={[styles.description, { color: colors.textSecondary }]}>
+                        {t(goal.descKey)}
+                      </Text>
+                    </View>
+                    <Ionicons name="arrow-forward" size={16} color={colors.textSecondary} />
+                  </Pressable>
+                ))}
+              </>
+            )}
+
+            {section === 'directory' && (
+              <>
+                <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>
                   {t('discovery.directoryHeading', { defaultValue: 'Feature Directory' })}
                 </Text>
-                {categories.map((cat) => (
-                  <View key={cat.key} style={styles.categoryBlock}>
-                    <Text style={[styles.categoryTitle, { color: colors.gold || colors.primary }]}>
-                      {cat.label}
-                    </Text>
-                    <View style={styles.featureList}>
-                      {cat.items.map((item) => {
-                        const isDynamic = !!item.isDynamic;
-                        return (
-                          <Pressable
-                            key={item.id}
-                            style={[
-                              styles.featureRow,
-                              {
-                                backgroundColor: colors.surface,
-                                borderColor: colors.border,
-                                opacity: isDynamic ? 0.75 : 1,
-                              },
-                            ]}
-                            onPress={() => !isDynamic && handleNavigate(item)}
-                            accessibilityRole="button"
-                            accessibilityLabel={t(item.titleKey, { defaultValue: item.id })}
-                          >
-                            <View style={[styles.featureIconWrap, { backgroundColor: item.color + '20' }]}>
-                              <Ionicons name={item.icon as any} size={18} color={item.color} />
-                            </View>
-                            <View style={{ flex: 1 }}>
-                              <View style={styles.featureTitleRow}>
-                                <Text style={[styles.featureTitle, { color: colors.text }]}>
-                                  {t(item.titleKey, { defaultValue: item.id })}
-                                </Text>
-                                {isDynamic && (
-                                  <View style={[styles.badge, { backgroundColor: colors.border }]}>
-                                    <Text style={[styles.badgeText, { color: colors.textMuted }]}>
-                                      {t('discovery.selectEntityRequired', { defaultValue: 'Select entity' })}
-                                    </Text>
-                                  </View>
-                                )}
-                              </View>
-                              <Text style={[styles.featureDesc, { color: colors.textMuted }]} numberOfLines={1}>
-                                {t(item.descKey, { defaultValue: '' })}
-                              </Text>
-                            </View>
-                            {!isDynamic ? (
-                              <Ionicons name="arrow-forward" size={14} color={colors.textMuted} />
-                            ) : (
-                              <Ionicons name="information-circle-outline" size={16} color={colors.textMuted} />
-                            )}
-                          </Pressable>
-                        );
-                      })}
-                    </View>
+                {(Object.keys(groupLabels) as ScreenGroup[]).map((group) => (
+                  <View key={group}>
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityState={{ expanded: openGroup === group }}
+                      style={[
+                        styles.topicToggle,
+                        { borderColor: colors.border, backgroundColor: colors.background },
+                      ]}
+                      onPress={() => setOpenGroup((active) => (active === group ? null : group))}
+                    >
+                      <Text style={[styles.rowTitle, styles.textWrap, { color: colors.text }]}>
+                        {groupLabels[group]}
+                      </Text>
+                      <Ionicons
+                        name={openGroup === group ? 'chevron-up' : 'chevron-down'}
+                        size={17}
+                        color={colors.textSecondary}
+                      />
+                    </Pressable>
+                    {openGroup === group &&
+                      directory
+                        .filter((entry) => entry.category === group)
+                        .map((entry) => renderMatch({ guide: entry }))}
                   </View>
                 ))}
-              </View>
+              </>
             )}
 
-            {/* SEARCH SECTION */}
-            {activeSection === 'search' && (
-              <View style={styles.sectionWrap}>
-                <View style={[styles.searchBar, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-                  <Ionicons name="search" size={16} color={colors.textMuted} />
+            {section === 'search' && (
+              <>
+                <View style={[styles.searchBar, { borderColor: colors.border }]}>
+                  <Ionicons name="search" size={18} color={colors.textSecondary} />
                   <TextInput
                     style={[styles.searchInput, { color: colors.text }]}
-                    placeholder={t('discovery.searchPlaceholder', { defaultValue: 'Search features, goals, or help...' })}
+                    accessibilityLabel={t('discovery.searchPlaceholder', {
+                      defaultValue: 'Search features, goals, or help...',
+                    })}
+                    placeholder={t('discovery.searchPlaceholder', {
+                      defaultValue: 'Search features, goals, or help...',
+                    })}
                     placeholderTextColor={colors.textMuted}
-                    value={searchQuery}
-                    onChangeText={setSearchQuery}
-                    autoFocus={true}
-                    clearButtonMode="while-editing"
+                    value={query}
+                    onChangeText={setQuery}
+                    autoCorrect={false}
+                    returnKeyType="search"
                   />
-                  {searchQuery.length > 0 && (
-                    <Pressable onPress={() => setSearchQuery('')} hitSlop={8}>
-                      <Ionicons name="close-circle" size={16} color={colors.textMuted} />
+                  {!!query && (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={t('common.clear')}
+                      onPress={() => setQuery('')}
+                      style={styles.iconButton}
+                    >
+                      <Ionicons
+                        name="close-circle-outline"
+                        size={20}
+                        color={colors.textSecondary}
+                      />
                     </Pressable>
                   )}
                 </View>
-
-                {searchResults.features.length === 0 && searchResults.goals.length === 0 && searchResults.guides.length === 0 ? (
-                  <View style={styles.emptyState}>
-                    <Ionicons name="help-buoy-outline" size={36} color={colors.textMuted} />
-                    <Text style={[styles.emptyText, { color: colors.textMuted }]}>
-                      {t('common.noResults', { defaultValue: 'No results found' })}
-                    </Text>
-                  </View>
-                ) : (
-                  <View style={{ gap: 12 }}>
-                    {searchResults.goals.length > 0 && (
-                      <View>
-                        <Text style={[styles.subGroupHeading, { color: colors.textMuted }]}>
-                          {t('discovery.matchedGoals', { defaultValue: 'Matched Goals' })}
-                        </Text>
-                        {searchResults.goals.map((g) => (
-                          <Pressable
-                            key={g.id}
-                            style={[styles.searchResultRow, { backgroundColor: colors.surface, borderColor: colors.border }]}
-                            onPress={() => handleNavigate(g)}
-                          >
-                            <Ionicons name={g.icon as any} size={16} color={g.color} />
-                            <Text style={[styles.searchResultText, { color: colors.text }]}>
-                              {t(g.titleKey, { defaultValue: g.id })}
-                            </Text>
-                          </Pressable>
-                        ))}
-                      </View>
-                    )}
-
-                    {searchResults.features.length > 0 && (
-                      <View>
-                        <Text style={[styles.subGroupHeading, { color: colors.textMuted }]}>
-                          {t('discovery.matchedFeatures', { defaultValue: 'Matched Features' })}
-                        </Text>
-                        {searchResults.features.map((f) => (
-                          <Pressable
-                            key={f.id}
-                            style={[styles.searchResultRow, { backgroundColor: colors.surface, borderColor: colors.border }]}
-                            onPress={() => !f.isDynamic && handleNavigate(f)}
-                          >
-                            <Ionicons name={f.icon as any} size={16} color={f.color} />
-                            <Text style={[styles.searchResultText, { color: colors.text }]}>
-                              {t(f.titleKey, { defaultValue: f.id })}
-                            </Text>
-                          </Pressable>
-                        ))}
-                      </View>
-                    )}
-                  </View>
+                {results.goals.length > 0 &&
+                  !!query.trim() &&
+                  results.goals.map((goal) => (
+                    <Pressable
+                      key={goal.id}
+                      accessibilityRole="button"
+                      style={[styles.row, { borderBottomColor: colors.border }]}
+                      onPress={() => {
+                        if (goal.targetRoute) openRoute(goal.targetRoute);
+                      }}
+                    >
+                      <Text style={[styles.rowTitle, styles.textWrap, { color: colors.text }]}>
+                        {t(goal.titleKey)}
+                      </Text>
+                      <Ionicons name="arrow-forward" size={16} color={colors.textSecondary} />
+                    </Pressable>
+                  ))}
+                {searchMatches.map(renderMatch)}
+                {searchMatches.length === 0 && results.goals.length === 0 && (
+                  <Text style={[styles.body, { color: colors.textSecondary }]}>
+                    {t('common.noResults', { defaultValue: 'No results found' })}
+                  </Text>
                 )}
-              </View>
+              </>
             )}
           </ScrollView>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
-  );
-}
-
-function TabButton({
-  label,
-  icon,
-  active,
-  onPress,
-  color,
-}: {
-  label: string;
-  icon: keyof typeof Ionicons.glyphMap;
-  active: boolean;
-  onPress: () => void;
-  color: string;
-}) {
-  return (
-    <Pressable
-      style={[styles.tabButton, active && { borderBottomColor: color, borderBottomWidth: 2 }]}
-      onPress={onPress}
-      accessibilityRole="tab"
-      accessibilityState={{ selected: active }}
-    >
-      <Ionicons name={icon} size={15} color={active ? color : '#6B7280'} />
-      <Text style={[styles.tabButtonLabel, { color: active ? color : '#6B7280', fontWeight: active ? '700' : '500' }]}>
-        {label}
-      </Text>
-    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    backgroundColor: '#00000075',
     justifyContent: 'flex-end',
-  },
-  backdropDismiss: {
-    flex: 1,
+    alignItems: 'center',
   },
   sheet: {
-    maxHeight: '85%',
+    maxHeight: '96%',
+    width: '100%',
+    maxWidth: 680,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    borderWidth: 1,
-    borderBottomWidth: 0,
     overflow: 'hidden',
-  },
-  handleBar: {
-    alignItems: 'center',
-    paddingTop: 8,
-    paddingBottom: 4,
-  },
-  handle: {
-    width: 36,
-    height: 4,
-    borderRadius: 2,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingVertical: 6,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
-  headerTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-    letterSpacing: -0.2,
-  },
-  headerSubtitle: {
-    fontSize: 12,
-    marginTop: 2,
-  },
-  closeButton: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    alignItems: 'center',
+  iconButton: { width: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  tabs: { flexDirection: 'row', flexWrap: 'wrap', borderBottomWidth: StyleSheet.hairlineWidth },
+  tab: {
+    flexGrow: 1,
+    flexBasis: '25%',
+    minWidth: 76,
+    borderBottomWidth: 2,
+    minHeight: 48,
+    gap: 3,
     justifyContent: 'center',
-    marginLeft: 12,
-  },
-  tabBar: {
-    flexDirection: 'row',
-    borderBottomWidth: StyleSheet.hairlineWidth,
-  },
-  tabButton: {
-    flex: 1,
-    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 10,
-    gap: 6,
+    padding: 4,
   },
-  tabButtonLabel: {
-    fontSize: 12,
-  },
-  contentScroll: {
-    flexGrow: 0,
-  },
-  contentContainer: {
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-  },
-  sectionWrap: {
-    gap: 12,
-  },
-  sectionHeading: {
-    fontSize: 14,
-    fontWeight: '700',
-    marginBottom: 4,
-  },
-  goalsGrid: {
-    gap: 8,
-  },
-  goalCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 12,
-    borderRadius: 12,
-    borderWidth: 1,
-    gap: 12,
-  },
-  goalIconWrap: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  goalTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  goalDesc: {
-    fontSize: 12,
-    marginTop: 2,
-  },
-  categoryBlock: {
-    marginBottom: 14,
-    gap: 6,
-  },
-  categoryTitle: {
-    fontSize: 12,
-    fontWeight: '800',
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
-  },
-  featureList: {
-    gap: 6,
-  },
-  featureRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  tabText: { fontSize: 12, fontWeight: '600', textAlign: 'center' },
+  content: { padding: 16, paddingBottom: 24, gap: 10 },
+  heading: { fontSize: 20, fontWeight: '700' },
+  textWrap: { flex: 1, minWidth: 0 },
+  body: { fontSize: 15, lineHeight: 22 },
+  description: { fontSize: 13, lineHeight: 18 },
+  article: { padding: 14, gap: 8, borderWidth: StyleSheet.hairlineWidth, borderRadius: 12 },
+  topicToggle: {
+    minHeight: 44,
     padding: 10,
+    gap: 8,
+    alignItems: 'center',
+    flexDirection: 'row',
+    borderWidth: StyleSheet.hairlineWidth,
     borderRadius: 10,
-    borderWidth: 1,
-    gap: 10,
   },
-  featureIconWrap: {
-    width: 32,
-    height: 32,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  featureTitleRow: {
+  row: {
     flexDirection: 'row',
+    minHeight: 48,
+    paddingVertical: 10,
     alignItems: 'center',
-    gap: 6,
-  },
-  featureTitle: {
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  featureDesc: {
-    fontSize: 11,
-    marginTop: 1,
-  },
-  badge: {
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 6,
-  },
-  badgeText: {
-    fontSize: 9,
-    fontWeight: '600',
-  },
-  guideHeader: {
-    gap: 4,
-    marginBottom: 4,
-  },
-  guideBadge: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
-    gap: 4,
-    marginBottom: 4,
-  },
-  guideBadgeText: {
-    fontSize: 10,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
-  guideTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-  },
-  guidePurpose: {
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  guideCard: {
-    padding: 14,
-    borderRadius: 12,
-    borderWidth: 1,
     gap: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
   },
-  guideSubheading: {
-    fontSize: 13,
-    fontWeight: '700',
-  },
-  stepRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 10,
-  },
-  stepNumber: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 1,
-  },
-  stepNumberText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  stepText: {
-    flex: 1,
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  caveatCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 12,
-    borderRadius: 10,
-    borderWidth: 1,
-    gap: 10,
-  },
-  caveatText: {
-    flex: 1,
-    fontSize: 12,
-    lineHeight: 16,
-  },
+  rowTitle: { fontSize: 15, fontWeight: '700' },
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    gap: 8,
+    paddingHorizontal: 10,
+    borderWidth: StyleSheet.hairlineWidth,
     borderRadius: 10,
-    borderWidth: 1,
-    gap: 8,
   },
-  searchInput: {
-    flex: 1,
-    fontSize: 14,
-    paddingVertical: 4,
-  },
-  subGroupHeading: {
-    fontSize: 11,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-    marginBottom: 6,
-  },
-  searchResultRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 10,
-    borderRadius: 8,
-    borderWidth: 1,
-    gap: 8,
-    marginBottom: 4,
-  },
-  searchResultText: {
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  emptyState: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 32,
-    gap: 8,
-  },
-  emptyText: {
-    fontSize: 13,
-  },
+  searchInput: { flex: 1, minHeight: 46, fontSize: 15 },
 });
