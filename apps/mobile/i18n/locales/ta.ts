@@ -793,7 +793,7 @@ const ta = {
   "common": {
     "sortBy": "வரிசைப்படுத்து",
     "showMoreCount": "அனைத்தையும் காட்டு ( {{count}} )",
-    "clear": "க்லியர்",
+    "clear": "அழி",
     "loadMore": "மேலும் ஏற்றவும்",
     "archive": "காப்பகம்",
     "showLess": "குறைவாகக் காட்டு",

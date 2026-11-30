@@ -51,6 +51,7 @@ export function DiscoveryGuideHint({ sourceScreen, topic }: GuideLocation) {
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
+        accessibilityLabel={t('discovery.tabs.guide')}
         onPress={() => setOpen((previous) => !previous)}
         style={styles.hintToggle}
       >

@@ -99,19 +99,21 @@ export default function DiscoveryHubSheet({
   }
 
   function renderMatch(match: GuideMatch) {
+    const title = translatedTitle(match.guide);
     return (
       <Pressable
         key={`${match.guide.screenKey}/${match.topic?.id ?? ''}`}
         style={[styles.row, { borderBottomColor: colors.border }]}
         onPress={() => select(match)}
         accessibilityRole="button"
+        accessibilityLabel={match.topic ? `${match.topic.title}, ${title}` : title}
       >
         <View style={styles.textWrap}>
           <Text style={[styles.rowTitle, { color: colors.text }]}>
-            {match.topic?.title ?? translatedTitle(match.guide)}
+            {match.topic?.title ?? title}
           </Text>
           <Text style={[styles.description, { color: colors.textSecondary }]}>
-            {match.topic ? translatedTitle(match.guide) : match.guide.purpose}
+            {match.topic ? title : match.guide.purpose}
           </Text>
         </View>
         <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
@@ -151,7 +153,7 @@ export default function DiscoveryHubSheet({
     <Modal visible animationType="slide" transparent onRequestClose={onClose}>
       <KeyboardAvoidingView
         style={[styles.backdrop, { paddingTop: insets.top + 8 }]}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === 'android' ? 'height' : 'padding'}
       >
         <Pressable accessible={false} style={StyleSheet.absoluteFill} onPress={onClose} />
         <View
@@ -182,6 +184,7 @@ export default function DiscoveryHubSheet({
                 <Pressable
                   key={tab.value}
                   accessibilityRole="tab"
+                  accessibilityLabel={tab.label}
                   accessibilityState={{ selected: active }}
                   style={[
                     styles.tab,
@@ -276,6 +279,11 @@ export default function DiscoveryHubSheet({
                     <Pressable
                       style={[styles.row, { borderBottomColor: colors.border }]}
                       accessibilityRole="button"
+                      accessibilityLabel={t(
+                        guide.entryRoute
+                          ? 'discoveryGuide.openStartingPage'
+                          : 'discoveryGuide.openPage',
+                      )}
                       onPress={() => openRoute(route)}
                     >
                       <Text style={[styles.rowTitle, styles.textWrap, { color: colors.primary }]}>
@@ -333,6 +341,7 @@ export default function DiscoveryHubSheet({
                   <View key={group}>
                     <Pressable
                       accessibilityRole="button"
+                      accessibilityLabel={groupLabels[group]}
                       accessibilityState={{ expanded: openGroup === group }}
                       style={[
                         styles.topicToggle,
@@ -375,6 +384,7 @@ export default function DiscoveryHubSheet({
                     onChangeText={setQuery}
                     autoCorrect={false}
                     returnKeyType="search"
+                    onSubmitEditing={Keyboard.dismiss}
                   />
                   {!!query && (
                     <Pressable
