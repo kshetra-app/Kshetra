@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import type { LiveHostAccessResponse } from '@kshetra/shared';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WritingKeyboardButton } from '../../components/WritingTools';
@@ -9,7 +10,6 @@ import { useAuthStore } from '../../stores/auth';
 import { useUserProfileStore } from '../../stores/userProfile';
 import { useLiveExchangeStore } from '../../stores/liveExchange';
 import { useActiveStateStore } from '../../stores/activeState';
-import { useContributorVerificationStore } from '../../stores/contributorVerification';
 import { gateContentAction } from '../../lib/contentAccountability';
 import { hydrateContributorKYC } from '../../lib/contributorKycService';
 import {
@@ -17,7 +17,6 @@ import {
   type AccreditationTier,
   type IssueCategory,
 } from '../../lib/lmxTypes';
-import { canAccessLive } from '../../lib/pageGating';
 import { useTheme } from '../../lib/theme';
 import { apiClient } from '../../lib/api';
 import { API_BASE_URL } from '../../lib/constants';
@@ -40,20 +39,15 @@ export default function GoLiveScreen() {
   const user = useAuthStore((state) => state.user);
   const profile = useUserProfileStore((state) => state.profile);
   const userId = user?.id;
-  const verificationState = useContributorVerificationStore((state) =>
-    state.ownerUserId === userId ? state.kycLoadState : 'idle',
-  );
-  const isVerified = useContributorVerificationStore(
-    (state) => state.ownerUserId === userId && state.kycRecord?.status === 'verified',
-  );
   const stateCode = useActiveStateStore((state) => state.stateCode);
   const startLiveEvent = useLiveExchangeStore((state) => state.startLiveEvent);
-  const access = canAccessLive(
-    profile?.id === userId ? profile?.role : undefined,
-    isVerified ? 'verified' : undefined,
-    Boolean(user?.email_confirmed_at),
-  );
-  const [available, setAvailable] = useState<boolean | null>(null);
+  const [hostCheck, setHostCheck] = useState<{
+    ownerId: string;
+    access: LiveHostAccessResponse | null;
+  }>();
+  const accessRequest = useRef(0);
+  const access = hostCheck?.ownerId === userId ? hostCheck?.access : undefined;
+  const stagingTest = access?.mode === 'staging_test';
   const [category, setCategory] = useState<IssueCategory>('general');
   const [tags, setTags] = useState('');
   const [opening, setOpening] = useState(false);
@@ -62,40 +56,50 @@ export default function GoLiveScreen() {
   const processing = useRef(false);
   const studioLink = useRef<{ href: string; ownerId: string } | null>(null);
 
-  const refreshAvailability = useCallback(async () => {
-    setAvailable(null);
+  const refreshAccess = useCallback(async () => {
+    if (!userId) return;
+    const requestId = ++accessRequest.current;
+    setHostCheck(undefined);
     try {
-      const { data } = await apiClient.get<{ publishAvailable: boolean }>('/api/v1/lmx/status', {
-        authPolicy: 'public',
+      const { data } = await apiClient.get<LiveHostAccessResponse>('/api/v1/lmx/host-access', {
+        authPolicy: 'authenticated',
       });
-      setAvailable(data.publishAvailable === true);
+      if (requestId === accessRequest.current && useAuthStore.getState().user?.id === userId) {
+        setHostCheck({ ownerId: userId, access: data });
+      }
     } catch {
-      setAvailable(false);
+      if (requestId === accessRequest.current && useAuthStore.getState().user?.id === userId) {
+        setHostCheck({ ownerId: userId, access: null });
+      }
     }
-  }, []);
+  }, [userId]);
 
   useFocusEffect(
     useCallback(() => {
-      void refreshAvailability();
-      if (userId) void hydrateContributorKYC(userId);
-    }, [refreshAvailability, userId]),
+      void refreshAccess();
+      return () => { accessRequest.current += 1; };
+    }, [refreshAccess]),
   );
 
-  const canOpen =
-    available === true && access.allowed && Boolean(user) && verificationState === 'ready';
+  const canOpen = Boolean(user && access && access.mode !== 'blocked' && access.publishAvailable);
+
+  async function showVerification() {
+    if (!userId) return;
+    await hydrateContributorKYC(userId);
+    if (useAuthStore.getState().user?.id === userId) gateContentAction('go_live');
+  }
 
   async function openStudio() {
     if (!canOpen || !user || processing.current) return;
-    if (!gateContentAction('go_live')) return;
     processing.current = true;
     setOpening(true);
     setError(null);
     try {
       if (studioLink.current?.ownerId !== user.id) {
-        const tier: AccreditationTier = profile?.role === 'journalist' ? 'accredited' : 'citizen';
+        const tier: AccreditationTier = profile?.id === user.id && profile.role === 'journalist' ? 'accredited' : 'citizen';
         const event = await startLiveEvent({
           reporterId: user.id,
-          reporterName: profile?.displayName || t('common.guest'),
+          reporterName: (profile?.id === user.id ? profile.displayName : undefined) || t('common.guest'),
           accreditationTier: tier,
           issueCategory: category,
           tags: tags
@@ -137,20 +141,16 @@ export default function GoLiveScreen() {
     }
   }
 
-  const blockedMessage = !user
-    ? t('lmx.goLiveScreen.signInRequired', { defaultValue: 'Sign in to start a broadcast.' })
-    : access.reason === 'unverified_email'
-      ? t('lmx.goLiveScreen.emailRequired', {
-          defaultValue: 'Confirm your email address to broadcast.',
-        })
-      : access.reason === 'unverified'
-        ? t('lmx.goLiveScreen.verificationRequired', {
-            defaultValue: 'Verify your contributor profile to broadcast.',
-          })
-        : t('lmx.goLiveScreen.roleRequired', {
-            defaultValue:
-              'Live broadcasting is available to verified candidates, parties and journalists.',
-          });
+  const blockedReason = access?.mode === 'blocked' ? access.reason : undefined;
+  const blockedMessage = blockedReason === 'UNVERIFIED_EMAIL'
+    ? t('lmx.goLiveScreen.emailRequired')
+    : blockedReason === 'UNVERIFIED'
+      ? t('lmx.goLiveScreen.verificationRequired')
+      : blockedReason === 'SUSPENDED'
+        ? t('lmx.goLiveScreen.hostSuspended')
+        : blockedReason === 'PROFILE_NOT_FOUND'
+          ? t('lmx.goLiveScreen.profileRequired')
+          : t('lmx.goLiveScreen.roleRequired');
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -175,52 +175,40 @@ export default function GoLiveScreen() {
       </View>
 
       <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
-        {available === null ? (
-          <Text accessibilityRole="text" style={{ color: colors.text }}>
-            {t('common.loading')}
-          </Text>
-        ) : !available ? (
+        {!user ? (
           <>
-            <Text accessibilityRole="alert" style={{ color: colors.text }}>
-              {t('lmx.goLiveScreen.mediaPlaneUnavailable', {
-                defaultValue: 'Broadcasting is temporarily unavailable.',
-              })}
-            </Text>
-            <Pressable accessibilityRole="button" style={styles.tap} onPress={refreshAvailability}>
-              <Text style={[styles.label, { color: colors.primary }]}>{t('common.refresh')}</Text>
+            <Text style={{ color: colors.text }}>{t('lmx.goLiveScreen.signInRequired')}</Text>
+            <Pressable accessibilityRole="button" style={styles.tap} onPress={() => router.push('/auth/sign-in')}>
+              <Text style={[styles.label, { color: colors.primary }]}>{t('auth.signIn')}</Text>
             </Pressable>
           </>
-        ) : userId && (verificationState === 'idle' || verificationState === 'loading') ? (
-          <Text style={{ color: colors.text }}>{t('kycSheet.checkingStatus')}</Text>
-        ) : userId && verificationState === 'unavailable' ? (
+        ) : access === undefined ? (
+          <Text style={{ color: colors.text }}>{t('common.loading')}</Text>
+        ) : access === null || blockedReason === 'VERIFICATION_UNAVAILABLE' ? (
           <>
-            <Text accessibilityRole="alert" style={{ color: colors.text }}>
-              {t('kycSheet.statusUnavailable')}
-            </Text>
-            <Pressable
-              accessibilityRole="button"
-              style={styles.tap}
-              onPress={() => void hydrateContributorKYC(userId)}
-            >
+            <Text accessibilityRole="alert" style={{ color: colors.text }}>{t('kycSheet.statusUnavailable')}</Text>
+            <Pressable accessibilityRole="button" style={styles.tap} onPress={refreshAccess}>
               <Text style={[styles.label, { color: colors.primary }]}>{t('common.retry')}</Text>
             </Pressable>
           </>
-        ) : !canOpen ? (
+        ) : access.mode === 'blocked' ? (
           <>
             <Text style={{ color: colors.text }}>{blockedMessage}</Text>
-            {!user || access.reason === 'unverified' ? (
-              <Pressable
-                accessibilityRole="button"
-                style={styles.tap}
-                onPress={() => router.push(user ? '/verification' : '/auth/sign-in')}
-              >
-                <Text style={[styles.label, { color: colors.primary }]}>
-                  {user
-                    ? t('auth.getVerified', { defaultValue: 'Get verified' })
-                    : t('auth.signIn')}
-                </Text>
+            {blockedReason === 'UNVERIFIED' && (
+              <Pressable accessibilityRole="button" style={styles.tap} onPress={() => void showVerification()}>
+                <Text style={[styles.label, { color: colors.primary }]}>{t('auth.getVerified')}</Text>
               </Pressable>
-            ) : null}
+            )}
+            <Pressable accessibilityRole="button" style={styles.tap} onPress={refreshAccess}>
+              <Text style={[styles.label, { color: colors.primary }]}>{t('common.refresh')}</Text>
+            </Pressable>
+          </>
+        ) : !access.publishAvailable ? (
+          <>
+            <Text accessibilityRole="alert" style={{ color: colors.text }}>{t('lmx.goLiveScreen.mediaPlaneUnavailable')}</Text>
+            <Pressable accessibilityRole="button" style={styles.tap} onPress={refreshAccess}>
+              <Text style={[styles.label, { color: colors.primary }]}>{t('common.refresh')}</Text>
+            </Pressable>
           </>
         ) : (
           <>
@@ -265,9 +253,7 @@ export default function GoLiveScreen() {
               })}
             </Text>
             <Text style={{ color: colors.textSecondary }}>
-              {t('lmx.goLiveScreen.reviewBeforePublic', {
-                defaultValue: 'Your broadcast appears in Live after a reviewer approves it.',
-              })}
+              {t(stagingTest ? 'lmx.goLiveScreen.stagingTestNotice' : 'lmx.goLiveScreen.reviewBeforePublic')}
             </Text>
             {error && (
               <Text accessibilityRole="alert" style={{ color: colors.text }}>

@@ -6,6 +6,23 @@
 
 // ─── 1. REPRESENTATIVE CIVIC RESPONSE (JOB 037) ───
 
+export type LiveHostBlockReason =
+  | 'UNVERIFIED_EMAIL'
+  | 'PROFILE_NOT_FOUND'
+  | 'INELIGIBLE_ROLE'
+  | 'UNVERIFIED'
+  | 'SUSPENDED'
+  | 'VERIFICATION_UNAVAILABLE';
+
+export type LiveHostAccess =
+  | { mode: 'reviewed' | 'staging_test' }
+  | {
+      mode: 'blocked';
+      reason: LiveHostBlockReason;
+    };
+
+export type LiveHostAccessResponse = LiveHostAccess & { publishAvailable: boolean };
+
 export interface RepresentativeCivicResponseCreateRequest {
   issueId: string;
   responseText: string;

@@ -808,12 +808,12 @@ export const SCREEN_GUIDES: Record<string, ScreenGuideEntry> = {
       {
         id: 'access',
         title: 'Contributor access',
-        body: 'Sign in and complete contributor verification if requested. Choose a Page only if your account has publishing permission for it.',
+        body: 'Sign in, confirm your email and complete contributor verification if requested. On an authorized Staging test account, look for the test broadcast notice.',
       },
       {
         id: 'setup',
         title: 'Event details',
-        body: 'Enter a meaningful title and description, choose the category, language and geography, then select the applicable broadcast timing or visibility controls.',
+        body: 'Choose a category and add optional tags. The studio uses your current state and app language. Review the screen before opening the browser.',
       },
       {
         id: 'studio',

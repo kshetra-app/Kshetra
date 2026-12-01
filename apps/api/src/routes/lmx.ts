@@ -25,9 +25,93 @@ import {
 import { resolveAdminActor } from '../lib/adminAuthorization';
 import { resolveAuthenticatedUser } from '../lib/userAuth';
 import { renderReviewPreviewHtml, renderStudioHtml } from '../modules/broadcast/studioHtml';
-import { getContentArchiveCutoff } from '@kshetra/shared';
+import {
+  getContentArchiveCutoff,
+  type LiveHostAccess,
+  type LiveHostAccessResponse,
+  type LiveHostBlockReason,
+} from '@kshetra/shared';
+import { decideLiveHostAccess, isStagingLiveDeployment } from '../lib/liveHostAccess';
 
 const isProductionRuntime = () => isProductionLikeRuntime();
+type HostedConfig = ReturnType<typeof getHostedLiveConfig>;
+interface LiveActor {
+  id: string;
+  confirmedEmail: boolean;
+  appMetadata?: Record<string, unknown>;
+}
+
+async function liveActor(authorization?: string): Promise<LiveActor | null> {
+  if (!authorization?.startsWith('Bearer ')) return null;
+  try {
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser(authorization.slice(7).trim());
+    return !error && user
+      ? {
+          id: user.id,
+          confirmedEmail: Boolean(user.email_confirmed_at),
+          appMetadata: user.app_metadata,
+        }
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+const hostErrors: Record<LiveHostBlockReason, string> = {
+  UNVERIFIED_EMAIL: 'Confirm your email address to broadcast.',
+  PROFILE_NOT_FOUND: 'User profile not found.',
+  INELIGIBLE_ROLE:
+    'Live broadcasting is restricted to candidates, parties, and accredited journalists.',
+  UNVERIFIED: 'Verify your contributor profile to broadcast.',
+  SUSPENDED: 'This account cannot host a broadcast.',
+  VERIFICATION_UNAVAILABLE: 'Could not check contributor verification.',
+};
+
+async function loadLiveHost(
+  actor: LiveActor,
+  hosted: HostedConfig,
+): Promise<{
+  access: LiveHostAccess;
+  profile?: { display_name?: string; role?: string };
+}> {
+  if (hosted && !actor.confirmedEmail) {
+    return { access: { mode: 'blocked', reason: 'UNVERIFIED_EMAIL' } };
+  }
+  const { data: profile, error: profileError } = await supabase
+    .from('user_profiles')
+    .select('role, verification_status, display_name')
+    .eq('user_id', actor.id)
+    .maybeSingle();
+  if (profileError) return { access: { mode: 'blocked', reason: 'VERIFICATION_UNAVAILABLE' } };
+  if (!profile) return { access: { mode: 'blocked', reason: 'PROFILE_NOT_FOUND' } };
+
+  const verification = hosted
+    ? await supabase
+        .from('creator_kyc_records')
+        .select('status')
+        .eq('user_id', actor.id)
+        .maybeSingle()
+    : { data: { status: profile.verification_status }, error: null };
+  return {
+    access: decideLiveHostAccess({
+      hosted: Boolean(hosted),
+      confirmedEmail: actor.confirmedEmail,
+      role: profile.role,
+      verification: verification.data?.status,
+      verificationUnavailable: Boolean(verification.error),
+      stagingTester:
+        actor.appMetadata?.poligram_staging_live_test === true &&
+        isStagingLiveDeployment(hosted?.studioOrigin),
+    }),
+    profile,
+  };
+}
+
+const publicLiveBuffers = ['cleared', 'bypassed'];
+const reviewLiveBuffers = ['buffering', ...publicLiveBuffers, 'held'];
 
 // ─── AJV SCHEMAS FOR LMX ROUTES ───
 
@@ -244,6 +328,36 @@ export async function lmxRoutes(app: FastifyInstance) {
     });
   });
 
+  app.get('/api/v1/lmx/host-access', async (request, reply) => {
+    reply.header('Cache-Control', 'no-store');
+    const actor = await liveActor(request.headers.authorization);
+    if (!actor)
+      return sendApiError(reply, request, 401, 'Unauthorized', 'Sign in to broadcast.', {
+        code: 'UNAUTHORIZED',
+      });
+    const hosted = getHostedLiveConfig();
+    try {
+      const { access } = await loadLiveHost(actor, hosted);
+      const result: LiveHostAccessResponse = {
+        ...access,
+        publishAvailable:
+          access.mode !== 'blocked' && Boolean(hosted && (await isHostedLiveReady(hosted))),
+      };
+      return reply.send(result);
+    } catch {
+      return sendApiError(
+        reply,
+        request,
+        503,
+        'Service Unavailable',
+        hostErrors.VERIFICATION_UNAVAILABLE,
+        {
+          code: 'VERIFICATION_UNAVAILABLE',
+        },
+      );
+    }
+  });
+
   app.addContentTypeParser(
     'application/sdp',
     { parseAs: 'string', bodyLimit: 64 * 1024 },
@@ -325,19 +439,39 @@ export async function lmxRoutes(app: FastifyInstance) {
       .eq('id', id)
       .maybeSingle();
     if (error) return reply.code(503).send();
-    if (data?.status === 'live') return { published: data.buffer_state === 'cleared' };
+    if (data?.status === 'live')
+      return { published: publicLiveBuffers.includes(data.buffer_state) };
     if (data?.status !== 'preparing') return reply.code(409).send();
+    let stagingTest = false;
+    if (isStagingLiveDeployment(config.studioOrigin)) {
+      const audit = await supabase
+        .from('action_fingerprints')
+        .select('id')
+        .eq('content_id', id)
+        .eq('content_type', 'live_stream')
+        .eq('action_type', 'go_live')
+        .eq('screen_name', 'go_live_staging_test')
+        .limit(1)
+        .maybeSingle();
+      if (audit.error) return reply.code(503).send();
+      stagingTest = Boolean(audit.data);
+    }
     const now = new Date().toISOString();
     const saved = await supabase
       .from('live_events')
-      .update({ status: 'live', started_at: now, updated_at: now })
+      .update({
+        status: 'live',
+        started_at: now,
+        updated_at: now,
+        ...(stagingTest && { buffer_state: 'bypassed' }),
+      })
       .eq('id', id)
       .eq('status', 'preparing')
-      .select('id')
+      .select('buffer_state')
       .maybeSingle();
     if (saved.error) return reply.code(503).send();
     if (!saved.data) return reply.code(409).send();
-    return { published: false };
+    return { published: publicLiveBuffers.includes(saved.data.buffer_state) };
   });
 
   app.delete<{ Params: { id: string; resource: string } }>(
@@ -411,10 +545,7 @@ export async function lmxRoutes(app: FastifyInstance) {
         .eq('id', id)
         .in('status', replay ? ['ended', 'archived'] : ['live'])
         .eq('visibility_mode', 'public');
-      query = query.in(
-        'buffer_state',
-        review ? ['buffering', 'cleared', 'held'] : ['cleared', 'bypassed'],
-      );
+      query = query.in('buffer_state', review ? reviewLiveBuffers : publicLiveBuffers);
       const { data, error } = await query.maybeSingle();
       if (error) return reply.code(503).send();
       if (!data) return reply.code(404).send();
@@ -461,7 +592,7 @@ export async function lmxRoutes(app: FastifyInstance) {
       )
       .eq('status', 'live')
       .eq('visibility_mode', 'public')
-      .in('buffer_state', ['buffering', 'cleared', 'held'])
+      .in('buffer_state', reviewLiveBuffers)
       .order('started_at', { ascending: false })
       .limit(50);
     if (error) return reply.code(503).send();
@@ -483,7 +614,7 @@ export async function lmxRoutes(app: FastifyInstance) {
       .eq('id', id)
       .eq('status', 'live')
       .eq('visibility_mode', 'public')
-      .in('buffer_state', ['buffering', 'cleared', 'held'])
+      .in('buffer_state', reviewLiveBuffers)
       .maybeSingle();
     if (error) return reply.code(503).send();
     if (!data) return reply.code(404).send();
@@ -509,7 +640,7 @@ export async function lmxRoutes(app: FastifyInstance) {
       let query = supabase
         .from('live_events')
         .select('*, live_event_ai(*)')
-        .in('buffer_state', ['cleared', 'bypassed'])
+        .in('buffer_state', publicLiveBuffers)
         .eq('visibility_mode', 'public')
         .order(status === 'archive' ? 'ended_at' : 'started_at', { ascending: false })
         .order('priority_score', { ascending: false })
@@ -590,8 +721,7 @@ export async function lmxRoutes(app: FastifyInstance) {
         const config = getHostedLiveConfig();
         if (
           (isProductionRuntime() || config) &&
-          (data.visibility_mode !== 'public' ||
-            !['cleared', 'bypassed'].includes(data.buffer_state))
+          (data.visibility_mode !== 'public' || !publicLiveBuffers.includes(data.buffer_state))
         ) {
           return reply.code(404).send();
         }
@@ -624,158 +754,35 @@ export async function lmxRoutes(app: FastifyInstance) {
       const body = request.body || {};
       const hosted = getHostedLiveConfig();
 
-      // 1. Authenticate user from session token or non-prod x-user-id header
-      const authHeader = request.headers.authorization;
-      let userId: string | null = null;
-      let emailConfirmed = false;
-
-      if (authHeader && authHeader.startsWith('Bearer ')) {
-        const token = authHeader.replace('Bearer ', '').trim();
-        try {
-          const {
-            data: { user },
-            error: authErr,
-          } = await supabase.auth.getUser(token);
-          if (!authErr && user) {
-            userId = user.id;
-            emailConfirmed = Boolean(user.email_confirmed_at);
-          }
-        } catch {
-          // Auth lookup failed
-        }
+      let actor = await liveActor(request.headers.authorization);
+      const localUserId = request.headers['x-user-id'];
+      if (!actor && !hosted && !isProductionRuntime() && typeof localUserId === 'string') {
+        actor = { id: localUserId, confirmedEmail: false };
+      }
+      if (!actor) {
+        return sendApiError(reply, request, 401, 'Unauthorized', 'Sign in to broadcast.', {
+          code: 'UNAUTHORIZED',
+        });
       }
 
-      // Accept explicit x-user-id header only in non-production environments
-      if (
-        !userId &&
-        !hosted &&
-        !isProductionRuntime() &&
-        typeof request.headers['x-user-id'] === 'string'
-      ) {
-        userId = request.headers['x-user-id'];
-      }
-
-      if (!userId) {
+      const userId = actor.id;
+      const { access, profile } = await loadLiveHost(actor, hosted).catch(() => ({
+        access: { mode: 'blocked', reason: 'VERIFICATION_UNAVAILABLE' } as const,
+        profile: undefined,
+      }));
+      if (access.mode === 'blocked') {
+        const unavailable = access.reason === 'VERIFICATION_UNAVAILABLE';
         return sendApiError(
           reply,
           request,
-          401,
-          'Unauthorized',
-          'Unauthorized: Authentication required to create a live broadcast.',
-          {
-            code: 'UNAUTHORIZED',
-          },
-        );
-      }
-      if (hosted && !emailConfirmed) {
-        return sendApiError(
-          reply,
-          request,
-          403,
-          'Forbidden',
-          'Confirm your email address to broadcast.',
-          {
-            code: 'UNVERIFIED_EMAIL',
-          },
-        );
-      }
-
-      // 2. Query user's real profile from Supabase user_profiles table
-      let profile: { role?: string; verification_status?: string; display_name?: string } | null =
-        null;
-      try {
-        const { data, error: profileErr } = await supabase
-          .from('user_profiles')
-          .select('role, verification_status, display_name')
-          .eq('user_id', userId)
-          .maybeSingle();
-
-        if (profileErr || !data) {
-          return sendApiError(
-            reply,
-            request,
-            403,
-            'Forbidden',
-            'Forbidden: User profile not found.',
-            {
-              code: 'PROFILE_NOT_FOUND',
-            },
-          );
-        }
-        profile = data;
-      } catch {
-        return sendApiError(
-          reply,
-          request,
-          403,
-          'Forbidden',
-          'Forbidden: User profile not found.',
-          {
-            code: 'PROFILE_NOT_FOUND',
-          },
-        );
-      }
-
-      // 3. Role & KYC verification gating
-      const allowedRoles = ['aspirant', 'politician', 'party', 'journalist', 'admin'];
-      if (!profile.role || !allowedRoles.includes(profile.role)) {
-        return sendApiError(
-          reply,
-          request,
-          403,
-          'Forbidden',
-          'Forbidden: Live broadcasting is restricted to candidates, parties, and accredited journalists.',
-          {
-            code: 'INELIGIBLE_ROLE',
-          },
-        );
-      }
-
-      if (!hosted && profile.verification_status !== 'verified') {
-        return sendApiError(
-          reply,
-          request,
-          403,
-          'Forbidden',
-          'Forbidden: Live broadcasting requires a verified contributor profile (KYC verification).',
-          {
-            code: 'UNVERIFIED',
-          },
+          unavailable ? 503 : 403,
+          unavailable ? 'Service Unavailable' : 'Forbidden',
+          hostErrors[access.reason],
+          { code: access.reason },
         );
       }
 
       const hosts = getMediaHosts();
-      if (hosted) {
-        const { data: verification, error } = await supabase
-          .from('creator_kyc_records')
-          .select('status')
-          .eq('user_id', userId)
-          .maybeSingle();
-        if (error) {
-          return sendApiError(
-            reply,
-            request,
-            503,
-            'Service Unavailable',
-            'Could not check contributor verification.',
-            {
-              code: 'VERIFICATION_UNAVAILABLE',
-            },
-          );
-        }
-        if (verification?.status !== 'verified') {
-          return sendApiError(
-            reply,
-            request,
-            403,
-            'Forbidden',
-            'Verify your contributor profile to broadcast.',
-            {
-              code: 'UNVERIFIED',
-            },
-          );
-        }
-      }
       if (
         (hosted && !(await isHostedLiveReady(hosted))) ||
         (!hosted && isProductionRuntime() && !isMediaPipelineConfigured(hosts))
@@ -835,11 +842,18 @@ export async function lmxRoutes(app: FastifyInstance) {
                 alert_departments: [],
                 affiliation_id: null,
                 active_brand_kit_id: null,
-                accreditation_tier: profile.role === 'journalist' ? 'accredited' : 'citizen',
+                accreditation_tier:
+                  access.mode === 'reviewed' && profile?.role === 'journalist'
+                    ? 'accredited'
+                    : 'citizen',
+                staging_test: access.mode === 'staging_test',
               }
             : {}),
           reporter_id: userId,
-          reporter_name: profile.display_name || body.reporter_name,
+          reporter_name:
+            access.mode === 'staging_test'
+              ? `[Staging test] ${(profile?.display_name || 'Broadcaster').slice(0, 82)}`
+              : profile?.display_name || body.reporter_name,
           credibility_score: hosted ? null : 50,
           media_ingest_url: hosted ? null : pipeline.ingestUrl,
           media_playback_hls: playback,

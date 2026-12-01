@@ -2877,6 +2877,9 @@ const en =  {
       "subtitle": "Be the first — tap Go Live to broadcast from here."
     },
     "goLiveScreen": {
+      "stagingTestNotice": "Staging test broadcast. It appears in the Staging Live feed once Studio connects.",
+      "hostSuspended": "This account cannot host a broadcast.",
+      "profileRequired": "Complete your Poligram profile before broadcasting.",
       "createFailed": "The broadcast studio could not be opened. Check your connection and try again.",
       "signInRequired": "Sign in to start a broadcast.",
       "emailRequired": "Confirm your email address to broadcast.",
