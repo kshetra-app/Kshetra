@@ -21,7 +21,6 @@ import { IS_LIVE_ENVIRONMENT } from '../../lib/environment';
 import { useTheme } from '../../lib/theme';
 import { useCampaignStore } from '../../stores/campaign';
 import { ChoiceMenu } from '../CompactToolbar';
-import { DiscoveryGuideHint } from '../DiscoveryGuideButton';
 import FacebookStagingPublishing from './FacebookStagingPublishing';
 
 export type OutreachChannel = 'chat' | 'status' | 'facebook' | 'voice';
@@ -226,7 +225,6 @@ export default function SimplifiedOutreach({
           }}
           options={CHANNELS.map(({ value, labelKey, icon }) => ({ value, label: t(labelKey), icon }))}
         />
-        <DiscoveryGuideHint sourceScreen="campaign_manager" topic={isWhatsApp ? 'whatsapp' : channel} />
       </View>
 
       {channel === 'facebook' && <FacebookStagingPublishing key={campaignId} campaignId={campaignId} />}

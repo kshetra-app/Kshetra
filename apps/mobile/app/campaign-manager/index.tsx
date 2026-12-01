@@ -1,4 +1,4 @@
-import { ChoiceMenu, CompactToolbar } from '../../components/CompactToolbar';
+import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
 import React, { useCallback, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
@@ -14,7 +14,7 @@ import GrassrootsBooths from '../../components/campaign/GrassrootsBooths';
 import GrassrootsWorkers from '../../components/campaign/GrassrootsWorkers';
 import CampaignAds from '../../components/campaign/CampaignAds';
 import CreateCampaignModal from '../../components/campaign/CreateCampaignModal';
-import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 
 export type MainCampaignTab = 'overview' | 'outreach' | 'booths' | 'workers' | 'ads';
 
@@ -41,8 +41,8 @@ export default function CampaignManagerScreen() {
   const [activeTab, setActiveTab] = useState<MainCampaignTab>('outreach');
   const [outreachChannel, setOutreachChannel] = useState<OutreachChannel>('chat');
   const [refreshing, setRefreshing] = useState(false);
-  const [helpVisible, setHelpVisible] = useState(false);
   const [createCampaignVisible, setCreateCampaignVisible] = useState(false);
+  const outreachTopic = outreachChannel === 'chat' || outreachChannel === 'status' ? 'whatsapp' : outreachChannel;
 
   const loadCampaignWorkspace = useCampaignStore((s) => s.loadCampaignWorkspace);
 
@@ -69,34 +69,10 @@ export default function CampaignManagerScreen() {
           headerTintColor: colors.primary,
           headerTitleStyle: { fontWeight: '800', fontSize: 17 },
           headerRight: () => (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-              <Pressable
-                accessibilityLabel={t('campaignManager.createCampaign', { defaultValue: 'Create a campaign' })}
-                accessibilityRole="button"
-                style={{ padding: 4 }}
-                onPress={() => setCreateCampaignVisible(true)}
-              >
-                <Ionicons name="add-circle-outline" size={22} color={colors.primary} />
-              </Pressable>
-              <Pressable
-                accessibilityLabel={t('common.refresh', { defaultValue: 'Refresh campaign data' })}
-                accessibilityRole="button"
-                style={{ padding: 4 }}
-                onPress={onRefresh}
-                disabled={refreshing}
-              >
-                {refreshing
-                  ? <ActivityIndicator size="small" color={colors.primary} />
-                  : <Ionicons name="refresh" size={20} color={colors.primary} />}
-              </Pressable>
-              <Pressable
-                accessibilityLabel={t('discovery.pageHelp.openHelp', { defaultValue: 'Page Help' })}
-                style={{ padding: 4 }}
-                onPress={() => setHelpVisible(true)}
-              >
-                <Ionicons name="help-circle-outline" size={22} color={colors.primary} />
-              </Pressable>
-            </View>
+            <DiscoveryGuideButton
+              sourceScreen="campaign_manager"
+              topic={activeTab === 'outreach' ? outreachTopic : activeTab}
+            />
           ),
         }}
       />
@@ -112,6 +88,23 @@ export default function CampaignManagerScreen() {
             icon: tab.icon as keyof typeof Ionicons.glyphMap,
           }))}
         />
+        <ToolbarButton
+          label={t('campaignManager.createCampaign')}
+          icon="add-circle-outline"
+          onPress={() => setCreateCampaignVisible(true)}
+        />
+        <Pressable
+          accessibilityLabel={t('common.refresh')}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: refreshing, busy: refreshing }}
+          style={[styles.refresh, { backgroundColor: colors.background, borderColor: colors.border }]}
+          onPress={onRefresh}
+          disabled={refreshing}
+        >
+          {refreshing
+            ? <ActivityIndicator size="small" color={colors.primary} />
+            : <Ionicons name="refresh" size={18} color={colors.text} />}
+        </Pressable>
       </CompactToolbar>
 
       {/* ─── Active Tab Content ─── */}
@@ -145,12 +138,6 @@ export default function CampaignManagerScreen() {
         onClose={() => setCreateCampaignVisible(false)}
         onCreated={onCampaignCreated}
       />
-      <DiscoveryHubSheet
-        visible={helpVisible}
-        onClose={() => setHelpVisible(false)}
-        sourceScreen="campaign_manager"
-        topic={activeTab}
-      />
     </View>
   );
 }
@@ -161,4 +148,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   hidden: { display: 'none' },
+  refresh: {
+    width: 44,
+    minHeight: 44,
+    borderWidth: 1,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

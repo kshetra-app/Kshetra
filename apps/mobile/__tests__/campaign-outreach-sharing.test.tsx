@@ -16,7 +16,6 @@ jest.mock('expo-sharing', () => ({
   isAvailableAsync: jest.fn().mockResolvedValue(true),
   shareAsync: jest.fn().mockResolvedValue(undefined),
 }));
-jest.mock('../components/DiscoveryGuideButton', () => ({ DiscoveryGuideHint: () => null }));
 jest.mock('../components/campaign/FacebookStagingPublishing', () => ({
   __esModule: true,
   default: ({ campaignId }: { campaignId: string }) => {
