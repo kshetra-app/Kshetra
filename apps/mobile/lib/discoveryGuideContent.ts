@@ -880,7 +880,7 @@ export const SCREEN_GUIDES: Record<string, ScreenGuideEntry> = {
       {
         id: 'overview',
         title: 'Campaign overview and creation',
-        body: 'Choose a campaign or start one from the workspace. Select the geography and enter the campaign details shown. Check that its name and scope appear in the workspace.',
+        body: 'Choose a campaign or tap Create Campaign. Scroll through the form, fill in the campaign details and tap each date field to pick a day on its calendar. Save the draft and check that its name and scope appear in the workspace.',
       },
       {
         id: 'outreach',

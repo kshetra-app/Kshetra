@@ -2561,7 +2561,7 @@ const mr = {
     "facebookActiveUntil": "{{date}} पर्यंत चाचणी प्रवेश सक्रिय",
     "facebookTestPrice": "रेझरपे चाचणी मोडमध्ये {{days}} दिवसांसाठी {{price}}",
     "facebookOpenTestCheckout": "चाचणी चेकआउट उघडा",
-    "campaignRequiredFields": "YYYY-MM-DD फॉरमॅटमध्ये नाव, दोन-अक्षरी राज्य कोड आणि वैध तारखा एंटर करा.",
+    "campaignRequiredFields": "मोहिमेचे नाव आणि राज्याचा दोन अक्षरी कोड लिहा. त्यानंतर सुरू होण्याची आणि संपण्याची तारीख निवडा.",
     "campaignDateOrder": "समाप्ती तारीख प्रारंभ तारखेची किंवा नंतरची असणे आवश्यक आहे.",
     "campaignBudgetInvalid": "वैध गैर-नकारात्मक बजेट प्रविष्ट करा किंवा ते रिक्त सोडा.",
     "campaignNotSaved": "मोहीम जतन केलेली नाही",

@@ -2561,7 +2561,7 @@ const pa = {
     "facebookActiveUntil": "{{date}} ਤੱਕ ਟੈਸਟ ਪਹੁੰਚ ਸਰਗਰਮ ਹੈ",
     "facebookTestPrice": "ਰੇਜ਼ਰਪੇ ਟੈਸਟ ਮੋਡ ਵਿੱਚ {{days}} ਦਿਨਾਂ ਲਈ {{price}}",
     "facebookOpenTestCheckout": "ਟੈਸਟ ਚੈੱਕਆਉਟ ਖੋਲ੍ਹੋ",
-    "campaignRequiredFields": "YYYY-MM-DD ਫਾਰਮੈਟ ਵਿੱਚ ਇੱਕ ਨਾਮ, ਇੱਕ ਦੋ-ਅੱਖਰਾਂ ਦਾ ਸਟੇਟ ਕੋਡ, ਅਤੇ ਵੈਧ ਮਿਤੀਆਂ ਦਾਖਲ ਕਰੋ।",
+    "campaignRequiredFields": "ਮੁਹਿੰਮ ਦਾ ਨਾਮ ਅਤੇ ਰਾਜ ਦਾ ਦੋ ਅੱਖਰਾਂ ਵਾਲਾ ਕੋਡ ਦਿਓ। ਫਿਰ ਸ਼ੁਰੂ ਅਤੇ ਸਮਾਪਤੀ ਦੀਆਂ ਤਾਰੀਖਾਂ ਚੁਣੋ।",
     "campaignDateOrder": "ਸਮਾਪਤੀ ਮਿਤੀ ਸ਼ੁਰੂਆਤੀ ਮਿਤੀ 'ਤੇ ਜਾਂ ਇਸ ਤੋਂ ਬਾਅਦ ਦੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
     "campaignBudgetInvalid": "ਇੱਕ ਵੈਧ ਗੈਰ-ਨਕਾਰਾਤਮਕ ਬਜਟ ਦਾਖਲ ਕਰੋ, ਜਾਂ ਇਸਨੂੰ ਖਾਲੀ ਛੱਡੋ।",
     "campaignNotSaved": "ਮੁਹਿੰਮ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਗਈ",

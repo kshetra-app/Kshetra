@@ -2561,7 +2561,7 @@ const as = {
     "facebookActiveUntil": "{{date}} লৈকে সক্ৰিয় অভিগম পৰীক্ষা কৰক",
     "facebookTestPrice": "Razorpay পৰীক্ষা মোডত {{days}} দিনৰ বাবে {{price}}",
     "facebookOpenTestCheckout": "পৰীক্ষাৰ চেকআউট খোলক",
-    "campaignRequiredFields": "এটা নাম, এটা দুটা আখৰৰ অৱস্থা ক'ড, আৰু বৈধ তাৰিখসমূহ YYYY-MM-DD বিন্যাসত সুমুৱাওক।",
+    "campaignRequiredFields": "প্ৰচাৰৰ নাম আৰু ৰাজ্যৰ দুটা আখৰৰ ক’ড দিয়ক। তাৰ পাছত আৰম্ভণি আৰু শেষৰ তাৰিখ বাছক।",
     "campaignDateOrder": "শেষৰ তাৰিখ আৰম্ভণিৰ তাৰিখত বা তাৰ পিছত হ’ব লাগিব।",
     "campaignBudgetInvalid": "এটা বৈধ অঋণাত্মক বাজেট দিয়ক, বা ইয়াক খালী ৰাখক।",
     "campaignNotSaved": "অভিযান সংৰক্ষণ কৰা হোৱা নাই",

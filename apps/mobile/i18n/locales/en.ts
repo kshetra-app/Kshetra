@@ -2549,7 +2549,7 @@ const en =  {
     "facebookActiveUntil": "Test access active until {{date}}",
     "facebookTestPrice": "{{price}} for {{days}} days in Razorpay Test Mode",
     "facebookOpenTestCheckout": "Open test checkout",
-    "campaignRequiredFields": "Enter a name, a two-letter state code, and valid dates in YYYY-MM-DD format.",
+    "campaignRequiredFields": "Enter a campaign name and a two-letter state code, then choose the start and end dates.",
     "campaignDateOrder": "The end date must be on or after the start date.",
     "campaignBudgetInvalid": "Enter a valid non-negative budget, or leave it blank.",
     "campaignNotSaved": "Campaign not saved",

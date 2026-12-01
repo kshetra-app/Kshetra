@@ -2561,7 +2561,7 @@ const bn = {
     "facebookActiveUntil": "{{date}} পর্যন্ত পরীক্ষা অ্যাক্সেস সক্রিয়",
     "facebookTestPrice": "রেজারপে টেস্ট মোডে {{days}} দিনের জন্য {{price}}",
     "facebookOpenTestCheckout": "পরীক্ষা চেকআউট খুলুন",
-    "campaignRequiredFields": "YYYY-MM-DD ফর্ম্যাটে একটি নাম, একটি দুই-অক্ষরের রাজ্য কোড এবং বৈধ তারিখগুলি লিখুন৷",
+    "campaignRequiredFields": "প্রচারের নাম ও রাজ্যের দুই অক্ষরের কোড লিখুন। তারপর শুরুর ও শেষের তারিখ বেছে নিন।",
     "campaignDateOrder": "শেষ তারিখটি শুরুর তারিখে বা তার পরে হতে হবে।",
     "campaignBudgetInvalid": "একটি বৈধ নন-নেতিবাচক বাজেট লিখুন, অথবা এটি খালি রাখুন।",
     "campaignNotSaved": "প্রচারাভিযান সংরক্ষণ করা হয়নি",

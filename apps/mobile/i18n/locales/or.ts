@@ -2561,7 +2561,7 @@ const or = {
     "facebookActiveUntil": "{{date}} ପର୍ଯ୍ୟନ୍ତ ସକ୍ରିୟ ପ୍ରବେଶ ପରୀକ୍ଷା କରନ୍ତୁ |",
     "facebookTestPrice": "Razorpay ପରୀକ୍ଷା ମୋଡରେ {{days}} ଦିନ ପାଇଁ {{price}} |",
     "facebookOpenTestCheckout": "ପରୀକ୍ଷା ଚେକଆଉଟ୍ ଖୋଲନ୍ତୁ |",
-    "campaignRequiredFields": "YYYY-MM-DD ଫର୍ମାଟରେ ଏକ ନାମ, ଦୁଇ ଅକ୍ଷର ବିଶିଷ୍ଟ ରାଜ୍ୟ କୋଡ୍ ଏବଂ ବୈଧ ତାରିଖ ପ୍ରବେଶ କରନ୍ତୁ |",
+    "campaignRequiredFields": "ପ୍ରଚାରର ନାମ ଓ ରାଜ୍ୟର ଦୁଇ ଅକ୍ଷରିଆ କୋଡ୍ ଦିଅନ୍ତୁ। ତା’ପରେ ଆରମ୍ଭ ଓ ଶେଷ ତାରିଖ ବାଛନ୍ତୁ।",
     "campaignDateOrder": "ଶେଷ ତାରିଖ ନିଶ୍ଚିତ ଭାବରେ ଆରମ୍ଭ ତାରିଖ କିମ୍ବା ପରେ ହେବା ଆବଶ୍ୟକ |",
     "campaignBudgetInvalid": "ଶୂନ ବା ତାଠାରୁ ଅଧିକ ବଜେଟ୍ ଲେଖନ୍ତୁ, କିମ୍ବା ଖାଲି ରଖନ୍ତୁ।",
     "campaignNotSaved": "ଅଭିଯାନ ସଞ୍ଚୟ ହୋଇନାହିଁ |",

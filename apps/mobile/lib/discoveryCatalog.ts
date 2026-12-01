@@ -5,8 +5,17 @@
  * Invariant: Zero network calls, zero AI requests, zero fabricated dynamic parameters.
  */
 
-import { SCREEN_GUIDES } from './discoveryGuideContent';
-export { SCREEN_GUIDES } from './discoveryGuideContent';
+import { SCREEN_GUIDES as ALL_SCREEN_GUIDES } from './discoveryGuideContent';
+
+const archivedRoutes = new Set(['/politician-portal']);
+
+export function isArchivedDiscoveryRoute(route: string): boolean {
+  return archivedRoutes.has(route);
+}
+
+export const SCREEN_GUIDES = Object.fromEntries(
+  Object.entries(ALL_SCREEN_GUIDES).filter(([, guide]) => !isArchivedDiscoveryRoute(guide.verifiedRoute)),
+);
 
 export interface GoalCard {
   id: string;
@@ -109,7 +118,7 @@ export const DISCOVERY_GOALS: GoalCard[] = [
   },
 ];
 
-export const FEATURE_DIRECTORY: FeatureDirectoryItem[] = [
+export const FEATURE_DIRECTORY: FeatureDirectoryItem[] = ([
   // Civic & Representation
   {
     id: 'civic_dashboard',
@@ -376,7 +385,7 @@ export const FEATURE_DIRECTORY: FeatureDirectoryItem[] = [
     morePlacement: 'section',
     status: 'role_required',
   },
-];
+] satisfies FeatureDirectoryItem[]).filter((item) => !isArchivedDiscoveryRoute(item.route));
 
 export const MORE_MENU_CATEGORIES = ['civic', 'leadership', 'media', 'tools'] as const;
 

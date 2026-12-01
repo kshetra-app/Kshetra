@@ -2561,7 +2561,7 @@ const hi = {
     "facebookActiveUntil": "परीक्षण पहुंच {{date}} तक सक्रिय है",
     "facebookTestPrice": "रेज़रपे टेस्ट मोड में {{days}} दिनों के लिए {{price}}",
     "facebookOpenTestCheckout": "परीक्षण चेकआउट खोलें",
-    "campaignRequiredFields": "YYYY-MM-DD प्रारूप में एक नाम, दो अक्षर का राज्य कोड और मान्य तिथियां दर्ज करें।",
+    "campaignRequiredFields": "अभियान का नाम और राज्य का दो अक्षरों वाला कोड दर्ज करें। फिर शुरू और समाप्ति की तारीख चुनें।",
     "campaignDateOrder": "अंतिम तिथि आरंभ तिथि को या उसके बाद की होनी चाहिए.",
     "campaignBudgetInvalid": "एक वैध गैर-नकारात्मक बजट दर्ज करें, या इसे खाली छोड़ दें।",
     "campaignNotSaved": "अभियान सहेजा नहीं गया",

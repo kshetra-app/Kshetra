@@ -2561,7 +2561,7 @@ const gu = {
     "facebookActiveUntil": "{{date}} સુધી પરીક્ષણ ઍક્સેસ સક્રિય",
     "facebookTestPrice": "રેઝરપે ટેસ્ટ મોડમાં {{days}} દિવસો માટે {{price}}",
     "facebookOpenTestCheckout": "ઓપન ટેસ્ટ ચેકઆઉટ",
-    "campaignRequiredFields": "YYYY-MM-DD ફોર્મેટમાં નામ, બે અક્ષરનો રાજ્ય કોડ અને માન્ય તારીખો દાખલ કરો.",
+    "campaignRequiredFields": "ઝુંબેશનું નામ અને રાજ્યનો બે અક્ષરનો કોડ દાખલ કરો. પછી શરૂઆત અને સમાપ્તિની તારીખ પસંદ કરો.",
     "campaignDateOrder": "સમાપ્તિ તારીખ પ્રારંભ તારીખ પર અથવા પછીની હોવી આવશ્યક છે.",
     "campaignBudgetInvalid": "માન્ય બિન-નકારાત્મક બજેટ દાખલ કરો અથવા તેને ખાલી છોડી દો.",
     "campaignNotSaved": "ઝુંબેશ સાચવી નથી",

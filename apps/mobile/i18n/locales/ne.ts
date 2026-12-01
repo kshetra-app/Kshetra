@@ -2561,7 +2561,7 @@ const ne = {
     "facebookActiveUntil": "{{date}} सम्म परीक्षण पहुँच सक्रिय",
     "facebookTestPrice": "{{price}}  {{days}} दिनका लागि रेजरपे परीक्षण मोडमा",
     "facebookOpenTestCheckout": "परीक्षण चेकआउट खोल्नुहोस्",
-    "campaignRequiredFields": "YYYY-MM-DD ढाँचामा नाम, दुई-अक्षरको राज्य कोड, र मान्य मितिहरू प्रविष्ट गर्नुहोस्।",
+    "campaignRequiredFields": "अभियानको नाम र राज्यको दुई अक्षरको कोड राख्नुहोस्। त्यसपछि सुरु र अन्त्य हुने मिति छान्नुहोस्।",
     "campaignDateOrder": "अन्त्य मिति सुरु मितिमा वा पछि हुनुपर्छ।",
     "campaignBudgetInvalid": "एक मान्य गैर-नकारात्मक बजेट प्रविष्ट गर्नुहोस्, वा यसलाई खाली छोड्नुहोस्।",
     "campaignNotSaved": "अभियान सुरक्षित गरिएको छैन",

@@ -3,7 +3,9 @@ import {
   FEATURE_DIRECTORY,
   SCREEN_GUIDES,
   getDiscoveryGuide,
+  getMoreMenuSections,
   guideEntryRoute,
+  isArchivedDiscoveryRoute,
   searchDiscoveryCatalog,
 } from '../lib/discoveryCatalog';
 
@@ -99,5 +101,15 @@ describe('Discovery Catalog Specification Compliance', () => {
 
     const areaSearch = searchDiscoveryCatalog('area', mockT);
     expect(areaSearch.goals.some((g) => g.id === 'understand_my_area')).toBe(true);
+  });
+
+  it('hides the archived Politician Portal from More, Search, and Guide', () => {
+    const route = '/politician-portal';
+    expect(isArchivedDiscoveryRoute(route)).toBe(true);
+    expect(getMoreMenuSections().flatMap(({ items }) => items).some((item) => item.route === route)).toBe(false);
+    expect(getDiscoveryGuide('politician-portal')).toBeUndefined();
+    const results = searchDiscoveryCatalog('politician portal', (key) => key);
+    expect(results.features.some((item) => item.route === route)).toBe(false);
+    expect(results.guides.some(({ guide }) => guide.verifiedRoute === route)).toBe(false);
   });
 });

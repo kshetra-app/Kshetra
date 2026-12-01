@@ -2,7 +2,7 @@ import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, View, Text, StyleSheet, ScrollView, Pressable, RefreshControl } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Stack } from 'expo-router';
+import { Redirect, Stack } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePoliticianPortalStore } from '../../stores/politicianPortal';
 import PoliticianPortalCard from '../../components/PoliticianPortalCard';
@@ -11,6 +11,7 @@ import ManifestoCard from '../../components/ManifestoCard';
 import { useTheme } from '../../lib/theme';
 import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
 import { IS_LIVE_ENVIRONMENT } from '../../lib/environment';
+import { isArchivedDiscoveryRoute } from '../../lib/discoveryCatalog';
 
 type Tab = 'politicians' | 'events' | 'manifestos' | 'surveys';
 
@@ -22,6 +23,13 @@ const TAB_KEYS: { key: Tab; i18nKey: string; icon: string }[] = [
 ];
 
 export default function PoliticianPortalScreen() {
+  if (isArchivedDiscoveryRoute('/politician-portal')) {
+    return <Redirect href="/(tabs)/more" />;
+  }
+  return <PoliticianPortalContent />;
+}
+
+function PoliticianPortalContent() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const [activeTab, setActiveTab] = useState<Tab>('politicians');
