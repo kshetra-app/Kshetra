@@ -286,7 +286,7 @@ export const FEATURE_DIRECTORY: FeatureDirectoryItem[] = [
     color: '#4F8EF7',
     route: '/campaign-manager',
     morePlacement: 'section',
-    status: 'role_required',
+    status: 'available',
   },
 
   // Tools & Account

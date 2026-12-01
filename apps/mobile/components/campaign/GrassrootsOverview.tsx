@@ -5,12 +5,14 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../lib/theme';
 import { useCampaignStore } from '../../stores/campaign';
 import { formatBudget } from '../../lib/campaignTypes';
+import type { OutreachChannel } from './SimplifiedOutreach';
 
 interface GrassrootsOverviewProps {
-  onNavigateTab: (tab: 'overview' | 'outreach' | 'booths' | 'workers') => void;
+  onNavigateTab: (tab: 'booths' | 'workers') => void;
+  onOpenOutreach: (channel: OutreachChannel) => void;
 }
 
-export default function GrassrootsOverview({ onNavigateTab }: GrassrootsOverviewProps) {
+export default function GrassrootsOverview({ onNavigateTab, onOpenOutreach }: GrassrootsOverviewProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
@@ -219,32 +221,26 @@ export default function GrassrootsOverview({ onNavigateTab }: GrassrootsOverview
         {/* Action 1: Voice Call */}
         <Pressable
           style={[styles.actionCard, { backgroundColor: '#FEF3C7', borderColor: '#FDE68A' }]}
-          onPress={() => onNavigateTab('outreach')}
+          onPress={() => onOpenOutreach('voice')}
         >
           <View style={[styles.actionIconBox, { backgroundColor: '#F59E0B' }]}>
             <Ionicons name="call" size={20} color="#FFFFFF" />
           </View>
           <Text style={styles.actionTitle}>
-            {t('campaignManager.voiceCallVoters', { defaultValue: 'Voice Call to Voters' })}
-          </Text>
-          <Text style={styles.actionSubtitle}>
-            {t('campaignManager.voiceCallDesc', { defaultValue: 'Send 30s recorded message via phone call' })}
+            {t('campaignManager.serviceVoice')}
           </Text>
         </Pressable>
 
         {/* Action 2: WhatsApp Status Poster */}
         <Pressable
           style={[styles.actionCard, { backgroundColor: '#DCFCE7', borderColor: '#BBF7D0' }]}
-          onPress={() => onNavigateTab('outreach')}
+          onPress={() => onOpenOutreach('status')}
         >
           <View style={[styles.actionIconBox, { backgroundColor: '#10B981' }]}>
             <Ionicons name="logo-whatsapp" size={20} color="#FFFFFF" />
           </View>
           <Text style={styles.actionTitle}>
-            {t('campaignManager.whatsappStatusTitle', { defaultValue: 'WhatsApp Status Poster' })}
-          </Text>
-          <Text style={styles.actionSubtitle}>
-            {t('campaignManager.whatsappStatusDesc', { defaultValue: '1-tap share branded card to Status & Groups' })}
+            {t('campaignManager.outreach.status')}
           </Text>
         </Pressable>
       </View>
@@ -375,7 +371,6 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   actionTitle: { fontSize: 14, fontWeight: '800', color: '#1F2937', marginBottom: 4 },
-  actionSubtitle: { fontSize: 11, color: '#4B5563', lineHeight: 15 },
   alertBanner: {
     padding: 16,
     borderRadius: 14,

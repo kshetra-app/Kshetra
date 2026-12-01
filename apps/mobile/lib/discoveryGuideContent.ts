@@ -885,7 +885,7 @@ export const SCREEN_GUIDES: Record<string, ScreenGuideEntry> = {
       {
         id: 'outreach',
         title: 'Outreach',
-        body: 'Choose the offered outreach channel. Read its provider status before composing. Current workspace permissions and provider access control whether a channel can send.',
+        body: 'Choose WhatsApp Chat, WhatsApp Status, Facebook Page or Voice. You can prepare a WhatsApp share immediately. Facebook publishing and voice history use the selected campaign workspace.',
       },
       {
         id: 'facebook',
@@ -909,13 +909,13 @@ export const SCREEN_GUIDES: Record<string, ScreenGuideEntry> = {
       },
       {
         id: 'whatsapp',
-        title: 'WhatsApp availability',
-        body: 'Open Outreach and check the WhatsApp section for the current workspace. If it shows unavailable, delivery cannot be started from this section.',
+        title: 'Share to WhatsApp',
+        body: 'Choose Chat or Status, write a message or attach a photo or video, then review. For text in a Chat, you can enter one mobile number with its country code. For a file, choose the recipient or My Status in WhatsApp. Copy any caption from the review before opening the share menu.',
       },
       {
         id: 'voice',
-        title: 'Voice and wallet',
-        body: 'Open Voice to check audience coverage, pricing and wallet status. A provider must be ready before dispatch can succeed. Review any cost and confirmation before scheduling.',
+        title: 'Voice broadcast history',
+        body: 'Open Voice to see broadcast records returned for the selected campaign. New voice calls are unavailable until live delivery can be verified.',
       },
     ],
   },
