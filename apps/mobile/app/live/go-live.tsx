@@ -218,8 +218,8 @@ export default function GoLiveScreen() {
       affiliationId: rehearsalEnabled ? null : affiliationId,
       issueCategory: rehearsalEnabled ? 'general' : category,
       tags: tags.split(',').map((t) => t.trim()).filter(Boolean),
-      gpsLat: gps?.lat ?? null,
-      gpsLng: gps?.lng ?? null,
+      gpsLat: rehearsalEnabled ? null : gps?.lat ?? null,
+      gpsLng: rehearsalEnabled ? null : gps?.lng ?? null,
       stateCode: 'TS',
       districtName: 'Hyderabad',
       locality: null,
@@ -272,7 +272,32 @@ export default function GoLiveScreen() {
     );
   }
 
-  if (!enableNativeLive && !rehearsalEnabled) {
+  if (canRehearse) {
+    return (
+      <View style={[styles.container, { paddingTop: insets.top + 16, paddingHorizontal: 16 }]}>
+        <Text accessibilityRole="header" style={{ color: colors.text, fontSize: 22 }}>
+          Staging Live rehearsal
+        </Text>
+        <Text style={{ color: colors.textSecondary, marginVertical: 12 }}>
+          Test your camera and microphone as an independent presenter in staging.
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !canGoLive || silenceActive }}
+          disabled={!canGoLive || silenceActive}
+          onPress={handleGoLive}
+          style={[styles.goBtn, (!canGoLive || silenceActive) && styles.goBtnDisabled]}
+        >
+          <Text style={{ color: '#FFFFFF', fontWeight: '700' }}>Start rehearsal</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => router.back()}>
+          <Text style={{ color: colors.primary, paddingVertical: 16 }}>Go back</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  if (!enableNativeLive) {
     return (
       <View style={styles.container}>
         <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
