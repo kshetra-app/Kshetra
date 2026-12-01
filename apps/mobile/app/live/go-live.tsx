@@ -35,7 +35,8 @@ import {
   type PrePollSilenceWindow
 } from '../../lib/lmxTypes';
 import LiveBroadcaster, { isBroadcastSupported } from '../../components/LiveBroadcaster';
-import { buildWhipPublishUrl } from '../../lib/mediaPipeline';
+import { IS_STAGING } from '../../lib/environment';
+import { buildWhipPublishUrl, getMediaHosts } from '../../lib/mediaPipeline';
 import { useTheme } from '../../lib/theme';
 import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
 
@@ -75,6 +76,17 @@ export default function GoLiveScreen() {
     };
   }, [authUser?.id, authUser?.email, profile?.displayName, profile?.role, t]);
 
+  // An explicitly enabled staging build can rehearse with a signed-in citizen account.
+  const rehearsalEnabled =
+    IS_STAGING && process.env.EXPO_PUBLIC_ENABLE_LIVE_REHEARSAL === 'true';
+  const canRehearse = rehearsalEnabled && Boolean(authUser?.id && authUser.email_confirmed_at);
+  const mediaHosts = getMediaHosts();
+  const rehearsalMediaReady =
+    isBroadcastSupported() &&
+    mediaHosts.mode === 'self_hosted' &&
+    !mediaHosts.ingestHost.endsWith('.example') &&
+    !mediaHosts.edgeHost.endsWith('.example');
+
   const liveAccess = useMemo(() => {
     const isEmailVerified = authUser ? Boolean(authUser.email_confirmed_at) : false;
     return canAccessLive(profile?.role, profile?.verificationStatus, isEmailVerified);
@@ -90,6 +102,7 @@ export default function GoLiveScreen() {
     [allAffiliations, reporter.id],
   );
   const startLiveEvent = useLiveExchangeStore((s) => s.startLiveEvent);
+  const endEvent = useLiveExchangeStore((s) => s.endEvent);
   const aiServiceEnabled = useLiveExchangeStore((s) => s.aiServiceEnabled);
   const requestAction = useContributorVerificationStore((s) => s.requestAction);
 
@@ -163,7 +176,7 @@ export default function GoLiveScreen() {
   const toggleDept = (d: DepartmentType) =>
     setAlertDepts((prev) => (prev.includes(d) ? prev.filter((x) => x !== d) : [...prev, d]));
 
-  const canGoLive = gps !== null;
+  const canGoLive = rehearsalEnabled ? canRehearse && rehearsalMediaReady : gps !== null;
 
   const captureClip = async () => {
     setCaptureError(null);
@@ -193,20 +206,20 @@ export default function GoLiveScreen() {
   };
 
   const handleGoLive = () => {
-    // KYC gate — going live is a high-severity content action.
-    if (!gateContentAction('go_live')) return;
+    if (!canGoLive || silenceActive) return;
+    if (!rehearsalEnabled && !gateContentAction('go_live')) return;
 
     const event = startLiveEvent({
       reporterId: reporter.id,
       reporterName: reporter.name,
-      accreditationTier: selectedAffiliation ? 'organization' : tier,
-      visibilityMode: visibility,
-      alertDepartments: alertDepts,
-      affiliationId,
-      issueCategory: category,
+      accreditationTier: rehearsalEnabled ? 'citizen' : selectedAffiliation ? 'organization' : tier,
+      visibilityMode: rehearsalEnabled ? 'public' : visibility,
+      alertDepartments: rehearsalEnabled ? [] : alertDepts,
+      affiliationId: rehearsalEnabled ? null : affiliationId,
+      issueCategory: rehearsalEnabled ? 'general' : category,
       tags: tags.split(',').map((t) => t.trim()).filter(Boolean),
-      gpsLat: gps?.lat ?? null,
-      gpsLng: gps?.lng ?? null,
+      gpsLat: rehearsalEnabled ? null : gps?.lat ?? null,
+      gpsLng: rehearsalEnabled ? null : gps?.lng ?? null,
       stateCode: 'TS',
       districtName: 'Hyderabad',
       locality: null,
@@ -236,8 +249,51 @@ export default function GoLiveScreen() {
       <LiveBroadcaster
         whipUrl={buildWhipPublishUrl(publishTarget.streamId)}
         streamLabel={publishTarget.streamId}
-        onStop={() => router.replace(`/live/${publishTarget.id}` as any)}
+        onStop={() => {
+          if (rehearsalEnabled) endEvent(publishTarget.id);
+          router.replace(`/live/${publishTarget.id}` as any);
+        }}
       />
+    );
+  }
+
+  if (rehearsalEnabled && (!canRehearse || !rehearsalMediaReady)) {
+    return (
+      <View style={[styles.container, { paddingTop: insets.top + 16, paddingHorizontal: 16 }]}>
+        <Text style={{ color: colors.text }}>
+          {!canRehearse
+            ? 'Sign in with an email-confirmed staging account to test Live.'
+            : 'Live rehearsal requires a native WebRTC build and a configured staging media gateway.'}
+        </Text>
+        <Pressable accessibilityRole="button" onPress={() => router.back()}>
+          <Text style={{ color: colors.primary, paddingVertical: 16 }}>Go back</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  if (canRehearse) {
+    return (
+      <View style={[styles.container, { paddingTop: insets.top + 16, paddingHorizontal: 16 }]}>
+        <Text accessibilityRole="header" style={{ color: colors.text, fontSize: 22 }}>
+          Staging Live rehearsal
+        </Text>
+        <Text style={{ color: colors.textSecondary, marginVertical: 12 }}>
+          Test your camera and microphone as an independent presenter in staging.
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !canGoLive || silenceActive }}
+          disabled={!canGoLive || silenceActive}
+          onPress={handleGoLive}
+          style={[styles.goBtn, (!canGoLive || silenceActive) && styles.goBtnDisabled]}
+        >
+          <Text style={{ color: '#FFFFFF', fontWeight: '700' }}>Start rehearsal</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => router.back()}>
+          <Text style={{ color: colors.primary, paddingVertical: 16 }}>Go back</Text>
+        </Pressable>
+      </View>
     );
   }
 
@@ -272,7 +328,7 @@ export default function GoLiveScreen() {
     );
   }
 
-  if (!liveAccess.allowed) {
+  if (!canRehearse && !liveAccess.allowed) {
     const isUnverifiedRole = liveAccess.reason === 'unverified';
     const isUnverifiedEmail = liveAccess.reason === 'unverified_email';
     return (

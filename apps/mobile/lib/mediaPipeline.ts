@@ -57,23 +57,21 @@ const DEMO_HLS = [
   'https://test-streams.mux.dev/pts_shift/master.m3u8',
 ];
 
-function env(key: string, fallback: string): string {
-  // Works in both Expo (inlines EXPO_PUBLIC_*) and Node (apps/api).
-  const v = typeof process !== 'undefined' ? process.env?.[key] : undefined;
-  return v && v.length > 0 ? v : fallback;
+function env(value: string | undefined, fallback: string): string {
+  return value || fallback;
 }
 
 /** Read media hosts from env once (with safe self-hostable defaults). */
 export function getMediaHosts(): MediaHosts {
-  const protocol = env('EXPO_PUBLIC_MEDIA_INGEST_PROTOCOL', 'rtmp');
-  const mode = env('EXPO_PUBLIC_MEDIA_MODE', 'demo');
+  const protocol = env(process.env.EXPO_PUBLIC_MEDIA_INGEST_PROTOCOL, 'rtmp');
+  const mode = env(process.env.EXPO_PUBLIC_MEDIA_MODE, 'demo');
   return {
-    scheme: env('EXPO_PUBLIC_MEDIA_SCHEME', 'https'),
-    ingestHost: env('EXPO_PUBLIC_MEDIA_INGEST_HOST', 'ingest.kshetra.example'),
-    srsHost: env('EXPO_PUBLIC_MEDIA_SRS_HOST', 'srs.kshetra.example'),
-    omeHost: env('EXPO_PUBLIC_MEDIA_OME_HOST', 'ome.kshetra.example'),
-    livekitHost: env('EXPO_PUBLIC_MEDIA_LIVEKIT_HOST', 'livekit.kshetra.example'),
-    edgeHost: env('EXPO_PUBLIC_MEDIA_EDGE_HOST', 'edge.kshetra.example'),
+    scheme: env(process.env.EXPO_PUBLIC_MEDIA_SCHEME, 'https'),
+    ingestHost: env(process.env.EXPO_PUBLIC_MEDIA_INGEST_HOST, 'ingest.kshetra.example'),
+    srsHost: env(process.env.EXPO_PUBLIC_MEDIA_SRS_HOST, 'srs.kshetra.example'),
+    omeHost: env(process.env.EXPO_PUBLIC_MEDIA_OME_HOST, 'ome.kshetra.example'),
+    livekitHost: env(process.env.EXPO_PUBLIC_MEDIA_LIVEKIT_HOST, 'livekit.kshetra.example'),
+    edgeHost: env(process.env.EXPO_PUBLIC_MEDIA_EDGE_HOST, 'edge.kshetra.example'),
     ingestProtocol: (['rtmp', 'srt', 'whip'].includes(protocol) ? protocol : 'rtmp') as IngestProtocol,
     mode: (mode === 'self_hosted' ? 'self_hosted' : 'demo') as MediaMode,
   };
