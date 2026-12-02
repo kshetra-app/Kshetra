@@ -18,6 +18,7 @@ import {
   View,
 } from 'react-native';
 import { IS_LIVE_ENVIRONMENT } from '../../lib/environment';
+import { campaignMediaShare } from '../../lib/campaignMediaShare';
 import { useTheme } from '../../lib/theme';
 import { useCampaignStore } from '../../stores/campaign';
 import { ChoiceMenu } from '../CompactToolbar';
@@ -154,13 +155,16 @@ export default function SimplifiedOutreach({
     setBusy(true);
     try {
       if (creative) {
+        const mimeType = creative.mimeType ?? (creative.type === 'video' ? 'video/*' : 'image/*');
+        if (text && campaignMediaShare) {
+          await campaignMediaShare.share(creative.uri, mimeType, text);
+          return;
+        }
         if (!(await isAvailableAsync())) {
           setError('fileSharingUnavailable');
           return;
         }
-        await shareAsync(creative.uri, {
-          mimeType: creative.mimeType ?? (creative.type === 'video' ? 'video/*' : 'image/*'),
-        });
+        await shareAsync(creative.uri, { mimeType });
       } else if (directChat) {
         await Linking.openURL(`https://wa.me/${normalizedPhone.slice(1)}?text=${encodeURIComponent(text)}`);
       } else {
@@ -246,7 +250,7 @@ export default function SimplifiedOutreach({
                   ? 'campaignManager.outreach.statusHandoff'
                   : directChat ? 'campaignManager.outreach.directHandoff' : 'campaignManager.outreach.chatHandoff')}
               </Text>
-              {creative && Boolean(text) && (
+              {creative && Boolean(text) && !campaignMediaShare && (
                 <Text style={{ color: colors.textSecondary }}>{t('campaignManager.outreach.captionHint')}</Text>
               )}
               {action(t(directChat ? 'campaignManager.outreach.openChat' : 'campaignManager.outreach.openShare'), share, { primary: true, disabled: busy })}

@@ -20,6 +20,7 @@ import { PaymentProviderError, RazorpayProvider } from '../providers/razorpayPro
 import { TelecomProvider } from '../providers/telecomProvider';
 import type { PaymentProvider, VoiceObdProvider } from '../providers/types';
 import { registerCampaignFacebookStaging } from './campaignFacebookStaging';
+import { canCreateStagingDemoCampaign } from '../lib/stagingCampaignDemo';
 
 function isProductionRuntime(): boolean {
   return isProductionLikeRuntime();
@@ -497,8 +498,9 @@ const webhookVoiceSchema = {
 async function resolveAuthUser(
   request: any,
   contextCampaignId?: string,
-): Promise<{ userId: string; role: string } | null> {
+): Promise<{ userId: string; role: string; stagingDemoCreator?: boolean } | null> {
   let userId: string | null = null;
+  let stagingDemoCreator = false;
   const authHeader = request.headers.authorization;
 
   if (authHeader && authHeader.startsWith('Bearer ')) {
@@ -513,6 +515,10 @@ async function resolveAuthUser(
       } = await supabase.auth.getUser(token);
       if (!error && user) {
         userId = user.id;
+        stagingDemoCreator = canCreateStagingDemoCampaign(
+          user.id,
+          Boolean(user.email_confirmed_at),
+        );
       }
     }
   }
@@ -557,6 +563,7 @@ async function resolveAuthUser(
   return {
     userId,
     role,
+    stagingDemoCreator,
   };
 }
 
@@ -1277,7 +1284,7 @@ export async function campaignRoutes(app: FastifyInstance) {
           },
         );
       }
-      if (!['politician', 'aspirant', 'party'].includes(auth.role)) {
+      if (!['politician', 'aspirant', 'party'].includes(auth.role) && !auth.stagingDemoCreator) {
         return sendApiError(
           reply,
           request,

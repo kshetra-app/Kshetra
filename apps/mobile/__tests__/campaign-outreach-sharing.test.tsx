@@ -4,6 +4,7 @@ import { launchImageLibraryAsync } from 'expo-image-picker';
 import { shareAsync } from 'expo-sharing';
 import { Linking, Share } from 'react-native';
 import SimplifiedOutreach, { type OutreachChannel } from '../components/campaign/SimplifiedOutreach';
+import { campaignMediaShare } from '../lib/campaignMediaShare';
 
 jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null }));
 jest.mock('react-i18next', () => ({
@@ -15,6 +16,9 @@ jest.mock('expo-image-picker', () => ({ launchImageLibraryAsync: jest.fn() }));
 jest.mock('expo-sharing', () => ({
   isAvailableAsync: jest.fn().mockResolvedValue(true),
   shareAsync: jest.fn().mockResolvedValue(undefined),
+}));
+jest.mock('../lib/campaignMediaShare', () => ({
+  campaignMediaShare: { share: jest.fn().mockResolvedValue(undefined) },
 }));
 jest.mock('../components/campaign/FacebookStagingPublishing', () => ({
   __esModule: true,
@@ -85,7 +89,7 @@ it('validates one international number and opens a prefilled chat only after rev
   ));
 });
 
-it('hands only the attachment to the Status share menu, and preserves the caption when editing', async () => {
+it('hands the image and caption to the Status share menu together', async () => {
   const shareText = jest.spyOn(Share, 'share');
   jest.mocked(launchImageLibraryAsync).mockResolvedValue({
     canceled: false,
@@ -97,13 +101,34 @@ it('hands only the attachment to the Status share menu, and preserves the captio
   fireEvent.press(button('campaignManager.facebookAddMedia'));
   expect(await screen.findByLabelText(label('attachedPhoto'))).toBeOnTheScreen();
   fireEvent.press(button(label('review')));
-  expect(screen.getByText(label('captionHint'))).toBeOnTheScreen();
+  expect(screen.getByText('Meeting reminder')).toBeOnTheScreen();
   fireEvent.press(button(label('openShare')));
-  await waitFor(() => expect(shareAsync).toHaveBeenCalledWith('file:///poster.png', { mimeType: 'image/png' }));
+  await waitFor(() => expect(campaignMediaShare?.share).toHaveBeenCalledWith(
+    'file:///poster.png', 'image/png', 'Meeting reminder',
+  ));
+  expect(shareAsync).not.toHaveBeenCalled();
   expect(shareText).not.toHaveBeenCalled();
+  await waitFor(() => expect(button('common.edit')).toBeEnabled());
   fireEvent.press(button('common.edit'));
   expect(screen.getByDisplayValue('Meeting reminder')).toBeOnTheScreen();
   expect(screen.getByLabelText(label('attachedPhoto'))).toBeOnTheScreen();
+});
+
+it('keeps a video and its message together when opening a chat share', async () => {
+  jest.mocked(launchImageLibraryAsync).mockResolvedValue({
+    canceled: false,
+    assets: [{ uri: 'file:///clip.mp4', width: 400, height: 300, type: 'video' }],
+  });
+  render(<Composer />);
+  fireEvent.changeText(screen.getByLabelText(label('message')), 'Meeting video');
+  fireEvent.press(button('campaignManager.facebookAddMedia'));
+  await screen.findByRole('button', { name: label('replaceMedia') });
+  fireEvent.press(button(label('review')));
+  fireEvent.press(button(label('openShare')));
+  await waitFor(() => expect(campaignMediaShare?.share).toHaveBeenCalledWith(
+    'file:///clip.mp4', 'video/*', 'Meeting video',
+  ));
+  expect(shareAsync).not.toHaveBeenCalled();
 });
 
 it('opens device sharing for text when no particular WhatsApp recipient is specified', async () => {
