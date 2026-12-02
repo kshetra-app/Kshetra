@@ -42,7 +42,9 @@ describe('November delimitation explainer', () => {
     expect(result.rows.find((row) => row.code === 'LA')?.assembly).toBeNull();
     const html = embedService.renderWidgetHtml('delimitation', 'TS-AC-62', result);
     expect(html).toContain('Telangana');
-    expect(html).toContain('178.5');
+    expect(html).toContain('Rounded draft estimate');
+    expect(html).toContain('<td>119</td><td>179</td>');
+    expect(html).toContain('<td>17</td><td>26</td>');
     expect(html).toContain('27 November 2026 draft');
     expect(html).not.toMatch(/2,95,000|4,12,000|Boundary Parity/);
   });

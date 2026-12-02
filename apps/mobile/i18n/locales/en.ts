@@ -1927,8 +1927,9 @@ const en =  {
     }
   },
   "delimitationProposal": {
+    "earlierRecords": "Earlier records",
     "billProgress": "Where the bills stand",
-    "draftExample": "Draft calculation",
+    "draftExample": "Rounded draft estimate",
     "awaiting_record": "Awaiting an official record",
     "introduced": "Introduced",
     "committee": "Referred to committee",
@@ -1943,7 +1944,7 @@ const en =  {
     "allStates": "All states and union territories",
     "explanation": "The draft proposes {{percent}}% more Lok Sabha and Assembly seats at the first delimitation after it comes into force. Women’s seat reservation would take effect after that exercise.",
     "boundaries": "The draft uses the latest published census available at commencement to redraw boundaries. Today’s boundaries apply until new ones take effect.",
-    "arithmetic": "The draft calculation adds {{percent}}% to the current count using the 27 November draft. Whole-seat rounding and final allocations require official decisions.",
+    "arithmetic": "This example adds {{percent}}% using the 27 November draft and rounds to the nearest whole seat. Half seats round up. Final allocations require official decisions.",
     "draftSource": "Read the amendment draft",
     "seatSource": "Election Commission seat counts",
     "currentOrders": "Current and historical boundary orders",

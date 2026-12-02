@@ -85,6 +85,9 @@ export default function DelimitationHub() {
   const events = [...(data?.timeline.events ?? [])]
     .filter((event) => event.verified && event.sourceUrl)
     .sort((a, b) => b.date.localeCompare(a.date));
+  const trackedIds = new Set(data?.parliament.milestones.map((event) => event.id));
+  const latestEvents = events.filter((event) => trackedIds.has(event.id));
+  const earlierEvents = events.filter((event) => !trackedIds.has(event.id));
   const card = [styles.card, { backgroundColor: colors.surface, borderColor: colors.border }];
 
   const title = (value: string) => (
@@ -101,6 +104,14 @@ export default function DelimitationHub() {
     >
       <Text style={[styles.source, { color: colors.primary }]}>{label} ↗</Text>
     </Pressable>
+  );
+  const timelineEvent = (event: (typeof events)[number]) => (
+    <View key={event.id} style={card}>
+      {body(`${date(event.date)}${event.authority ? ` · ${event.authority}` : ''}`)}
+      {title(event.title)}
+      {event.description && body(event.description)}
+      {event.sourceUrl && source(t('common.openSource'), event.sourceUrl)}
+    </View>
   );
 
   return (
@@ -211,7 +222,7 @@ export default function DelimitationHub() {
                       </View>
                       <View>
                         {body(t('delimitationProposal.draftExample'))}
-                        <Text style={[styles.numbers, { color: colors.text }]}>{number.format(seats.draftArithmetic)}</Text>
+                        <Text style={[styles.numbers, { color: colors.text }]}>{number.format(Math.round(seats.draftArithmetic))}</Text>
                       </View>
                     </View>
                   </View>
@@ -222,14 +233,7 @@ export default function DelimitationHub() {
         )}
         {view === 'timeline' && (
           <>
-            {events.map((event) => (
-              <View key={event.id} style={card}>
-                {body(`${date(event.date)}${event.authority ? ` · ${event.authority}` : ''}`)}
-                {title(event.title)}
-                {event.description && body(event.description)}
-                {event.sourceUrl && source(t('common.openSource'), event.sourceUrl)}
-              </View>
-            ))}
+            {latestEvents.map(timelineEvent)}
             {data && (
               <View style={card}>
                 {title(t('delimitationProposal.schedule'))}
@@ -254,6 +258,8 @@ export default function DelimitationHub() {
                 ))}
               </View>
             )}
+            {earlierEvents.length > 0 && title(t('delimitationProposal.earlierRecords'))}
+            {earlierEvents.map(timelineEvent)}
           </>
         )}
       </ScrollView>

@@ -49,7 +49,7 @@ export class EmbedService {
           break;
         }
         const seatRow = (house: string, count: typeof row.lokSabha) =>
-          `<tr><th scope="row">${house}</th><td>${count.current}</td><td>${count.draftArithmetic}</td></tr>`;
+          `<tr><th scope="row">${house}</th><td>${count.current}</td><td>${Math.round(count.draftArithmetic)}</td></tr>`;
         const link = (url: string, label: string) =>
           `<a href="${this.escapeHtml(url)}" target="_blank" rel="noopener">${this.escapeHtml(label)}</a>`;
         const latest = [...explainer.parliament.milestones]
@@ -58,10 +58,10 @@ export class EmbedService {
         bodyContent = `
           <p>Statewide comparison under the 27 November 2026 draft.</p>
           <table>
-            <thead><tr><th scope="col">House</th><th scope="col">Current</th><th scope="col">Draft +${explainer.increasePercent}%</th></tr></thead>
+            <thead><tr><th scope="col">House</th><th scope="col">Current</th><th scope="col">Rounded draft estimate</th></tr></thead>
             <tbody>${seatRow('Lok Sabha', row.lokSabha)}${row.assembly ? seatRow('Assembly', row.assembly) : ''}</tbody>
           </table>
-          <p>The draft links the increase to the first delimitation after commencement. The figures apply the draft percentage arithmetically. Whole-seat rounding and constituency boundaries require official decisions.</p>
+          <p>The draft links the increase to the first delimitation after commencement. This comparison adds ${explainer.increasePercent}% and rounds to whole seats, with half seats rounded up. Final allocations and boundaries require official decisions.</p>
           <p>${link(explainer.baselineUrl, 'Election Commission seat counts')} · ${link(explainer.draftUrl, 'Read the November draft')}</p>
           ${
             latest.length
