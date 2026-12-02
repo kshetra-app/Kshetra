@@ -3,7 +3,10 @@ import {
   parseDelimitationCoverage,
   parseParliamentMilestones,
 } from '../services/delimitationParliamentMonitor';
-import { getDelimitationExplainer } from '../services/delimitationTruth';
+import {
+  getCanonicalDelimitationStatus,
+  getDelimitationExplainer,
+} from '../services/delimitationTruth';
 import { embedService } from '../services/embedService';
 
 const draftRecord = {
@@ -78,11 +81,45 @@ describe('November delimitation explainer', () => {
     );
   });
 
+  it('shows independent bill stages from verified dates in the same timeline and status', () => {
+    const records = [
+      draftRecord,
+      {
+        ...draftRecord,
+        billNumber: '159',
+        billName: 'The Delimitation (Second) Bill, 2026',
+        billPassedInLSDate: null,
+        billPassedInRSDate: null,
+      },
+    ];
+    const milestones = parseParliamentMilestones(records, '2026-12-01');
+    const result = getDelimitationExplainer({
+      checkedAt: '2026-12-01T11:00:00Z',
+      status: 'checked',
+      milestones,
+    });
+    expect(
+      result.parliament.bills?.map(({ number, stage, date }) => [number, stage, date]),
+    ).toEqual([
+      ['158', 'lok_sabha_passed', '2026-12-01'],
+      ['159', 'introduced', '2026-11-30'],
+      ['160', 'awaiting_record', null],
+    ]);
+    expect(getCanonicalDelimitationStatus(milestones).statusLabel).toContain('Lok Sabha');
+
+    const advanced = parseParliamentMilestones(records, '2026-12-02');
+    expect(getCanonicalDelimitationStatus(advanced).statusLabel).toContain('Rajya Sabha');
+    expect(
+      getDelimitationExplainer({ checkedAt: null, status: 'unavailable', milestones: advanced })
+        .parliament.bills?.[0],
+    ).toMatchObject({ stage: 'rajya_sabha_passed', date: '2026-12-02' });
+  });
+
   it('increases polling during the special sittings in India time', () => {
-    expect(parliamentCheckInterval(new Date('2026-11-29T18:29:59Z'))).toBe(6 * 60 * 60_000);
-    expect(parliamentCheckInterval(new Date('2026-11-29T18:30:00Z'))).toBe(15 * 60_000);
-    expect(parliamentCheckInterval(new Date('2026-12-03T18:29:59Z'))).toBe(15 * 60_000);
-    expect(parliamentCheckInterval(new Date('2026-12-03T18:30:00Z'))).toBe(6 * 60 * 60_000);
+    expect(parliamentCheckInterval(new Date('2026-11-29T18:29:59Z'))).toBe(30 * 60_000);
+    expect(parliamentCheckInterval(new Date('2026-11-29T18:30:00Z'))).toBe(5 * 60_000);
+    expect(parliamentCheckInterval(new Date('2026-12-03T18:29:59Z'))).toBe(5 * 60_000);
+    expect(parliamentCheckInterval(new Date('2026-12-03T18:30:00Z'))).toBe(30 * 60_000);
   });
 
   it('filters coverage by timestamp and trusted publisher, independent of official milestones', () => {

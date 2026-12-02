@@ -1,4 +1,5 @@
 import type {
+  DelimitationBillProgress,
   DelimitationExplainerDTO,
   DelimitationStatusDTO,
   DelimitationTimelineDTO,
@@ -10,6 +11,60 @@ import { STATES } from '@kshetra/shared';
 export const DELIMITATION_DRAFT_SOURCE =
   'https://sansad.in/getFile/dms/fetch/9b7e1bac-fcc7-41ea-851d-3d369a0d0ee1?source=dsp2';
 export const DELIMITATION_BILL_TITLE = 'Constitution (132nd Amendment) Bill, 2026';
+export const DELIMITATION_BILL_INDEX = 'https://sansad.in/ls/legislation/bills';
+export const DELIMITATION_BILLS = [
+  {
+    id: 'constitution',
+    number: '158',
+    title: DELIMITATION_BILL_TITLE,
+    query: 'Constitution',
+    match:
+      /^(?:the )?constitution (?:one hundred (?:and )?thirty second|132nd) amendment bill 2026$/,
+  },
+  {
+    id: 'delimitation',
+    number: '159',
+    title: 'Delimitation (Second) Bill, 2026',
+    query: 'Delimitation',
+    match: /^(?:the )?delimitation (?:second|2nd|ii) bill 2026$/,
+  },
+  {
+    id: 'union-territories-laws',
+    number: '160',
+    title: 'Union Territories Laws (Amendment) Second Bill, 2026',
+    query: 'Union Territories Laws',
+    match: /^(?:the )?union territories laws amendment (?:second|2nd|ii) bill 2026$/,
+  },
+] as const;
+
+const recordedStages = [
+  { key: 'assent', stage: 'assent_recorded', title: 'Presidential assent recorded' },
+  { key: 'rajya-sabha', stage: 'rajya_sabha_passed', title: 'Passed Rajya Sabha' },
+  { key: 'lok-sabha', stage: 'lok_sabha_passed', title: 'Passed Lok Sabha' },
+  { key: 'committee', stage: 'committee', title: 'Referred to committee' },
+  { key: 'introduction', stage: 'introduced', title: 'Introduced in Lok Sabha' },
+] as const;
+
+export function summarizeDelimitationBills(
+  milestones: TimelineEventItem[],
+): DelimitationBillProgress[] {
+  return DELIMITATION_BILLS.map(({ id, number, title }) => {
+    const prefix = `sansad-2026-${id}-`;
+    for (const { key, stage } of recordedStages) {
+      const record = milestones.find((item) => item.id === prefix + key && item.verified);
+      if (record?.sourceUrl) {
+        return { number, title, stage, date: record.date, sourceUrl: record.sourceUrl };
+      }
+    }
+    return {
+      number,
+      title,
+      stage: 'awaiting_record',
+      date: null,
+      sourceUrl: DELIMITATION_BILL_INDEX,
+    };
+  });
+}
 const DELIMITATION_REVIEW_DATE = '2026-11-29';
 const SITTING_SOURCE =
   'https://newsonair.gov.in/parliament-to-reconvene-from-november-30-for-essential-government-business/';
@@ -44,7 +99,7 @@ export function getDelimitationExplainer(
       }))
       .sort((left, right) => left.name.localeCompare(right.name, 'en')),
     calendar: DELIMITATION_SITTINGS,
-    parliament,
+    parliament: { ...parliament, bills: summarizeDelimitationBills(parliament.milestones) },
     coverage,
     timeline: buildDelimitationTimeline(parliament.milestones),
   };
@@ -316,17 +371,26 @@ export function getCanonicalDelimitationTimelineProvenance(): MathematicalProven
   };
 }
 
-export function getCanonicalDelimitationStatus(): DelimitationStatusDTO {
+export function getCanonicalDelimitationStatus(
+  parliamentMilestones: TimelineEventItem[] = [],
+): DelimitationStatusDTO {
   const now = new Date().toISOString();
-  const lastReviewedAt = `${DELIMITATION_REVIEW_DATE}T00:00:00.000Z`;
+  const [amendment] = summarizeDelimitationBills(parliamentMilestones);
+  const stage = recordedStages.find((record) => record.stage === amendment.stage);
+  const lastReviewedAt = `${amendment.date ?? DELIMITATION_REVIEW_DATE}T00:00:00.000Z`;
 
   return {
     nationalStatus: 'census_underway',
-    statusLabel: 'November package: draft published',
+    statusLabel: stage
+      ? `Constitution (132nd Amendment) Bill: ${stage.title}`
+      : 'November package: draft published',
     description:
-      'The 27 November draft proposes a 50% increase in seats at the first delimitation after commencement and ties it to women’s reservation. Current constituency arrangements remain in force. Census 2027 population enumeration is in progress.',
+      'The 27 November draft proposes a 50% increase in seats at the first delimitation after commencement and ties it to women’s reservation. Current constituency arrangements remain in force until new ones take effect.',
     constitutionalFramework: 'Constitution of India Articles 81, 82, 170, 330, and 332',
-    nextMilestone: 'Check the official parliamentary record for introduction and subsequent action',
+    nextMilestone:
+      amendment.stage === 'lok_sabha_passed'
+        ? 'Check the official record for the next Rajya Sabha action'
+        : 'Check the official record for the next legislative or implementation step',
     censusTracking: {
       constitutionalTrigger: 'First census taken after 2026 (Articles 82 and 170)',
       currentExpectedCensusOperation:
@@ -353,6 +417,7 @@ export function getCanonicalDelimitationStatus(): DelimitationStatusDTO {
       outputClassification: 'STATUTORY_FACT',
       dataStatus: 'OFFICIAL',
       evidenceReferences: [
+        ...(amendment.date ? [amendment.sourceUrl] : []),
         DELIMITATION_DRAFT_SOURCE,
         SITTING_SOURCE,
         'https://censusindia.gov.in/census.website/en',

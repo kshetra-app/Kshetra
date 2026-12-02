@@ -29,10 +29,7 @@ import {
   type CensusStateData,
 } from '../../../../data/census/india-district-population-2011';
 import { getConstituencies as getStateConstituencies, getConstituency } from './stateData';
-import {
-  buildDelimitationTimeline,
-  getCanonicalDelimitationStatus,
-} from './delimitationTruth';
+import { buildDelimitationTimeline, getCanonicalDelimitationStatus } from './delimitationTruth';
 import type {
   DelimitationLegalRegime,
   OutputClassification,
@@ -1970,8 +1967,8 @@ export class DelimitationService {
     return buildDelimitationTimeline(milestones);
   }
 
-  public getStatus(): DelimitationStatusDTO {
-    return getCanonicalDelimitationStatus();
+  public getStatus(milestones: DelimitationTimelineDTO['events'] = []): DelimitationStatusDTO {
+    return getCanonicalDelimitationStatus(milestones);
   }
   /**
    * 5. GET /api/v1/delimitation/gainers-losers

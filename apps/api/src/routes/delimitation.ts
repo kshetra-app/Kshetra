@@ -289,6 +289,7 @@ export async function delimitationRoutes(app: FastifyInstance) {
    */
   app.get('/api/v1/delimitation/explainer', async (request, reply) => {
     const { parliament, coverage } = await readDelimitationParliament();
+    reply.header('Cache-Control', 'no-store');
     return sendSuccess(reply, request, getDelimitationExplainer(parliament, coverage));
   });
 
@@ -296,6 +297,7 @@ export async function delimitationRoutes(app: FastifyInstance) {
     try {
       const { parliament } = await readDelimitationParliament();
       const result = delimitationService.getTimeline(parliament.milestones);
+      reply.header('Cache-Control', 'no-store');
       return sendSuccess(reply, request, result);
     } catch (err: any) {
       return sendApiError(
@@ -317,7 +319,9 @@ export async function delimitationRoutes(app: FastifyInstance) {
    */
   app.get('/api/v1/delimitation/status', async (request, reply) => {
     try {
-      const result = delimitationService.getStatus();
+      const { parliament } = await readDelimitationParliament();
+      const result = delimitationService.getStatus(parliament.milestones);
+      reply.header('Cache-Control', 'no-store');
       return sendSuccess(reply, request, result);
     } catch (err: any) {
       return sendApiError(

@@ -1,6 +1,6 @@
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, AppState, Linking, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +12,7 @@ import { useTheme } from '../../lib/theme';
 import { useActiveStateStore } from '../../stores/activeState';
 
 type Tab = 'overview' | 'seats' | 'timeline';
+const EXPLAINER_REFRESH_MS = 60_000;
 
 export default function DelimitationHub() {
   const router = useRouter();
@@ -30,10 +31,13 @@ export default function DelimitationHub() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const requestId = useRef(0);
+  const inFlight = useRef(false);
 
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (manual = false) => {
+    if (manual) setLoading(true);
+    if (inFlight.current) return;
+    inFlight.current = true;
     const id = ++requestId.current;
-    setLoading(true);
     try {
       const result = await apiClient.delimitation.getExplainer();
       if (id !== requestId.current) return;
@@ -42,13 +46,27 @@ export default function DelimitationHub() {
     } catch {
       if (id === requestId.current) setError(true);
     } finally {
-      if (id === requestId.current) setLoading(false);
+      if (id === requestId.current) {
+        inFlight.current = false;
+        setLoading(false);
+      }
     }
   }, []);
 
   useFocusEffect(useCallback(() => {
     void refresh();
-    return () => { requestId.current += 1; };
+    const interval = setInterval(() => {
+      if (AppState.currentState === 'active') void refresh();
+    }, EXPLAINER_REFRESH_MS);
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void refresh();
+    });
+    return () => {
+      requestId.current += 1;
+      inFlight.current = false;
+      clearInterval(interval);
+      subscription.remove();
+    };
   }, [refresh]));
 
   const date = (value: string) => new Date(value).toLocaleDateString(i18n.language, {
@@ -67,6 +85,7 @@ export default function DelimitationHub() {
   const events = [...(data?.timeline.events ?? [])]
     .filter((event) => event.verified && event.sourceUrl)
     .sort((a, b) => b.date.localeCompare(a.date));
+  const card = [styles.card, { backgroundColor: colors.surface, borderColor: colors.border }];
 
   const title = (value: string) => (
     <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>{value}</Text>
@@ -127,25 +146,49 @@ export default function DelimitationHub() {
         </CompactToolbar>
       )}
       <ScrollView
-        refreshControl={<RefreshControl refreshing={loading} onRefresh={() => void refresh()} />}
+        refreshControl={<RefreshControl refreshing={loading && !!data} onRefresh={() => void refresh(true)} />}
         contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}
       >
         {error && !loading && (
           <View style={styles.notice}>
             {body(t('common.dataUnavailable'))}
-            <ToolbarButton label={t('common.retry')} value={t('common.retry')} onPress={() => void refresh()} />
+            <ToolbarButton label={t('common.retry')} value={t('common.retry')} onPress={() => void refresh(true)} />
           </View>
         )}
         {loading && !data && <ActivityIndicator color={colors.primary} />}
-        {view === 'overview' && data && (
-          <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-            {title(t('delimitationProposal.title'))}
-            {body(data.billTitle)}
-            {body(t('delimitationProposal.explanation', { percent: number.format(data.increasePercent) }))}
-            {body(t('delimitationProposal.boundaries'))}
-            {source(t('delimitationProposal.draftSource'), data.draftUrl)}
-            {source(t('delimitationProposal.currentOrders'), data.ordersUrl)}
+        {data && (checkedDate || data.parliament.status === 'unavailable') && (
+          <View style={styles.notice}>
+            {checkedDate && body(t('delimitationProposal.checked', { date: checkedDate }))}
+            {data.parliament.status === 'unavailable' && body(t('delimitationProposal.checkFailed'))}
           </View>
+        )}
+        {view === 'overview' && data && (
+          <>
+            {!!data.parliament.bills?.length && (
+              <View style={card}>
+                {title(t('delimitationProposal.billProgress'))}
+                {data.parliament.bills.map((bill) => (
+                  <View key={bill.number} style={[styles.bill, { borderTopColor: colors.border }]}>
+                    <Text style={[styles.billName, { color: colors.text }]}>
+                      {t(`delimitationProposal.billScope${bill.number}`, { defaultValue: bill.title })}
+                    </Text>
+                    {body(bill.title)}
+                    <Text style={[styles.source, { color: colors.text }]}>
+                      {t(`delimitationProposal.${bill.stage}`)}{bill.date ? ` · ${date(bill.date)}` : ''}
+                    </Text>
+                    {source(t('common.openSource'), bill.sourceUrl)}
+                  </View>
+                ))}
+              </View>
+            )}
+            <View style={card}>
+              {title(t('delimitationProposal.title'))}
+              {body(t('delimitationProposal.explanation', { percent: number.format(data.increasePercent) }))}
+              {body(t('delimitationProposal.boundaries'))}
+              {source(t('delimitationProposal.draftSource'), data.draftUrl)}
+              {source(t('delimitationProposal.currentOrders'), data.ordersUrl)}
+            </View>
+          </>
         )}
         {view === 'seats' && data && (
           <>
@@ -153,7 +196,7 @@ export default function DelimitationHub() {
             {body(t('delimitationProposal.arithmetic', { percent: number.format(data.increasePercent) }))}
             {source(t('delimitationProposal.seatSource'), data.baselineUrl)}
             {visibleRows.map((row) => (
-              <View key={row.code} style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+              <View key={row.code} style={card}>
                 {title(stateLabel(row))}
                 {([
                   { label: t('parliament.lokSabha'), seats: row.lokSabha },
@@ -161,9 +204,16 @@ export default function DelimitationHub() {
                 ]).map(({ label, seats }) => seats && (
                   <View key={label} style={styles.seatLine}>
                     {body(label)}
-                    <Text style={[styles.numbers, { color: colors.text }]}>
-                      {number.format(seats.current)} → {number.format(seats.draftArithmetic)}
-                    </Text>
+                    <View style={styles.seatComparison}>
+                      <View>
+                        {body(t('delimitation.currentSeats'))}
+                        <Text style={[styles.numbers, { color: colors.text }]}>{number.format(seats.current)}</Text>
+                      </View>
+                      <View>
+                        {body(t('delimitationProposal.draftExample'))}
+                        <Text style={[styles.numbers, { color: colors.text }]}>{number.format(seats.draftArithmetic)}</Text>
+                      </View>
+                    </View>
                   </View>
                 ))}
               </View>
@@ -172,8 +222,16 @@ export default function DelimitationHub() {
         )}
         {view === 'timeline' && (
           <>
+            {events.map((event) => (
+              <View key={event.id} style={card}>
+                {body(`${date(event.date)}${event.authority ? ` · ${event.authority}` : ''}`)}
+                {title(event.title)}
+                {event.description && body(event.description)}
+                {event.sourceUrl && source(t('common.openSource'), event.sourceUrl)}
+              </View>
+            ))}
             {data && (
-              <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+              <View style={card}>
                 {title(t('delimitationProposal.schedule'))}
                 {body(t('delimitationProposal.scheduleNote'))}
                 {data.calendar.map((event) => (
@@ -182,20 +240,10 @@ export default function DelimitationHub() {
                     {source(t('common.openSource'), event.sourceUrl)}
                   </View>
                 ))}
-                {checkedDate && body(t('delimitationProposal.checked', { date: checkedDate }))}
-                {data.parliament.status === 'unavailable' && body(t('delimitationProposal.checkFailed'))}
               </View>
             )}
-            {events.map((event) => (
-              <View key={event.id} style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-                {body(`${date(event.date)}${event.authority ? ` · ${event.authority}` : ''}`)}
-                {title(event.title)}
-                {event.description && body(event.description)}
-                {event.sourceUrl && source(t('common.openSource'), event.sourceUrl)}
-              </View>
-            ))}
             {!!data?.coverage.length && (
-              <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+              <View style={card}>
                 {title(t('tabs.news'))}
                 {body('Akashvani News')}
                 {data.coverage.map((article) => (
@@ -217,10 +265,13 @@ const styles = StyleSheet.create({
   header: { flex: 1, minWidth: 0, fontSize: 17, fontWeight: '700' },
   content: { paddingHorizontal: 16, paddingTop: 14, gap: 12 },
   card: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 14, padding: 14, gap: 8 },
+  bill: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 10, gap: 5 },
+  billName: { fontSize: 16, fontWeight: '600' },
   notice: { alignItems: 'flex-start' },
   heading: { fontSize: 17, fontWeight: '700' },
   body: { fontSize: 14, lineHeight: 21, flexShrink: 1 },
-  seatLine: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, alignItems: 'baseline' },
+  seatLine: { gap: 5 },
+  seatComparison: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
   numbers: { fontSize: 16, fontWeight: '700', fontVariant: ['tabular-nums'] },
   sourceButton: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
   source: { fontSize: 14, fontWeight: '600' },

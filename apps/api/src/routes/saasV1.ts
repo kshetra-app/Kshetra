@@ -959,7 +959,7 @@ export async function saasV1Routes(app: FastifyInstance): Promise<void> {
     try {
       const { parliament } = await readDelimitationParliament();
       const timeline = delimitationService.getTimeline(parliament.milestones);
-      const status = delimitationService.getStatus();
+      const status = delimitationService.getStatus(parliament.milestones);
 
       return sendSaasSuccess(reply, request, {
         currentOperativeLaw: {

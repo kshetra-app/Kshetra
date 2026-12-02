@@ -60,6 +60,22 @@ export interface DelimitationProposalComparison {
   assembly: { current: number; draftArithmetic: number } | null;
 }
 
+export type DelimitationBillStage =
+  | 'awaiting_record'
+  | 'introduced'
+  | 'committee'
+  | 'lok_sabha_passed'
+  | 'rajya_sabha_passed'
+  | 'assent_recorded';
+
+export interface DelimitationBillProgress {
+  number: string;
+  title: string;
+  stage: DelimitationBillStage;
+  date: string | null;
+  sourceUrl: string;
+}
+
 export interface DelimitationExplainerDTO {
   billTitle: string;
   draftUrl: string;
@@ -73,6 +89,7 @@ export interface DelimitationExplainerDTO {
     checkedAt: string | null;
     status: 'checked' | 'unavailable' | 'awaiting_check';
     milestones: TimelineEventItem[];
+    bills?: DelimitationBillProgress[];
   };
   coverage: { title: string; url: string; publishedAt: string }[];
   timeline: DelimitationTimelineDTO;

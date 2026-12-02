@@ -3,7 +3,8 @@ import type { DelimitationExplainerDTO, TimelineEventItem } from '@kshetra/share
 import { isSupabaseConfigured, isUsingServiceRole, supabase } from '../lib/supabase';
 import { isProductionLikeRuntime } from '../lib/runtimeEnvironment';
 import {
-  DELIMITATION_BILL_TITLE,
+  DELIMITATION_BILL_INDEX,
+  DELIMITATION_BILLS,
   DELIMITATION_SITTING_END,
   DELIMITATION_SITTING_NEWS,
   DELIMITATION_SITTING_START,
@@ -11,34 +12,11 @@ import {
 import { parseFeed } from './news/rssParser';
 
 const SOURCE_ID = 'sansad_delimitation_2026_bills';
-const BILL_INDEX = 'https://sansad.in/ls/legislation/bills';
 const BILL_FEED = 'https://sansad.in/api_rs/legislation/getBills';
 const COVERAGE_FEED = 'https://newsonair.gov.in/?s=delimitation&feed=rss2';
 const EARLIEST_RECORD = DELIMITATION_SITTING_START;
 const PUBLISHER = 'Parliament of India';
 const MINUTE = 60_000;
-
-const bills = [
-  {
-    number: '158',
-    title: DELIMITATION_BILL_TITLE,
-    query: 'Constitution',
-    match:
-      /^(?:the )?constitution (?:one hundred (?:and )?thirty second|132nd) amendment bill 2026$/,
-  },
-  {
-    number: null,
-    title: 'Delimitation (Second) Bill, 2026',
-    query: 'Delimitation',
-    match: /^(?:the )?delimitation (?:second|2nd|ii) bill 2026$/,
-  },
-  {
-    number: null,
-    title: 'Union Territories Laws (Amendment) Second Bill, 2026',
-    query: 'Union Territories Laws',
-    match: /^(?:the )?union territories laws amendment (?:second|2nd|ii) bill 2026$/,
-  },
-] as const;
 
 type Parliament = DelimitationExplainerDTO['parliament'];
 type Coverage = DelimitationExplainerDTO['coverage'];
@@ -73,17 +51,17 @@ function officialLink(value: unknown): string {
       /* Use the official index when the record has no usable document link. */
     }
   }
-  return BILL_INDEX;
+  return DELIMITATION_BILL_INDEX;
 }
 
 export function parseParliamentMilestones(records: unknown[], today: string): TimelineEventItem[] {
-  return bills.flatMap((bill) => {
+  return DELIMITATION_BILLS.flatMap((bill) => {
     const matches = records.filter((entry): entry is Record<string, unknown> => {
       if (!entry || typeof entry !== 'object') return false;
       const record = entry as Record<string, unknown>;
       return (
         String(record.billYear) === '2026' &&
-        (bill.number === null || String(record.billNumber).trim() === bill.number) &&
+        String(record.billNumber).trim() === bill.number &&
         typeof record.billName === 'string' &&
         bill.match.test(
           record.billName
@@ -137,7 +115,7 @@ export function parseParliamentMilestones(records: unknown[], today: string): Ti
       if (!date || date < introducedOn) return [];
       return [
         {
-          id: `sansad-2026-${bill.query.toLowerCase().replace(/ /g, '-')}-${stage.key}`,
+          id: `sansad-2026-${bill.id}-${stage.key}`,
           date,
           title: `${stage.label}: ${bill.title}`,
           description:
@@ -148,6 +126,7 @@ export function parseParliamentMilestones(records: unknown[], today: string): Ti
           category: 'parliamentary_debate',
           sourceUrl: officialLink(stage.file),
           authority: PUBLISHER,
+          billNumber: `${bill.number} of 2026`,
           verified: true,
           eventType: stage.key === 'introduction' ? 'INTRODUCTION' : 'LEGISLATIVE_ACTION',
           outcome: stage.key === 'introduction' ? 'INTRODUCED' : undefined,
@@ -164,8 +143,8 @@ function indiaDate(now: Date) {
 export function parliamentCheckInterval(now: Date): number {
   const day = indiaDate(now);
   return day >= DELIMITATION_SITTING_START && day <= DELIMITATION_SITTING_END
-    ? 15 * MINUTE
-    : 360 * MINUTE;
+    ? 5 * MINUTE
+    : 30 * MINUTE;
 }
 
 async function fetchBillRecords(query: string): Promise<unknown[]> {
@@ -180,7 +159,11 @@ async function fetchBillRecords(query: string): Promise<unknown[]> {
     sortOn: 'billIntroducedDate',
     sortBy: 'desc',
   }).toString();
-  const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(12_000) });
+  const response = await fetch(url, {
+    headers: { 'Cache-Control': 'no-cache' },
+    redirect: 'error',
+    signal: AbortSignal.timeout(12_000),
+  });
   if (!response.ok) throw new Error(`Parliament bill feed returned HTTP ${response.status}`);
   const text = await response.text();
   if (text.length > 1_000_000) throw new Error('Parliament response exceeds the expected size');
@@ -189,6 +172,19 @@ async function fetchBillRecords(query: string): Promise<unknown[]> {
     throw new Error('Parliament returned an incomplete bill result');
   }
   return parsed.records;
+}
+
+async function fetchTrackedBills(now: Date) {
+  const today = indiaDate(now);
+  return Promise.allSettled(
+    DELIMITATION_BILLS.map(async (bill) => {
+      const events = parseParliamentMilestones(await fetchBillRecords(bill.query), today).filter(
+        (event) => event.id.startsWith(`sansad-2026-${bill.id}-`),
+      );
+      if (!events.length) throw new Error(`No dated Parliament record for bill ${bill.number}`);
+      return events;
+    }),
+  );
 }
 
 export function parseDelimitationCoverage(xml: string, now: Date): Coverage {
@@ -245,7 +241,7 @@ export async function readDelimitationParliament(): Promise<{
       .eq('id', SOURCE_ID)
       .eq('is_active', true)
       .maybeSingle();
-    if (error) return { parliament: unavailable, coverage: [] };
+    if (error || !data) return { parliament: unavailable, coverage: [] };
     return {
       parliament: data?.metadata?.parliament ?? unchecked,
       coverage: data?.metadata?.coverage ?? [],
@@ -259,6 +255,7 @@ export const delimitationParliamentMonitor: FastifyPluginAsync = async (app) => 
   if (!isProductionLikeRuntime() || !isSupabaseConfigured || !isUsingServiceRole) return;
   let timer: NodeJS.Timeout | undefined;
   let running: Promise<void> | undefined;
+  let missingSourceReported = false;
   const tick = () => {
     if (running) return;
     running = (async () => {
@@ -268,25 +265,45 @@ export const delimitationParliamentMonitor: FastifyPluginAsync = async (app) => 
         .eq('id', SOURCE_ID)
         .eq('is_active', true)
         .maybeSingle();
-      if (error || !data) return;
+      if (error) throw error;
+      if (!data) {
+        if (!missingSourceReported) {
+          app.log.warn(
+            { sourceId: SOURCE_ID },
+            'Delimitation Parliament source record is unavailable',
+          );
+          missingSourceReported = true;
+        }
+        return;
+      }
+      missingSourceReported = false;
       const now = new Date();
       const lastAttempt = Date.parse(data.metadata?.last_attempt_at ?? '');
       const interval = parliamentCheckInterval(now);
-      if (now.getTime() - lastAttempt < interval) return;
+      if (lastAttempt <= now.getTime() && now.getTime() - lastAttempt < interval) return;
       const previous: Parliament = data.metadata?.parliament ?? unchecked;
       const [official, news] = await Promise.allSettled([
-        Promise.all(bills.map((bill) => fetchBillRecords(bill.query))).then((results) =>
-          parseParliamentMilestones(results.flat(), indiaDate(now)),
-        ),
+        fetchTrackedBills(now),
         fetchCoverage(now),
       ]);
       let parliament = { ...previous, status: 'unavailable' } as Parliament;
       if (official.status === 'fulfilled') {
         const milestones = new Map(previous.milestones.map((event) => [event.id, event]));
-        for (const event of official.value) milestones.set(event.id, event);
+        let complete = true;
+        official.value.forEach((result, index) => {
+          if (result.status === 'rejected') {
+            complete = false;
+            app.log.warn(
+              { bill: DELIMITATION_BILLS[index].number, err: result.reason },
+              'Could not refresh a Delimitation bill from Parliament',
+            );
+          } else {
+            for (const event of result.value) milestones.set(event.id, event);
+          }
+        });
         parliament = {
-          checkedAt: now.toISOString(),
-          status: 'checked',
+          checkedAt: complete ? now.toISOString() : previous.checkedAt,
+          status: complete ? 'checked' : 'unavailable',
           milestones: [...milestones.values()],
         };
       } else {
@@ -325,7 +342,7 @@ export const delimitationParliamentMonitor: FastifyPluginAsync = async (app) => 
   };
   app.addHook('onReady', async () => {
     tick();
-    timer = setInterval(tick, 5 * MINUTE);
+    timer = setInterval(tick, MINUTE);
     timer.unref();
   });
   app.addHook('onClose', async () => {
