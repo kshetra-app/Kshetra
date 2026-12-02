@@ -560,9 +560,10 @@ export function getCandidatePodiumDetail(
   acNoOrName: number | string,
   year: number,
   rank: 'winner' | 'ru1' | 'ru2',
+  electionType?: HistoricalPodiumContest['electionType'],
 ): { candidate: CandidatePodiumDetail | null; contest: HistoricalPodiumContest | null } {
   const contests = getHistoricalPodiumForConstituency(stateCode, acNoOrName);
-  const match = contests.find(c => c.year === year) || null;
+  const match = contests.find(c => c.year === year && (!electionType || c.electionType === electionType)) || null;
   if (!match) return { candidate: null, contest: null };
 
   let candidate: CandidatePodiumDetail | null = null;

@@ -43,7 +43,7 @@ import { apiClient } from '../../lib/api';
 
 export default function LegislatorProfileScreen() {
   const { t: translateScreenLabel } = useScreenTranslation();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, contestType } = useLocalSearchParams<{ id: string; contestType?: string }>();
   const router = useRouter();
   const { colors } = useTheme();
   const { contentPaddingBottom } = useResponsive();
@@ -149,7 +149,7 @@ export default function LegislatorProfileScreen() {
 
       // Check historical podium contest
       const { candidate: _podiumCand, contest: _podiumContest } = effectiveYear != null
-        ? getCandidatePodiumDetail(stateCode, acNo, effectiveYear, parsedRank)
+        ? getCandidatePodiumDetail(stateCode, acNo, effectiveYear, parsedRank, contestType === 'by-election' ? 'BYPOLL' : undefined)
         : { candidate: null, contest: null };
 
       const isWinnerRank = parsedRank === 'winner';
@@ -289,7 +289,7 @@ export default function LegislatorProfileScreen() {
       console.error('[LegislatorProfile] Data load error:', e);
       return { mla: null, constituency: null, winnerAffidavit: null, financialRecords: [], redFlags: [], electionYear: parsedElectionYear ?? null, podiumDetail: null, podiumContest: null, isSamePersonAsSittingMLA: false };
     }
-  }, [stateCode, acNo, parsedElectionYear, parsedRank, podiumTick, incumbent, profileKey, translateScreenLabel]);
+  }, [stateCode, acNo, parsedElectionYear, parsedRank, contestType, podiumTick, incumbent, profileKey, translateScreenLabel]);
 
   if (IS_LIVE_ENVIRONMENT && acNo > 0 && !podiumDetail && profileLoaded !== profileKey) {
     return (
@@ -678,12 +678,14 @@ export default function LegislatorProfileScreen() {
                   <Text style={{ fontSize: 12, color: colors.textSecondary, marginBottom: 8 }}>{translateScreenLabel("screenLabels.legislator.fullElectionCyclesForValue1Value2TapAny", { value1: acNo, value2: constName })}</Text>
                   {pastContests.map((contest, idx) => (
                     <PodiumHistoryCard
-                      key={contest.year}
+                      key={`${contest.year}-${contest.electionType ?? 'general'}`}
                       item={{
-                        id: `${stateCode}-AC-${acNo}-${contest.year}`,
+                        id: `${stateCode}-AC-${acNo}-${contest.year}-${contest.electionType ?? 'general'}`,
                         state_code: stateCode,
                         ac_no: acNo,
                         year: contest.year,
+                        election_type: contest.electionType,
+                        result_source_url: contest.electionType === 'BYPOLL' ? contest.resultSourceUrl : undefined,
                         delimitation_id: contest.delimitationId,
                         total_valid_votes: contest.totalValidVotes,
                         winner: contest.winner?.name,

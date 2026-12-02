@@ -293,7 +293,8 @@ async function hydrateStoresFromServer(): Promise<void> {
   }
 
   // Hydrate shorts store
-  await usePoliticalShortsStore.getState().hydrateShorts(stateCode);
+  const shortsState = getFeedReadScope(useFeedStore.getState().scopeFilter, useActiveStateStore.getState().stateCode).stateCode;
+  await usePoliticalShortsStore.getState().hydrateShorts(shortsState);
 
   addBreadcrumb('bootstrap', 'stores_hydrated');
 }

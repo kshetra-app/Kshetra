@@ -158,10 +158,7 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
         (p) => p.stateCode === stateCode && promoLevel(p) !== 'restricted',
       );
     } else {
-      filtered = filtered.filter((p) => {
-        if (p.stateCode === 'NATIONAL') return true;
-        return promoLevel(p) === 'national';
-      });
+      filtered = filtered.filter((p) => promoLevel(p) !== 'restricted');
     }
 
     // 2. Post Type Filter

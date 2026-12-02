@@ -1066,15 +1066,13 @@ async function fetchPostTimeline(
       query = query.eq('author_id', scope.authorId).is('publisher_page_id', null).is('parent_id', null);
     } else {
     const { stateCode, constituencyId, followedIds, period } = scope;
-    const filters = ['follows_publisher.eq.true'];
-    if (stateCode === 'IN') {
-      filters.push('state_code.is.null');
-    } else {
+    if (stateCode !== 'IN') {
+      const filters = ['follows_publisher.eq.true'];
       if (followedIds.length) filters.push(`and(author_id.in.(${followedIds.join(',')}),publisher_page_id.is.null)`);
       if (constituencyId) filters.push(`constituency_id.eq.${constituencyId}`);
       else if (stateCode) filters.push(`state_code.eq.${stateCode}`);
+      if (filters.length > 1) query = query.or(filters.join(','));
     }
-    if (filters.length > 1) query = query.or(filters.join(','));
 
     const cutoff = getContentArchiveCutoff();
     query = period === 'archive' ? query.lt('created_at', cutoff) : query.gte('created_at', cutoff);
@@ -1373,16 +1371,16 @@ export async function fetchShorts(
       .like('video_url', '%.mp4')
       .not('video_url', 'like', 'http%')
       .order('created_at', { ascending: false })
-      .range(offset, offset + limit - 1);
+      .order('id', { ascending: false });
 
     const cutoff = getContentArchiveCutoff();
     query = period === 'archive' ? query.lt('created_at', cutoff) : query.gte('created_at', cutoff);
 
-    if (stateCode) {
+    if (stateCode && stateCode !== 'IN') {
       query = query.eq('state_code', stateCode);
     }
 
-    const { data, error } = await query;
+    const { data, error } = await query.range(offset, offset + limit - 1);
     if (error) throw error;
     return (data || []).map((row) => ({
       id: row.id,
@@ -1401,7 +1399,7 @@ export async function fetchShorts(
       duration: row.duration || 0,
       createdAt: row.created_at,
       videoUrl: row.video_url,
-      visibilityLevel: row.constituency_id ? 'constituency' : (row.state_code ? 'state' : 'national'),
+      visibilityLevel: row.constituency_id ? 'constituency' : (row.state_code && row.state_code !== 'IN' ? 'state' : 'national'),
       uploadedBy: row.uploaded_by || 'system',
       gradientColors: row.gradient_colors && row.gradient_colors.length >= 2 ? row.gradient_colors : ['#0F2027', '#203A43'],
       stateAccent: row.state_accent || '#4F8EF7',
@@ -1473,10 +1471,11 @@ export async function fetchLiveEvents(filters?: {
   stateCode?: string;
   status?: string;
 }): Promise<any[]> {
+  const stateCode = filters?.stateCode === 'IN' ? undefined : filters?.stateCode;
   if (IS_LIVE_ENVIRONMENT) {
     const result = await apiClient.get<any[]>('/api/v1/lmx/live', {
       authPolicy: 'public',
-      query: { category: filters?.category, state: filters?.stateCode, status: filters?.status },
+      query: { category: filters?.category, state: stateCode, status: filters?.status },
     });
     return result.data;
   }
@@ -1492,8 +1491,8 @@ export async function fetchLiveEvents(filters?: {
     if (filters?.category && filters.category !== 'all') {
       query = query.eq('issue_category', filters.category);
     }
-    if (filters?.stateCode) {
-      query = query.eq('state_code', filters.stateCode);
+    if (stateCode) {
+      query = query.eq('state_code', stateCode);
     }
     if (filters?.status && filters.status !== 'all') {
       query = query.eq('status', filters.status === 'live' ? 'live' : 'ended');

@@ -637,17 +637,26 @@ export async function lmxRoutes(app: FastifyInstance) {
 
     try {
       const { category, state, status } = request.query;
+      const config = getHostedLiveConfig();
       let query = supabase
         .from('live_events')
         .select('*, live_event_ai(*)')
         .in('buffer_state', publicLiveBuffers)
         .eq('visibility_mode', 'public')
+        .in('status', ['live', 'ended', 'archived'])
         .order(status === 'archive' ? 'ended_at' : 'started_at', { ascending: false })
         .order('priority_score', { ascending: false })
         .limit(50);
 
       if (category && category !== 'all') query = query.eq('issue_category', category);
-      if (state) query = query.eq('state_code', state);
+      if (state && state !== 'IN') query = query.eq('state_code', state);
+      if (config) {
+        const now = new Date().toISOString();
+        // Apply replay eligibility before the limit so unplayable rows cannot fill the nationwide feed.
+        query = query.or(
+          `status.eq.live,and(raw_recording_url.not.is.null,retention_expiry.gt.${now})`,
+        );
+      }
       if (status === 'live') {
         query = query.eq('status', 'live');
       } else if (status === 'ended') {
@@ -665,7 +674,6 @@ export async function lmxRoutes(app: FastifyInstance) {
           code: 'DATABASE_ERROR',
         });
       }
-      const config = getHostedLiveConfig();
       if (!config) return reply.send(data ?? []);
       const livePaths = await listHostedLivePaths(config);
       return reply.header('Cache-Control', 'no-store').send(

@@ -51,7 +51,7 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
     void hydrateShorts(shortStateCode, period);
   }, [hydrateShorts, period, shortStateCode]);
 
-  // Preserve the original targeting/visibility logic from the feed carousel.
+  // Geography narrows browse results. All approved Shorts can appear in National.
   const shorts = useMemo(() => {
     const source = period === 'archive'
       ? [...archivedShorts, ...recentShorts.filter((short) => isInContentPeriod(short.createdAt, 'archive'))]
@@ -67,8 +67,6 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
       list = list.filter((s) => s.constituencyId === constituencyId);
     } else if (scope === 'state') {
       list = list.filter((s) => s.stateCode === stateCode && s.visibilityLevel !== 'constituency');
-    } else {
-      list = list.filter((s) => s.visibilityLevel === 'national');
     }
     if (searchQuery && searchQuery.trim().length > 0) {
       const q = searchQuery.trim().toLowerCase();

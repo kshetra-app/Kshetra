@@ -318,10 +318,12 @@ export default function ConstituencyDetailScreen() {
 
   const contestToItem = useCallback((contest: HistoricalPodiumContest, sCode: string, acNum: number) => {
     return {
-      id: `${sCode}-AC-${acNum}-${contest.year}`,
+      id: `${sCode}-AC-${acNum}-${contest.year}-${contest.electionType ?? 'general'}`,
       state_code: sCode,
       ac_no: acNum,
       year: contest.year,
+      election_type: contest.electionType,
+      result_source_url: contest.electionType === 'BYPOLL' ? contest.resultSourceUrl : undefined,
       delimitation_id: contest.delimitationId,
       total_valid_votes: contest.totalValidVotes,
       winner: contest.winner?.name,
@@ -523,7 +525,7 @@ export default function ConstituencyDetailScreen() {
               {archived.electionType === 'BYPOLL' ? ' · ' + t('electionArchive.byElection', { defaultValue: 'By-election' }) : ''}
             </Text>
             <PodiumHistoryCard item={contestToItem(archived, stateCode, acNo)} />
-            {archived.resultSourceUrl && /^https:\/\//i.test(archived.resultSourceUrl) && (
+            {archived.electionType !== 'BYPOLL' && archived.resultSourceUrl && /^https:\/\//i.test(archived.resultSourceUrl) && (
               <Pressable accessibilityRole="link" style={{ paddingVertical: 12 }} onPress={() => {
                 void Linking.openURL(archived.resultSourceUrl!).catch(() => Alert.alert(t('common.error')));
               }}>
@@ -952,7 +954,7 @@ export default function ConstituencyDetailScreen() {
 
             {historicalContests.slice(0, 3).map((contest, idx) => (
               <PodiumHistoryCard
-                key={contest.year}
+                key={`${contest.year}-${contest.electionType ?? 'general'}`}
                 item={contestToItem(contest, stateCode, acNo)}
                 isLatest={idx === 0}
               />
@@ -1411,7 +1413,7 @@ export default function ConstituencyDetailScreen() {
 
               {elections.map((e, idx) => (
                 <PodiumHistoryCard
-                  key={e.year}
+                  key={e.id ?? e.year}
                   item={e}
                   isLatest={idx === 0}
                 />

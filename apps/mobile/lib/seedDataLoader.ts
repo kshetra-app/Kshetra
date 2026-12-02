@@ -60,6 +60,8 @@ export interface HistoricalResultRow {
   ac_no: number;
   constituency_name?: string;
   year: number;
+  election_type?: 'GENERAL' | 'BYPOLL';
+  result_source_url?: string;
   delimitation_id?: string;
   total_valid_votes?: number;
   winner: string;

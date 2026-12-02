@@ -54,6 +54,52 @@ describe('Constituencies Routes Unit Tests (Exhaustive Branch Coverage)', () => 
     });
   });
 
+  it('adds the Huzurnagar by-election without replacing the surrounding general elections', async () => {
+    const [history, summary, detail] = await Promise.all([
+      app.inject('/states/TS/constituencies/89/podium'),
+      app.inject('/states/TS/podium-summary'),
+      app.inject('/states/TS/constituencies/89'),
+    ]);
+    for (const response of [history, summary, detail]) expect(response.statusCode).toBe(200);
+    const contests = history.json();
+    expect(contests.map(({ year }: { year: number }) => year)).toEqual([
+      2023, 2019, 2018, 2014, 2009,
+    ]);
+    expect(contests[1]).toMatchObject({
+      electionType: 'BYPOLL',
+      winner: { name: 'Saidi Reddy Shanampudi', votes: 113095, party: 'TRS' },
+      firstRunnerUp: { votes: 69737 },
+      marginWinnerToRunnerUp1: 43358,
+      resultSourceUrl: expect.stringContaining('results.eci.gov.in/ACBYEOCT2019'),
+    });
+    expect(
+      summary.json().data.find((seat: { acNo: number }) => seat.acNo === 89).history,
+    ).toContainEqual(
+      expect.objectContaining({
+        year: 2019,
+        electionType: 'BYPOLL',
+        resultSourceUrl: contests[1].resultSourceUrl,
+      }),
+    );
+    expect(
+      detail.json().elections.filter((row: { electionYear: number }) => row.electionYear === 2019),
+    ).toEqual([
+      expect.objectContaining({ electionType: 'BYPOLL', winnerVotes: 113095, margin: 43358 }),
+    ]);
+  });
+
+  it('keeps a general election and a by-election from the same year as separate results', async () => {
+    const response = await app.inject('/states/WB/constituencies/210/podium');
+    expect(response.statusCode).toBe(200);
+    expect(response.json().filter((row: { year: number }) => row.year === 2026)).toEqual([
+      expect.objectContaining({ winner: expect.objectContaining({ name: 'Suvendu Adhikari' }) }),
+      expect.objectContaining({
+        electionType: 'BYPOLL',
+        winner: expect.objectContaining({ name: 'Hasi Rani Rath', votes: 164427 }),
+      }),
+    ]);
+  });
+
   it('uses the corrected ECI Karnataka result in both the detailed and summary routes', async () => {
     const [detail, summary] = await Promise.all([
       app.inject('/states/KA/constituencies/30/podium'),

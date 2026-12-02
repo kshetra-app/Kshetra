@@ -9,6 +9,8 @@ import { IS_LIVE_ENVIRONMENT } from '../lib/environment';
 import { CONTENT_PAGE_SIZE, type ContentPeriod } from '@kshetra/shared';
 
 const SEEDED_SHORT_IDS = new Set(POLITICAL_SHORTS.map((short) => short.id));
+const shortsRequests: Partial<Record<ContentPeriod, symbol>> = {};
+const shortsScopes: Partial<Record<ContentPeriod, string>> = {};
 
 function withoutSeedShorts(value: unknown): PoliticalShort[] {
   if (!Array.isArray(value)) return [];
@@ -193,9 +195,14 @@ export const usePoliticalShortsStore = create<PoliticalShortsState>()(
       },
 
       hydrateShorts: async (stateCode?: string, period: ContentPeriod = 'recent') => {
+        const request = Symbol();
+        shortsRequests[period] = request;
+        delete shortsScopes[period];
         try {
           const remoteShorts = await fetchShorts(stateCode, period, 0, CONTENT_PAGE_SIZE);
+          if (shortsRequests[period] !== request) return;
           if (Array.isArray(remoteShorts) && (IS_LIVE_ENVIRONMENT || remoteShorts.length > 0)) {
+            shortsScopes[period] = stateCode ?? 'IN';
             set((state) => ({
               ...(period === 'archive' ? { archivedShorts: remoteShorts } : { shorts: remoteShorts }),
               shortsHasMore: { ...state.shortsHasMore, [period]: remoteShorts.length === CONTENT_PAGE_SIZE },
@@ -208,12 +215,14 @@ export const usePoliticalShortsStore = create<PoliticalShortsState>()(
 
       loadMoreShorts: async (stateCode?: string, period: ContentPeriod = 'recent') => {
         const state = get();
-        if (!IS_LIVE_ENVIRONMENT || state.shortsLoadingMore || !state.shortsHasMore[period]) return;
+        if (!IS_LIVE_ENVIRONMENT || state.shortsLoadingMore || !state.shortsHasMore[period] ||
+            shortsScopes[period] !== (stateCode ?? 'IN')) return;
+        const request = shortsRequests[period];
         const offset = period === 'archive' ? state.archivedShorts.length : state.shorts.length;
         set({ shortsLoadingMore: period });
         try {
           const nextPage = await fetchShorts(stateCode, period, offset, CONTENT_PAGE_SIZE);
-          if (!Array.isArray(nextPage)) return;
+          if (shortsRequests[period] !== request || !Array.isArray(nextPage)) return;
           set((current) => {
             const existing = period === 'archive' ? current.archivedShorts : current.shorts;
             const seen = new Set(existing.map((short) => short.id));

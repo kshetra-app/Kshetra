@@ -1,6 +1,6 @@
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useMemo } from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { Alert, Linking, View, Text, StyleSheet, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { getLocalizedCandidateName, getLocalizedPartyName, requiresVerifiedCandidatePhoto } from '../lib/historicalPodiumStore';
 import { getLocalizedDetail } from '../lib/stateTranslations';
@@ -23,6 +23,8 @@ export default function PodiumHistoryCard({ item, isLatest = false }: PodiumHist
   const router = useRouter();
   const { colors } = useTheme();
   const currentLang = i18n.language || 'en';
+  const isByElection = item.election_type === 'BYPOLL';
+  const sourceUrl = item.result_source_url;
 
   const localizedNames = useMemo(() => {
     try {
@@ -102,7 +104,13 @@ export default function PodiumHistoryCard({ item, isLatest = false }: PodiumHist
   const hasThirdPlace = Boolean(cleanRu2 && item.second_runner_up_party);
   const handlePressCandidate = (rank: 'W' | 'RU1' | 'RU2') => {
     if (item.ac_no && item.state_code) {
-      router.push(`/legislator/MLA_${item.state_code}_${item.year}_${item.ac_no}_${rank}` as any);
+      router.push({
+        pathname: '/legislator/[id]',
+        params: {
+          id: `MLA_${item.state_code}_${item.year}_${item.ac_no}_${rank}`,
+          ...(isByElection ? { contestType: 'by-election' } : {}),
+        },
+      });
     }
   };
 
@@ -113,6 +121,9 @@ export default function PodiumHistoryCard({ item, isLatest = false }: PodiumHist
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Text style={[styles.year, { color: colors.text }]}>{item.year}</Text>
+          {isByElection && (
+            <Text style={[styles.validVotes, { color: colors.primary }]}>{t('electionArchive.byElection')}</Text>
+          )}
           {item.delimitation_id && (
             <View style={styles.delimBadge}>
               <Text style={styles.delimBadgeText}>
@@ -269,6 +280,13 @@ export default function PodiumHistoryCard({ item, isLatest = false }: PodiumHist
           </View>
         </View>
       )}
+      {sourceUrl && /^https:\/\//i.test(sourceUrl) && (
+        <Pressable accessibilityRole="link" style={styles.sourceLink} onPress={() => {
+          void Linking.openURL(sourceUrl).catch(() => Alert.alert(t('common.error')));
+        }}>
+          <Text style={{ color: colors.primary }}>{t('electionArchive.officialDocument')} ↗</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -286,12 +304,15 @@ const styles = StyleSheet.create({
   },
   header: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 8,
   },
   headerLeft: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: 6,
   },
@@ -314,6 +335,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '500',
   },
+  sourceLink: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
   podiumRow: {
     flexDirection: 'row',
     alignItems: 'center',

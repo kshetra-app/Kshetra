@@ -1,5 +1,5 @@
 import fastify, { type FastifyInstance } from 'fastify';
-import { supabase } from '../lib/supabase';
+import { isSupabaseConfigured, setSupabaseConfiguredForTesting, supabase } from '../lib/supabase';
 import * as media from '../lib/mediaPipeline';
 import { lmxRoutes } from '../routes/lmx';
 import { isStagingLiveDeployment } from '../lib/liveHostAccess';
@@ -41,6 +41,49 @@ describe('FIX-3: Server-side Live Gating Authentication & Role Checks', () => {
       }
       return {} as any;
     }) as any);
+  });
+
+  it('includes public regional broadcasts in both nationwide queries and narrows a state request', async () => {
+    const wasConfigured = isSupabaseConfigured;
+    setSupabaseConfiguredForTesting(true);
+    const config = jest.spyOn(media, 'getHostedLiveConfig').mockReturnValue(null);
+    const eq = jest.fn();
+    const query = {
+      select() {
+        return this;
+      },
+      in() {
+        return this;
+      },
+      eq(key: string, value: string) {
+        eq(key, value);
+        return this;
+      },
+      order() {
+        return this;
+      },
+      limit() {
+        return this;
+      },
+      then: (resolve: (response: unknown) => void) =>
+        resolve({ data: [{ id: 'stream', state_code: 'TS' }], error: null }),
+    };
+    jest.mocked(supabase.from).mockReturnValue(query as never);
+    try {
+      for (const state of ['', '?state=IN']) {
+        eq.mockClear();
+        const response = await app.inject(`/api/v1/lmx/live${state}`);
+        expect(response.statusCode).toBe(200);
+        expect(response.json()).toEqual([{ id: 'stream', state_code: 'TS' }]);
+        expect(eq.mock.calls).toEqual([['visibility_mode', 'public']]);
+      }
+      const regional = await app.inject('/api/v1/lmx/live?state=TS');
+      expect(regional.statusCode).toBe(200);
+      expect(eq).toHaveBeenCalledWith('state_code', 'TS');
+    } finally {
+      config.mockRestore();
+      setSupabaseConfiguredForTesting(wasConfigured);
+    }
   });
 
   it('rejects unauthenticated requests even if body claims admin and verified', async () => {

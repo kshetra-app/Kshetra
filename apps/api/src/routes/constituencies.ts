@@ -571,15 +571,16 @@ export async function constituencyRoutes(app: FastifyInstance) {
           if (row) {
             const electionData =
               code === 'KA'
-                ? getCitedKarnatakaElectionData(row.acNo)
+                ? getCitedArchiveElectionData(code, row.acNo)
                 : await getCanonicalConstituencyElectionData(code, row.acNo);
             const electionRows = electionData?.elections ?? [];
             const recentElection = electionData?.recentElection ?? electionRows[0] ?? null;
-            const elections = electionRows.length
-              ? electionRows
-              : recentElection
-                ? [recentElection]
-                : [];
+            const elections = withHistoricalByElections(
+              code,
+              row.acNo,
+              electionRows,
+              recentElection,
+            );
             const election2023 = toLegacyElection2023(
               elections.find((election) => election.electionYear === 2023) ?? null,
             );
@@ -664,11 +665,11 @@ export async function constituencyRoutes(app: FastifyInstance) {
 
       const electionData =
         code === 'KA'
-          ? getCitedKarnatakaElectionData(brief.acNo)
+          ? getCitedArchiveElectionData(code, brief.acNo)
           : getConstituencyElectionData(code, brief.acNo);
       const electionRows = electionData?.elections ?? [];
       const recentElection = electionData?.recentElection ?? electionRows[0] ?? null;
-      const elections = electionRows.length ? electionRows : recentElection ? [recentElection] : [];
+      const elections = withHistoricalByElections(code, brief.acNo, electionRows, recentElection);
 
       // @deprecated LEGACY COMPATIBILITY ALIAS (CTO Directive 085)
       // Preserved for unmigrated clients; missing result metrics remain null.
@@ -1016,14 +1017,15 @@ export async function constituencyRoutes(app: FastifyInstance) {
     }
   }
 
-  function getCitedKarnatakaElectionData(acNo: number) {
-    const contests: unknown = loadServerPodium('KA')?.[acNo];
+  function getCitedArchiveElectionData(stateCode: string, acNo: number, byElectionsOnly = false) {
+    const contests: unknown = loadServerPodium(stateCode)?.[acNo];
     if (!Array.isArray(contests)) return null;
     const elections: ConstituencyElectionSummary[] = contests
       .filter(
         (contest) =>
           Number.isSafeInteger(contest?.year) &&
           (contest.electionType === 'GENERAL' || contest.electionType === 'BYPOLL') &&
+          (!byElectionsOnly || contest.electionType === 'BYPOLL') &&
           typeof contest.resultSourceUrl === 'string' &&
           contest.resultSourceUrl.startsWith('https://') &&
           typeof contest.winner?.party === 'string' &&
@@ -1063,6 +1065,33 @@ export async function constituencyRoutes(app: FastifyInstance) {
       })
       .sort((a, b) => b.electionYear! - a.electionYear!);
     return elections.length ? { recentElection: elections[0], elections } : null;
+  }
+
+  function withHistoricalByElections(
+    stateCode: string,
+    acNo: number,
+    electionRows: ConstituencyElectionSummary[],
+    recentElection: ConstituencyElectionSummary | null,
+  ) {
+    const existing = electionRows.length ? electionRows : recentElection ? [recentElection] : [];
+    if (stateCode === 'KA') return existing;
+
+    const additions = (getCitedArchiveElectionData(stateCode, acNo, true)?.elections ?? []).filter(
+      (contest) =>
+        !existing.some(
+          (row) =>
+            row.electionYear === contest.electionYear &&
+            (row.electionType === 'BYPOLL' ||
+              (row.electionType === null &&
+                row.winner === contest.winner &&
+                row.winnerVotes !== null &&
+                row.winnerVotes === contest.winnerVotes)),
+        ),
+    );
+    if (!additions.length) return existing;
+    return [...existing, ...additions].sort(
+      (a, b) => (b.electionYear ?? 0) - (a.electionYear ?? 0),
+    );
   }
 
   /** 6. GET /states/:stateCode/mla */

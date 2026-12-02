@@ -451,7 +451,7 @@ export const useLiveExchangeStore = create<LiveExchangeState>()(
       // ─── Actions ──────────────────────────────────────────────────────────
 
       refreshEvents: async () => {
-        if (!isSupabaseConfigured) return;
+        if (!IS_LIVE_ENVIRONMENT && !isSupabaseConfigured) return;
         const rows = await dataService.fetchLiveEvents();
         if (IS_LIVE_ENVIRONMENT || rows.length > 0) set({ events: rows.map(mapDbEventToLiveEvent) });
       },
