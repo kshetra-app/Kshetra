@@ -1,5 +1,6 @@
 package app.poligram.translation
 
+import android.icu.lang.UScript
 import com.google.mlkit.common.model.DownloadConditions
 import com.google.mlkit.nl.languageid.LanguageIdentification
 import com.google.mlkit.nl.translate.TranslateLanguage
@@ -24,6 +25,12 @@ class ContentTranslationModule : Module() {
         return@AsyncFunction
       }
 
+      val scriptLanguage = sourceFromScript(text, sourceHint, targetLanguage)
+      if (scriptLanguage != null) {
+        translate(text, scriptLanguage, targetLanguage, promise)
+        return@AsyncFunction
+      }
+
       val identifier = LanguageIdentification.getClient()
       identifier.identifyLanguage(text).addOnCompleteListener { detection ->
         identifier.close()
@@ -40,6 +47,29 @@ class ContentTranslationModule : Module() {
           else -> translate(text, sourceLanguage, targetLanguage, promise)
         }
       }
+    }
+  }
+
+  private fun sourceFromScript(text: String, sourceHint: String?, target: String): String? {
+    // A short phrase in an Indic script can be outnumbered by English words or names.
+    val nonLatinScript = text.asSequence()
+      .filter(Char::isLetter)
+      .map { UScript.getScript(it.code) }
+      .filter { it != UScript.LATIN }
+      .toSet()
+      .singleOrNull() ?: return null
+
+    val hintedLanguage = sourceHint?.let { TranslateLanguage.fromLanguageTag(it) }
+    if (hintedLanguage != null && UScript.getCode(hintedLanguage)?.contains(nonLatinScript) == true) {
+      return hintedLanguage.takeUnless { it == target }
+    }
+
+    // Assamese and Bengali share a script, while only Bengali has an on-device model.
+    if (nonLatinScript == UScript.BENGALI || UScript.getCode(target)?.contains(UScript.LATIN) != true) {
+      return null
+    }
+    return TranslateLanguage.getAllLanguages().singleOrNull {
+      UScript.getCode(it)?.contains(nonLatinScript) == true
     }
   }
 
