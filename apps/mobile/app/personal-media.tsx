@@ -7,14 +7,16 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WritingKeyboardButton } from '../components/WritingTools';
+import PersonalVideoPlayer from '../components/PersonalVideoPlayer';
+import { ApiError } from '../lib/api';
 import { gateContentAction } from '../lib/contentAccountability';
 import { useUnsavedScreenChanges } from '../lib/draftNavigation';
 import { useReturnToOrigin } from '../lib/navigation';
 import {
-  listMediaConnections, loadPersonalMedia, personalMediaImage, removePersonalMedia, savePersonalMedia,
+  listMediaConnections, loadPersonalMedia, personalMediaImage, personalMediaVideo, removePersonalMedia, savePersonalMedia,
   type AudiencePerson, type MediaAudience, type MediaKind, type PersonalMediaItem,
 } from '../lib/personalMedia';
-import { PROFILE_PHOTO_MAX_BYTES, uploadPersonalMediaImage } from '../lib/profilePhoto';
+import { PERSONAL_VIDEO_MAX_BYTES, PERSONAL_VIDEO_SECONDS, PROFILE_PHOTO_MAX_BYTES, uploadPersonalMediaAsset } from '../lib/profilePhoto';
 import { fetchUserProfile } from '../lib/supabaseDataService';
 import { useTheme } from '../lib/theme';
 import { useAuthStore } from '../stores/auth';
@@ -84,16 +86,23 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
     void load();
   }, [load]);
 
-  const pickImage = async () => {
+  const pickMedia = async (video = false) => {
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ['images'], allowsEditing: kind === 'photo',
-        ...(kind === 'photo' ? { aspect: [1, 1] } : {}), quality: 0.8,
+        mediaTypes: video ? ['videos'] : ['images'], allowsEditing: !video && kind === 'photo',
+        ...(!video && kind === 'photo' ? { aspect: [1, 1] } : {}), quality: 0.8,
+        ...(video ? { videoMaxDuration: PERSONAL_VIDEO_SECONDS[kind] } : {}),
       });
       if (result.canceled || !result.assets[0]) return;
       const chosen = result.assets[0];
-      if ((chosen.fileSize ?? 0) > PROFILE_PHOTO_MAX_BYTES ||
-        (chosen.mimeType && !['image/jpeg', 'image/png', 'image/webp'].includes(chosen.mimeType))) {
+      if (video && ((chosen.fileSize ?? 0) > PERSONAL_VIDEO_MAX_BYTES ||
+        (chosen.duration ?? 0) > (PERSONAL_VIDEO_SECONDS[kind] + 0.25) * 1000 ||
+        (chosen.mimeType && !['video/mp4', 'video/quicktime'].includes(chosen.mimeType)))) {
+        Alert.alert(t('personalMedia.videoLimit', { seconds: PERSONAL_VIDEO_SECONDS[kind] }));
+        return;
+      }
+      if (!video && ((chosen.fileSize ?? 0) > PROFILE_PHOTO_MAX_BYTES ||
+        (chosen.mimeType && !['image/jpeg', 'image/png', 'image/webp'].includes(chosen.mimeType)))) {
         Alert.alert(t('editProfile.photoRequirements'));
         return;
       }
@@ -113,7 +122,7 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
     try {
       if (asset && (pendingUpload.current?.uri !== asset.uri ||
         Date.now() - pendingUpload.current.uploadedAt >= 45 * 60 * 1000)) {
-        const path = await uploadPersonalMediaImage(userId, kind, asset.uri, asset.mimeType);
+        const path = await uploadPersonalMediaAsset(userId, kind, asset.uri, asset.mimeType, asset.type === 'video');
         pendingUpload.current = { uri: asset.uri, path, uploadedAt: Date.now() };
       }
       if (!sameAccount()) return;
@@ -128,8 +137,11 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
       pendingUpload.current = undefined;
       allowExit();
       back();
-    } catch {
-      Alert.alert(t('personalMedia.saveFailed'));
+    } catch (error) {
+      const message = asset?.type === 'video' && error instanceof ApiError && error.statusCode === 422
+        ? t('personalMedia.videoLimit', { seconds: PERSONAL_VIDEO_SECONDS[kind] })
+        : t('personalMedia.saveFailed');
+      Alert.alert(message);
     } finally {
       saving.current = false;
       setBusy(false);
@@ -159,6 +171,8 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
 
   const source = asset ? { uri: asset.uri } : personalMediaImage(imageRemoved ? null : item?.image, token) ??
     (legacyPhoto ? { uri: legacyPhoto } : undefined);
+  const video = asset ? (asset.type === 'video' ? { uri: asset.uri } : undefined)
+    : personalMediaVideo(imageRemoved ? null : item?.video, token);
   const canSave = dirty && (kind === 'photo' ? Boolean(asset || item?.image) : Boolean(text.trim() || source)) &&
     (audience !== 'selected' || selected.length > 0);
 
@@ -190,15 +204,20 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
         ) : (
           <>
             {kind === 'status' && <Text style={{ color: colors.textSecondary }}>{t('personalMedia.statusHint')}</Text>}
-            {source && <Image source={source} style={kind === 'photo' ? styles.photo : styles.statusImage}
-              cachePolicy="none" contentFit={kind === 'photo' ? 'cover' : 'contain'} />}
-            {action(t(source ? 'personalMedia.changeImage' : 'personalMedia.addImage'), () => void pickImage(), busy)}
+            {video ? <PersonalVideoPlayer key={video.uri} source={video} />
+              : source && <Image source={source} style={kind === 'photo' ? styles.photo : styles.statusImage}
+                cachePolicy="none" contentFit={kind === 'photo' ? 'cover' : 'contain'} />}
+            <View style={styles.mediaOptions}>
+              {action(t(source && !video ? 'personalMedia.changeImage' : 'personalMedia.addImage'), () => void pickMedia(), busy)}
+              {action(t(video ? 'personalMedia.changeVideo' : 'personalMedia.addVideo'), () => void pickMedia(true), busy)}
+            </View>
+            <Text style={{ color: colors.textSecondary }}>{t('personalMedia.videoLimit', { seconds: PERSONAL_VIDEO_SECONDS[kind] })}</Text>
             {asset && action(t('common.cancel'), () => {
               pendingUpload.current = undefined;
               setAsset(undefined);
             }, busy)}
             {kind === 'status' && !asset && item?.image && !imageRemoved &&
-              action(t('personalMedia.removeImage'), () => setImageRemoved(true), busy)}
+              action(t(item.video ? 'personalMedia.remove' : 'personalMedia.removeImage'), () => setImageRemoved(true), busy)}
             {kind === 'status' && (
               <>
                 <WritingKeyboardButton />
@@ -310,4 +329,5 @@ const styles = StyleSheet.create({
   input: { borderWidth: 1, borderRadius: 12, minHeight: 100, padding: 12, fontSize: 16, textAlignVertical: 'top' },
   photo: { alignSelf: 'center', width: 110, height: 110, borderRadius: 55 },
   statusImage: { width: '100%', aspectRatio: 1.35, borderRadius: 12 },
+  mediaOptions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

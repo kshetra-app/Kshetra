@@ -24,9 +24,10 @@ import ComposeSheet from '../../components/ComposeSheet';
 import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
 import PostCard from '../../components/PostCard';
 import PostDetailModal from '../../components/PostDetailModal';
+import PersonalVideoPlayer from '../../components/PersonalVideoPlayer';
 import { apiClient } from '../../lib/api';
 import { getPublicPartyDeclaration } from '../../lib/partyRegistry';
-import { loadPersonalMedia, personalMediaImage, type PersonalMedia, type PersonalMediaItem } from '../../lib/personalMedia';
+import { loadPersonalMedia, personalMediaImage, personalMediaVideo, type PersonalMedia, type PersonalMediaItem } from '../../lib/personalMedia';
 import type { PostSubmission } from '../../lib/api/endpoints/feed';
 import { gateContentAction, logContentAction } from '../../lib/contentAccountability';
 import type { Post, ReactionType } from '../../lib/feedTypes';
@@ -308,6 +309,7 @@ function PersonalPage({
     (avatarUrl && !/\/personal-media\/photo\//.test(avatarUrl) ? { uri: avatarUrl } : undefined);
   const activeStatus = personalMedia?.status?.active;
   const statusImage = personalMediaImage(viewerStatus?.image, token);
+  const modalVideo = personalMediaVideo(photoOpen ? personalMedia?.photo?.video : viewerStatus?.video, token);
   const bio = typeof profile?.bio === 'string' ? profile.bio : null;
   const role = (profile?.role as UserRole) || 'citizen';
   const roleConfig = ROLE_CONFIG[role] || ROLE_CONFIG.citizen;
@@ -407,7 +409,7 @@ function PersonalPage({
                 <View style={styles.heroBody}>
                   <View style={styles.identityRow}>
                     <Pressable accessibilityRole="button" disabled={!avatarSource && (!isSelf || role === 'party')}
-                      accessibilityLabel={t('personalMedia.photo')}
+                      accessibilityLabel={t(!isSelf && personalMedia?.photo?.video ? 'personalMedia.playVideo' : 'personalMedia.photo')}
                       onPress={() => {
                         if (isSelf && role !== 'party') router.push({ pathname: '/personal-media', params: { kind: 'photo' } });
                         else setPhotoOpen(true);
@@ -420,6 +422,12 @@ function PersonalPage({
                           <Text style={[styles.avatarLetter, { color: colors.primary }]}>{name.charAt(0).toUpperCase()}</Text>
                         </View>
                         )}
+                      {!!personalMedia?.photo?.video && (
+                        <View style={{ position: 'absolute', bottom: 0, right: 0, borderRadius: 14,
+                          width: 26, height: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary }}>
+                          <Ionicons name="play" size={13} color="#fff" />
+                        </View>
+                      )}
                     </Pressable>
                     <View style={styles.identity}>
                       <Text style={[styles.name, { color: colors.text }]}>{name}</Text>
@@ -597,9 +605,10 @@ function PersonalPage({
             <Text style={[styles.headerTitle, { color: colors.text }]} numberOfLines={1}>{name}</Text>
           </View>
           <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 20, gap: 14 }}>
-            {(photoOpen ? avatarSource : statusImage) && <Image source={photoOpen ? avatarSource : statusImage}
-              contentFit="contain" cachePolicy="none"
-              style={{ width: '100%', aspectRatio: 1, borderRadius: 12 }} />}
+            {modalVideo ? <PersonalVideoPlayer key={modalVideo.uri} source={modalVideo} />
+              : (photoOpen ? avatarSource : statusImage) && <Image source={photoOpen ? avatarSource : statusImage}
+                contentFit="contain" cachePolicy="none"
+                style={{ width: '100%', aspectRatio: 1, borderRadius: 12 }} />}
             {!!viewerStatus?.text && <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 29 }}>
               {viewerStatus.text}
             </Text>}

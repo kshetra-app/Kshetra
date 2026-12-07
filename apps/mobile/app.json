@@ -55,7 +55,8 @@
           "photosPermission": "Poligram uses your photos to attach evidence to civic issue reports.",
           "cameraPermission": "Poligram uses your camera to capture evidence for civic issue reports."
         }
-      ]
+      ],
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true

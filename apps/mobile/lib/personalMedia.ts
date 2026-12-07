@@ -6,6 +6,7 @@ export type MediaAudience = 'everyone' | 'connections' | 'selected' | 'only_me';
 export type PersonalMediaItem = {
   version: string;
   image: string | null;
+  video?: string | null;
   text: string | null;
   expiresAt: string | null;
   active: boolean;
@@ -35,7 +36,9 @@ export async function savePersonalMedia(kind: MediaKind, data: {
   audience: MediaAudience;
   selectedIds: string[];
 }) {
-  return (await apiClient.put<{ version: string }>(`/api/v1/users/me/personal-media/${kind}`, data)).data;
+  const timeoutMs = data.path?.endsWith('.mp4') ? 60_000 : 10_000;
+  return (await apiClient.put<{ version: string }>(`/api/v1/users/me/personal-media/${kind}`, data,
+    { timeoutMs, totalBudgetMs: timeoutMs })).data;
 }
 
 export async function removePersonalMedia(kind: MediaKind, version?: string) {
@@ -45,4 +48,9 @@ export async function removePersonalMedia(kind: MediaKind, version?: string) {
 export function personalMediaImage(path: string | undefined | null, token?: string) {
   if (!path || !/^\/api\/v1\/users\/[0-9a-f-]{36}\/personal-media\/(photo|status)\/[0-9a-f-]{36}$/i.test(path)) return undefined;
   return { uri: API_BASE_URL + path, ...(token ? { headers: { Authorization: `Bearer ${token}` } } : {}) };
+}
+
+export function personalMediaVideo(path: string | undefined | null, token?: string) {
+  const image = path?.endsWith('.mp4') ? personalMediaImage(path.slice(0, -4), token) : undefined;
+  return image ? { ...image, uri: `${image.uri}.mp4`, useCaching: false } : undefined;
 }

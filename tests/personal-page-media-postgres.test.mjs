@@ -37,6 +37,7 @@ test('personal media enforces audience, blocks, version conflicts and expiry in 
     `);
     await db.exec(await readFile(new URL('../supabase/migrations/178_personal_page_media.sql', import.meta.url), 'utf8'));
     await db.exec(await readFile(new URL('../supabase/migrations/179_personal_media_retention.sql', import.meta.url), 'utf8'));
+    await db.exec(await readFile(new URL('../supabase/migrations/180_personal_media_video.sql', import.meta.url), 'utf8'));
 
     const [owner, friend, stranger, pending] = Array.from({ length: 4 }, () => randomUUID());
     for (const [id, label] of [[owner, 'Owner'], [friend, 'Connected member'], [stranger, 'Stranger'], [pending, 'Pending chat']]) {
@@ -106,6 +107,24 @@ test('personal media enforces audience, blocks, version conflicts and expiry in 
     await db.query("UPDATE public.personal_page_media SET published_at = now() - interval '49 hours' WHERE kind = 'status'");
     assert.deepEqual((await db.query('SELECT * FROM public.prune_expired_personal_media()')).rows, [{ object_path: abandoned }]);
     assert.equal((await read(owner)).length, 1, 'cleanup prunes expired status and keeps the current photo');
+    const base = `${owner}/status/${randomUUID()}`;
+    const clip = `${base}.play.mp4`;
+    const cover = `${base}.cover.jpg`;
+    await db.query("INSERT INTO storage.objects (bucket_id, name) VALUES ('personal-media', $1)", [clip]);
+    const newVideoVersion = randomUUID();
+    const saveVideo = (path) => db.query(
+      'SELECT public.write_personal_page_media($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)',
+      [owner, 'status', 'publish', null, newVideoVersion, path, null, 'connections', [], null],
+    );
+    await assert.rejects(saveVideo(clip), /Invalid personal media/, 'a video has to have a generated cover');
+    await db.query("INSERT INTO storage.objects (bucket_id, name) VALUES ('personal-media', $1), ('personal-media', $2)", [cover, `${base}.mp4`]);
+    await assert.rejects(saveVideo(`${base}.mp4`), /Invalid personal media/, 'the original is not directly published');
+    await saveVideo(clip);
+    assert.equal((await read(stranger))[0].object_path, clip);
+    await db.query("UPDATE storage.objects SET created_at = now() - interval '25 hours' WHERE name IN ($1, $2, $3)",
+      [clip, cover, `${base}.mp4`]);
+    const reclaimed = (await db.query('SELECT * FROM public.prune_expired_personal_media()')).rows.map((row) => row.object_path);
+    assert.deepEqual(reclaimed.sort(), [abandoned, `${base}.mp4`].sort(), 'retain the video and its current cover');
   } finally {
     await db.close();
   }

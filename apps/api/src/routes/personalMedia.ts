@@ -1,13 +1,15 @@
 import { randomUUID } from 'node:crypto';
+import { Readable } from 'node:stream';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { sendApiError } from '../lib/replyHelper';
 import { isProductionLikeRuntime } from '../lib/runtimeEnvironment';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { resolveAuthenticatedUser } from '../lib/userAuth';
 import { checkContentModeration } from '../services/contentModeration';
+import { PERSONAL_MEDIA_BUCKET, personalVideoCover, preparePersonalVideo } from '../services/personalVideo';
 
 const base = '/api/v1/users';
-const bucket = 'personal-media';
+const bucket = PERSONAL_MEDIA_BUCKET;
 const uuid = { type: 'string', format: 'uuid' };
 const kinds = ['photo', 'status'] as const;
 const audiences = ['everyone', 'connections', 'selected', 'only_me'] as const;
@@ -70,9 +72,11 @@ function imageType(bytes: Buffer) {
 
 function toClient(owner: string, row: MediaRow) {
   const active = !row.expires_at || Date.parse(row.expires_at) > Date.now();
+  const url = mediaPath(owner, row.kind, row.version);
   return {
     version: row.version,
-    image: active && row.object_path ? mediaPath(owner, row.kind, row.version) : null,
+    image: active && row.object_path ? url : null,
+    video: active && row.object_path?.endsWith('.play.mp4') ? `${url}.mp4` : null,
     text: active ? row.body : null,
     expiresAt: row.expires_at,
     active,
@@ -144,20 +148,53 @@ export async function personalMediaRoutes(app: FastifyInstance) {
   app.get<{ Params: { id: string; kind: Kind; version: string } }>(
     `${base}/:id/personal-media/:kind/:version`, {
       schema: { params: { type: 'object', required: ['id', 'kind', 'version'],
-        properties: { id: uuid, kind: { enum: kinds }, version: uuid } } },
+        properties: { id: uuid, kind: { enum: kinds },
+          version: { type: 'string', pattern: '^[a-fA-F0-9-]{36}(\\.mp4)?$' } } } },
     }, async (request, reply) => {
       responseHeaders(reply);
       if (!isSupabaseConfigured) return unavailable(reply, request);
       const actor = request.headers.authorization ? await resolveAuthenticatedUser(request, reply) : null;
       if (request.headers.authorization && !actor) return;
       const { id, kind, version } = request.params;
+      const videoRequest = version.endsWith('.mp4');
+      const key = videoRequest ? version.slice(0, -4) : version;
       const { data, error } = await readMedia(id, actor?.userId ?? null);
       if (error) return unavailable(reply, request);
-      const item = ((data ?? []) as MediaRow[]).find((row) => row.kind === kind && row.version === version);
+      const item = ((data ?? []) as MediaRow[]).find((row) => row.kind === kind && row.version === key);
       if (!item?.object_path || (item.expires_at && Date.parse(item.expires_at) <= Date.now())) {
         return reply.code(404).send();
       }
-      const media = await supabase.storage.from(bucket).download(item.object_path);
+      const isVideo = item.object_path.endsWith('.play.mp4');
+      if (videoRequest) {
+        if (!isVideo) return reply.code(404).send();
+        const range = request.headers.range;
+        if (range && !/^bytes=(?:\d{1,12}-\d{0,12}|-\d{1,12})$/.test(range)) return reply.code(416).send();
+        const signed = await supabase.storage.from(bucket).createSignedUrl(item.object_path, 30);
+        if (signed.error || !signed.data?.signedUrl) return unavailable(reply, request);
+        try {
+          const upstream = await fetch(signed.data.signedUrl, {
+            headers: range ? { Range: range } : undefined,
+            redirect: 'error',
+            signal: AbortSignal.timeout(25_000),
+          });
+          if (upstream.status === 416) {
+            const contentRange = upstream.headers.get('content-range');
+            if (contentRange) reply.header('Content-Range', contentRange);
+            return reply.code(416).send();
+          }
+          if (!upstream.ok || !upstream.body) return unavailable(reply, request);
+          for (const name of ['content-range', 'content-length']) {
+            const value = upstream.headers.get(name);
+            if (value) reply.header(name, value);
+          }
+          return reply.header('Accept-Ranges', 'bytes').header('X-Content-Type-Options', 'nosniff')
+            .code(upstream.status).type('video/mp4')
+            .send(Readable.fromWeb(upstream.body as Parameters<typeof Readable.fromWeb>[0]));
+        } catch {
+          return unavailable(reply, request);
+        }
+      }
+      const media = await supabase.storage.from(bucket).download(isVideo ? personalVideoCover(item.object_path) : item.object_path);
       if (media.error || !media.data || media.data.size > 5 * 1024 * 1024) return reply.code(404).send();
       const bytes = Buffer.from(await media.data.arrayBuffer());
       const mime = imageType(bytes);
@@ -206,8 +243,8 @@ export async function personalMediaRoutes(app: FastifyInstance) {
     const owner = actor.userId;
     const origin = kind === 'photo' && body.audience === 'everyone' ? publicOrigin() : null;
     if (kind === 'photo' && body.audience === 'everyone' && !origin) return unavailable(reply, request);
-    if (body.path && !new RegExp(`^${owner}/${kind}/[0-9a-f-]{36}\\.(jpg|png|webp)$`).test(body.path)) {
-      return sendApiError(reply, request, 400, 'Bad Request', 'Choose an image uploaded for this update.');
+    if (body.path && !new RegExp(`^${owner}/${kind}/[0-9a-f-]{36}\\.(jpg|png|webp|mp4)$`).test(body.path)) {
+      return sendApiError(reply, request, 400, 'Bad Request', 'Choose media uploaded for this update.');
     }
     const { data: previous, error: loadError } = await readMedia(owner, owner);
     if (loadError) return unavailable(reply, request);
@@ -215,7 +252,7 @@ export async function personalMediaRoutes(app: FastifyInstance) {
     if ((before?.version ?? null) !== (body.expectedVersion ?? null)) {
       return sendApiError(reply, request, 409, 'Conflict', 'Reload the update before saving.');
     }
-    const path = body.path === undefined ? before?.object_path ?? null : body.path;
+    let path = body.path === undefined ? before?.object_path ?? null : body.path;
     const text = body.text?.trim() || null;
     if (kind === 'status' && text) {
       try {
@@ -228,7 +265,15 @@ export async function personalMediaRoutes(app: FastifyInstance) {
         return unavailable(reply, request);
       }
     }
-    if (body.path) {
+    if (body.path?.endsWith('.mp4')) {
+      try {
+        path = await preparePersonalVideo(body.path, kind);
+      } catch {
+        return unavailable(reply, request);
+      }
+      if (!path) return sendApiError(reply, request, 422, 'Unprocessable Content',
+        'Choose a supported short video within the size and duration limits.', { code: 'INVALID_PERSONAL_VIDEO' });
+    } else if (body.path) {
       const file = await supabase.storage.from(bucket).download(body.path);
       if (file.error || !file.data || file.data.size > 5 * 1024 * 1024 ||
         !imageType(Buffer.from(await file.data.arrayBuffer()))) {
