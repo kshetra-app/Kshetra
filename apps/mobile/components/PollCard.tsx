@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../lib/theme';
 import type { Poll } from '../lib/feedTypes';
+import ContentTranslation from './ContentTranslation';
 
 interface PollCardProps {
   poll: Poll;
@@ -95,6 +96,10 @@ export default function PollCard({ poll, onVote }: PollCardProps) {
           );
         })}
       </View>
+
+      <ContentTranslation
+        text={[poll.question, ...poll.options.map((option, index) => `${index + 1}. ${option.label}`)].join('\n')}
+      />
 
       {/* Footer info */}
       <View style={styles.footer}>

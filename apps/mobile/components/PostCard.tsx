@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Image } from 'expo-image';
 import FeedAttachment from './FeedAttachment';
+import ContentTranslation from './ContentTranslation';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../lib/theme';
 import { useFeedStore } from '../stores/feed';
@@ -204,6 +205,7 @@ export default function PostCard({
         >
           {displayPost.content}
         </Text>
+        <ContentTranslation text={displayPost.content} sourceHint={displayPost.language} />
 
         {/* Hashtags (Clickable) */}
         {displayPost.hashtags && displayPost.hashtags.length > 0 && (

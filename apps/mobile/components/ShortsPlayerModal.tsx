@@ -1,5 +1,6 @@
 import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import { WritingKeyboardButton } from './WritingTools';
+import ContentTranslation from './ContentTranslation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { resolveOriginalShortVideo } from '../lib/originalShortVideo';
 
@@ -549,11 +550,16 @@ function ShortPageItem({
           <Text style={styles.shortTitle} numberOfLines={1}>
             {item.title}
           </Text>
-          {!!item.description?.trim() && (
+          {!!item.title?.trim() && (
             <View style={styles.descriptionPanel}>
               {descriptionExpanded && (
                 <ScrollView nestedScrollEnabled style={{ maxHeight: screenHeight * 0.28 }}>
-                  <Text selectable style={styles.shortDesc}>{item.description}</Text>
+                  <Text selectable style={styles.shortDesc}>{item.description || item.title}</Text>
+                  <ContentTranslation
+                    text={[item.title, item.description].filter(Boolean).join('\n\n')}
+                    sourceHint={item.language}
+                    onDark
+                  />
                 </ScrollView>
               )}
               <Pressable
@@ -564,7 +570,7 @@ function ShortPageItem({
                 style={styles.descriptionToggle}
               >
                 <Text style={styles.shortDesc} numberOfLines={descriptionExpanded ? undefined : 2}>
-                  {descriptionExpanded ? t('common.showLess') : item.description}
+                  {descriptionExpanded ? t('common.showLess') : item.description || t('common.more')}
                 </Text>
                 <Ionicons name={descriptionExpanded ? 'chevron-down' : 'chevron-up'} size={16} color="#FFFFFF" />
               </Pressable>
@@ -648,6 +654,7 @@ function ShortPageItem({
                     <Text style={styles.commentTime}>{new Date(c.createdAt).toLocaleString()}</Text>
                   </View>
                   <Text style={styles.commentText}>{c.text}</Text>
+                  <ContentTranslation text={c.text} onDark />
                   {viewerId && c.canEdit && (
                     <View style={styles.commentActions}>
                       <Pressable accessibilityRole="button" disabled={commentSubmitting}

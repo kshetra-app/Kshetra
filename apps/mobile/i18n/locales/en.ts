@@ -18,6 +18,14 @@ const en =  {
     "welcomeBody": "Explore your constituency, follow elections, and join civic discussions.",
     "explore": "Explore Poligram"
   },
+  "contentTranslation": {
+    "translate": "Translate with Google",
+    "showOriginal": "Show original",
+    "preparing": "Preparing translation…",
+    "sameLanguage": "This text is already in your app language.",
+    "unavailable": "Couldn’t translate this text.",
+    "attribution": "Powered by Google Translate. About automatic translation."
+  },
   "writing": {
     "keyboard": "Keyboard language",
     "keyboardHelp": "Switch languages using your keyboard’s language key or menu. Add keyboards in your phone’s keyboard settings.",

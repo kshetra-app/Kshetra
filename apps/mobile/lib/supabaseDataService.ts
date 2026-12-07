@@ -1386,6 +1386,7 @@ export async function fetchShorts(
       id: row.id,
       title: row.title,
       description: row.description || '',
+      language: row.language ?? undefined,
       channelName: row.channel_name,
       channelVerified: Boolean(row.channel_verified),
       stateCode: row.state_code,

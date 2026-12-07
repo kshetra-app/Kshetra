@@ -22,6 +22,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import FeedAttachment from './FeedAttachment';
+import ContentTranslation from './ContentTranslation';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../lib/theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -393,6 +394,9 @@ export default function PostDetailModal({
 
               {/* Main Content */}
               <Text style={[styles.postText, { color: colors.text }]}>{displayPost.content}</Text>
+              {displayPost.content !== displayPost.poll?.question && (
+                <ContentTranslation text={displayPost.content} sourceHint={displayPost.language} />
+              )}
 
               {/* Hashtags */}
               {displayPost.hashtags && displayPost.hashtags.length > 0 && (
@@ -582,6 +586,7 @@ export default function PostDetailModal({
                 <Text style={[styles.commentContent, { color: colors.text }]}>
                   {item.content}
                 </Text>
+                <ContentTranslation text={item.content} sourceHint={item.language} />
                 {item.syncStatus && item.syncStatus !== 'SYNCED' && (
                   <Pressable
                     disabled={item.syncStatus !== 'FAILED'}

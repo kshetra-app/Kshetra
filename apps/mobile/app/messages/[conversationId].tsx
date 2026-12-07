@@ -25,6 +25,7 @@ import type { DMMessageItem } from '../../lib/supabaseDataService';
 import { useTimeAgo } from '../../lib/useTimeAgo';
 import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
 import { WritingKeyboardButton } from '../../components/WritingTools';
+import ContentTranslation from '../../components/ContentTranslation';
 import { useForegroundChatRefresh } from '../../lib/useForegroundChatRefresh';
 import {
   getLocalizedContactName,
@@ -271,6 +272,7 @@ export default function ConversationThreadScreen() {
               {item.content}
             </Text>
           ) : null}
+          {!!item.content && <ContentTranslation text={item.content} onDark={isMine} />}
 
           {/* Timestamp */}
           <View style={styles.messageFooter}>
