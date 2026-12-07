@@ -152,7 +152,7 @@ export default function ConversationThreadScreen() {
           text: t('messages.decline', { defaultValue: 'Decline' }),
           style: 'destructive',
           onPress: async () => {
-            if (await declineRequest(conversationId, currentUserId)) router.back();
+            if (await declineRequest(conversationId, currentUserId)) goBack();
             else showActionError();
           },
         },
@@ -181,7 +181,7 @@ export default function ConversationThreadScreen() {
                   style: 'destructive',
                   onPress: async () => {
                     if (await blockAndReport(currentUserId, otherUser.id, 'blocked_by_user', undefined, conversationId)) {
-                      router.back();
+                      goBack();
                     } else showActionError();
                   },
                 },
@@ -207,7 +207,7 @@ export default function ConversationThreadScreen() {
     Alert.alert(
       t('messages.reportedTitle', { defaultValue: 'Report Submitted' }),
       t('messages.reportedDesc', { defaultValue: 'Thank you for keeping Poligram safe. The user has been blocked and flagged to our Trust & Safety queue.' }),
-      [{ text: t('common.ok', { defaultValue: 'OK' }), onPress: () => router.back() }],
+      [{ text: t('common.ok', { defaultValue: 'OK' }), onPress: goBack }],
     );
   };
 

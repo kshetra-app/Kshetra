@@ -138,10 +138,12 @@ function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
   const goDistricts = () => { parentQueries.current = {}; setLevel('districts'); setDistrict(null); setMandal(null); setGpNode(null); setQuery(''); };
   const goMandals = (d: DistrictSummary) => {
     parentQueries.current.districts = query;
+    loadedDirectoryViews.current.delete(`mandals:${stateCode}:${d.districtKey}`);
     setMandals([]); setZptcs([]); setDistrict(d); setMandal(null); setGpNode(null); setQuery(''); setLevel('mandals');
   };
   const goGps = (m: MandalSummary) => {
     parentQueries.current.mandals = query;
+    if (district) loadedDirectoryViews.current.delete(`gps:${stateCode}:${district.districtKey}:${m.mandalKey}`);
     setGps([]); setMptcs([]); setMandal(m); setGpNode(null); setQuery(''); setLevel('gps');
   };
   const goGp = (g: GpNode) => {
