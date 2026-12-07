@@ -1,10 +1,11 @@
 import { File } from 'expo-file-system';
 import { uuid } from 'expo-modules-core';
+import { CONTENT_LIMITS } from '@kshetra/shared';
 import { supabase } from './supabase';
 
-export const PROFILE_PHOTO_MAX_BYTES = 5 * 1024 * 1024;
-export const PERSONAL_VIDEO_MAX_BYTES = 12 * 1024 * 1024;
-export const PERSONAL_VIDEO_SECONDS = { photo: 15, status: 30 } as const;
+export const PROFILE_PHOTO_MAX_BYTES = CONTENT_LIMITS.personalMedia.photoBytes;
+export const PERSONAL_VIDEO_MAX_BYTES = CONTENT_LIMITS.personalMedia.videoBytes;
+export const PERSONAL_VIDEO_SECONDS = CONTENT_LIMITS.personalMedia.videoSeconds;
 const PROFILE_PHOTO_TYPES: Readonly<Record<string, string>> = {
   'image/jpeg': 'jpg',
   'image/png': 'png',

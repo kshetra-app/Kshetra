@@ -36,7 +36,7 @@ export async function savePersonalMedia(kind: MediaKind, data: {
   audience: MediaAudience;
   selectedIds: string[];
 }) {
-  const timeoutMs = data.path?.endsWith('.mp4') ? 60_000 : 10_000;
+  const timeoutMs = data.path?.endsWith('.mp4') ? 90_000 : 10_000;
   return (await apiClient.put<{ version: string }>(`/api/v1/users/me/personal-media/${kind}`, data,
     { timeoutMs, totalBudgetMs: timeoutMs })).data;
 }

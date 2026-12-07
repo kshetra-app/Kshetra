@@ -3,12 +3,13 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { CONTENT_LIMITS } from '@kshetra/shared';
 import { supabase } from '../lib/supabase';
 
 const run = promisify(execFile);
 export const PERSONAL_MEDIA_BUCKET = 'personal-media';
-export const PERSONAL_VIDEO_BYTES = 12 * 1024 * 1024;
-export const PERSONAL_VIDEO_SECONDS = { photo: 15, status: 30 } as const;
+const PERSONAL_VIDEO_BYTES = CONTENT_LIMITS.personalMedia.videoBytes;
+const PERSONAL_VIDEO_SECONDS = CONTENT_LIMITS.personalMedia.videoSeconds;
 let activeJobs = 0;
 
 export class PersonalVideoUnavailable extends Error {}
@@ -60,7 +61,7 @@ export async function preparePersonalVideo(source: string, kind: keyof typeof PE
         '-c:v', 'libx264', '-threads', '2', '-preset', 'veryfast', '-crf', '24',
         '-maxrate', '1500k', '-bufsize', '3000k', '-pix_fmt', 'yuv420p',
         '-c:a', 'aac', '-b:a', '80k', '-movflags', '+faststart', video,
-      ], { timeout: 28_000, maxBuffer: 64 * 1024, windowsHide: true });
+      ], { timeout: 55_000, maxBuffer: 64 * 1024, windowsHide: true });
       await run('ffmpeg', [
         '-nostdin', '-v', 'error', '-protocol_whitelist', 'file', '-i', video,
         '-frames:v', '1', '-threads', '1', '-q:v', '4', cover,
