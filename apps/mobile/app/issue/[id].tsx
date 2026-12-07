@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../../lib/navigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Alert, Share, TextInput, KeyboardAvoidingView, Platform, ActivityIndicator, Linking, Keyboard } from 'react-native';
@@ -31,6 +32,7 @@ export default function IssueDetailScreen() {
   const { t: translateScreenLabel } = useScreenTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/dashboard');
   const { t } = useTranslation();
   const { timeAgo } = useTimeAgo(true);
   const { formatDate } = useLocalizedDate();
@@ -112,11 +114,6 @@ export default function IssueDetailScreen() {
     setCommentText('');
     setCommentError(null);
   }, [id, viewerId]);
-
-  const goBack = () => {
-    if (router.canGoBack()) router.back();
-    else router.replace('/(tabs)/dashboard');
-  };
 
   const status = loadState?.id === id ? loadState.status : 'loading';
   if (!issue || status !== 'loaded') {

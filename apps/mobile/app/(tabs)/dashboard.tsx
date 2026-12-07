@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../../lib/navigation';
 import { ChoiceList, ChoiceMenu, CompactToolbar, ToolbarButton, ToolbarSheet } from '../../components/CompactToolbar';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { apiClient } from '../../lib/api';
@@ -105,6 +106,7 @@ function DashboardContent() {
   const { t, i18n: translations } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/more');
   const [activeTab, setActiveTab] = useState<DashboardTab>('issues');
   const [promiseSelection, setPromiseSelection] = useState<PromiseScopeSelection | null>(null);
   const [reportVisible, setReportVisible] = useState(false);
@@ -305,7 +307,7 @@ function DashboardContent() {
           accessibilityRole="button"
           accessibilityLabel={t('common.back', { defaultValue: 'Back' })}
           style={styles.dashboardBack}
-          onPress={() => router.canGoBack() ? router.back() : router.replace('/(tabs)/more')}
+          onPress={goBack}
         >
           <Ionicons name="arrow-back" size={23} color={colors.text} />
         </Pressable>

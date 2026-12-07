@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../lib/navigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useMemo, useRef, useState } from 'react';
 import {
@@ -24,6 +25,7 @@ import i18n from '../i18n';
 export default function ReaderScreen() {
   const { t: translateScreenLabel } = useScreenTranslation();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/news');
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const params = useLocalSearchParams<{
@@ -74,7 +76,7 @@ function onYouTubeIframeAPIReady(){
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 6, borderBottomColor: colors.border, backgroundColor: colors.surface }]}>
-        <Pressable hitSlop={10} style={[styles.iconBtn, { backgroundColor: colors.surfaceElevated || colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]} onPress={() => router.back()}>
+        <Pressable hitSlop={10} style={[styles.iconBtn, { backgroundColor: colors.surfaceElevated || colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]} onPress={goBack}>
           <Ionicons name="chevron-down" size={22} color={colors.text} />
         </Pressable>
         <View style={styles.headerCenter}>

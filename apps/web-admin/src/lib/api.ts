@@ -3,6 +3,7 @@ import type {
   AppFeatureFlags,
   DelimitationProjectionsDTO,
   ProductDashboardMetricsDTO,
+  ProductUsageReportDTO,
 } from '@kshetra/shared';
 import { DEFAULT_FEATURE_FLAGS } from '@kshetra/shared';
 import { supabase } from './supabase';
@@ -171,6 +172,17 @@ export const api = {
       throw new Error('Product analytics response is incomplete.');
     }
     return payload as ProductDashboardMetricsDTO;
+  },
+
+  async getProductUsageReport(days: number): Promise<ProductUsageReportDTO> {
+    const headers = await authenticatedHeaders();
+    const res = await fetch(`${API_BASE_URL}/api/v1/dashboard/usage?days=${days}`, { headers });
+    if (!res.ok) throw new Error(`Product usage unavailable (${res.status})`);
+    const { data } = await res.json();
+    if (!data || !Array.isArray(data.daily) || !Array.isArray(data.screens) || !Array.isArray(data.events)) {
+      throw new Error('Invalid product usage response.');
+    }
+    return data;
   },
 
   async updateFlags(flags: Partial<AppFeatureFlags>): Promise<FlagResponse> {

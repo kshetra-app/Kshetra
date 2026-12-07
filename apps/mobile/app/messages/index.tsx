@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../../lib/navigation';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
   View,
@@ -38,6 +39,7 @@ export default function MessagesInboxScreen() {
   const { timeAgo } = useTimeAgo();
   const { colors } = useTheme();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/community');
   const insets = useSafeAreaInsets();
   const user = useAuthStore((s) => s.user);
 
@@ -211,7 +213,7 @@ export default function MessagesInboxScreen() {
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 8, borderBottomColor: colors.border }]}>
         <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')}
-          onPress={() => router.canGoBack() ? router.back() : router.replace('/(tabs)/more')} style={styles.backBtn}>
+          onPress={goBack} style={styles.backBtn}>
           <Ionicons name="arrow-back" size={22} color={colors.text} />
         </Pressable>
         <Text style={[styles.headerTitle, { color: colors.text }]}>

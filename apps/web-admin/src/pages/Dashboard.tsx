@@ -3,6 +3,7 @@ import { api, type HealthResponse } from '../lib/api';
 import type { AppFeatureFlags, ProductDashboardMetricsDTO } from '@kshetra/shared';
 import { MapPin, ShieldAlert, Radio, CheckCircle2, Server, Zap, ArrowRight, AlertCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ProductUsageReport } from '../components/ProductUsageReport';
 
 export function Dashboard() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
@@ -97,10 +98,12 @@ export function Dashboard() {
         />
       </div>
 
+      <ProductUsageReport />
+
       <section className="bg-[#111827] border border-slate-800 rounded-2xl p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div>
-            <h2 className="font-bold text-white text-base">Product analytics</h2>
+            <h2 className="font-bold text-white text-base">Executive metrics</h2>
             <p className="text-xs text-slate-400 mt-1">
               {productMetrics
                 ? `Durable database source · ${productMetrics.dataQuality.metricWindowDays}-day activity window`

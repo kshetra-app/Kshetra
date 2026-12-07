@@ -25,6 +25,7 @@ import {
   type GpNode,
 } from '../../lib/representativesData';
 import type { Representative } from '@kshetra/shared';
+import { useReturnToOrigin } from '../../lib/navigation';
 
 type Level = 'districts' | 'mandals' | 'gps' | 'gp';
 
@@ -37,6 +38,7 @@ export default function LocalBodiesScreen() {
 function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
   const { t: translateScreenLabel } = useScreenTranslation();
   const router = useRouter();
+  const returnToSection = useReturnToOrigin(router, '/(tabs)/more');
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -52,6 +54,7 @@ function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
   const [mandal, setMandal] = useState<MandalSummary | null>(null);
   const [gpNode, setGpNode] = useState<GpNode | null>(null);
   const [query, setQuery] = useState('');
+  const parentQueries = useRef<Partial<Record<Level, string>>>({});
   const [helpVisible, setHelpVisible] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(hasRepresentativeData(stateCode));
@@ -132,25 +135,29 @@ function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
   const filteredMandals = useMemo(() => filterByName(mandals, query, (m) => m.name), [mandals, query]);
   const filteredGps = useMemo(() => filterByName(gps, query, (g) => g.gramPanchayat), [gps, query]);
 
-  const goDistricts = () => { setLevel('districts'); setDistrict(null); setMandal(null); setGpNode(null); setQuery(''); };
-  const goMandals = (d: DistrictSummary) => { setMandals([]); setZptcs([]); setDistrict(d); setMandal(null); setGpNode(null); setQuery(''); setLevel('mandals'); };
-  const goGps = (m: MandalSummary) => { setGps([]); setMptcs([]); setMandal(m); setGpNode(null); setQuery(''); setLevel('gps'); };
-  const goGp = (g: GpNode) => { setGpNode(g); setQuery(''); setLevel('gp'); };
+  const goDistricts = () => { parentQueries.current = {}; setLevel('districts'); setDistrict(null); setMandal(null); setGpNode(null); setQuery(''); };
+  const goMandals = (d: DistrictSummary) => {
+    parentQueries.current.districts = query;
+    setMandals([]); setZptcs([]); setDistrict(d); setMandal(null); setGpNode(null); setQuery(''); setLevel('mandals');
+  };
+  const goGps = (m: MandalSummary) => {
+    parentQueries.current.mandals = query;
+    setGps([]); setMptcs([]); setMandal(m); setGpNode(null); setQuery(''); setLevel('gps');
+  };
+  const goGp = (g: GpNode) => {
+    parentQueries.current.gps = query;
+    setGpNode(g); setQuery(''); setLevel('gp');
+  };
 
   const goUpLevel = useCallback(() => {
     if (level === 'districts') return false;
     Keyboard.dismiss();
-    setQuery('');
+    const parent = level === 'gp' ? 'gps' : level === 'gps' ? 'mandals' : 'districts';
+    setQuery(parentQueries.current[parent] ?? '');
     setGpNode(null);
-    if (level === 'gp') setLevel('gps');
-    else if (level === 'gps') {
-      setMandal(null);
-      setLevel('mandals');
-    } else {
-      setDistrict(null);
-      setMandal(null);
-      setLevel('districts');
-    }
+    if (parent !== 'gps') setMandal(null);
+    if (parent === 'districts') setDistrict(null);
+    setLevel(parent);
     return true;
   }, [level]);
 
@@ -252,9 +259,9 @@ function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
         options={{
           title: t('localBodies.screenTitle', { defaultValue: 'Local Bodies' }),
           gestureEnabled: level === 'districts',
-          headerLeft: level === 'districts' ? undefined : () => (
+          headerLeft: () => (
             <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')}
-              hitSlop={10} style={{ paddingEnd: 12 }} onPress={goUpLevel}>
+              hitSlop={10} style={{ paddingEnd: 12 }} onPress={() => { if (!goUpLevel()) returnToSection(); }}>
               <Ionicons name="arrow-back" size={24} color={colors.primary} />
             </Pressable>
           ),

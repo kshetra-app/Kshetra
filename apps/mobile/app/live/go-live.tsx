@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../../lib/navigation';
 import { useCallback, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -35,6 +36,7 @@ export default function GoLiveScreen() {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/live');
   const { colors } = useTheme();
   const user = useAuthStore((state) => state.user);
   const profile = useUserProfileStore((state) => state.profile);
@@ -159,7 +161,7 @@ export default function GoLiveScreen() {
           accessibilityRole="button"
           accessibilityLabel={t('common.back', { defaultValue: 'Back' })}
           style={styles.iconButton}
-          onPress={() => router.back()}
+          onPress={goBack}
         >
           <Ionicons name="chevron-back" size={25} color={colors.primary} />
         </Pressable>

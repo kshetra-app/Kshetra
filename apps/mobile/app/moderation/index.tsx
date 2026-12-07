@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../../lib/navigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useState, useEffect } from 'react';
 import {
@@ -53,6 +54,7 @@ export default function GeneralModerationQueueScreen() {
   const { t: translateScreenLabel } = useScreenTranslation();
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/more');
   const { colors } = useTheme();
   const userProfile = useUserProfileStore((s) => s.profile);
   const authUser = useAuthStore((s) => s.user);
@@ -151,7 +153,7 @@ export default function GeneralModerationQueueScreen() {
         </Text>
         <Pressable
           style={[styles.backBtn, { backgroundColor: colors.primary, marginTop: 24 }]}
-          onPress={() => router.back()}
+          onPress={goBack}
         >
           <Text style={{ color: '#fff', fontWeight: '600' }}>{i18n.t('moderation.returnToFeed')}</Text>
         </Pressable>
@@ -163,7 +165,7 @@ export default function GeneralModerationQueueScreen() {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 8, borderBottomColor: colors.border }]}>
-        <Pressable onPress={() => router.back()} hitSlop={10}>
+        <Pressable onPress={goBack} hitSlop={10}>
           <Ionicons name="chevron-back" size={26} color={colors.primary} />
         </Pressable>
         <Text style={[styles.title, { color: colors.text }]}>{i18n.t('moderation.contentModerationQueue')}</Text>

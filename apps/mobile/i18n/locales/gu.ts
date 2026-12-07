@@ -18,6 +18,10 @@ const gu = {
     "welcomeBody": "તમારા મતવિસ્તાર વિશે જાણો, ચૂંટણી પર નજર રાખો અને નાગરિક ચર્ચાઓમાં જોડાઓ.",
     "explore": "Poligram જુઓ"
   },
+  "productUsage": {
+    "share": "ઍપના ઉપયોગની માહિતી શેર કરો",
+    "description": "આ ઉપકરણ પર તમે ખોલતા સ્ક્રીન અને કેટલીક પ્રવૃત્તિઓની માહિતી શેર કરીને Poligramને સુધારવામાં મદદ કરો."
+  },
   "contentTranslation": {
     "translate": "Google વડે અનુવાદ કરો",
     "showOriginal": "મૂળ લખાણ બતાવો",

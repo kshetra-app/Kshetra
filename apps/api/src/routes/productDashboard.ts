@@ -8,12 +8,17 @@
  */
 
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import type { ApiSuccessEnvelope, UniversalAnalyticsEventDTO } from '@kshetra/shared';
+import type {
+  ApiSuccessEnvelope,
+  ProductUsageReportDTO,
+  UniversalAnalyticsEventDTO,
+} from '@kshetra/shared';
 import { productDashboardService } from '../services/productDashboardService';
 import { sendApiError } from '../lib/replyHelper';
 import { resolveAdminActor } from '../lib/adminAuthorization';
 import { isProductionLikeRuntime } from '../lib/runtimeEnvironment';
 import { ProductDashboardDataUnavailableError } from '../services/productDashboardService';
+import { isSupabaseAvailable, isUsingServiceRole, supabase } from '../lib/supabase';
 
 function sendSuccess<T>(reply: FastifyReply, request: FastifyRequest, data: T, statusCode = 200) {
   const envelope: ApiSuccessEnvelope<T> = {
@@ -26,6 +31,48 @@ function sendSuccess<T>(reply: FastifyReply, request: FastifyRequest, data: T, s
 }
 
 export async function productDashboardRoutes(app: FastifyInstance) {
+  app.get<{ Querystring: { days?: number } }>(
+    '/api/v1/dashboard/usage',
+    {
+      schema: {
+        querystring: {
+          type: 'object',
+          properties: { days: { type: 'integer', minimum: 1, maximum: 90, default: 30 } },
+        },
+      },
+    },
+    async (request, reply) => {
+      const actor = await resolveAdminActor(request, reply);
+      if (!actor) return;
+      if (actor.role !== 'admin' && actor.role !== 'super_admin') {
+        return sendApiError(reply, request, 403, 'Forbidden', 'Product usage requires an admin.');
+      }
+      if (isSupabaseAvailable() && isUsingServiceRole) {
+        try {
+          const { data, error } = await supabase.rpc('get_product_usage_report', {
+            p_days: request.query.days ?? 30,
+          });
+          if (!error && data && typeof data === 'object') {
+            return sendSuccess(
+              reply.header('Cache-Control', 'private, no-store'),
+              request,
+              data as ProductUsageReportDTO,
+            );
+          }
+        } catch (error) {
+          request.log.warn({ err: error }, 'Product usage query unavailable');
+        }
+      }
+      return sendApiError(
+        reply,
+        request,
+        503,
+        'ServiceUnavailable',
+        'Product usage data is unavailable.',
+      );
+    },
+  );
+
   // 1. GET /api/v1/dashboard/metrics (Primary Executive Dashboard)
   app.get('/api/v1/dashboard/metrics', async (request, reply) => {
     const actor = await resolveAdminActor(request, reply);

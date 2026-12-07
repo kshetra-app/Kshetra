@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../../lib/navigation';
 import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
 /**
  * Parliament Screen — Shows Lok Sabha/Rajya Sabha MPs, party strength at centre,
@@ -77,6 +78,7 @@ export default function ParliamentScreen() {
   ];
   const { colors } = useTheme();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/more');
   const activeAppState = useActiveStateStore((s) => s.stateCode);
 
   // Normalize state code
@@ -195,7 +197,7 @@ export default function ParliamentScreen() {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {/* Header */}
       <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.border, paddingTop: insets.top + 8 }]}>
-        <Pressable onPress={() => router.back()} style={[styles.backBtn, { backgroundColor: colors.primaryLight }]}>
+        <Pressable onPress={goBack} style={[styles.backBtn, { backgroundColor: colors.primaryLight }]}>
           <Ionicons name="arrow-back" size={22} color={colors.primary} />
         </Pressable>
         <View style={{ flex: 1 }}>

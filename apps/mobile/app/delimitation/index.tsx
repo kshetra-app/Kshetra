@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../../lib/navigation';
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useCallback, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, AppState, Linking, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
@@ -16,6 +17,7 @@ const EXPLAINER_REFRESH_MS = 60_000;
 
 export default function DelimitationHub() {
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/more');
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -117,10 +119,7 @@ export default function DelimitationHub() {
   return (
     <View style={{ flex: 1, paddingTop: insets.top, backgroundColor: colors.background }}>
       <CompactToolbar>
-        <ToolbarButton label={t('common.back')} icon="arrow-back" onPress={() => {
-          if (router.canGoBack()) router.back();
-          else router.replace('/(tabs)/more');
-        }} />
+        <ToolbarButton label={t('common.back')} icon="arrow-back" onPress={goBack} />
         <Text accessibilityRole="header" style={[styles.header, { color: colors.text }]}>{t('delimitation.title')}</Text>
         <ChoiceMenu<Tab>
           label={t('delimitation.title')}

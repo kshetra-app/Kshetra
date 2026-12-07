@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../../lib/navigation';
 import { useCallback, useState } from 'react';
 import {
   View,
@@ -38,6 +39,7 @@ const DECISIONS: { key: HumanDecision; labelKey: string; icon: string; color: st
 export default function ModerationQueueScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/live');
   const { colors } = useTheme();
   const { t } = useTranslation();
   const localQueue = useLiveExchangeStore(useShallow((s) => s.getModerationQueue()));
@@ -106,7 +108,7 @@ export default function ModerationQueueScreen() {
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={[styles.header, { paddingTop: insets.top + 8, borderBottomColor: colors.border }]}>
-        <Pressable onPress={() => router.back()} hitSlop={10}>
+        <Pressable onPress={goBack} hitSlop={10}>
           <Ionicons name="chevron-back" size={26} color={colors.primary} />
         </Pressable>
         <Text style={[styles.title, { color: colors.text }]}>{t('lmx.moderation.title')}</Text>

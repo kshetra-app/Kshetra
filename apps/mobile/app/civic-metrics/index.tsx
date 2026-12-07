@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../../lib/navigation';
 import { ChoiceMenu, CompactToolbar } from '../../components/CompactToolbar';
 import { useState, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -45,6 +46,7 @@ function getWebUrl(value?: string): string | null {
 export default function CivicMetricsScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/dashboard');
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const [activeTab, setActiveTab] = useState<Tab>('budget');
@@ -189,7 +191,7 @@ export default function CivicMetricsScreen() {
       {/* Custom Header */}
       <View style={[styles.header, { borderBottomColor: colors.border }]}>
         <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')}
-          onPress={() => { if (router.canGoBack()) router.back(); else router.replace('/(tabs)/dashboard'); }}
+          onPress={goBack}
           style={[styles.backBtn, { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]}>
           <Ionicons name="arrow-back" size={22} color={colors.primary} />
         </Pressable>

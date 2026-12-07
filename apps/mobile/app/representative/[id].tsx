@@ -7,6 +7,7 @@
  * Source & Provenance section and honest "Data pending" states — never
  * synthesized data.
  */
+import { useReturnToOrigin } from '../../lib/navigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Share, Linking, ActivityIndicator } from 'react-native';
@@ -34,6 +35,7 @@ export default function RepresentativeProfileScreen() {
     state?: string;
   }>();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/explore');
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
 
@@ -95,7 +97,7 @@ export default function RepresentativeProfileScreen() {
               ? i18n.t('representative.profileLoadError', { defaultValue: 'Could not load this election record.' })
               : i18n.t('representative.profileNotFound')}
           </Text>
-          <Pressable style={styles.backBtn} onPress={() => loadError ? setRetry((value) => value + 1) : router.back()}>
+          <Pressable style={styles.backBtn} onPress={() => loadError ? setRetry((value) => value + 1) : goBack()}>
             <Ionicons name={loadError ? 'refresh' : 'arrow-back'} size={18} color={colors.primary} />
             <Text style={[styles.backBtnText, { color: colors.primary }]}>
               {loadError ? i18n.t('common.retry', { defaultValue: 'Retry' }) : i18n.t('common.back')}

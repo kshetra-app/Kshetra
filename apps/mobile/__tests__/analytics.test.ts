@@ -14,6 +14,11 @@ jest.mock('../lib/api/authManager', () => ({
   authManager: { getAccessToken: jest.fn() },
 }));
 
+let mockShareUsageAnalytics = true;
+jest.mock('../stores/preferences', () => ({
+  usePreferencesStore: { getState: () => ({ shareUsageAnalytics: mockShareUsageAnalytics }) },
+}));
+
 import type { ApiClient } from '../lib/api/client';
 import { startProductAnalyticsSession, trackProductEvent } from '../lib/analytics';
 import { authManager } from '../lib/api/authManager';
@@ -26,6 +31,7 @@ describe('mobile product analytics', () => {
 
   beforeEach(() => {
     mutableEnv.NODE_ENV = 'development';
+    mockShareUsageAnalytics = true;
     storedAnonymousId = null;
     jest.clearAllMocks();
     (authManager.getAccessToken as jest.Mock).mockResolvedValue('verified-session-token');
@@ -56,6 +62,7 @@ describe('mobile product analytics', () => {
     expect(path).toBe('/api/v1/analytics/events');
     expect(options.authPolicy).toBe('public');
     expect(options.headers.Authorization).toBe('Bearer verified-session-token');
+    expect(options.body.consentVersion).toBe(1);
     expect(options.body.events[0]).toMatchObject({
       eventName: 'issue_created',
       screen: '/civic/issues/create',
@@ -84,5 +91,13 @@ describe('mobile product analytics', () => {
     const secondSessionId = request.mock.calls[1][1].body.events[0].sessionId;
 
     expect(secondSessionId).not.toBe(firstSessionId);
+  });
+
+  it('does not send usage events when the preference is off', async () => {
+    mockShareUsageAnalytics = false;
+    const request = jest.fn();
+    await trackProductEvent({ request } as unknown as ApiClient, 'screen_viewed', { screen: '/news' });
+    expect(request).not.toHaveBeenCalled();
+    expect(authManager.getAccessToken).not.toHaveBeenCalled();
   });
 });

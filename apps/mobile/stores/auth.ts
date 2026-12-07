@@ -3,7 +3,7 @@ import type { Session, User } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { bootstrapSupabase, teardownSupabase } from '../lib/supabaseBootstrap';
 import { apiClient } from '../lib/api';
-import { startProductAnalyticsSession, trackProductEvent } from '../lib/analytics';
+import { trackProductEvent } from '../lib/analytics';
 import { useNotificationsStore } from './notifications';
 import { useUserProfileStore } from './userProfile';
 import { useContributorVerificationStore, clearLegacyContributorVerificationCache } from './contributorVerification';
@@ -63,8 +63,6 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
       // Bootstrap backend connection if session exists
       if (session) {
         bootstrapSupabase();
-        startProductAnalyticsSession();
-        void trackProductEvent(apiClient, 'app_session_started', { screen: '/app' });
       }
 
       // Listen for auth state changes
@@ -97,10 +95,6 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
       password,
     });
     set({ loading: false });
-    if (!error) {
-      startProductAnalyticsSession();
-      void trackProductEvent(apiClient, 'app_session_started', { screen: '/auth/sign-in' });
-    }
     return { error: error?.message ?? null };
   },
 
@@ -112,7 +106,6 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
     });
     set({ loading: false });
     if (!error && data.session) {
-      startProductAnalyticsSession();
       void trackProductEvent(apiClient, 'signup_completed', { screen: '/auth/sign-up' });
     }
     return { error: error?.message ?? null };

@@ -4,6 +4,7 @@
  * the unified Legislator Profile screen (app/legislator/[id].tsx).
  * Kept as a redirect for backwards-compatible deep links.
  */
+import { useReturnToOrigin } from '../../lib/navigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
@@ -19,6 +20,7 @@ export default function CandidateXRayRedirect() {
   const { colors } = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/explore');
   const affidavits = useAffidavitStore((s) => s.affidavits);
   const [helpVisible, setHelpVisible] = useState(false);
 
@@ -56,7 +58,7 @@ export default function CandidateXRayRedirect() {
         </Text>
         <Pressable
           style={[styles.btn, { backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, marginTop: 16 }]}
-          onPress={() => router.back()}
+          onPress={goBack}
         >
           <Ionicons name="arrow-back" size={16} color={colors.primary} />
           <Text style={{ color: colors.primary, fontWeight: '600', marginLeft: 6 }}>{i18n.t('common.back')}</Text>

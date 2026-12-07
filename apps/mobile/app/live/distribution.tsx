@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../../lib/navigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useMemo, useState } from 'react';
 import {
@@ -30,6 +31,7 @@ export default function DistributionScreen() {
   const { t: translateScreenLabel } = useScreenTranslation();
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/live');
   const { colors } = useTheme();
   const { t } = useTranslation();
 
@@ -82,7 +84,7 @@ export default function DistributionScreen() {
   return (
     <View style={styles.container}>
       <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={10}>
+        <Pressable onPress={goBack} hitSlop={10}>
           <Ionicons name="chevron-back" size={26} color={colors.primary} />
         </Pressable>
         <Text style={styles.title}>{t('lmx.distribution.title')}</Text>

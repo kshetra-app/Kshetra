@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../lib/navigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -45,6 +46,7 @@ const TYPE_CONFIG: Record<SearchResultType, { icon: string; color: string; label
 export default function GlobalSearchScreen() {
   const { t: translateScreenLabel } = useScreenTranslation();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/explore');
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { scope: initialScope } = useLocalSearchParams<{ scope?: string }>();
@@ -210,7 +212,7 @@ export default function GlobalSearchScreen() {
 
       {/* Search Bar */}
       <View style={styles.searchBar}>
-        <Pressable onPress={() => router.back()} style={[styles.backBtn, { backgroundColor: colors.primaryLight, borderColor: colors.goldBorder || colors.border }]}>
+        <Pressable onPress={goBack} style={[styles.backBtn, { backgroundColor: colors.primaryLight, borderColor: colors.goldBorder || colors.border }]}>
           <Ionicons name="arrow-back" size={20} color={colors.primary} />
         </Pressable>
         <View style={[styles.inputWrap, { backgroundColor: colors.surface, borderColor: colors.border }]}>

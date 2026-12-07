@@ -1,5 +1,5 @@
-import { useEffect, useRef, lazy, Suspense } from 'react';
-import { AppState, Platform, type AppStateStatus } from 'react-native';
+import { useEffect, lazy, Suspense } from 'react';
+import { AppState } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -13,7 +13,7 @@ import { useNetworkStore } from '../lib/networkStatus';
 import OfflineBanner from '../components/OfflineBanner';
 import { useContributorVerificationStore } from '../stores/contributorVerification';
 import { bootstrapSupabase, refreshSupabaseDataOnForeground } from '../lib/supabaseBootstrap';
-import { recordSession, endSession } from '../lib/supabaseDataService';
+import { useProductAnalytics } from '../lib/useProductAnalytics';
 import { startupProfiler } from '../lib/startupProfiler';
 import '../i18n';
 
@@ -23,12 +23,13 @@ export const unstable_settings = { initialRouteName: '(tabs)' };
 
 export default function RootLayout() {
   const initializeAuth = useAuthStore((s) => s.initialize);
-  const user = useAuthStore((s) => s.user);
+  const userId = useAuthStore((s) => s.user?.id);
+  const authReady = useAuthStore((s) => s.initialized);
   const { colors, isDark } = useTheme();
   usePushNotifications();
   const startNetworkMonitoring = useNetworkStore((s) => s.startMonitoring);
   const showKYCSheet = useContributorVerificationStore((s) => s.showKYCSheet);
-  const sessionIdRef = useRef<string | null>(null);
+  useProductAnalytics(authReady, userId);
 
   useEffect(() => {
     let stopNetwork: (() => void) | undefined;
@@ -85,49 +86,6 @@ export default function RootLayout() {
     };
   }, [initializeAuth, startNetworkMonitoring]);
 
-  // Session lifecycle tracking (recordSession & endSession)
-  useEffect(() => {
-    let active = true;
-
-    // Start session
-    recordSession({
-      userId: user?.id,
-      platform: Platform.OS as 'ios' | 'android' | 'web',
-      appVersion: '1.0.0',
-    }).then((sId) => {
-      if (active) {
-        sessionIdRef.current = sId;
-      }
-    });
-
-    const handleAppStateChange = (nextAppState: AppStateStatus) => {
-      if (nextAppState === 'background' || nextAppState === 'inactive') {
-        if (sessionIdRef.current) {
-          endSession(sessionIdRef.current, [], 0).catch(() => {});
-          sessionIdRef.current = null;
-        }
-      } else if (nextAppState === 'active' && !sessionIdRef.current) {
-        recordSession({
-          userId: user?.id,
-          platform: Platform.OS as 'ios' | 'android' | 'web',
-          appVersion: '1.0.0',
-        }).then((sId) => {
-          sessionIdRef.current = sId;
-        });
-      }
-    };
-
-    const sub = AppState.addEventListener('change', handleAppStateChange);
-
-    return () => {
-      active = false;
-      sub.remove();
-      if (sessionIdRef.current) {
-        endSession(sessionIdRef.current, [], 0).catch(() => {});
-      }
-    };
-  }, [user?.id]);
-
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
@@ -136,7 +94,7 @@ export default function RootLayout() {
           <OfflineBanner />
           {showKYCSheet && (
             <Suspense fallback={null}>
-              <KYCVerificationSheet key={user?.id} />
+              <KYCVerificationSheet key={userId} />
             </Suspense>
           )}
           <Stack
@@ -278,13 +236,6 @@ export default function RootLayout() {
         />
         <Stack.Screen
           name="leadership-academy"
-          options={{
-            headerShown: false,
-            animation: 'slide_from_right',
-          }}
-        />
-        <Stack.Screen
-          name="analytics/index"
           options={{
             headerShown: false,
             animation: 'slide_from_right',

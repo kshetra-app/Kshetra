@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../../lib/navigation';
 import { useCallback, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -59,6 +60,7 @@ function PersonalPage({
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/search');
   const insets = useSafeAreaInsets();
   const isSelf = Boolean(viewerId && viewerId === userId);
   const isFollowing = useFeedStore((state) => state.isFollowing(userId));
@@ -298,7 +300,7 @@ function PersonalPage({
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('common.back')}
-          onPress={() => router.canGoBack() ? router.back() : router.replace('/(tabs)/profile')}
+          onPress={goBack}
           style={styles.iconButton}
         >
           <Ionicons name="chevron-back" size={24} color={colors.primary} />

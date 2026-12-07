@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../../lib/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import {
   View,
@@ -41,6 +42,7 @@ export default function LivePlayerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/live');
   const { colors } = useTheme();
   const { t, i18n } = useTranslation();
   const lang = i18n.language || 'en';
@@ -86,7 +88,7 @@ export default function LivePlayerScreen() {
       <View style={[styles.container, styles.center, { backgroundColor: colors.background }]}>
         <Ionicons name="alert-circle" size={40} color={colors.textMuted} />
         <Text style={[styles.notFound, { color: colors.textSecondary }]}>{t(loading ? 'common.loading' : 'lmx.player.streamNotFound')}</Text>
-        <Pressable onPress={() => router.back()} style={styles.backLink}>
+        <Pressable onPress={goBack} style={styles.backLink}>
           <Text style={[styles.backLinkText, { color: colors.primary }]}>{t('lmx.player.goBack')}</Text>
         </Pressable>
       </View>
@@ -143,7 +145,7 @@ export default function LivePlayerScreen() {
           </View>
         )}
 
-        <Pressable style={[styles.closeBtn, { top: insets.top + 8 }]} onPress={() => router.back()}>
+        <Pressable style={[styles.closeBtn, { top: insets.top + 8 }]} onPress={goBack}>
           <Ionicons name="chevron-down" size={26} color="#FFFFFF" />
         </Pressable>
 

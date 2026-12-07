@@ -439,6 +439,22 @@ export default function ProfileScreen() {
         <Text style={styles.sectionTitle}>{t('profileExtended.preferences')}</Text>
         <View style={styles.card}>
           <View style={styles.settingRow}>
+            <View style={[styles.settingIcon, { backgroundColor: colors.primaryLight }]}>
+              <Ionicons name="stats-chart" size={18} color={colors.primary} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.settingLabel, { color: colors.text }]}>{t('productUsage.share')}</Text>
+              <Text style={{ fontSize: 12, color: colors.textMuted }}>{t('productUsage.description')}</Text>
+            </View>
+            <Switch
+              accessibilityLabel={t('productUsage.share')}
+              value={prefs.shareUsageAnalytics}
+              onValueChange={prefs.setShareUsageAnalytics}
+              trackColor={{ false: '#374151', true: colors.primary }}
+              thumbColor="#FFFFFF"
+            />
+          </View>
+          <View style={styles.settingRow}>
             <View style={[styles.settingIcon, { backgroundColor: '#F59E0B20' }]}>
               <Ionicons name="notifications" size={18} color="#F59E0B" />
             </View>

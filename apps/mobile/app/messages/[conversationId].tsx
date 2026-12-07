@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../../lib/navigation';
 import React, { useCallback, useEffect, useMemo, useState, useRef } from 'react';
 import {
   View,
@@ -39,6 +40,7 @@ export default function ConversationThreadScreen() {
   const { timeAgo } = useTimeAgo();
   const { colors } = useTheme();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/messages');
   const insets = useSafeAreaInsets();
   const user = useAuthStore((s) => s.user);
   const currentUserId = user?.id;
@@ -305,7 +307,7 @@ export default function ConversationThreadScreen() {
     >
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 8, borderBottomColor: colors.border }]}>
-        <Pressable onPress={() => router.back()} hitSlop={8} style={styles.headerBtn}>
+        <Pressable onPress={goBack} hitSlop={8} style={styles.headerBtn}>
           <Ionicons name="arrow-back" size={22} color={colors.text} />
         </Pressable>
 

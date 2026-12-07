@@ -14,6 +14,7 @@ import type {
   UniversalAnalyticsEventDTO,
   BatchAnalyticsEventsRequest,
 } from '@kshetra/shared';
+import { PRODUCT_EVENT_NAMES, PRODUCT_SCREEN_ROUTES } from '@kshetra/shared';
 import {
   AnalyticsStorageUnavailableError,
   universalAnalyticsService,
@@ -21,6 +22,30 @@ import {
 import { sendApiError } from '../lib/replyHelper';
 import { resolveAdminActor } from '../lib/adminAuthorization';
 import { isSupabaseAvailable, supabase } from '../lib/supabase';
+import { isProductionLikeRuntime } from '../lib/runtimeEnvironment';
+
+const eventNames = new Set<string>(PRODUCT_EVENT_NAMES);
+const screens = new Set<string>([
+  ...PRODUCT_SCREEN_ROUTES,
+  '/app',
+  '/auth/sign-up',
+  '/civic/issue',
+  '/civic/issues/create',
+]);
+
+function permittedProductEvent(event: UniversalAnalyticsEventDTO): boolean {
+  return (
+    !!event &&
+    eventNames.has(event.eventName) &&
+    screens.has(event.screen) &&
+    typeof event.anonymousId === 'string' &&
+    /^anon_[a-z0-9_]{1,64}$/.test(event.anonymousId) &&
+    typeof event.sessionId === 'string' &&
+    /^session_[a-z0-9_]{1,64}$/.test(event.sessionId) &&
+    typeof event.appVersion === 'string' &&
+    /^[a-zA-Z0-9.+-]{1,32}$/.test(event.appVersion)
+  );
+}
 
 function sendSuccess<T>(reply: FastifyReply, request: FastifyRequest, data: T, statusCode = 200) {
   const envelope: ApiSuccessEnvelope<T> = {
@@ -39,7 +64,7 @@ export async function universalAnalyticsRoutes(app: FastifyInstance) {
     async (request, reply) => {
       try {
         const body = request.body as any;
-        const events: UniversalAnalyticsEventDTO[] = Array.isArray(body?.events)
+        let events: UniversalAnalyticsEventDTO[] = Array.isArray(body?.events)
           ? body.events
           : body && body.eventName
             ? [body]
@@ -53,6 +78,33 @@ export async function universalAnalyticsRoutes(app: FastifyInstance) {
             'BadRequest',
             'At least one valid event must be provided in events array',
           );
+        }
+
+        const deployed = isProductionLikeRuntime();
+        if (deployed) {
+          if (body?.consentVersion !== 1) {
+            return sendApiError(reply, request, 403, 'Forbidden', 'Usage analytics is opt-in.');
+          }
+          if (events.length > 100 || events.some((event) => !permittedProductEvent(event))) {
+            return sendApiError(
+              reply,
+              request,
+              400,
+              'BadRequest',
+              'Unsupported product analytics event.',
+            );
+          }
+          events = events.map(({ eventName, anonymousId, sessionId, screen, appVersion }) => ({
+            eventName,
+            anonymousId,
+            sessionId,
+            screen,
+            appVersion,
+            timestamp: '',
+            geography: {},
+            entity: {},
+            metadata: { consentVersion: 1 },
+          }));
         }
 
         let authenticatedUserId: string | null = null;
@@ -100,7 +152,7 @@ export async function universalAnalyticsRoutes(app: FastifyInstance) {
           }
         }
 
-        const clientIp = request.ip || (request.headers['x-forwarded-for'] as string) || undefined;
+        const clientIp = deployed ? undefined : request.ip;
         const result = await universalAnalyticsService.ingestBatch(
           { events },
           clientIp,

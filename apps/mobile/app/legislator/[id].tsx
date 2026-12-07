@@ -3,6 +3,7 @@
  * Builds profile from existing MLA Profile data + Affidavit store.
  * Dynamically fits all device sizes via useResponsive() and safe area insets.
  */
+import { useReturnToOrigin } from '../../lib/navigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Share, Linking, ActivityIndicator } from 'react-native';
@@ -45,6 +46,7 @@ export default function LegislatorProfileScreen() {
   const { t: translateScreenLabel } = useScreenTranslation();
   const { id, contestType } = useLocalSearchParams<{ id: string; contestType?: string }>();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/explore');
   const { colors } = useTheme();
   const { contentPaddingBottom } = useResponsive();
   const [helpVisible, setHelpVisible] = useState(false);
@@ -309,7 +311,7 @@ export default function LegislatorProfileScreen() {
           <Ionicons name="person-circle" size={56} color={colors.textMuted} />
           <Text style={[styles.emptyTitle, { color: colors.text }]}>{i18n.t('legislator.profileNotFound')}</Text>
           <Text style={[styles.emptySubtitle, { color: colors.textMuted }]}>{translateScreenLabel("screenLabels.legislator.couldNotFindDataForAcValue1", { value1: acNo })}</Text>
-          <Pressable style={[styles.backButton, { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]} onPress={() => router.back()}>
+          <Pressable style={[styles.backButton, { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]} onPress={goBack}>
             <Ionicons name="arrow-back" size={18} color={colors.primary} />
             <Text style={[styles.backButtonText, { color: colors.primary }]}>{i18n.t('common.back')}</Text>
           </Pressable>

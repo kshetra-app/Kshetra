@@ -119,6 +119,49 @@ export interface UniversalAnalyticsEventDTO {
   appVersion: string;
 }
 
+export const PRODUCT_EVENT_NAMES = [
+  'app_session_started',
+  'signup_completed',
+  'constituency_selected',
+  'issue_upvoted',
+  'issue_created',
+  'comment_posted',
+  'screen_viewed',
+] as const;
+
+export type ProductEventName = (typeof PRODUCT_EVENT_NAMES)[number];
+
+/** Static route patterns only. Dynamic route parameters and search terms never enter analytics. */
+export const PRODUCT_SCREEN_ROUTES = [
+  '/', '/explore', '/community', '/feed', '/shorts', '/live', '/news', '/more',
+  '/profile', '/dashboard', '/intelligence', '/search', '/onboarding', '/welcome',
+  '/ai-chat', '/auth/sign-in', '/candidate-xray/[id]', '/campaign-manager',
+  '/civic-metrics', '/constituency/[id]', '/delimitation', '/delimitation/my-impact',
+  '/delimitation/simulator', '/delimitation/state/[code]', '/departments/dashboard',
+  '/edit-profile', '/hierarchy/[id]', '/invite', '/issue/[id]', '/journalist',
+  '/leadership-academy', '/legislator/[id]', '/live-election', '/live/[id]',
+  '/live/go-live', '/live/distribution', '/live/moderation-queue', '/local-bodies',
+  '/messages', '/messages/[conversationId]', '/moderation', '/notifications',
+  '/notification-settings', '/pages', '/parliament', '/parties', '/parties/[id]',
+  '/parties/review', '/reader', '/representative/[id]', '/representative/edit/[id]',
+  '/user/[userId]',
+] as const;
+
+export interface ProductUsageReportDTO {
+  generatedAt: string;
+  coverageStart: string | null;
+  fromDate: string;
+  throughDate: string;
+  timeZone: string;
+  observedEvents: number;
+  observedActors: number;
+  observedSessions: number;
+  screenViews: number;
+  daily: { date: string; events: number | null; actors: number | null }[];
+  screens: { screen: string; views: number; actors: number }[];
+  events: { event: string; count: number }[];
+}
+
 export interface BatchAnalyticsEventsRequest {
   events: UniversalAnalyticsEventDTO[];
 }

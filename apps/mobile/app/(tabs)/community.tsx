@@ -17,6 +17,8 @@ import FeedScreen from './feed';
 import ShortsScreen from './shorts';
 import LiveTabScreen from './live';
 import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
+import { apiClient } from '../../lib/api';
+import { trackProductEvent } from '../../lib/analytics';
 
 export type CommunitySegment = 'feed' | 'shorts' | 'live';
 
@@ -234,7 +236,11 @@ export default function CommunityScreen() {
             return (
               <Pressable
                 key={item.key}
-                onPress={() => setActiveSegment(item.key)}
+                onPress={() => {
+                  if (item.key === effectiveSegment) return;
+                  setActiveSegment(item.key);
+                  void trackProductEvent(apiClient, 'screen_viewed', { screen: `/${item.key}` });
+                }}
                 style={[
                   styles.pillButton,
                   isActive && [styles.pillButtonActive, { backgroundColor: colors.primary }],

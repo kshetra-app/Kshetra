@@ -1,3 +1,4 @@
+import { useReturnToOrigin } from '../lib/navigation';
 import { DiscoveryGuideButton } from '../components/DiscoveryGuideButton';
 /**
  * LeadershipAcademy — Full screen for aspiring leaders.
@@ -46,6 +47,7 @@ export default function LeadershipAcademyScreen() {
   const { t: translateScreenLabel } = useScreenTranslation();
   const { t } = useTranslation();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/more');
   const { colors } = useTheme();
   const [activeTab, setActiveTab] = useState<AcademyTab>('modules');
   const [selectedModule, setSelectedModule] = useState<LeadershipModule | null>(null);
@@ -135,7 +137,7 @@ export default function LeadershipAcademyScreen() {
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <Pressable onPress={() => router.canGoBack() ? router.back() : router.replace('/(tabs)/more')} accessibilityRole="button" accessibilityLabel={t('common.back')} style={styles.backButton}>
+          <Pressable onPress={goBack} accessibilityRole="button" accessibilityLabel={t('common.back')} style={styles.backButton}>
             <Ionicons name="arrow-back" size={22} color={colors.primary} />
           </Pressable>
           <Text style={[styles.headerTitle, { color: colors.text }]}>{t('leadershipAcademy.title')}</Text>
