@@ -48,6 +48,11 @@ export default function KYCVerificationSheet() {
   useEffect(() => {
     if (!visible) {
       setStep('info');
+      setFullName('');
+      setPhone('');
+      setSelfieUri(null);
+      setSelfieMimeType(null);
+      setTermsAccepted(false);
     }
   }, [visible]);
 

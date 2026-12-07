@@ -1,6 +1,17 @@
-import { returnToOrigin } from '../lib/navigation';
+import { linkedEntryAboveTabAnchor, returnToOrigin } from '../lib/navigation';
 
 describe('returning from a detail screen', () => {
+  it('recognizes a linked entry above the tab anchor', () => {
+    const tabs = { key: 'tabs', name: '(tabs)' };
+    const search = { key: 'search', name: 'search' };
+    expect(linkedEntryAboveTabAnchor({ index: 1, routes: [tabs, search] })).toBeUndefined();
+    expect(linkedEntryAboveTabAnchor({
+      index: 1, routes: [tabs, { ...search, path: '/search?q=Adilabad' }],
+    })).toBe('search');
+    expect(linkedEntryAboveTabAnchor({
+      index: 2, routes: [tabs, search, { key: 'profile', name: 'user/[userId]', path: '/user/7' }],
+    })).toBeUndefined();
+  });
   it('restores the actual source screen when the app has history', () => {
     const router = { canGoBack: () => true, back: jest.fn(), replace: jest.fn() };
     returnToOrigin(router, '/messages');

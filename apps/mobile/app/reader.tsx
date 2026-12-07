@@ -17,6 +17,17 @@ import { useTheme } from '../lib/theme';
 import DiscoveryHubSheet from '../components/DiscoveryHubSheet';
 import i18n from '../i18n';
 
+function publisherUrl(value?: string): string | null {
+  if (typeof value !== 'string') return null;
+  try {
+    const url = new URL(value);
+    return (url.protocol === 'https:' || url.protocol === 'http:') && !url.username && !url.password
+      ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * In-app reader. Everything stays inside the app — articles load in a WebView
  * and videos play via the publisher's official embed (YouTube iframe). We never
@@ -41,8 +52,10 @@ export default function ReaderScreen() {
   const [progress, setProgress] = useState(0);
   const [helpVisible, setHelpVisible] = useState(false);
 
-  const isVideo = !!params.videoId;
-  const uri = params.url ?? 'about:blank';
+  const videoId = typeof params.videoId === 'string' && /^[A-Za-z0-9_-]{11}$/.test(params.videoId)
+    ? params.videoId : null;
+  const isVideo = videoId !== null;
+  const uri = publisherUrl(params.url);
 
   // For video we use the YouTube IFrame Player API via HTML with a neutral
   // baseUrl (same proven approach as ShortsPlayerModal) to avoid embed Error 152.
@@ -60,15 +73,15 @@ var player;
 function onYouTubeIframeAPIReady(){
   player=new YT.Player('player',{
     width:'100%',height:'100%',
-    videoId:'${params.videoId ?? ''}',
+    videoId:'${videoId ?? ''}',
     playerVars:{playsinline:1,autoplay:1,controls:1,rel:0,modestbranding:1,iv_load_policy:3}
   });
 }
 </script>
-</body></html>`, [params.videoId]);
+</body></html>`, [videoId]);
 
   const shareLink = () => {
-    const link = isVideo ? `https://www.youtube.com/watch?v=${params.videoId}` : params.url;
+    const link = isVideo ? `https://www.youtube.com/watch?v=${videoId}` : uri;
     if (link) Share.share({ message: link }).catch(() => {});
   };
 
@@ -76,7 +89,7 @@ function onYouTubeIframeAPIReady(){
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 6, borderBottomColor: colors.border, backgroundColor: colors.surface }]}>
-        <Pressable hitSlop={10} style={[styles.iconBtn, { backgroundColor: colors.surfaceElevated || colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]} onPress={goBack}>
+        <Pressable accessibilityRole="button" accessibilityLabel={i18n.t('common.back')} hitSlop={10} style={[styles.iconBtn, { backgroundColor: colors.surfaceElevated || colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]} onPress={goBack}>
           <Ionicons name="chevron-down" size={22} color={colors.text} />
         </Pressable>
         <View style={styles.headerCenter}>
@@ -106,15 +119,15 @@ function onYouTubeIframeAPIReady(){
       </View>
 
       {/* Thin progress bar for article loads */}
-      {!isVideo && loading && (
+      {uri && !isVideo && loading && (
         <View style={[styles.progressTrack, { backgroundColor: colors.border }]}>
           <View style={[styles.progressFill, { width: `${Math.max(8, progress * 100)}%`, backgroundColor: colors.primary }]} />
         </View>
       )}
 
-      <WebView
+      {isVideo || uri ? <WebView
         ref={webRef}
-        source={isVideo ? { html: playerHtml, baseUrl: 'https://lonelycpp.github.io' } : { uri }}
+        source={isVideo ? { html: playerHtml, baseUrl: 'https://lonelycpp.github.io' } : { uri: uri! }}
         style={styles.web}
         originWhitelist={['*']}
         onLoadStart={() => setLoading(true)}
@@ -132,7 +145,11 @@ function onYouTubeIframeAPIReady(){
             <ActivityIndicator size="large" color={colors.primary} />
           </View>
         )}
-      />
+      /> : (
+        <View style={styles.unavailable}>
+          <Text style={{ color: colors.text }}>{i18n.t('constituency.dataUnavailable')}</Text>
+        </View>
+      )}
 
       {/* Citation footer */}
       {!!params.source && (
@@ -164,6 +181,7 @@ const styles = StyleSheet.create({
   progressTrack: { height: 2 },
   progressFill: { height: 2 },
   web: { flex: 1 },
+  unavailable: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
   loadingOverlay: { ...StyleSheet.absoluteFillObject, justifyContent: 'center', alignItems: 'center' },
   footer: {
     flexDirection: 'row', alignItems: 'center', gap: 5,

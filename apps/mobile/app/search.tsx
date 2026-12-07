@@ -215,7 +215,7 @@ export default function GlobalSearchScreen() {
 
       {/* Search Bar */}
       <View style={styles.searchBar}>
-        <Pressable onPress={goBack} style={[styles.backBtn, { backgroundColor: colors.primaryLight, borderColor: colors.goldBorder || colors.border }]}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} onPress={goBack} style={[styles.backBtn, { backgroundColor: colors.primaryLight, borderColor: colors.goldBorder || colors.border }]}>
           <Ionicons name="arrow-back" size={20} color={colors.primary} />
         </Pressable>
         <View style={[styles.inputWrap, { backgroundColor: colors.surface, borderColor: colors.border }]}>

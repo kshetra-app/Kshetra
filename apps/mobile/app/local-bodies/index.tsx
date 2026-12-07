@@ -54,10 +54,9 @@ function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
   const [mandal, setMandal] = useState<MandalSummary | null>(null);
   const [gpNode, setGpNode] = useState<GpNode | null>(null);
   const [query, setQuery] = useState('');
-  const parentQueries = useRef<Partial<Record<Level, string>>>({});
-  const savedOffsets = useRef<Partial<Record<Level, number>>>({});
-  const listRef = useRef<ScrollView>(null);
-  const pendingScroll = useRef<{ level: Level; offset: number } | null>(null);
+  const parentViews = useRef<Partial<Record<Level, { query: string; offset: number }>>>({});
+  const currentOffset = useRef(0);
+  const [initialOffset, setInitialOffset] = useState({ x: 0, y: 0 });
   const [helpVisible, setHelpVisible] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(hasRepresentativeData(stateCode));
@@ -139,25 +138,29 @@ function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
   const filteredGps = useMemo(() => filterByName(gps, query, (g) => g.gramPanchayat), [gps, query]);
 
   const goDistricts = () => {
-    parentQueries.current = {};
-    savedOffsets.current = {};
-    pendingScroll.current = { level: 'districts', offset: 0 };
+    parentViews.current = {};
+    currentOffset.current = 0;
+    setInitialOffset({ x: 0, y: 0 });
     setLevel('districts'); setDistrict(null); setMandal(null); setGpNode(null); setQuery('');
   };
   const goMandals = (d: DistrictSummary) => {
-    parentQueries.current.districts = query;
-    savedOffsets.current.mandals = 0;
+    parentViews.current.districts = { query, offset: currentOffset.current };
+    currentOffset.current = 0;
+    setInitialOffset({ x: 0, y: 0 });
     loadedDirectoryViews.current.delete(`mandals:${stateCode}:${d.districtKey}`);
     setMandals([]); setZptcs([]); setDistrict(d); setMandal(null); setGpNode(null); setQuery(''); setLevel('mandals');
   };
   const goGps = (m: MandalSummary) => {
-    parentQueries.current.mandals = query;
-    savedOffsets.current.gps = 0;
+    parentViews.current.mandals = { query, offset: currentOffset.current };
+    currentOffset.current = 0;
+    setInitialOffset({ x: 0, y: 0 });
     if (district) loadedDirectoryViews.current.delete(`gps:${stateCode}:${district.districtKey}:${m.mandalKey}`);
     setGps([]); setMptcs([]); setMandal(m); setGpNode(null); setQuery(''); setLevel('gps');
   };
   const goGp = (g: GpNode) => {
-    parentQueries.current.gps = query;
+    parentViews.current.gps = { query, offset: currentOffset.current };
+    currentOffset.current = 0;
+    setInitialOffset({ x: 0, y: 0 });
     setGpNode(g); setQuery(''); setLevel('gp');
   };
 
@@ -165,8 +168,12 @@ function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
     if (level === 'districts') return false;
     Keyboard.dismiss();
     const parent = level === 'gp' ? 'gps' : level === 'gps' ? 'mandals' : 'districts';
-    pendingScroll.current = { level: parent, offset: savedOffsets.current[parent] ?? 0 };
-    setQuery(parentQueries.current[parent] ?? '');
+    const previous = parentViews.current[parent];
+    currentOffset.current = previous?.offset ?? 0;
+    setInitialOffset({ x: 0, y: currentOffset.current });
+    setQuery(previous?.query ?? '');
+    setLoading(false);
+    setLoadError(false);
     setGpNode(null);
     if (parent !== 'gps') setMandal(null);
     if (parent === 'districts') setDistrict(null);
@@ -346,15 +353,10 @@ function LocalBodiesDirectory({ stateCode }: { stateCode: string }) {
 
       <ScrollView
         key={level}
-        ref={listRef}
+        contentOffset={initialOffset}
         scrollEventThrottle={32}
         onScroll={(event) => {
-          if (!pendingScroll.current) savedOffsets.current[level] = event.nativeEvent.contentOffset.y;
-        }}
-        onContentSizeChange={() => {
-          if (loading || loadError || pendingScroll.current?.level !== level) return;
-          listRef.current?.scrollTo({ y: pendingScroll.current.offset, animated: false });
-          pendingScroll.current = null;
+          currentOffset.current = event.nativeEvent.contentOffset.y;
         }}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"

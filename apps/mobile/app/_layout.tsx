@@ -14,6 +14,7 @@ import OfflineBanner from '../components/OfflineBanner';
 import { useContributorVerificationStore } from '../stores/contributorVerification';
 import { bootstrapSupabase, refreshSupabaseDataOnForeground } from '../lib/supabaseBootstrap';
 import { useProductAnalytics } from '../lib/useProductAnalytics';
+import { useCaptureInitialLink } from '../lib/navigation';
 import { startupProfiler } from '../lib/startupProfiler';
 import '../i18n';
 
@@ -27,6 +28,7 @@ export default function RootLayout() {
   const authReady = useAuthStore((s) => s.initialized);
   const { colors, isDark } = useTheme();
   usePushNotifications();
+  useCaptureInitialLink();
   const startNetworkMonitoring = useNetworkStore((s) => s.startMonitoring);
   const showKYCSheet = useContributorVerificationStore((s) => s.showKYCSheet);
   useProductAnalytics(authReady, userId);
