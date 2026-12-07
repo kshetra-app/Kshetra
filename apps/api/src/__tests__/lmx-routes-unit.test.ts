@@ -61,6 +61,20 @@ describe('LMX (Live Media Exchange) Routes Unit Tests', () => {
   });
 
   describe('2. Public Live Tab Feed (/api/v1/lmx/live)', () => {
+    function mockLiveFeedQuery(data: Record<string, unknown>[] | null, error: Error | null) {
+      const result = Promise.resolve({ data, error });
+      const query = {
+        select: jest.fn().mockReturnThis(),
+        in: jest.fn().mockReturnThis(),
+        eq: jest.fn().mockReturnThis(),
+        order: jest.fn().mockReturnThis(),
+        limit: jest.fn().mockReturnThis(),
+        then: result.then.bind(result),
+      };
+      jest.spyOn(supabase, 'from').mockReturnValue(query as any);
+      return query;
+    }
+
     it('returns filtered live events from database', async () => {
       const mockEvents = [
         {
@@ -73,33 +87,7 @@ describe('LMX (Live Media Exchange) Routes Unit Tests', () => {
         },
       ];
 
-      jest.spyOn(supabase, 'from').mockImplementation(((table: string) => {
-        if (table === 'live_events') {
-          return {
-            select: () => ({
-              in: () => ({
-                eq: () => ({
-                  order: () => ({
-                    order: () => ({
-                      limit: () => ({
-                        eq: () => ({
-                          eq: () => ({
-                            eq: () => ({
-                              then: (resolve: any) => resolve({ data: mockEvents, error: null }),
-                            }),
-                          }),
-                        }),
-                        then: (resolve: any) => resolve({ data: mockEvents, error: null }),
-                      }),
-                    }),
-                  }),
-                }),
-              }),
-            }),
-          } as any;
-        }
-        return {} as any;
-      }) as any);
+      const query = mockLiveFeedQuery(mockEvents, null);
 
       const res = await app.inject({
         method: 'GET',
@@ -111,30 +99,16 @@ describe('LMX (Live Media Exchange) Routes Unit Tests', () => {
       expect(Array.isArray(body)).toBe(true);
       expect(body.length).toBe(1);
       expect(body[0].id).toBe('evt-1');
+      expect(supabase.from).toHaveBeenCalledWith('live_events');
+      expect(query.in).toHaveBeenCalledWith('buffer_state', ['cleared', 'bypassed']);
+      expect(query.eq).toHaveBeenCalledWith('visibility_mode', 'public');
+      expect(query.eq).toHaveBeenCalledWith('issue_category', 'civic');
+      expect(query.eq).toHaveBeenCalledWith('state_code', 'TS');
+      expect(query.eq).toHaveBeenCalledWith('status', 'live');
     });
 
     it('returns 500 when database query encounters an error', async () => {
-      jest.spyOn(supabase, 'from').mockImplementation(((table: string) => {
-        if (table === 'live_events') {
-          return {
-            select: () => ({
-              in: () => ({
-                eq: () => ({
-                  order: () => ({
-                    order: () => ({
-                      limit: () => ({
-                        then: (resolve: any) =>
-                          resolve({ data: null, error: new Error('DB connection failure') }),
-                      }),
-                    }),
-                  }),
-                }),
-              }),
-            }),
-          } as any;
-        }
-        return {} as any;
-      }) as any);
+      mockLiveFeedQuery(null, new Error('DB connection failure'));
 
       const res = await app.inject({
         method: 'GET',
@@ -144,6 +118,7 @@ describe('LMX (Live Media Exchange) Routes Unit Tests', () => {
       expect(res.statusCode).toBe(500);
       const body = JSON.parse(res.payload);
       expect(body.code).toBe('DATABASE_ERROR');
+      expect(res.payload).toContain('DB connection failure');
     });
   });
 
@@ -676,7 +651,7 @@ describe('LMX (Live Media Exchange) Routes Unit Tests', () => {
       expect(streamRes.statusCode).toBe(404);
     });
 
-    it('handles profile query exception in POST /api/v1/lmx/live with 403', async () => {
+    it('returns 503 when host verification is unavailable after a profile query exception', async () => {
       jest.spyOn(supabase, 'from').mockImplementation(((table: string) => {
         if (table === 'user_profiles') {
           return {
@@ -695,9 +670,9 @@ describe('LMX (Live Media Exchange) Routes Unit Tests', () => {
         payload: validLiveEventBody({ state_code: 'TS', issue_category: 'civic' }),
       });
 
-      expect(res.statusCode).toBe(403);
+      expect(res.statusCode).toBe(503);
       const body = JSON.parse(res.payload);
-      expect(body.code).toBe('PROFILE_NOT_FOUND');
+      expect(body.code).toBe('VERIFICATION_UNAVAILABLE');
     });
 
     it('handles database error and exception in POST /api/v1/lmx/live', async () => {
