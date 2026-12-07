@@ -10,6 +10,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { personalMedia } from './personalMedia';
 
 import en from './locales/en';
 import te from './locales/te';
@@ -135,19 +136,19 @@ export const STATE_LANGUAGE_MAP: Record<string, LanguageCode> = {
 // Initialize i18next
 i18n.use(initReactI18next).init({
   resources: {
-    en: { translation: en },
-    te: { translation: te },
-    hi: { translation: hi },
-    kn: { translation: kn },
-    mr: { translation: mr },
-    ta: { translation: ta },
-    ml: { translation: ml },
-    bn: { translation: bn },
-    gu: { translation: gu },
-    pa: { translation: pa },
-    or: { translation: or_ },
-    as: { translation: as_ },
-    ne: { translation: ne },
+    en: { translation: { ...en, personalMedia: personalMedia.en } },
+    te: { translation: { ...te, personalMedia: personalMedia.te } },
+    hi: { translation: { ...hi, personalMedia: personalMedia.hi } },
+    kn: { translation: { ...kn, personalMedia: personalMedia.kn } },
+    mr: { translation: { ...mr, personalMedia: personalMedia.mr } },
+    ta: { translation: { ...ta, personalMedia: personalMedia.ta } },
+    ml: { translation: { ...ml, personalMedia: personalMedia.ml } },
+    bn: { translation: { ...bn, personalMedia: personalMedia.bn } },
+    gu: { translation: { ...gu, personalMedia: personalMedia.gu } },
+    pa: { translation: { ...pa, personalMedia: personalMedia.pa } },
+    or: { translation: { ...or_, personalMedia: personalMedia.or } },
+    as: { translation: { ...as_, personalMedia: personalMedia.as } },
+    ne: { translation: { ...ne, personalMedia: personalMedia.ne } },
   },
   lng: getDeviceLanguage(), // sync fallback — async override below
   fallbackLng: 'en',

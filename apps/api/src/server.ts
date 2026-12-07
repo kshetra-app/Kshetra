@@ -54,6 +54,7 @@ import { productDashboardRoutes } from './routes/productDashboard';
 import { aspirantRoutes } from './routes/aspirant';
 import { contributorRoutes } from './routes/contributor';
 import { userRoutes } from './routes/users';
+import { personalMediaRoutes } from './routes/personalMedia';
 import { analyticsRoutes } from './routes/analytics';
 import { shortsRoutes } from './routes/shorts';
 import { feedRoutes } from './routes/feed';
@@ -282,6 +283,7 @@ export async function buildApp(): Promise<FastifyInstance> {
   await app.register(aspirantRoutes);
   await app.register(contributorRoutes);
   await app.register(userRoutes);
+  await app.register(personalMediaRoutes);
   await app.register(analyticsRoutes);
   await app.register(shortsRoutes);
   await app.register(feedRoutes);

@@ -19,9 +19,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { selectUserProfileForAccount, useUserProfileStore } from '../stores/userProfile';
 import { useAuthStore } from '../stores/auth';
 import { fetchUserProfile, updateUserProfile } from '../lib/supabaseDataService';
-import { Image } from 'expo-image';
-import * as ImagePicker from 'expo-image-picker';
-import { PROFILE_PHOTO_MAX_BYTES, removeReplacedProfilePhoto, uploadProfilePhoto } from '../lib/profilePhoto';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../lib/theme';
 import DiscoveryHubSheet from '../components/DiscoveryHubSheet';
@@ -63,14 +60,10 @@ function EditProfile({ userId }: { userId?: string }) {
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [isPersonalProfile, setIsPersonalProfile] = useState(false);
   const [retry, setRetry] = useState(0);
-  const [photo, setPhoto] = useState<string | null>(null);
-  const [savedPhoto, setSavedPhoto] = useState<string | null>(null);
-  const [selectedPhoto, setSelectedPhoto] = useState<ImagePicker.ImagePickerAsset | null>(null);
-  const draftUpload = useRef<{ uri: string; url: string } | null>(null);
   const saving = useRef(false);
   const original = useRef({ name: '', bio: '', interests: profile?.interests ?? [] });
   const finishSave = useUnsavedScreenChanges(loadState === 'ready' && (
-    displayName !== original.current.name || bio !== original.current.bio || photo !== savedPhoto ||
+    displayName !== original.current.name || bio !== original.current.bio ||
     JSON.stringify(interests) !== JSON.stringify(original.current.interests)
   ), isSaving);
 
@@ -86,33 +79,14 @@ function EditProfile({ userId }: { userId?: string }) {
       }
       const row = result.profile;
       setIsPersonalProfile(row.role !== 'party');
-      const avatar = typeof row.avatar_url === 'string' ? row.avatar_url : null;
       original.current.name = typeof row.display_name === 'string' ? row.display_name : '';
       original.current.bio = typeof row.bio === 'string' ? row.bio : '';
       setDisplayName(original.current.name);
       setBio(original.current.bio);
-      setPhoto(avatar);
-      setSavedPhoto(avatar);
       setLoadState('ready');
     });
     return () => { active = false; };
   }, [userId, retry]);
-
-  const choosePhoto = async () => {
-    try {
-      const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.85 });
-      if (result.canceled || !result.assets[0]) return;
-      const asset = result.assets[0];
-      if ((asset.fileSize ?? 0) > PROFILE_PHOTO_MAX_BYTES || (asset.mimeType && !['image/jpeg', 'image/png', 'image/webp'].includes(asset.mimeType))) {
-        Alert.alert(t('editProfile.photoRequirements'));
-        return;
-      }
-      setSelectedPhoto(asset);
-      setPhoto(asset.uri);
-    } catch {
-      Alert.alert(t('editProfile.photoUnavailable'));
-    }
-  };
 
   const toggleInterest = (interest: string) => {
     setInterests((prev) =>
@@ -129,24 +103,10 @@ function EditProfile({ userId }: { userId?: string }) {
     saving.current = true;
     setIsSaving(true);
     try {
-      let avatarUrl = photo;
-      if (selectedPhoto) {
-        try {
-          if (draftUpload.current?.uri !== selectedPhoto.uri) {
-            const url = await uploadProfilePhoto(userId, selectedPhoto.uri, selectedPhoto.mimeType);
-            draftUpload.current = { uri: selectedPhoto.uri, url };
-          }
-          avatarUrl = draftUpload.current.url;
-        } catch {
-          Alert.alert(t('editProfile.photoUploadFailed'));
-          return;
-        }
-      }
       if (useAuthStore.getState().user?.id !== userId) return;
       const updated = await updateUserProfile(userId, {
         displayName: displayName.trim(),
         bio: bio.trim(),
-        ...(avatarUrl !== savedPhoto ? { avatarUrl } : {}),
       });
       if (!updated) {
         Alert.alert(t('editProfile.saveFailed'));
@@ -156,17 +116,15 @@ function EditProfile({ userId }: { userId?: string }) {
       updateProfile({
         displayName: displayName.trim(),
         bio: bio.trim(),
-        avatarUrl,
         interests,
       });
-      if (savedPhoto && savedPhoto !== avatarUrl) void removeReplacedProfilePhoto(userId, savedPhoto).catch(() => {});
       finishSave();
       goBack();
     } finally {
       saving.current = false;
       setIsSaving(false);
     }
-  }, [displayName, bio, interests, userId, loadState, photo, selectedPhoto, savedPhoto, updateProfile, finishSave, goBack, t]);
+  }, [displayName, bio, interests, userId, loadState, updateProfile, finishSave, goBack, t]);
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -210,15 +168,10 @@ function EditProfile({ userId }: { userId?: string }) {
       ) : <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         {/* Avatar */}
         <View style={styles.avatarSection}>
-          <View style={styles.avatarCircle}>
-            {photo ? <Image source={photo} style={styles.avatarPhoto} contentFit="cover" /> : <Ionicons name="person" size={40} color={colors.primary} />}
-          </View>
-          <Pressable accessibilityRole="button" style={styles.changePhotoButton} onPress={() => void choosePhoto()} disabled={isSaving}>
-            <Text style={styles.changePhotoText}>{t('editProfile.changePhoto', { defaultValue: 'Change Photo' })}</Text>
-          </Pressable>
-          {!!photo && (
-            <Pressable accessibilityRole="button" style={styles.changePhotoButton} disabled={isSaving} onPress={() => { setSelectedPhoto(null); setPhoto(null); }}>
-              <Text style={styles.changePhotoText}>{t('editProfile.removePhoto')}</Text>
+          {isPersonalProfile && (
+            <Pressable accessibilityRole="button" style={styles.changePhotoButton} disabled={isSaving}
+              onPress={() => router.push({ pathname: '/personal-media', params: { kind: 'photo' } })}>
+              <Text style={styles.changePhotoText}>{t('personalMedia.photo')}</Text>
             </Pressable>
           )}
         </View>
@@ -305,16 +258,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 24,
   },
-  avatarCircle: {
-    width: 88,
-    height: 88,
-    borderRadius: 44,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 12,
-    borderWidth: 2,
-  },
-  avatarPhoto: { width: '100%', height: '100%', borderRadius: 50 },
   changePhotoButton: {
     paddingHorizontal: 16,
     paddingVertical: 8,

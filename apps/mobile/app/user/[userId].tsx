@@ -1,10 +1,12 @@
 import { useReturnToOrigin } from '../../lib/navigation';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
   FlatList,
+  Modal,
   Pressable,
+  ScrollView,
   Share,
   StyleSheet,
   Text,
@@ -23,6 +25,7 @@ import PostCard from '../../components/PostCard';
 import PostDetailModal from '../../components/PostDetailModal';
 import { apiClient } from '../../lib/api';
 import { getPublicPartyDeclaration } from '../../lib/partyRegistry';
+import { loadPersonalMedia, personalMediaImage, type PersonalMedia, type PersonalMediaItem } from '../../lib/personalMedia';
 import type { PostSubmission } from '../../lib/api/endpoints/feed';
 import { gateContentAction, logContentAction } from '../../lib/contentAccountability';
 import type { Post, ReactionType } from '../../lib/feedTypes';
@@ -63,6 +66,12 @@ function PersonalPage({
   const goBack = useReturnToOrigin(router, '/search');
   const insets = useSafeAreaInsets();
   const isSelf = Boolean(viewerId && viewerId === userId);
+  const token = useAuthStore((state) => state.session?.access_token);
+  const [personalMedia, setPersonalMedia] = useState<PersonalMedia>();
+  const [viewerStatus, setViewerStatus] = useState<PersonalMediaItem>();
+  const [photoOpen, setPhotoOpen] = useState(false);
+  const [openingStatus, setOpeningStatus] = useState(false);
+  const mediaRequest = useRef(0);
   const isFollowing = useFeedStore((state) => state.isFollowing(userId));
   const [profile, setProfile] = useState<Extract<UserProfileLookup, { status: 'found' }>['profile'] | null>(null);
   const [profileStatus, setProfileStatus] = useState<UserProfileLookup['status']>('unavailable');
@@ -86,6 +95,40 @@ function PersonalPage({
   const requestId = useRef(0);
   const submissionsRequestId = useRef(0);
   const reactionWrites = useRef(new Set<string>());
+
+  const refreshPersonalMedia = useCallback(async () => {
+    const request = ++mediaRequest.current;
+    try {
+      const value = await loadPersonalMedia(userId, Boolean(viewerId && viewerId !== 'anon'));
+      if (request === mediaRequest.current) {
+        setPersonalMedia(value);
+        return value;
+      }
+    } catch {
+      if (request === mediaRequest.current) setPersonalMedia(undefined);
+    }
+  }, [userId, viewerId]);
+
+  useEffect(() => {
+    const status = personalMedia?.status;
+    if (!status?.active || !status.expiresAt) return;
+    const timer = setTimeout(() => {
+      setViewerStatus(undefined);
+      setPersonalMedia((current) => current ? { ...current, status: null } : undefined);
+    }, Math.max(0, Date.parse(status.expiresAt) - Date.now()));
+    return () => clearTimeout(timer);
+  }, [personalMedia]);
+
+  const openStatus = async () => {
+    setOpeningStatus(true);
+    try {
+      const response = await refreshPersonalMedia();
+      if (response?.status?.active) setViewerStatus(response.status);
+      else Alert.alert(t('personalMedia.statusUnavailable'));
+    } finally {
+      setOpeningStatus(false);
+    }
+  };
 
   const loadPage = useCallback(async (offset = 0, replacePage = false) => {
     const request = ++requestId.current;
@@ -149,6 +192,7 @@ function PersonalPage({
     let active = true;
     void loadPage();
     void loadSubmissions();
+    void refreshPersonalMedia();
     setAffiliation(null);
     void getPublicPartyDeclaration(userId).then((declaration) => {
       if (active) setAffiliation(declaration);
@@ -162,8 +206,11 @@ function PersonalPage({
       active = false;
       requestId.current++;
       submissionsRequestId.current++;
+      mediaRequest.current++;
+      setViewerStatus(undefined);
+      setPhotoOpen(false);
     };
-  }, [loadPage, loadSubmissions, userId, viewerId, isSelf]));
+  }, [loadPage, loadSubmissions, refreshPersonalMedia, userId, viewerId, isSelf]));
 
   const refreshPost = useCallback((change: 'updated' | 'deleted') => {
     if (!detail || change === 'deleted') {
@@ -248,6 +295,10 @@ function PersonalPage({
 
   const name = typeof profile?.display_name === 'string' ? profile.display_name : t('profile.title', { defaultValue: 'Profile' });
   const avatarUrl = typeof profile?.avatar_url === 'string' ? profile.avatar_url : undefined;
+  const avatarSource = personalMediaImage(personalMedia?.photo?.image, token) ??
+    (avatarUrl && !/\/personal-media\/photo\//.test(avatarUrl) ? { uri: avatarUrl } : undefined);
+  const activeStatus = personalMedia?.status?.active;
+  const statusImage = personalMediaImage(viewerStatus?.image, token);
   const bio = typeof profile?.bio === 'string' ? profile.bio : null;
   const role = (profile?.role as UserRole) || 'citizen';
   const roleConfig = ROLE_CONFIG[role] || ROLE_CONFIG.citizen;
@@ -339,20 +390,28 @@ function PersonalPage({
           keyExtractor={(item) => 'post' in item ? item.post.id : item.submission.id}
           contentContainerStyle={[styles.timeline, { paddingBottom: insets.bottom + 24 }]}
           refreshing={showSubmissions ? submissionsLoading : loading}
-          onRefresh={() => { void loadPage(); void loadSubmissions(); }}
+          onRefresh={() => { void loadPage(); void loadSubmissions(); void refreshPersonalMedia(); }}
           ListHeaderComponent={(
             <>
               <View style={[styles.hero, { backgroundColor: colors.surface, borderColor: colors.border }]}>
                 <View style={[styles.heroAccent, { backgroundColor: colors.primary }]} />
                 <View style={styles.heroBody}>
                   <View style={styles.identityRow}>
-                    {avatarUrl
-                      ? <Image source={avatarUrl} style={[styles.avatar, { backgroundColor: colors.primaryLight }]} contentFit="cover" />
-                      : (
+                    <Pressable accessibilityRole="button" disabled={!avatarSource && (!isSelf || role === 'party')}
+                      accessibilityLabel={t('personalMedia.photo')}
+                      onPress={() => {
+                        if (isSelf && role !== 'party') router.push({ pathname: '/personal-media', params: { kind: 'photo' } });
+                        else setPhotoOpen(true);
+                      }}>
+                      {avatarSource
+                        ? <Image source={avatarSource} style={[styles.avatar, { backgroundColor: colors.primaryLight }]}
+                          contentFit="cover" cachePolicy="none" />
+                        : (
                         <View style={[styles.avatar, { backgroundColor: colors.primaryLight }]}>
                           <Text style={[styles.avatarLetter, { color: colors.primary }]}>{name.charAt(0).toUpperCase()}</Text>
                         </View>
-                      )}
+                        )}
+                    </Pressable>
                     <View style={styles.identity}>
                       <Text style={[styles.name, { color: colors.text }]}>{name}</Text>
                       {verified && (
@@ -365,6 +424,14 @@ function PersonalPage({
                     </View>
                   </View>
                   {!!bio && <Text style={[styles.bio, { color: colors.textSecondary }]}>{bio}</Text>}
+                  {((isSelf && role !== 'party') || activeStatus) && (
+                    <View style={styles.actions}>
+                      {activeStatus && renderAction(t('personalMedia.viewStatus'), 'time-outline', () => void openStatus(), false, openingStatus)}
+                      {isSelf && role !== 'party' && renderAction(t(activeStatus ? 'personalMedia.editStatus' : 'personalMedia.addStatus'),
+                        activeStatus ? 'create-outline' : 'add-circle-outline',
+                        () => router.push({ pathname: '/personal-media', params: { kind: 'status' } }))}
+                    </View>
+                  )}
                   {affiliation && affiliation.political_organizations && (
                     <Pressable accessibilityRole="button" onPress={() => router.push({
                       pathname: '/parties/[id]', params: { id: affiliation.organization_id },
@@ -510,6 +577,26 @@ function PersonalPage({
         />
       )}
       <DiscoveryHubSheet visible={helpVisible} onClose={() => setHelpVisible(false)} sourceScreen="user-profile" />
+      <Modal visible={Boolean(viewerStatus) || photoOpen} animationType="fade"
+        onRequestClose={() => { setViewerStatus(undefined); setPhotoOpen(false); }}>
+        <View style={{ flex: 1, backgroundColor: colors.background, paddingTop: insets.top, paddingBottom: insets.bottom }}>
+          <View style={[styles.header, { borderBottomColor: colors.border }]}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')}
+              onPress={() => { setViewerStatus(undefined); setPhotoOpen(false); }} style={styles.iconButton}>
+              <Ionicons name="close" size={26} color={colors.primary} />
+            </Pressable>
+            <Text style={[styles.headerTitle, { color: colors.text }]} numberOfLines={1}>{name}</Text>
+          </View>
+          <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 20, gap: 14 }}>
+            {(photoOpen ? avatarSource : statusImage) && <Image source={photoOpen ? avatarSource : statusImage}
+              contentFit="contain" cachePolicy="none"
+              style={{ width: '100%', aspectRatio: 1, borderRadius: 12 }} />}
+            {!!viewerStatus?.text && <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 29 }}>
+              {viewerStatus.text}
+            </Text>}
+          </ScrollView>
+        </View>
+      </Modal>
     </View>
   );
 }

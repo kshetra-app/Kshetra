@@ -9,7 +9,9 @@ const PROFILE_PHOTO_TYPES: Readonly<Record<string, string>> = {
   'image/webp': 'webp',
 };
 
-export async function uploadProfilePhoto(userId: string, uri: string, mimeType?: string | null): Promise<string> {
+export async function uploadPersonalMediaImage(
+  userId: string, kind: 'photo' | 'status', uri: string, mimeType?: string | null,
+): Promise<string> {
   const file = new File(uri);
   const mime = mimeType || file.type;
   const extension = PROFILE_PHOTO_TYPES[mime];
@@ -17,18 +19,13 @@ export async function uploadProfilePhoto(userId: string, uri: string, mimeType?:
     throw new Error('Invalid profile photo');
   }
 
-  const bucket = supabase.storage.from('avatars');
-  const path = `${userId}/${uuid.v4()}.${extension}`;
+  const bucket = supabase.storage.from('personal-media');
+  const path = `${userId}/${kind}/${uuid.v4()}.${extension}`;
   const { error } = await bucket.upload(path, await file.arrayBuffer(), { contentType: mime, upsert: false });
   if (error) throw error;
-  return bucket.getPublicUrl(path).data.publicUrl;
+  return path;
 }
 
-export async function removeReplacedProfilePhoto(userId: string, url: string): Promise<void> {
-  const bucket = supabase.storage.from('avatars');
-  const prefix = bucket.getPublicUrl(`${userId}/`).data.publicUrl;
-  if (!url.startsWith(prefix)) return;
-  const fileName = url.slice(prefix.length);
-  if (!/^[0-9a-f-]{36}\.(jpg|png|webp)$/i.test(fileName)) return;
-  await bucket.remove([`${userId}/${fileName}`]);
+export async function removePersonalMediaDraft(path: string): Promise<void> {
+  await supabase.storage.from('personal-media').remove([path]);
 }
