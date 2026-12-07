@@ -7,11 +7,11 @@ import {
   FlatList,
   Pressable,
   RefreshControl,
-  Image,
   Modal,
   TextInput,
   ActivityIndicator,
 } from 'react-native';
+import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -168,7 +168,7 @@ export default function MessagesInboxScreen() {
         {/* Avatar */}
         <View style={[styles.avatar, { backgroundColor: colors.primaryLight }]}>
           {other.avatarUrl ? (
-            <Image source={{ uri: other.avatarUrl }} style={styles.avatarImg} />
+            <Image source={{ uri: other.avatarUrl }} style={styles.avatarImg} cachePolicy="none" />
           ) : (
             <Text style={[styles.avatarInitial, { color: colors.primary }]}>
               {localizedDisplayName.charAt(0).toUpperCase()}
@@ -495,7 +495,7 @@ export default function MessagesInboxScreen() {
                     {/* Avatar */}
                     <View style={[styles.contactAvatar, { backgroundColor: colors.primaryLight }]}>
                       {item.avatarUrl ? (
-                        <Image source={{ uri: item.avatarUrl }} style={styles.contactAvatarImg} />
+                        <Image source={{ uri: item.avatarUrl }} style={styles.contactAvatarImg} cachePolicy="none" />
                       ) : (
                         <Text style={[styles.avatarInitial, { color: colors.primary }]}>
                           {localizedDisplayName.charAt(0).toUpperCase()}

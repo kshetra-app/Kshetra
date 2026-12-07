@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  AppState,
   FlatList,
   Modal,
   Pressable,
@@ -193,6 +194,13 @@ function PersonalPage({
     void loadPage();
     void loadSubmissions();
     void refreshPersonalMedia();
+    const appState = AppState.addEventListener('change', (nextState) => {
+      if (nextState === 'active') void refreshPersonalMedia();
+      else if (nextState === 'background') {
+        setViewerStatus(undefined);
+        setPhotoOpen(false);
+      }
+    });
     setAffiliation(null);
     void getPublicPartyDeclaration(userId).then((declaration) => {
       if (active) setAffiliation(declaration);
@@ -204,6 +212,7 @@ function PersonalPage({
     }
     return () => {
       active = false;
+      appState.remove();
       requestId.current++;
       submissionsRequestId.current++;
       mediaRequest.current++;

@@ -14,7 +14,7 @@ import {
   listMediaConnections, loadPersonalMedia, personalMediaImage, removePersonalMedia, savePersonalMedia,
   type AudiencePerson, type MediaAudience, type MediaKind, type PersonalMediaItem,
 } from '../lib/personalMedia';
-import { PROFILE_PHOTO_MAX_BYTES, removePersonalMediaDraft, uploadPersonalMediaImage } from '../lib/profilePhoto';
+import { PROFILE_PHOTO_MAX_BYTES, uploadPersonalMediaImage } from '../lib/profilePhoto';
 import { fetchUserProfile } from '../lib/supabaseDataService';
 import { useTheme } from '../lib/theme';
 import { useAuthStore } from '../stores/auth';
@@ -48,7 +48,7 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const saving = useRef(false);
-  const pendingUpload = useRef<{ uri: string; path: string } | undefined>(undefined);
+  const pendingUpload = useRef<{ uri: string; path: string; uploadedAt: number } | undefined>(undefined);
   const title = t(kind === 'photo' ? 'personalMedia.photo' : 'personalMedia.status');
   const dirty = Boolean(asset) || imageRemoved || text !== (item?.text ?? '') ||
     audience !== (item?.audience ?? defaultAudience) ||
@@ -82,9 +82,6 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
 
   useEffect(() => {
     void load();
-    return () => {
-      if (pendingUpload.current) void removePersonalMediaDraft(pendingUpload.current.path).catch(() => {});
-    };
   }, [load]);
 
   const pickImage = async () => {
@@ -100,10 +97,7 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
         Alert.alert(t('editProfile.photoRequirements'));
         return;
       }
-      if (pendingUpload.current) {
-        void removePersonalMediaDraft(pendingUpload.current.path).catch(() => {});
-        pendingUpload.current = undefined;
-      }
+      pendingUpload.current = undefined;
       setAsset(chosen);
       setImageRemoved(false);
     } catch {
@@ -117,9 +111,10 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
     saving.current = true;
     setBusy(true);
     try {
-      if (asset && pendingUpload.current?.uri !== asset.uri) {
+      if (asset && (pendingUpload.current?.uri !== asset.uri ||
+        Date.now() - pendingUpload.current.uploadedAt >= 45 * 60 * 1000)) {
         const path = await uploadPersonalMediaImage(userId, kind, asset.uri, asset.mimeType);
-        pendingUpload.current = { uri: asset.uri, path };
+        pendingUpload.current = { uri: asset.uri, path, uploadedAt: Date.now() };
       }
       if (!sameAccount()) return;
       await savePersonalMedia(kind, {
@@ -199,7 +194,6 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
               cachePolicy="none" contentFit={kind === 'photo' ? 'cover' : 'contain'} />}
             {action(t(source ? 'personalMedia.changeImage' : 'personalMedia.addImage'), () => void pickImage(), busy)}
             {asset && action(t('common.cancel'), () => {
-              if (pendingUpload.current) void removePersonalMediaDraft(pendingUpload.current.path).catch(() => {});
               pendingUpload.current = undefined;
               setAsset(undefined);
             }, busy)}
@@ -281,6 +275,11 @@ function ConnectionPicker({ selected, onChange, disabled }: {
         placeholderTextColor={colors.textMuted} maxLength={80} value={query} onChangeText={setQuery}
         style={[styles.input, { minHeight: 48, color: colors.text, borderColor: colors.border }]} />
       <Text style={{ color: colors.textSecondary }}>{t('personalMedia.selectedCount', { count: selected.length })}</Text>
+      {selected.length > 0 && (
+        <Pressable accessibilityRole="button" disabled={disabled} style={styles.choice} onPress={() => onChange([])}>
+          <Text style={{ color: colors.primary }}>{t('common.clear')}</Text>
+        </Pressable>
+      )}
       {rows.map((person) => {
         const checked = selected.includes(person.id);
         return (

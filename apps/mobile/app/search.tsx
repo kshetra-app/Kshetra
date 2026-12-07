@@ -166,7 +166,7 @@ export default function GlobalSearchScreen() {
       <Pressable accessibilityRole="button" style={[styles.resultCard, { backgroundColor: colors.surface, borderColor: colors.border }]} onPress={() => handleSelect(item)}>
         <View style={[styles.resultIcon, { backgroundColor: config.color + '20' }]}>
           {item.avatarUrl
-            ? <Image source={item.avatarUrl} style={styles.resultPhoto} contentFit="cover" />
+            ? <Image source={item.avatarUrl} style={styles.resultPhoto} contentFit="cover" cachePolicy="none" />
             : <Ionicons name={config.icon as any} size={16} color={config.color} />}
         </View>
         <View style={styles.resultContent}>

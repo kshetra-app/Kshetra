@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { sendApiError } from '../lib/replyHelper';
+import { isProductionLikeRuntime } from '../lib/runtimeEnvironment';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { resolveAuthenticatedUser } from '../lib/userAuth';
 import { checkContentModeration } from '../services/contentModeration';
@@ -97,6 +98,33 @@ async function legacyAvatarPath(owner: string) {
 }
 
 export async function personalMediaRoutes(app: FastifyInstance) {
+  if (isProductionLikeRuntime()) {
+    let timer: ReturnType<typeof setInterval> | undefined;
+    let sweeping = false;
+    const sweep = async () => {
+      if (sweeping || !isSupabaseConfigured) return;
+      sweeping = true;
+      try {
+        const { data, error } = await supabase.rpc('prune_expired_personal_media');
+        if (error) throw error;
+        const paths = ((data ?? []) as { object_path: string }[]).map((row) => row.object_path);
+        if (paths.length) {
+          const removed = await supabase.storage.from(bucket).remove(paths);
+          if (removed.error) throw removed.error;
+        }
+      } catch {
+        app.log.warn('Personal media cleanup did not finish. It will retry.');
+      } finally {
+        sweeping = false;
+      }
+    };
+    app.addHook('onReady', async () => {
+      void sweep();
+      timer = setInterval(() => void sweep(), 15 * 60 * 1000);
+      timer.unref();
+    });
+    app.addHook('onClose', async () => clearInterval(timer));
+  }
   app.get<{ Params: { id: string } }>(`${base}/:id/personal-media`, {
     schema: { params: ownerParams },
   }, async (request, reply) => {
@@ -211,7 +239,7 @@ export async function personalMediaRoutes(app: FastifyInstance) {
     if (kind === 'photo' && !before) {
       try { oldLegacyPath = await legacyAvatarPath(owner); } catch { return unavailable(reply, request); }
     }
-    const { data: oldPath, error } = await supabase.rpc('write_personal_page_media', {
+    const { error } = await supabase.rpc('write_personal_page_media', {
       p_owner: owner, p_kind: kind, p_action: 'publish', p_expected: body.expectedVersion ?? null,
       p_version: version, p_path: path ?? null, p_body: text,
       p_audience: body.audience, p_selected: body.selectedIds ?? [],
@@ -222,10 +250,6 @@ export async function personalMediaRoutes(app: FastifyInstance) {
       return sendApiError(reply, request, status, 'Could not save update',
         status === 503 ? 'Profile media could not be saved.' : error.message,
         status === 403 ? { code: 'CONTRIBUTOR_VERIFICATION_REQUIRED' } : undefined);
-    }
-    if (typeof oldPath === 'string') {
-      const removed = await supabase.storage.from(bucket).remove([oldPath]);
-      if (removed.error) request.log.warn({ owner, kind }, 'Could not reclaim superseded personal media');
     }
     if (oldLegacyPath) {
       const removed = await supabase.storage.from('avatars').remove([oldLegacyPath]);
@@ -249,7 +273,7 @@ export async function personalMediaRoutes(app: FastifyInstance) {
         if (path && (await supabase.storage.from('avatars').remove([path])).error) return unavailable(reply, request);
       } catch { return unavailable(reply, request); }
     }
-    const { data, error } = await supabase.rpc('write_personal_page_media', {
+    const { error } = await supabase.rpc('write_personal_page_media', {
       p_owner: owner, p_kind: kind, p_action: 'remove', p_expected: request.query.version ?? null,
       p_version: null, p_path: null, p_body: null, p_audience: null, p_selected: [],
       p_public_avatar_url: null,
@@ -258,10 +282,6 @@ export async function personalMediaRoutes(app: FastifyInstance) {
       return error.code === '40001'
         ? sendApiError(reply, request, 409, 'Conflict', 'Reload the update before removing it.')
         : unavailable(reply, request);
-    }
-    if (typeof data === 'string') {
-      const removed = await supabase.storage.from(bucket).remove([data]);
-      if (removed.error) request.log.warn({ owner, kind }, 'Could not reclaim removed personal media');
     }
     return reply.code(204).send();
   });

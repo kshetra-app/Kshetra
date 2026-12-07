@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import VerificationBadge from './VerificationBadge';
 import { ROLE_CONFIG, type UserRole } from '../lib/moderationTypes';
@@ -43,7 +44,7 @@ export default function UserProfileCard({
       <Pressable style={styles.compactContainer} onPress={onPress} disabled={!onPress}>
         <View style={[styles.compactAvatar, { borderColor: config.color + '60' }]}>
           {avatarUrl ? (
-            <Image source={{ uri: avatarUrl }} style={styles.compactAvatarImage} />
+            <Image source={{ uri: avatarUrl }} style={styles.compactAvatarImage} cachePolicy="none" />
           ) : (
             <Ionicons name="person" size={16} color={config.color} />
           )}
@@ -60,7 +61,7 @@ export default function UserProfileCard({
       <View style={styles.headerRow}>
         <View style={[styles.avatar, { borderColor: config.color + '60' }]}>
           {avatarUrl ? (
-            <Image source={{ uri: avatarUrl }} style={styles.avatarImage} />
+            <Image source={{ uri: avatarUrl }} style={styles.avatarImage} cachePolicy="none" />
           ) : (
             <Ionicons name="person" size={28} color={config.color} />
           )}

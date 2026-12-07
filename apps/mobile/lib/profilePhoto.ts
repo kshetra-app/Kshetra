@@ -25,7 +25,3 @@ export async function uploadPersonalMediaImage(
   if (error) throw error;
   return path;
 }
-
-export async function removePersonalMediaDraft(path: string): Promise<void> {
-  await supabase.storage.from('personal-media').remove([path]);
-}
