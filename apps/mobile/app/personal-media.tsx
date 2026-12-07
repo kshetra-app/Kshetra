@@ -217,7 +217,7 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
               setAsset(undefined);
             }, busy)}
             {kind === 'status' && !asset && item?.image && !imageRemoved &&
-              action(t(item.video ? 'personalMedia.remove' : 'personalMedia.removeImage'), () => setImageRemoved(true), busy)}
+              action(t(item.video ? 'personalMedia.removeVideo' : 'personalMedia.removeImage'), () => setImageRemoved(true), busy)}
             {kind === 'status' && (
               <>
                 <WritingKeyboardButton />
