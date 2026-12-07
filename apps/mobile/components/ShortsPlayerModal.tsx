@@ -11,6 +11,7 @@ import {
   StyleSheet,
   Modal,
   Pressable,
+  ScrollView,
   FlatList,
   StatusBar,
   Animated,
@@ -187,6 +188,7 @@ function ShortPageItem({
   const [webViewLoading, setWebViewLoading] = useState(true);
   const [videoError, setVideoError] = useState(false);
   const [commentsVisible, setCommentsVisible] = useState(false);
+  const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const [saved, setSaved] = useState(false);
 
   // Curation popup states
@@ -544,10 +546,30 @@ function ShortPageItem({
             </View>
           </View>
 
-          {/* Title only — no description */}
           <Text style={styles.shortTitle} numberOfLines={1}>
             {item.title}
           </Text>
+          {!!item.description?.trim() && (
+            <View style={styles.descriptionPanel}>
+              {descriptionExpanded && (
+                <ScrollView nestedScrollEnabled style={{ maxHeight: screenHeight * 0.28 }}>
+                  <Text selectable style={styles.shortDesc}>{item.description}</Text>
+                </ScrollView>
+              )}
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={descriptionExpanded ? t('common.showLess') : t('uploadShort.inputDescription')}
+                accessibilityState={{ expanded: descriptionExpanded }}
+                onPress={() => setDescriptionExpanded((expanded) => !expanded)}
+                style={styles.descriptionToggle}
+              >
+                <Text style={styles.shortDesc} numberOfLines={descriptionExpanded ? undefined : 2}>
+                  {descriptionExpanded ? t('common.showLess') : item.description}
+                </Text>
+                <Ionicons name={descriptionExpanded ? 'chevron-down' : 'chevron-up'} size={16} color="#FFFFFF" />
+              </Pressable>
+            </View>
+          )}
 
           {/* Single hashtag row */}
           <View style={styles.tagsRow}>
@@ -823,9 +845,22 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   shortDesc: {
-    fontSize: 12,
-    color: 'rgba(255,255,255,0.75)',
-    lineHeight: 16,
+    fontSize: 13,
+    color: '#FFFFFF',
+    flexShrink: 1,
+  },
+  descriptionPanel: {
+    borderRadius: 8,
+    backgroundColor: 'rgba(0,0,0,0.78)',
+    paddingHorizontal: 10,
+    paddingTop: 4,
+  },
+  descriptionToggle: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
   },
   tagsRow: {
     flexDirection: 'row',
