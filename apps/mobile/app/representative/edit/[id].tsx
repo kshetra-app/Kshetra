@@ -18,6 +18,8 @@ import type { Representative } from '@kshetra/shared';
 import { submitRepresentativeEdit } from '../../../lib/representativeEdits';
 import { gateContentAction, logContentAction } from '../../../lib/contentAccountability';
 import DiscoveryHubSheet from '../../../components/DiscoveryHubSheet';
+import { useUnsavedScreenChanges } from '../../../lib/draftNavigation';
+import { useReturnToOrigin } from '../../../lib/navigation';
 import i18n from '../../../i18n';
 
 const EDITABLE_FIELDS: { key: string; label: string; keyboard?: 'default' | 'phone-pad' | 'email-address' | 'url' }[] = [
@@ -32,6 +34,7 @@ export default function RepresentativeEditScreen() {
   const { t: translateScreenLabel } = useScreenTranslation();
   const { id, office, jurisdiction } = useLocalSearchParams<{ id: string; office?: string; jurisdiction?: string }>();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/local-bodies');
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
 
@@ -84,6 +87,10 @@ export default function RepresentativeEditScreen() {
     }
     return diff;
   };
+  const finishSave = useUnsavedScreenChanges(
+    Boolean(rep && (sourceUrl.trim() || citation.trim() || Object.keys(buildDiff()).length)),
+    submitting,
+  );
 
   const handleSubmit = async () => {
     if (submitting || !rep) return;
@@ -112,8 +119,9 @@ export default function RepresentativeEditScreen() {
       logContentAction('add_evidence', {
         type: 'representative_edit', id: rep.id, body: sourceUrl.trim(), screenName: 'representative_edit',
       });
+      finishSave();
       Alert.alert(translateScreenLabel("screenLabels.edit.thankYou"), translateScreenLabel("screenLabels.edit.yourCorrectionHasBeenSubmittedForReview"), [
-        { text: translateScreenLabel("common.done"), onPress: () => router.back() },
+        { text: translateScreenLabel("common.done"), onPress: goBack },
       ]);
     } catch (error) {
       Alert.alert(translateScreenLabel("screenLabels.edit.submissionFailed"), error instanceof Error ? error.message : translateScreenLabel("screenLabels.edit.pleaseTryAgainLater"));

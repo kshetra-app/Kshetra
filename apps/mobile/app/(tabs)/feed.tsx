@@ -17,9 +17,10 @@ import {
   TextInput,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { tapLight } from '../../lib/haptics';
-import { useFeedStore } from '../../stores/feed';
+import { mapSupabasePost, useFeedStore } from '../../stores/feed';
+import { fetchLinkedPost } from '../../lib/supabaseDataService';
 import { useAuthStore } from '../../stores/auth';
 import { getFeedReadScope } from '../../lib/feedReadScope';
 import PostCard from '../../components/PostCard';
@@ -70,6 +71,8 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
   const { t: translateScreenLabel } = useScreenTranslation();
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
+  const router = useRouter();
+  const { postId } = useLocalSearchParams<{ postId?: string }>();
   const [composeVisible, setComposeVisible] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [editingPost, setEditingPost] = useState<Post | undefined>(undefined);
@@ -107,7 +110,26 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
   const loadMoreFeed = useFeedStore((s) => s.loadMoreFeed);
 
   const user = useAuthStore((s) => s.user);
+  const authReady = useAuthStore((s) => s.initialized);
   const userId = user?.id ?? 'anon';
+
+  useFocusEffect(useCallback(() => {
+    if (hideHeader || !authReady || typeof postId !== 'string' || !postId) return;
+    let focused = true;
+    void fetchLinkedPost(postId, user?.id)
+      .catch(() => null)
+      .then((row) => {
+        if (!focused || useAuthStore.getState().user?.id !== user?.id) return;
+        router.setParams({ postId: undefined });
+        if (row) {
+          setDetailPost(mapSupabasePost(row));
+          setAutoFocusReply(false);
+        } else {
+          Alert.alert(t('constituency.dataUnavailable'));
+        }
+      });
+    return () => { focused = false; };
+  }, [authReady, hideHeader, postId, router, t, user?.id]));
 
   const { stateCode, scope: scopeFilter, constituencyId: effectiveConstituencyId } = useCommunityGeography();
   const { stateCode: feedState, constituencyId: feedConstituency } = getFeedReadScope(
@@ -318,7 +340,6 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
     verifiedOnly ||
     feedFilter !== 'all';
 
-  const router = useRouter();
   const { insets } = useResponsive();
   const typeOptions = FILTER_TAB_KEYS.map((option) => ({ value: option.key, label: t(option.tKey), icon: option.icon as keyof typeof Ionicons.glyphMap }));
   const sortOptions = SORT_OPTIONS.map((option) => ({ value: option.key, label: t(option.tKey), icon: option.icon as keyof typeof Ionicons.glyphMap }));

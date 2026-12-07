@@ -1,4 +1,5 @@
 import { useReturnToOrigin } from '../../lib/navigation';
+import { useUnsavedScreenChanges } from '../../lib/draftNavigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Alert, Share, TextInput, KeyboardAvoidingView, Platform, ActivityIndicator, Linking, Keyboard } from 'react-native';
@@ -69,6 +70,7 @@ export default function IssueDetailScreen() {
   const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
   const [commentError, setCommentError] = useState<string | null>(null);
   const [submittingComment, setSubmittingComment] = useState(false);
+  useUnsavedScreenChanges(Boolean(commentText.trim()), submittingComment);
   const [showAllMedia, setShowAllMedia] = useState(false);
   const [helpVisible, setHelpVisible] = useState(false);
   const insets = useSafeAreaInsets();

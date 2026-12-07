@@ -1,4 +1,5 @@
 import { useReturnToOrigin } from '../../lib/navigation';
+import { useUnsavedScreenChanges } from '../../lib/draftNavigation';
 import { useCallback, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -53,6 +54,7 @@ export default function GoLiveScreen() {
   const [category, setCategory] = useState<IssueCategory>('general');
   const [tags, setTags] = useState('');
   const [opening, setOpening] = useState(false);
+  const finishStudio = useUnsavedScreenChanges(Boolean(tags.trim() || category !== 'general'), opening);
   const [error, setError] = useState<string | null>(null);
   const [helpVisible, setHelpVisible] = useState(false);
   const processing = useRef(false);
@@ -129,7 +131,8 @@ export default function GoLiveScreen() {
       if (useAuthStore.getState().user?.id !== user.id) return;
       await Linking.openURL(studioLink.current.href);
       studioLink.current = null;
-      if (router.canGoBack()) router.back();
+      finishStudio();
+      goBack();
     } catch {
       setError(
         t('lmx.goLiveScreen.createFailed', {

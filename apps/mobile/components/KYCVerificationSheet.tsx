@@ -22,6 +22,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useContributorVerificationStore } from '../stores/contributorVerification';
 import { useAuthStore } from '../stores/auth';
 import { submitKYC } from '../lib/contentAccountability';
+import { useDraftDismissal } from '../lib/draftNavigation';
 import {
   isValidIndianPhone,
   getKYCCompleteness,
@@ -108,11 +109,11 @@ export default function KYCVerificationSheet() {
     }
   };
 
-  const onClose = () => {
-    if (!kycLoading) {
-      setShowKYCSheet(false);
-    }
-  };
+  const onClose = useDraftDismissal(
+    step !== 'done' && Boolean(fullName.trim() || phone.trim() || selfieUri || termsAccepted),
+    kycLoading,
+    () => setShowKYCSheet(false),
+  );
 
   // If already verified, show status
   if (kycRecord?.status === 'verified') {

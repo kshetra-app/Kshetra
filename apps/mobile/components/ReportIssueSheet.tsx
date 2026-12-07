@@ -32,6 +32,7 @@ import { useActiveStateStore } from '../stores/activeState';
 import { gateContentAction, logContentAction } from '../lib/contentAccountability';
 import { useContentPromotionStore } from '../stores/contentPromotion';
 import { useUserProfileStore } from '../stores/userProfile';
+import { useDraftDismissal } from '../lib/draftNavigation';
 
 const MAX_MEDIA = CONTENT_LIMITS.civic.attachments;
 
@@ -59,6 +60,11 @@ export default function ReportIssueSheet({ visible, onClose, onSubmit, constitue
   const [media, setMedia] = useState<{ id: string; asset: ImagePicker.ImagePickerAsset }[]>([]);
   const mediaUris = media.map(({ asset }) => asset.uri);
   const [submitting, setSubmitting] = useState(false);
+  const closeDraft = useDraftDismissal(
+    Boolean(title.trim() || description.trim() || media.length || category !== 'roads' || severity !== 'medium'),
+    submitting,
+    onClose,
+  );
   const inFlight = useRef(false);
   const draft = useRef({ key: '', id: '' });
   const titleRef = useRef<TextInput>(null);
@@ -215,7 +221,7 @@ export default function ReportIssueSheet({ visible, onClose, onSubmit, constitue
   };
 
   return (
-    <Modal visible={visible} animationType="slide" statusBarTranslucent>
+    <Modal visible={visible} animationType="slide" statusBarTranslucent onRequestClose={closeDraft}>
       <View style={[styles.container, Platform.OS === 'android' && { paddingTop: StatusBar.currentHeight || 24 }]}>
         <KeyboardAvoidingView
           style={styles.container}
@@ -223,7 +229,7 @@ export default function ReportIssueSheet({ visible, onClose, onSubmit, constitue
         >
           {/* Header */}
           <View style={styles.header}>
-            <Pressable onPress={onClose} disabled={submitting} hitSlop={8}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} onPress={closeDraft} disabled={submitting} hitSlop={8}>
               <Ionicons name="close" size={24} color="#9CA3AF" />
             </Pressable>
             <Text style={styles.headerTitle}>{t('reportIssueSheet.title')}</Text>

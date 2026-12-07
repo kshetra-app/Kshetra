@@ -21,6 +21,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { validWebLink } from '../lib/feedAttachments';
 import { uploadOriginalShortVideo } from '../lib/originalShortVideo';
 import { useTranslation } from 'react-i18next';
+import { useDraftDismissal } from '../lib/draftNavigation';
 import { useTheme } from '../lib/theme';
 import type { PostType, Post, PostMedia, FeedScope } from '../lib/feedTypes';
 import { useAuthStore } from '../stores/auth';
@@ -155,6 +156,15 @@ export default function ComposeSheet({
   const isPoll = postType === 'poll';
   const validPollOptions = pollOptions.filter((o) => o.trim().length > 0);
   const canSubmitPoll = isPoll ? validPollOptions.length >= 2 && new Set(validPollOptions.map((option) => option.trim().toLocaleLowerCase())).size === validPollOptions.length : true;
+  const changedText = editPost
+    ? content !== editPost.content || language !== (editPost.language ?? (i18n.language || 'en'))
+    : content.trim().length > 0;
+  const closeDraft = useDraftDismissal(
+    changedText || Boolean(shortTitle.trim() || shortDescription.trim() || shortVideo ||
+      validPollOptions.length || linkUrl.trim() || (!editPost && mediaItems.length)),
+    saving,
+    onClose,
+  );
 
   const addAttachments = (incoming: PostMedia[]) => {
     const next = [...mediaItems, ...incoming];
@@ -444,7 +454,7 @@ export default function ComposeSheet({
 
 
   return (
-    <Modal visible={visible} onRequestClose={() => {if (!saveLock.current) onClose();}} animationType="slide" statusBarTranslucent>
+    <Modal visible={visible} onRequestClose={closeDraft} animationType="slide" statusBarTranslucent>
       <View
         style={[
           styles.container,
@@ -458,7 +468,7 @@ export default function ComposeSheet({
         >
           {/* Header */}
           <View style={[styles.header, { borderBottomColor: colors.border }]}>
-            <Pressable disabled={saving} onPress={onClose} hitSlop={10}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} disabled={saving} onPress={closeDraft} hitSlop={10}>
               <Ionicons name="close" size={24} color={colors.textSecondary} />
             </Pressable>
             <Text style={[styles.headerTitle, { color: colors.text }]}>

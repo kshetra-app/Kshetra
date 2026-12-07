@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Alert } from 'react-native';
 import CreateCampaignModal from '../components/campaign/CreateCampaignModal';
 
 const mockCreateCampaign = jest.fn().mockResolvedValue(undefined);
@@ -64,4 +65,25 @@ it('returns from the calendar without changing dates and clears a newly invalid 
   fireEvent.press(button(/^campaignManager.startDate,/));
   fireEvent.press(button('Wednesday, December 30, 2026'));
   expect(button('campaignManager.endDate, common.select')).toBeOnTheScreen();
+});
+
+it('keeps edits when cancelling the discard prompt and closes only after confirmation', () => {
+  const onClose = jest.fn();
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  try {
+    render(<CreateCampaignModal visible onClose={onClose} onCreated={jest.fn()} />);
+    fireEvent.changeText(screen.getByPlaceholderText('campaignManager.campaignNamePlaceholder'), 'Ward meeting');
+
+    fireEvent.press(button('common.close'));
+    expect(onClose).not.toHaveBeenCalled();
+    alert.mock.calls.at(-1)?.[2]?.find((action) => action.text === 'draftNavigation.keepEditing')?.onPress?.();
+    expect(screen.getByDisplayValue('Ward meeting')).toBeOnTheScreen();
+
+    fireEvent.press(button('common.close'));
+    alert.mock.calls.at(-1)?.[2]?.find((action) => action.text === 'draftNavigation.discard')?.onPress?.();
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(mockCreateCampaign).not.toHaveBeenCalled();
+  } finally {
+    alert.mockRestore();
+  }
 });

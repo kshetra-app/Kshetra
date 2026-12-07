@@ -1,4 +1,6 @@
 import { WritingKeyboardButton } from '../components/WritingTools';
+import { useUnsavedScreenChanges } from '../lib/draftNavigation';
+import { useReturnToOrigin } from '../lib/navigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import {
@@ -48,6 +50,7 @@ export default function EditProfileScreen() {
 function EditProfile({ userId }: { userId?: string }) {
   const { t: translateScreenLabel } = useScreenTranslation();
   const router = useRouter();
+  const goBack = useReturnToOrigin(router, '/(tabs)/profile');
   const { t } = useTranslation();
   const { colors } = useTheme();
   const profile = useUserProfileStore((s) => selectUserProfileForAccount(s.profile, userId ?? null));
@@ -65,6 +68,11 @@ function EditProfile({ userId }: { userId?: string }) {
   const [selectedPhoto, setSelectedPhoto] = useState<ImagePicker.ImagePickerAsset | null>(null);
   const draftUpload = useRef<{ uri: string; url: string } | null>(null);
   const saving = useRef(false);
+  const original = useRef({ name: '', bio: '', interests: profile?.interests ?? [] });
+  const finishSave = useUnsavedScreenChanges(loadState === 'ready' && (
+    displayName !== original.current.name || bio !== original.current.bio || photo !== savedPhoto ||
+    JSON.stringify(interests) !== JSON.stringify(original.current.interests)
+  ), isSaving);
 
   useEffect(() => {
     if (!userId) return;
@@ -79,8 +87,10 @@ function EditProfile({ userId }: { userId?: string }) {
       const row = result.profile;
       setIsPersonalProfile(row.role !== 'party');
       const avatar = typeof row.avatar_url === 'string' ? row.avatar_url : null;
-      setDisplayName(typeof row.display_name === 'string' ? row.display_name : '');
-      setBio(typeof row.bio === 'string' ? row.bio : '');
+      original.current.name = typeof row.display_name === 'string' ? row.display_name : '';
+      original.current.bio = typeof row.bio === 'string' ? row.bio : '';
+      setDisplayName(original.current.name);
+      setBio(original.current.bio);
       setPhoto(avatar);
       setSavedPhoto(avatar);
       setLoadState('ready');
@@ -150,12 +160,13 @@ function EditProfile({ userId }: { userId?: string }) {
         interests,
       });
       if (savedPhoto && savedPhoto !== avatarUrl) void removeReplacedProfilePhoto(userId, savedPhoto).catch(() => {});
-      router.back();
+      finishSave();
+      goBack();
     } finally {
       saving.current = false;
       setIsSaving(false);
     }
-  }, [displayName, bio, interests, userId, loadState, photo, selectedPhoto, savedPhoto, updateProfile, router, t]);
+  }, [displayName, bio, interests, userId, loadState, photo, selectedPhoto, savedPhoto, updateProfile, finishSave, goBack, t]);
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>

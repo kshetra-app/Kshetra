@@ -1,5 +1,6 @@
 import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import { WritingKeyboardButton } from './WritingTools';
+import { useDraftDismissal } from '../lib/draftNavigation';
 import ContentTranslation from './ContentTranslation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { resolveOriginalShortVideo } from '../lib/originalShortVideo';
@@ -208,6 +209,11 @@ function ShortPageItem({
   const [commentsOffset, setCommentsOffset] = useState(0);
   const [commentSubmitting, setCommentSubmitting] = useState(false);
   const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
+  const closeComments = useDraftDismissal(Boolean(commentText.trim()), commentSubmitting, () => {
+    setCommentText('');
+    setEditingCommentId(null);
+    setCommentsVisible(false);
+  });
   const viewerId = useAuthStore((state) => state.user?.id);
   const commentRequest = useRef(0);
   const writingComment = useRef(false);
@@ -625,7 +631,7 @@ function ShortPageItem({
         visible={commentsVisible}
         animationType="slide"
         transparent={true}
-        onRequestClose={() => setCommentsVisible(false)}
+        onRequestClose={closeComments}
       >
         <KeyboardAvoidingView
           style={styles.commentsKeyboardContainer}
@@ -636,7 +642,7 @@ function ShortPageItem({
               <Text style={styles.commentsTitle}>
                 {t('shortsPlayer.comments')}{commentsTotal === null ? '' : ` (${formatCount(commentsTotal)})`}
               </Text>
-              <Pressable onPress={() => setCommentsVisible(false)} hitSlop={12}>
+              <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} onPress={closeComments} hitSlop={12}>
                 <Ionicons name="close" size={24} color="#FFFFFF" />
               </Pressable>
             </View>

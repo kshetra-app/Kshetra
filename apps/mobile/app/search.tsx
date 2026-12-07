@@ -16,7 +16,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useIsFocused } from '@react-navigation/native';
 import { Image } from 'expo-image';
 import { globalSearch, getSearchSuggestions, type SearchResult, type SearchResultType } from '../lib/globalSearch';
 import { useRecentsStore } from '../stores/recents';
@@ -49,22 +48,26 @@ export default function GlobalSearchScreen() {
   const goBack = useReturnToOrigin(router, '/(tabs)/explore');
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { scope: initialScope } = useLocalSearchParams<{ scope?: string }>();
+  const { scope: initialScope, q: initialQuery } = useLocalSearchParams<{ scope?: string; q?: string }>();
   const [scope, setScope] = useState<'all' | 'people'>(initialScope === 'people' ? 'people' : 'all');
   const peopleOnly = scope === 'people';
-  const focused = useIsFocused();
   const viewerId = useAuthStore((state) => state.user?.id);
-  const [query, setQuery] = useState('');
-  const directory = usePeopleSearch(query, viewerId, focused);
+  const [query, setQuery] = useState(() => initialQuery?.slice(0, PEOPLE_QUERY_MAX_LENGTH) ?? '');
+  const directory = usePeopleSearch(query, viewerId, true);
   const [showDiscoveryHub, setShowDiscoveryHub] = useState(false);
   const inputRef = useRef<TextInput>(null);
   const recents = useRecentsStore((s) => s.recents);
   const clearRecents = useRecentsStore((s) => s.clearRecents);
 
   useEffect(() => {
+    if (initialQuery) return;
     const timer = setTimeout(() => inputRef.current?.focus(), 150);
     return () => clearTimeout(timer);
-  }, []);
+  }, [initialQuery]);
+
+  useEffect(() => {
+    if (initialQuery !== undefined) setQuery(initialQuery.slice(0, PEOPLE_QUERY_MAX_LENGTH));
+  }, [initialQuery]);
 
   useEffect(() => {
     setScope(initialScope === 'people' ? 'people' : 'all');

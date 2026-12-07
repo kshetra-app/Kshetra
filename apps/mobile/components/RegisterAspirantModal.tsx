@@ -4,6 +4,7 @@ import { DiscoveryGuideHint } from './DiscoveryGuideButton';
  * Collects a public civic profile and creates it via the aspirant store.
  */
 import { WritingKeyboardButton } from './WritingTools';
+import { useDraftDismissal } from '../lib/draftNavigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -75,6 +76,11 @@ export default function RegisterAspirantModal({ visible, onClose }: RegisterAspi
   const [choosingParty, setChoosingParty] = useState(false);
   const [isPublic, setIsPublic] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const closeDraft = useDraftDismissal(
+    Boolean(displayName.trim() || bio.trim() || year !== null || affiliation || isPublic),
+    isSubmitting,
+    onClose,
+  );
 
   const handleSubmit = useCallback(async () => {
     if (!displayName.trim()) {
@@ -146,18 +152,18 @@ export default function RegisterAspirantModal({ visible, onClose }: RegisterAspi
   }, [displayName, bio, isIndependent, isPartyMember, affiliation, party, registerAsAspirant, authUser, stateCode, constituency, year, isPublic, onClose, t]);
 
   return (
-    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
+    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={closeDraft}>
       <KeyboardAvoidingView
         style={styles.container}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         {/* Header with prominent Back navigation */}
         <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
-          <Pressable onPress={onClose} hitSlop={12} style={styles.backButton} accessibilityLabel={translateScreenLabel("common.back")}>
+          <Pressable onPress={closeDraft} hitSlop={12} style={styles.backButton} accessibilityLabel={translateScreenLabel("common.back")}>
             <Ionicons name="arrow-back" size={24} color="#002B7F" />
           </Pressable>
           <Text style={styles.headerTitle}>{t('aspirantReg.title')}</Text>
-          <Pressable onPress={onClose} hitSlop={12} accessibilityLabel={translateScreenLabel("common.close")}>
+          <Pressable onPress={closeDraft} hitSlop={12} accessibilityLabel={translateScreenLabel("common.close")}>
             <Ionicons name="close" size={24} color="#475569" />
           </Pressable>
         </View>

@@ -42,33 +42,41 @@ export function resolveNotificationRoute(
   const route = typeof data?.route === 'string' ? data.route.trim() : '';
   if (route.startsWith('/') && !route.startsWith('//')) return route;
 
+  const acNo = typeof data?.acNo === 'number' ? String(data.acNo) : data?.acNo;
+  if (typeof acNo === 'string' && /^\d{1,4}$/.test(acNo)) {
+    const state = typeof data?.stateCode === 'string' && /^[A-Z]{2}$/i.test(data.stateCode)
+      ? data.stateCode.toUpperCase()
+      : null;
+    return `/constituency/${state ? `${state}-AC-` : ''}${acNo}`;
+  }
+
   // 2. Entity-specific route resolution
   if (data?.issueId && typeof data.issueId === 'string') {
-    return `/issue/${data.issueId}`;
+    return `/issue/${encodeURIComponent(data.issueId)}`;
   }
   if (data?.constituencyId && typeof data.constituencyId === 'string') {
-    return `/constituency/${data.constituencyId}`;
+    return `/constituency/${encodeURIComponent(data.constituencyId)}`;
   }
   if (data?.conversationId && typeof data.conversationId === 'string') {
-    return `/messages/${data.conversationId}`;
+    return `/messages/${encodeURIComponent(data.conversationId)}`;
   }
   if (data?.candidateId && typeof data.candidateId === 'string') {
-    return `/candidate-xray/${data.candidateId}`;
+    return `/candidate-xray/${encodeURIComponent(data.candidateId)}`;
   }
   if (data?.legislatorId && typeof data.legislatorId === 'string') {
-    return `/legislator/${data.legislatorId}`;
+    return `/legislator/${encodeURIComponent(data.legislatorId)}`;
   }
   if (data?.representativeId && typeof data.representativeId === 'string') {
-    return `/representative/${data.representativeId}`;
+    return `/representative/${encodeURIComponent(data.representativeId)}`;
   }
   if (data?.shortId && typeof data.shortId === 'string') {
-    return `/(tabs)/shorts`;
+    return `/(tabs)/shorts?shortId=${encodeURIComponent(data.shortId)}`;
   }
   if (data?.postId && typeof data.postId === 'string') {
-    return `/(tabs)/feed`;
+    return `/(tabs)/feed?postId=${encodeURIComponent(data.postId)}`;
   }
   if (data?.delimitationState && typeof data.delimitationState === 'string') {
-    return `/delimitation/state/${data.delimitationState.toUpperCase()}`;
+    return `/delimitation/state/${encodeURIComponent(data.delimitationState.toUpperCase())}`;
   }
 
   // 3. Category-level fallbacks
@@ -104,6 +112,7 @@ export function usePushNotifications() {
   const router = useRouter();
   const navigationReady = Boolean(useRootNavigationState()?.key);
   const user = useAuthStore((s) => s.user);
+  const authReady = useAuthStore((s) => s.initialized);
   const addNotification = useNotificationsStore((s) => s.addNotification);
   const enabled = useNotificationsStore((s) => s.enabled);
 
@@ -185,7 +194,7 @@ export function usePushNotifications() {
 
   // Listen for notification taps (background -> foreground)
   useEffect(() => {
-    if (!navigationReady) return;
+    if (!navigationReady || !authReady) return;
     let active = true;
     const handledTaps = AsyncStorage.getItem(HANDLED_TAPS_KEY).then((value): string[] => {
       const saved: unknown = value ? JSON.parse(value) : [];
@@ -218,7 +227,7 @@ export function usePushNotifications() {
       active = false;
       subscription?.remove();
     };
-  }, [navigationReady, router]);
+  }, [authReady, navigationReady, router]);
 
   return { expoPushToken };
 }

@@ -20,6 +20,7 @@ import { CAMPAIGN_TYPE_CONFIG, type CampaignType } from '../../lib/campaignTypes
 import { useTheme } from '../../lib/theme';
 import { useCampaignStore } from '../../stores/campaign';
 import CalendarDatePicker, { formatCalendarDate } from '../CalendarDatePicker';
+import { useDraftDismissal } from '../../lib/draftNavigation';
 
 interface CreateCampaignModalProps {
   visible: boolean;
@@ -42,6 +43,12 @@ export default function CreateCampaignModal({ visible, onClose, onCreated }: Cre
   const [budget, setBudget] = useState('');
   const [type, setType] = useState<CampaignType>('awareness');
   const [saving, setSaving] = useState(false);
+  const closeForm = useDraftDismissal(
+    Boolean(name.trim() || description.trim() || stateCode.trim() || startDate || endDate ||
+      budget.trim() || type !== 'awareness'),
+    saving,
+    onClose,
+  );
 
   useEffect(() => {
     if (!visible) return;
@@ -105,7 +112,7 @@ export default function CreateCampaignModal({ visible, onClose, onCreated }: Cre
 
   const close = () => {
     if (dateField) setDateField(null);
-    else if (!saving) onClose();
+    else closeForm();
   };
 
   const dateLabel = {

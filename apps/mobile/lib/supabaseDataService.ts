@@ -1045,7 +1045,7 @@ export async function fetchBlendedFeed(
 
 async function fetchPostTimeline(
   viewerId: string | null | undefined,
-  scope: { authorId: string } | { publisherPageId: string } | {
+  scope: { postId: string } | { authorId: string } | { publisherPageId: string } | {
     stateCode?: string | null;
     constituencyId?: string | null;
     followedIds: string[];
@@ -1060,7 +1060,9 @@ async function fetchPostTimeline(
       .eq('is_deleted', false)
       .not('id', 'in', LEGACY_SYNTHETIC_POSTS_FILTER);
 
-    if ('publisherPageId' in scope) {
+    if ('postId' in scope) {
+      query = query.eq('id', scope.postId);
+    } else if ('publisherPageId' in scope) {
       query = query.eq('publisher_page_id', scope.publisherPageId).is('parent_id', null);
     } else if ('authorId' in scope) {
       query = query.eq('author_id', scope.authorId).is('publisher_page_id', null).is('parent_id', null);
@@ -1134,6 +1136,12 @@ async function fetchPostTimeline(
 
 export async function fetchPartyPagePosts(pageId: string, viewerId: string | undefined, limit: number, offset: number) {
   return fetchPostTimeline(viewerId, { publisherPageId: pageId }, limit, offset);
+}
+
+export async function fetchLinkedPost(postId: string, viewerId?: string) {
+  if (!guard() || !postId) return null;
+  const [post] = await fetchPostTimeline(viewerId, { postId }, 1, 0);
+  return post ?? null;
 }
 
 export async function fetchFeedForState(
@@ -1361,6 +1369,7 @@ export async function fetchShorts(
   period: ContentPeriod = 'recent',
   offset = 0,
   limit = CONTENT_PAGE_SIZE,
+  linkedId?: string,
 ): Promise<any[] | null> {
   if (!guard()) return null;
   try {
@@ -1373,11 +1382,12 @@ export async function fetchShorts(
       .order('created_at', { ascending: false })
       .order('id', { ascending: false });
 
-    const cutoff = getContentArchiveCutoff();
-    query = period === 'archive' ? query.lt('created_at', cutoff) : query.gte('created_at', cutoff);
-
-    if (stateCode && stateCode !== 'IN') {
-      query = query.eq('state_code', stateCode);
+    if (linkedId) {
+      query = query.eq('id', linkedId);
+    } else {
+      const cutoff = getContentArchiveCutoff();
+      query = period === 'archive' ? query.lt('created_at', cutoff) : query.gte('created_at', cutoff);
+      if (stateCode && stateCode !== 'IN') query = query.eq('state_code', stateCode);
     }
 
     const { data, error } = await query.range(offset, offset + limit - 1);

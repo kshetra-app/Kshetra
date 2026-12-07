@@ -1,4 +1,5 @@
 import { useReturnToOrigin } from '../../lib/navigation';
+import { useDraftDismissal, useUnsavedScreenChanges } from '../../lib/draftNavigation';
 import React, { useCallback, useEffect, useMemo, useState, useRef } from 'react';
 import {
   View,
@@ -69,6 +70,15 @@ export default function ConversationThreadScreen() {
   const [sending, setSending] = useState(false);
   const [sendFailed, setSendFailed] = useState(false);
   const sendingMessage = useRef(false);
+  const finishConversation = useUnsavedScreenChanges(
+    Boolean(inputContent.trim() || (editingMessage && editContent !== editingMessage.content)),
+    sending,
+  );
+  const closeReport = useDraftDismissal(Boolean(reportDescription.trim() || reportReason !== 'harassment'), false, () => {
+    setReportModalVisible(false);
+    setReportDescription('');
+    setReportReason('harassment');
+  });
 
   const conv = currentUserId === inboxOwner
     ? chats.find((c) => c.id === conversationId) || requests.find((c) => c.id === conversationId)
@@ -152,7 +162,10 @@ export default function ConversationThreadScreen() {
           text: t('messages.decline', { defaultValue: 'Decline' }),
           style: 'destructive',
           onPress: async () => {
-            if (await declineRequest(conversationId, currentUserId)) goBack();
+            if (await declineRequest(conversationId, currentUserId)) {
+              finishConversation();
+              goBack();
+            }
             else showActionError();
           },
         },
@@ -181,6 +194,7 @@ export default function ConversationThreadScreen() {
                   style: 'destructive',
                   onPress: async () => {
                     if (await blockAndReport(currentUserId, otherUser.id, 'blocked_by_user', undefined, conversationId)) {
+                      finishConversation();
                       goBack();
                     } else showActionError();
                   },
@@ -204,6 +218,7 @@ export default function ConversationThreadScreen() {
       return;
     }
     setReportModalVisible(false);
+    finishConversation();
     Alert.alert(
       t('messages.reportedTitle', { defaultValue: 'Report Submitted' }),
       t('messages.reportedDesc', { defaultValue: 'Thank you for keeping Poligram safe. The user has been blocked and flagged to our Trust & Safety queue.' }),
@@ -434,9 +449,9 @@ export default function ConversationThreadScreen() {
       </View>}
 
       {/* Report Modal */}
-      <Modal visible={reportModalVisible} transparent animationType="slide" onRequestClose={() => setReportModalVisible(false)}>
+      <Modal visible={reportModalVisible} transparent animationType="slide" onRequestClose={closeReport}>
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.modalOverlay}>
-          <Pressable accessible={false} style={StyleSheet.absoluteFill} onPress={() => setReportModalVisible(false)} />
+          <Pressable accessible={false} style={StyleSheet.absoluteFill} onPress={closeReport} />
           <ScrollView style={[styles.modalSheet, { backgroundColor: colors.surface }]}
             contentContainerStyle={[styles.modalContent, { paddingBottom: 20 + insets.bottom }]}
             keyboardShouldPersistTaps="handled">
@@ -488,7 +503,7 @@ export default function ConversationThreadScreen() {
             <View style={styles.modalBtnRow}>
               <Pressable
                 style={[styles.modalBtn, { borderColor: colors.border, borderWidth: 1 }]}
-                onPress={() => setReportModalVisible(false)}
+                onPress={closeReport}
               >
                 <Text style={{ color: colors.textSecondary, fontWeight: '700' }}>{t('common.cancel')}</Text>
               </Pressable>

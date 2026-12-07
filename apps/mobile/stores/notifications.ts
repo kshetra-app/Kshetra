@@ -138,7 +138,9 @@ export const useNotificationsStore = create<NotificationsState>()(
               category: mapTriggerToCategory(row.trigger_type),
               timestamp: new Date(row.created_at).getTime(),
               read: Boolean(row.read),
-              data: (row.data as Record<string, unknown>) || undefined,
+              data: row.source_post_id
+                ? { postId: row.source_post_id, ...(row.data as Record<string, unknown>) }
+                : (row.data as Record<string, unknown>) || undefined,
             }));
             if (!isNotificationInboxOwnedBy(get(), userId)) return;
             set({ items: mapped, unreadCount: mapped.filter((n) => !n.read).length });
@@ -231,7 +233,9 @@ export const useNotificationsStore = create<NotificationsState>()(
                 category: mapTriggerToCategory(row.trigger_type),
                 timestamp: new Date(row.created_at).getTime(),
                 read: Boolean(row.read),
-                data: row.data || undefined,
+                data: row.source_post_id
+                  ? { postId: row.source_post_id, ...row.data }
+                  : row.data || undefined,
               };
 
               set((s) => {

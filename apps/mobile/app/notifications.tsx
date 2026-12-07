@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View, Text, StyleSheet, Pressable, Platform, RefreshControl } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
-import { Stack, useRouter } from 'expo-router';
+import { Stack, useRouter, type Href } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNotificationsStore, type NotificationItem } from '../stores/notifications';
 import { useAuthStore } from '../stores/auth';
@@ -13,6 +13,7 @@ import {
 } from '../lib/notificationInboxOwnership';
 import { useTheme } from '../lib/theme';
 import DiscoveryHubSheet from '../components/DiscoveryHubSheet';
+import { resolveNotificationRoute } from '../lib/usePushNotifications';
 
 const CATEGORY_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
   election_results: 'trophy',
@@ -52,9 +53,9 @@ export default function NotificationsScreen() {
 
   const handlePress = (item: NotificationItem) => {
     markRead(item.id, user?.id);
-    if (item.data?.acNo) {
-      router.push(`/constituency/${item.data.stateCode ? `${item.data.stateCode}-AC-${item.data.acNo}` : item.data.acNo}` as any);
-    }
+    const target = resolveNotificationRoute(item.data, item.category);
+    if (target === '/notifications') return;
+    router.push(target as Href);
   };
 
   const renderItem = ({ item }: { item: NotificationItem }) => (

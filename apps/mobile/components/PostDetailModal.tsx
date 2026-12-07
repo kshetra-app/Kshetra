@@ -1,4 +1,5 @@
 import { DiscoveryGuideHint } from './DiscoveryGuideButton';
+import { useDraftDismissal } from '../lib/draftNavigation';
 import type { FeedCommentCursor } from '../lib/api/endpoints/feed';
 import { CONTENT_LIMITS } from '@kshetra/shared';
 import { ContentLanguagePicker, WritingKeyboardButton } from './WritingTools';
@@ -69,6 +70,13 @@ export default function PostDetailModal({
   const [commentText, setCommentText] = useState('');
   const [commentLanguage, setCommentLanguage] = useState<string | null>(null);
   const [isSendingComment, setIsSendingComment] = useState(false);
+  const hasCommentDraft = Boolean(commentText.trim());
+  const closeWithDraft = useDraftDismissal(hasCommentDraft, isSendingComment, onClose);
+  const editPostAfterDraft = useDraftDismissal(hasCommentDraft, isSendingComment, () => {
+    if (!post) return;
+    onClose();
+    onEditPost?.(post);
+  });
   const [editingId, setEditingId] = useState<string | null>(null);
   const [nextComment, setNextComment] = useState<FeedCommentCursor | null>(null);
   const [commentLoading, setCommentLoading] = useState(false);
@@ -289,7 +297,7 @@ export default function PostDetailModal({
       visible={visible}
       animationType="slide"
       presentationStyle="pageSheet"
-      onRequestClose={onClose}
+      onRequestClose={closeWithDraft}
       statusBarTranslucent
     >
       <KeyboardAvoidingView
@@ -306,7 +314,7 @@ export default function PostDetailModal({
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('common.close')}
-            onPress={onClose}
+            onPress={closeWithDraft}
             style={styles.closeButton}
           >
             <Ionicons name="chevron-down" size={24} color={colors.text} />
@@ -320,10 +328,7 @@ export default function PostDetailModal({
             </Pressable>
             {isOwner ? (
               <Pressable
-                onPress={() => {
-                  onClose();
-                  onEditPost?.(post);
-                }}
+                onPress={editPostAfterDraft}
                 hitSlop={8}
               >
                 <Ionicons name="create-outline" size={20} color={colors.primary} />

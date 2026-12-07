@@ -18,6 +18,12 @@ const en =  {
     "welcomeBody": "Explore your constituency, follow elections, and join civic discussions.",
     "explore": "Explore Poligram"
   },
+  "draftNavigation": {
+    "title": "Discard changes?",
+    "description": "Your changes will be lost if you leave this screen.",
+    "keepEditing": "Keep editing",
+    "discard": "Discard"
+  },
   "productUsage": {
     "share": "Share app usage",
     "description": "Help improve Poligram by sharing which screens you open and some actions you take on this device."

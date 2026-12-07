@@ -9,9 +9,11 @@ import {
   StyleSheet,
   Pressable,
   FlatList,
+  Alert,
   useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PoliticalShort } from '../../data/politicalShortsData';
@@ -20,6 +22,8 @@ import ShortsPlayerModal from '../../components/ShortsPlayerModal';
 import ComposeSheet from '../../components/ComposeSheet';
 import { usePoliticalShortsStore } from '../../stores/politicalShorts';
 import { useTheme } from '../../lib/theme';
+import { fetchShorts } from '../../lib/supabaseDataService';
+import { useAuthStore } from '../../stores/auth';
 import { isInContentPeriod, type ContentPeriod } from '@kshetra/shared';
 
 
@@ -30,6 +34,10 @@ export interface ShortsScreenProps {
 
 export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: ShortsScreenProps = {}) {
   const { t } = useTranslation();
+  const router = useRouter();
+  const { shortId } = useLocalSearchParams<{ shortId?: string }>();
+  const authReady = useAuthStore((s) => s.initialized);
+  const viewerId = useAuthStore((s) => s.user?.id);
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -46,6 +54,23 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
   const [playerVisible, setPlayerVisible] = useState(false);
   const [uploadVisible, setUploadVisible] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [linkedShort, setLinkedShort] = useState<PoliticalShort | null>(null);
+
+  useFocusEffect(useCallback(() => {
+    if (hideHeader || !authReady || typeof shortId !== 'string' || !shortId) return;
+    let focused = true;
+    void fetchShorts(undefined, 'recent', 0, 1, shortId).then((rows) => {
+      if (!focused || useAuthStore.getState().user?.id !== viewerId) return;
+      router.setParams({ shortId: undefined });
+      if (rows?.[0]) {
+        setLinkedShort(rows[0]);
+        setPlayerVisible(true);
+      } else {
+        Alert.alert(t('constituency.dataUnavailable'));
+      }
+    });
+    return () => { focused = false; };
+  }, [authReady, hideHeader, router, shortId, t, viewerId]));
 
   useEffect(() => {
     void hydrateShorts(shortStateCode, period);
@@ -144,9 +169,9 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
       {playerVisible && (
         <ShortsPlayerModal
           visible={playerVisible}
-          shorts={shorts}
-          initialIndex={selectedIndex}
-          onClose={() => setPlayerVisible(false)}
+          shorts={linkedShort ? [linkedShort] : shorts}
+          initialIndex={linkedShort ? 0 : selectedIndex}
+          onClose={() => { setPlayerVisible(false); setLinkedShort(null); }}
         />
       )}
       {uploadVisible && (

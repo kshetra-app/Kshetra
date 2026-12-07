@@ -79,14 +79,18 @@ describe('Push Notifications Routing & Gateway Integration', () => {
       expect(route).toBe('/representative/rep-222');
     });
 
-    it('routes shortId to /(tabs)/shorts route', () => {
+    it('passes a Short identifier to the player entry point', () => {
       const route = resolveNotificationRoute({ shortId: 'short-333' });
-      expect(route).toBe('/(tabs)/shorts');
+      expect(route).toBe('/(tabs)/shorts?shortId=short-333');
     });
 
-    it('routes postId to /(tabs)/feed route', () => {
+    it('passes a post identifier to the Feed detail', () => {
       const route = resolveNotificationRoute({ postId: 'post-444' });
-      expect(route).toBe('/(tabs)/feed');
+      expect(route).toBe('/(tabs)/feed?postId=post-444');
+    });
+
+    it('retains the constituency destination of older inbox records', () => {
+      expect(resolveNotificationRoute({ acNo: 60, stateCode: 'ts' })).toBe('/constituency/TS-AC-60');
     });
 
     it('routes delimitationState to /delimitation/state/[code]', () => {

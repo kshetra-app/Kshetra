@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useDraftDismissal } from '../../lib/draftNavigation';
 import {
   ActivityIndicator,
   Modal,
@@ -45,6 +46,11 @@ export default function CampaignAds() {
     setDisclosureText('');
     setFormError(null);
   };
+  const closeDraft = useDraftDismissal(
+    Boolean(name || headline || body || paidForBy || disclosureText),
+    saving,
+    () => { resetForm(); setModalVisible(false); },
+  );
 
   const saveDraft = async () => {
     if (!campaign) {
@@ -144,12 +150,12 @@ export default function CampaignAds() {
         ))}
       </ScrollView>
 
-      <Modal visible={modalVisible} transparent animationType="slide" onRequestClose={() => setModalVisible(false)}>
+      <Modal visible={modalVisible} transparent animationType="slide" onRequestClose={closeDraft}>
         <View style={styles.modalBackdrop}>
           <View style={[styles.modalCard, { backgroundColor: colors.surface }]}>
             <View style={styles.modalHeader}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>{t('campaignManager.createAdDraft', { defaultValue: 'Create ad draft' })}</Text>
-              <Pressable accessibilityRole="button" accessibilityLabel={t('common.close', { defaultValue: 'Close' })} onPress={() => setModalVisible(false)}>
+              <Pressable accessibilityRole="button" accessibilityLabel={t('common.close', { defaultValue: 'Close' })} onPress={closeDraft}>
                 <Ionicons name="close" size={24} color={colors.textSecondary} />
               </Pressable>
             </View>
