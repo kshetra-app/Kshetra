@@ -26,7 +26,7 @@ const topics: Array<[NewsCategory, RegExp, RegExp]> = [
 ];
 
 const breakingLabel =
-  /^(?:breaking(?: news)?|ब्रेकिंग(?: न्यू[ज़ज])?|బ్రేకింగ్(?: న్యూస్)?|செய்தி உடனடி|ಬ್ರೇಕಿಂಗ್(?: ನ್ಯೂಸ್)?|ബ്രേക്കിംഗ്(?: ന്യൂസ്)?|ব্রেকিং(?: নিউজ)?|બ્રેકિંગ(?: ન્યૂઝ)?)$/iu;
+  /^(?:breaking(?: news)?|ब्रेकिंग(?: न्यू(?:ज़|ज|ज़))?|బ్రేకింగ్(?: న్యూస్)?|செய்தி உடனடி|ಬ್ರೇಕಿಂಗ್(?: ನ್ಯೂಸ್)?|ബ്രേക്കിംഗ്(?: ന്യൂസ്)?|ব্রেকিং(?: নিউজ)?|બ્રેકિંગ(?: ન્યૂઝ)?)$/iu;
 
 export function classifyNews(source: FeedSource, title: string, tags: readonly string[]) {
   const categories = new Set<NewsCategory>([source.category]);
