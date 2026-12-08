@@ -146,6 +146,22 @@ describe('Constituencies Routes Unit Tests (Exhaustive Branch Coverage)', () => 
     ]);
   });
 
+  it('includes postal ballots in the deferred 2019 Patkura general-election result', async () => {
+    const response = await app.inject('/states/OD/constituencies/96/podium');
+    expect(response.statusCode).toBe(200);
+    expect(response.json().filter((contest: { year: number }) => contest.year === 2019)).toEqual([
+      expect.objectContaining({
+        constituencyName: 'Patkura',
+        electionType: 'GENERAL',
+        totalValidVotes: 177727,
+        winner: { name: 'Sabitri Agarwalla', party: 'BJD', votes: 96030, voteShare: 54.03 },
+        firstRunnerUp: { name: 'Bijoy Mohapatra', party: 'BJP', votes: 78132, voteShare: 43.96 },
+        marginWinnerToRunnerUp1: 17898,
+        resultSourceUrl: expect.stringContaining('Form20_AC096_Patkura.pdf'),
+      }),
+    ]);
+  });
+
   it('uses the corrected ECI Karnataka result in both the detailed and summary routes', async () => {
     const [detail, summary] = await Promise.all([
       app.inject('/states/KA/constituencies/30/podium'),
