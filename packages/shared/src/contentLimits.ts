@@ -5,7 +5,11 @@ export const CONTENT_LIMITS = {
   pollOptions: 4,
   civic: { title: 120, description: 1200, attachments: 3 },
   short: { title: 80, description: 350, maxSeconds: 60, maxBytes: 25 * 1024 * 1024 },
-  personalMedia: { photoBytes: 5 * 1024 * 1024, videoBytes: 12 * 1024 * 1024, videoSeconds: { photo: 15, status: 60 } },
+  personalMedia: {
+    photoBytes: 5 * 1024 * 1024,
+    videoBytes: 12 * 1024 * 1024,
+    videoSeconds: { photo: 15, status: 60 },
+  },
   feedMedia: { total: 4, image: 3, video: 1, link: 1 },
 } as const;
 

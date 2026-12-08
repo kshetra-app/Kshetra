@@ -909,7 +909,9 @@ export async function civicRoutes(app: FastifyInstance) {
         const priorEstimates = data?.source_url
           ? await supabase
               .from('state_budget_summaries')
-              .select('fiscal_year,total_budget_crores,total_revised_crores,source_url,source_verified_on')
+              .select(
+                'fiscal_year,total_budget_crores,total_revised_crores,source_url,source_verified_on',
+              )
               .eq('state_code', stateCode)
               .lt('fiscal_year', data.fiscal_year)
               .not('source_url', 'is', null)

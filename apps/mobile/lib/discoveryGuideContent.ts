@@ -1074,6 +1074,31 @@ export const SCREEN_GUIDES: Record<string, ScreenGuideEntry> = {
       },
     ],
   },
+  personal_media: {
+    screenKey: 'personal_media',
+    titleKey: 'personalMedia.status',
+    title: 'Profile media and Status',
+    purpose: 'Edit the photo or video on your personal page, or share a Status for 24 hours.',
+    verifiedRoute: '/personal-media',
+    category: 'workflow',
+    topics: [
+      {
+        id: 'photo',
+        title: 'Set your profile media',
+        body: 'Open your profile picture to choose a photo or a video. Profile videos can be up to 15 seconds. Choose who can see it and save your changes.',
+      },
+      {
+        id: 'status',
+        title: 'Share a Status',
+        body: 'Open Add status on My Page. Write a message or attach a photo or a video up to 60 seconds. Share status publishes the update for 24 hours.',
+      },
+      {
+        id: 'audience',
+        title: 'Choose who can see an update',
+        body: 'Choose Everyone, Connections, Selected people or Only me. For Selected people, pick the people before you save. To withdraw the update early, use Remove update.',
+      },
+    ],
+  },
   edit_profile: {
     screenKey: 'edit_profile',
     titleKey: 'discovery.guides.editProfile.title',

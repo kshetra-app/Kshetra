@@ -7,6 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WritingKeyboardButton } from '../components/WritingTools';
+import { DiscoveryGuideButton } from '../components/DiscoveryGuideButton';
 import PersonalVideoPlayer from '../components/PersonalVideoPlayer';
 import { ApiError } from '../lib/api';
 import { gateContentAction } from '../lib/contentAccountability';
@@ -192,7 +193,7 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
         <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} onPress={back} hitSlop={12}>
           <Ionicons name="chevron-back" color={colors.primary} size={26} />
         </Pressable>
-      ) }} />
+      ), headerRight: () => <DiscoveryGuideButton sourceScreen="personal_media" topic={kind} /> }} />
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}>
         {loading ? <ActivityIndicator color={colors.primary} /> : !userId ? (
           action(t('auth.signIn'), () => router.push('/auth/sign-in'))

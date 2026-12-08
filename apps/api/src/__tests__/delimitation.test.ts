@@ -154,7 +154,9 @@ describe('Delimitation Engine Foundation Routes (W020-G5)', () => {
       expect(currentPhaseTwoSchedule.sourceUrl).toContain('PRID=2337054');
       expect(currentPhaseTwoSchedule.description).toContain('25 January to 28 February');
 
-      const draft = json.data.events.find((event: any) => event.id === 'LEG-2026-11-27-BILL-158-DRAFT');
+      const draft = json.data.events.find(
+        (event: any) => event.id === 'LEG-2026-11-27-BILL-158-DRAFT',
+      );
       expect(draft).toMatchObject({
         date: '2026-11-27',
         verified: true,
@@ -174,9 +176,12 @@ describe('Delimitation Engine Foundation Routes (W020-G5)', () => {
       expect(data.timeline.events).toEqual(history.json().data.events);
       expect(data.rows).toHaveLength(36);
       expect(data.calendar.map((sitting: { date: string }) => sitting.date)).toEqual([
-        '2026-11-30', '2026-12-02',
+        '2026-11-30',
+        '2026-12-02',
       ]);
-      expect(data.timeline.events.find((event: { date: string }) => event.date === '2026-11-30')).toBeUndefined();
+      expect(
+        data.timeline.events.find((event: { date: string }) => event.date === '2026-11-30'),
+      ).toBeUndefined();
     });
   });
 
