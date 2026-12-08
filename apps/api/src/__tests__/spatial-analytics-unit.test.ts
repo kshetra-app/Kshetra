@@ -752,25 +752,12 @@ describe('SpatialAnalyticsService & Routes Unit Tests (W017)', () => {
         });
         expect(resServiceUser.statusCode).toBe(200);
 
-        // 7. Bearer token where supabase.auth.getUser throws exception (catches and falls back to authenticated)
+        // 7. A failed identity check must deny access before any spatial work starts.
         jest
           .spyOn(supabase.auth, 'getUser')
           .mockRejectedValueOnce(new Error('Network error on auth'));
-        jest.spyOn(spatialAnalyticsService, 'calculateOverlap').mockResolvedValueOnce({
-          baseEntityAreaM2: 1000000,
-          comparisonEntityAreaM2: 1000000,
-          intersectionAreaM2: 500000,
-          baseOverlapPercentage: 50.0,
-          comparisonOverlapPercentage: 50.0,
-          intersectionDimension: 2,
-          isDisjoint: false,
-          regimeContext: {
-            isCrossRegime: false,
-            baseSelection: { mode: 'current' },
-            comparisonSelection: { mode: 'current' },
-          },
-        });
-        const resFallbackUser = await app.inject({
+        const overlap = jest.spyOn(spatialAnalyticsService, 'calculateOverlap').mockClear();
+        const resUnverifiedUser = await app.inject({
           method: 'POST',
           url: '/api/v1/spatial/analytics/overlap',
           headers: { authorization: 'Bearer some-jwt-with-network-error' },
@@ -779,7 +766,8 @@ describe('SpatialAnalyticsService & Routes Unit Tests (W017)', () => {
             comparisonEntity: { entityId: 'E2', selection: { mode: 'current' } },
           },
         });
-        expect(resFallbackUser.statusCode).toBe(200);
+        expect(resUnverifiedUser.statusCode).toBe(401);
+        expect(overlap).not.toHaveBeenCalled();
       } finally {
         process.env.SUPABASE_SERVICE_ROLE_KEY = origServiceKey;
       }

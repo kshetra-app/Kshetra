@@ -166,7 +166,7 @@ export async function spatialAnalyticsRoutes(app: FastifyInstance): Promise<void
       }
     }
 
-    return { role: 'authenticated', userId: 'bearer-user' };
+    return { role: 'anon' };
   }
 
   /**
