@@ -130,6 +130,22 @@ describe('Constituencies Routes Unit Tests (Exhaustive Branch Coverage)', () => 
     );
   });
 
+  it('includes the deferred Ramgarh result under the Rajasthan 2018 general election', async () => {
+    const response = await app.inject('/states/RJ/constituencies/67/podium');
+    expect(response.statusCode).toBe(200);
+    expect(response.json().filter((contest: { year: number }) => contest.year === 2018)).toEqual([
+      expect.objectContaining({
+        constituencyName: 'Ramgarh',
+        electionType: 'GENERAL',
+        totalValidVotes: 185700,
+        winner: { name: 'Shafia Zubair', party: 'INC', votes: 83311, voteShare: 44.81 },
+        firstRunnerUp: { name: 'Sukhwant Singh', party: 'BJP', votes: 71083, voteShare: 38.23 },
+        marginWinnerToRunnerUp1: 12228,
+        resultSourceUrl: expect.stringContaining('election.rajasthan.gov.in'),
+      }),
+    ]);
+  });
+
   it('uses the corrected ECI Karnataka result in both the detailed and summary routes', async () => {
     const [detail, summary] = await Promise.all([
       app.inject('/states/KA/constituencies/30/podium'),
