@@ -976,6 +976,14 @@ export async function constituencyRoutes(app: FastifyInstance) {
   );
 
   const PODIUM_DIR = path.resolve(__dirname, '../../../../data/historical/podiums');
+  const assemblyArchiveBoundaryYears = new Map([
+    // ECI describes the previous J&K delimitation in its 2022 final order.
+    // https://www.eci.gov.in/Documents/Delimitation/DelimitedLandscapeOfUnionTerritoryOfJammuKashmir.pdf
+    ['JK', { orderYear: 2022, previousId: '1995', orderId: '2022' }],
+    // ECI's 2023 final publication identifies the previous Assam order as 1976 (archive ID 3).
+    // https://www.eci.gov.in/Documents/Delimitation/DELIMITATIONASSAM_UPDATED.pdf
+    ['AS', { orderYear: 2023, previousId: '3', orderId: '2023' }],
+  ]);
   const telanganaResultSources = new Map([
     [1999, 'https://ceotelangana.nic.in/Archives/StasticalReports/StatRep_AP_1999.pdf'],
     [2004, 'https://ceotelangana.nic.in/GE_2004/Statistical_Report_2004.pdf'],
@@ -993,10 +1001,18 @@ export async function constituencyRoutes(app: FastifyInstance) {
     if (!fs.existsSync(file)) return null;
     try {
       const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-      if (code === 'TS') {
+      const boundary = assemblyArchiveBoundaryYears.get(code);
+      if (code === 'TS' || boundary) {
         for (const contests of Object.values(data)) {
           if (!Array.isArray(contests)) continue;
           for (const contest of contests) {
+            if (boundary) {
+              if (Number.isSafeInteger(contest?.year) && contest.year !== boundary.orderYear) {
+                contest.delimitationId =
+                  contest.year < boundary.orderYear ? boundary.previousId : boundary.orderId;
+              }
+              continue;
+            }
             const source = telanganaResultSources.get(contest?.year);
             if (source && !contest.resultSourceUrl) contest.resultSourceUrl = source;
             // Old archive exports used the current name as the translation of the recorded TRS code.

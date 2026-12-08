@@ -2,14 +2,70 @@
 param(
     [string]$RepositoryPath = (Join-Path $PSScriptRoot '..'),
     [string]$OutputPath = (Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Poligram-Staging-Latest.apk'),
-    [switch]$Check
+    [switch]$Check,
+    [string]$VerifyArtifact
 )
 
 $ErrorActionPreference = 'Stop'
-$branch = 'codex/staging-schema-forward-20261114'
+$branch = 'codex/release-poligram'
 $railwayUrl = 'https://kshetra-api-staging.up.railway.app'
 $supabaseUrl = 'https://fkpigozcqnmcvofuksar.supabase.co'
 $repo = (Resolve-Path -LiteralPath $RepositoryPath).Path
+$androidSdk = Join-Path $env:LOCALAPPDATA 'Android/Sdk'
+$buildTools = Join-Path $androidSdk 'build-tools/36.0.0'
+
+function Assert-StagingApk([string]$ApkPath) {
+    $signer = Join-Path $buildTools 'apksigner.bat'
+    $aligner = Join-Path $buildTools 'zipalign.exe'
+    if (!(Test-Path -LiteralPath $signer) -or !(Test-Path -LiteralPath $aligner)) {
+        throw 'Android Build Tools 36.0.0 are required.'
+    }
+    & $signer verify $ApkPath
+    if ($LASTEXITCODE -ne 0) { throw 'The APK signature could not be verified.' }
+    & $aligner -c -P 16 4 $ApkPath
+    if ($LASTEXITCODE -ne 0) { throw 'The APK did not pass 16 KB archive alignment.' }
+
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $archive = [IO.Compression.ZipFile]::OpenRead($ApkPath)
+    try {
+        $abis = @('arm64-v8a', 'armeabi-v7a')
+        $libraries = @{}
+        foreach ($abi in $abis) {
+            $libraries[$abi] = @($archive.Entries |
+                Where-Object { $_.FullName -like "lib/$abi/*.so" -and $_.Length -gt 0 } |
+                ForEach-Object { [IO.Path]::GetFileName($_.FullName) })
+            foreach ($required in 'libhermes.so', 'libexpo-modules-core.so') {
+                if ($required -cnotin $libraries[$abi]) { throw "The APK is missing lib/$abi/$required." }
+            }
+        }
+        $mismatch = @(Compare-Object $libraries[$abis[0]] $libraries[$abis[1]] -CaseSensitive)
+        if ($mismatch.Count) {
+            $names = ($mismatch | Select-Object -ExpandProperty InputObject) -join ', '
+            throw "Native libraries differ between the supported Android architectures. Check $names."
+        }
+
+        $bundle = $archive.GetEntry('assets/index.android.bundle')
+        if (!$bundle) { throw 'The APK is missing its application bundle.' }
+        $reader = [IO.StreamReader]::new($bundle.Open())
+        try {
+            $contents = $reader.ReadToEnd()
+            if (!$contents.Contains($railwayUrl) -or !$contents.Contains($supabaseUrl)) {
+                throw 'The application bundle did not contain both expected Staging endpoints.'
+            }
+        } finally {
+            $reader.Dispose()
+        }
+    } finally {
+        $archive.Dispose()
+    }
+}
+
+if ($VerifyArtifact) {
+    $artifact = (Resolve-Path -LiteralPath $VerifyArtifact).Path
+    Assert-StagingApk $artifact
+    Get-FileHash -Algorithm SHA256 -LiteralPath $artifact
+    return
+}
 
 function Invoke-RepositoryGit {
     & git -C $repo @args
@@ -45,7 +101,7 @@ if (Test-Path -LiteralPath (Join-Path $androidRoot 'app/src/main/assets/index.an
     throw 'A manually embedded Android bundle is present. The Staging release must embed the bundle generated from its checkout.'
 }
 
-$env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'Android/Sdk'
+$env:ANDROID_HOME = $androidSdk
 $env:EXPO_NO_DOTENV = '1'
 $env:NODE_ENV = 'production'
 $env:EXPO_PUBLIC_APP_ENV = 'staging'
@@ -53,8 +109,6 @@ $env:EXPO_PUBLIC_API_URL = $railwayUrl
 $env:EXPO_PUBLIC_SUPABASE_URL = $supabaseUrl
 $env:EXPO_PUBLIC_SUPABASE_ANON_KEY = $values['SUPABASE_ANON_KEY']
 $env:EXPO_PUBLIC_GEMINI_API_KEY = ''
-$signer = Join-Path $env:ANDROID_HOME 'build-tools/36.0.0/apksigner.bat'
-if (!(Test-Path -LiteralPath $signer)) { throw 'Android Build Tools 36.0.0 are required.' }
 
 $buildLock = [Threading.Mutex]::new($false, 'Local\PoligramStagingApkBuild')
 $originalBranch = $null
@@ -102,29 +156,7 @@ try {
     }
 
     $apk = Join-Path $androidRoot 'app/build/outputs/apk/release/app-release.apk'
-    & $signer verify $apk
-    if ($LASTEXITCODE -ne 0) { throw 'The APK signature could not be verified.' }
-
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
-    $archive = [IO.Compression.ZipFile]::OpenRead($apk)
-    try {
-        foreach ($entry in @('lib/arm64-v8a/libhermes.so', 'lib/armeabi-v7a/libhermes.so')) {
-            if (!$archive.GetEntry($entry)) { throw "The APK is missing $entry" }
-        }
-        $bundle = $archive.GetEntry('assets/index.android.bundle')
-        if (!$bundle) { throw 'The APK is missing its application bundle.' }
-        $reader = [IO.StreamReader]::new($bundle.Open())
-        try {
-            $contents = $reader.ReadToEnd()
-            if (!$contents.Contains($railwayUrl) -or !$contents.Contains($supabaseUrl)) {
-                throw 'The application bundle did not contain both expected Staging endpoints.'
-            }
-        } finally {
-            $reader.Dispose()
-        }
-    } finally {
-        $archive.Dispose()
-    }
+    Assert-StagingApk $apk
     Copy-Item -LiteralPath $apk -Destination $OutputPath -Force
     Get-FileHash -Algorithm SHA256 -LiteralPath $OutputPath
 } finally {

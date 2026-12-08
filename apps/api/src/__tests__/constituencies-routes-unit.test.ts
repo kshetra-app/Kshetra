@@ -100,6 +100,36 @@ describe('Constituencies Routes Unit Tests (Exhaustive Branch Coverage)', () => 
     ]);
   });
 
+  it('preserves the archived seat identity and region-specific assembly boundaries across elections', async () => {
+    const [jammuKashmir, assam] = await Promise.all([
+      app.inject('/states/JK/constituencies/2/podium'),
+      app.inject('/states/AS/constituencies/1/podium'),
+    ]);
+    expect(jammuKashmir.statusCode).toBe(200);
+    expect(assam.statusCode).toBe(200);
+    expect(jammuKashmir.json()).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          year: 2014,
+          constituencyName: 'KUPWARA',
+          delimitationId: '1995',
+          marginWinnerToRunnerUp1: 151,
+        }),
+        expect.objectContaining({
+          year: 2024,
+          constituencyName: 'Trehgam',
+          delimitationId: '2022',
+        }),
+      ]),
+    );
+    expect(assam.json()).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ year: 2021, delimitationId: '3' }),
+        expect.objectContaining({ year: 2026, delimitationId: '2023' }),
+      ]),
+    );
+  });
+
   it('uses the corrected ECI Karnataka result in both the detailed and summary routes', async () => {
     const [detail, summary] = await Promise.all([
       app.inject('/states/KA/constituencies/30/podium'),
