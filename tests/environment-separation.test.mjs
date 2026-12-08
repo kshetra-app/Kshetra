@@ -79,12 +79,4 @@ async function testCorsInjection() {
   console.log('[PASS] Runtime Fastify CORS injection confirms production origin accepted, localhost/staging/evil rejected.');
 }
 
-testCorsInjection().then(() => {
-  console.log('\n======================================================');
-  console.log('ALL W002-R1 RUNTIME ISOLATION TESTS PASSED!');
-  console.log('======================================================\n');
-  process.exit(0);
-}).catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+await testCorsInjection();

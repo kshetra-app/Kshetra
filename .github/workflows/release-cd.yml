@@ -1,44 +1,34 @@
-name: Automated Tag-to-Store CD Release Pipeline
+name: Verify tagged release candidate
 
 on:
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
 
+permissions:
+  contents: read
+
 jobs:
-  release-cd:
-    name: Build, Sign, Audit & Store Release
+  quality:
+    uses: ./.github/workflows/ci.yml
+
+  provenance:
+    needs: quality
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Tag
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Setup Node.js & Java
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
-
-      - name: Setup Java 17
-        uses: actions/setup-java@v3
-        with:
-          distribution: 'zulu'
-          java-version: '17'
-
-      - name: Install Dependencies
-        run: npm ci
-
-      - name: Run Full Workspace Verification
-        run: |
-          npm run build
-          node tests/governance-consistency.test.mjs
-
-      - name: Execute Tag-to-Store Release Orchestrator
-        run: node scripts/ci/release-pipeline.mjs ${{ github.ref_name }}
+      - name: Test release tag verification
+        run: node tests/release-pipeline.test.mjs
+      - name: Verify tag and record source identity
         env:
-          POLIGRAM_KEYSTORE_BASE64: ${{ secrets.POLIGRAM_KEYSTORE_BASE64 }}
-          POLIGRAM_KEY_ALIAS: ${{ secrets.POLIGRAM_KEY_ALIAS }}
-          POLIGRAM_KEY_PASSWORD: ${{ secrets.POLIGRAM_KEY_PASSWORD }}
-          PLAY_STORE_JSON_KEY: ${{ secrets.PLAY_STORE_JSON_KEY }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: node scripts/ci/release-pipeline.mjs "$RELEASE_TAG" > release-source.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-source
+          path: release-source.json

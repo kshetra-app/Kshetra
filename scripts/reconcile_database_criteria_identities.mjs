@@ -1072,7 +1072,9 @@ export function mapHistoricalCoverageToResultRow(record, electionId, stateCode, 
     winner_party: normalizedWinnerParty,
     winner_name: normalizedWinnerName,
     winner_votes: winnerVotes,
-    runner_up_party: (record.runnerUp && typeof record.runnerUp === 'string' && record.runnerUp.trim()) ? record.runnerUp.trim() : null,
+    runner_up_party: typeof record.runnerUpParty === 'string' && record.runnerUpParty.trim()
+      ? record.runnerUpParty.trim()
+      : null,
     margin
   };
 }

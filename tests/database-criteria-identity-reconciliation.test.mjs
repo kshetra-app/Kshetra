@@ -340,6 +340,12 @@ describe('CTO Directive 141 Section 5: Authoritative Database Identity Reconcili
         assert.strictEqual(row.election_id, null, 'Synthetic election IDs must be eliminated');
       }
     });
+
+    it('keeps a runner-up name out of the party field', () => {
+      const source = { acNo: 1, winner: 'BJP', winnerName: 'Elected candidate', runnerUp: 'Other candidate' };
+      assert.equal(mapHistoricalCoverageToResultRow(source, null, 'AR').runner_up_party, null);
+      assert.equal(mapHistoricalCoverageToResultRow({ ...source, runnerUpParty: ' INC ' }, null, 'AR').runner_up_party, 'INC');
+    });
   });
 
   // ─── 5. ADVERSARIAL FALSIFICATION BATTERY ──────────────────────────────────

@@ -7,10 +7,12 @@ let mockViewerId: string;
 let mockCompose: string | undefined;
 const mockListMySubmissions = jest.fn();
 const mockHydrateFollowing = jest.fn().mockResolvedValue(true);
+const mockNavigationContainer = { getRootState: () => undefined };
 
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ userId: 'profile-owner', compose: mockCompose }),
   useRouter: () => ({ back: jest.fn(), canGoBack: () => true, push: jest.fn() }),
+  useNavigationContainerRef: () => mockNavigationContainer,
   useFocusEffect: (focus: () => void) => require('react').useEffect(focus, [focus]),
 }));
 jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null }));
@@ -29,6 +31,12 @@ jest.mock('../lib/supabaseDataService', () => ({
 }));
 jest.mock('../lib/api', () => ({ apiClient: { feed: { listMySubmissions: (...args: unknown[]) => mockListMySubmissions(...args) } } }));
 jest.mock('../lib/contentAccountability', () => ({ gateContentAction: jest.fn(), logContentAction: jest.fn() }));
+jest.mock('../lib/partyRegistry', () => ({ getPublicPartyDeclaration: jest.fn().mockResolvedValue(null) }));
+jest.mock('../lib/personalMedia', () => ({
+  loadPersonalMedia: jest.fn().mockResolvedValue({ photo: null, status: null }),
+  personalMediaImage: jest.fn(),
+  personalMediaVideo: jest.fn(),
+}));
 jest.mock('../stores/auth', () => ({
   useAuthStore: Object.assign(
     (select: (state: { user: { id: string } }) => unknown) => select({ user: { id: mockViewerId } }),
@@ -46,6 +54,7 @@ jest.mock('../stores/dmStore', () => ({ useDMStore: {} }));
 jest.mock('../components/PostCard', () => () => null);
 jest.mock('../components/PostDetailModal', () => () => null);
 jest.mock('../components/DiscoveryHubSheet', () => () => null);
+jest.mock('../components/PersonalVideoPlayer', () => () => null);
 jest.mock('../components/ComposeSheet', () => () => {
   const { Text } = require('react-native');
   return <Text>Shared composer</Text>;

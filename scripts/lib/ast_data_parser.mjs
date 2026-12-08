@@ -684,6 +684,9 @@ export function inspectHistoricalResultsAst(sourceText, statutorySeats, fileName
         obj.electionType === 'BYPOLL' ? 'BYPOLL' : obj.electionType === 'GENERAL' ? 'GENERAL' : null;
 
       const runnerUp = typeof obj.runnerUp === 'string' ? obj.runnerUp : (typeof obj.runnerUpName === 'string' ? obj.runnerUpName : null);
+      const runnerUpParty = typeof obj.runnerUpParty === 'string' && obj.runnerUpParty.trim()
+        ? obj.runnerUpParty.trim()
+        : null;
       const votes = typeof obj.votes === 'number' ? obj.votes : (typeof obj.winnerVotes === 'number' ? obj.winnerVotes : null);
       const margin = typeof obj.margin === 'number' ? obj.margin : null; // Preserves numeric 0
 
@@ -696,6 +699,7 @@ export function inspectHistoricalResultsAst(sourceText, statutorySeats, fileName
         winnerName: obj.winner,
         winnerVotes: votes,
         runnerUp,
+        runnerUpParty,
         margin,
       };
 

@@ -25,6 +25,7 @@
  *   node scripts/import-local-body-reps.mjs --state=TS --year=2019
  *   node scripts/import-local-body-reps.mjs --state=TS --year=2019 --source=kyr --office=S
  *   node scripts/import-local-body-reps.mjs --state=AP --year=2021 --dry-run
+ *   node scripts/import-local-body-reps.mjs --state=AP --year=2021 --source=verified-archive --dry-run --export-archive=ap-2021.jsonl
  *
  * NOTE: AP gram-panchayat polls are officially non-party → `party_official`
  * is set to FALSE for AP GP-tier offices (party treated as de-facto).
@@ -46,6 +47,11 @@ const yearFilter = args.find((a) => a.startsWith('--year='))?.split('=')[1];
 const source = args.find((a) => a.startsWith('--source='))?.split('=')[1] ?? 'sec';
 const officeArg = args.find((a) => a.startsWith('--office='))?.split('=')[1]?.toUpperCase();
 const dryRun = args.includes('--dry-run');
+const exportArchive = args.find((arg) => arg.startsWith('--export-archive='))?.slice('--export-archive='.length);
+
+if (exportArchive !== undefined && (!exportArchive || source !== 'verified-archive' || !dryRun)) {
+  throw new Error('--export-archive requires a new file path, --source=verified-archive and --dry-run');
+}
 
 if (!stateFilter || !yearFilter) {
   console.log('Usage: node scripts/import-local-body-reps.mjs --state=TS --year=2019 [--dry-run]');
@@ -240,6 +246,17 @@ async function importVerifiedArchive() {
     throw new Error('The selected election archive is empty or contains duplicate IDs');
   }
   console.log(`${stateFilter} ${yearFilter}: ${rows.length} verified election returns`);
+  if (exportArchive) {
+    const file = fs.openSync(exportArchive, 'wx');
+    try {
+      for (let start = 0; start < rows.length; start += 1_000) {
+        const batch = rows.slice(start, start + 1_000);
+        fs.writeFileSync(file, batch.map((row) => JSON.stringify(row)).join('\n') + '\n');
+      }
+    } finally {
+      fs.closeSync(file);
+    }
+  }
   if (dryRun) return;
 
   // A replay adds missing records while preserving reviewed changes on existing IDs.
