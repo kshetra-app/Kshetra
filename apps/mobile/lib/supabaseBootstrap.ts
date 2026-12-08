@@ -196,16 +196,22 @@ async function ensureUserProfile(userId: string, email: string): Promise<void> {
         .upsert({
           user_id: userId,
           display_name: displayName,
-          role: localProfile?.role || 'citizen',
           state_code: stateCode || null,
           constituency_id: home ? `${stateCode}-AC-${home.acNo}` : null,
-        }, { onConflict: 'user_id' });
+        }, { onConflict: 'user_id', ignoreDuplicates: true });
 
       if (insertErr) throw insertErr;
+      const { data: created, error: readError } = await supabase
+        .from('user_profiles')
+        .select('display_name, role')
+        .eq('user_id', userId)
+        .single();
+      if (readError) throw readError;
+
       useUserProfileStore.getState().updateProfile({
         id: userId,
-        displayName,
-        role: localProfile?.role || 'citizen',
+        displayName: created.display_name,
+        role: created.role,
       });
       addBreadcrumb('bootstrap', 'profile_created');
     } else {
