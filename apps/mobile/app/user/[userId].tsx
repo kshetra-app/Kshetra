@@ -35,7 +35,7 @@ import { gateContentAction, logContentAction } from '../../lib/contentAccountabi
 import type { Post, ReactionType } from '../../lib/feedTypes';
 import { ROLE_CONFIG, type UserRole } from '../../lib/moderationTypes';
 import { fetchPostsByAuthor, fetchPublicAspirants, fetchUserProfile, type UserProfileLookup } from '../../lib/supabaseDataService';
-import { mapPublicAspirant } from '../../stores/aspirant';
+import { mapPublicAspirant } from '../../lib/aspirantTypes';
 import { useTheme } from '../../lib/theme';
 import { useAuthStore } from '../../stores/auth';
 import { useDMStore } from '../../stores/dmStore';

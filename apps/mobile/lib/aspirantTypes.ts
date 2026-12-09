@@ -2,7 +2,7 @@
  * Aspiring Leaders & Civic Participation types.
  * Mirrors Supabase schema from 010_aspiring_leaders.sql.
  */
-import type { AspirantMetricAvailability, AspirantProfileMetric } from '@kshetra/shared';
+import { getAspirantMetricAvailability, type AspirantMetricAvailability, type AspirantProfileMetric } from '@kshetra/shared';
 
 // ─── BADGE SYSTEM ───
 
@@ -309,4 +309,31 @@ export function getCivicLevel(score: number): CivicLevel {
   if (score >= 300) return 'advocate';
   if (score >= 100) return 'contributor';
   return 'observer';
+}
+
+export function mapPublicAspirant(r: any): AspirantProfile {
+  return {
+  id: r.id,
+  userId: r.user_id,
+  displayName: r.display_name,
+  bio: r.bio || undefined,
+  avatarUrl: r.avatar_url || undefined,
+  stateCode: r.state_code,
+  targetConstituencyAcNo: r.target_constituency_ac_no,
+  targetConstituencyName: r.target_constituency_name,
+  targetElectionYear: typeof r.target_election_year === 'number' ? r.target_election_year : undefined,
+  partyAffiliation: r.party_affiliation || undefined,
+  isIndependent: r.is_independent === true,
+  civicScore: r.civic_score || 0,
+  issuesReported: r.issues_reported || 0,
+  issuesResolved: r.issues_resolved || 0,
+  commentsCount: r.comments_count || 0,
+  evidenceSubmitted: r.evidence_submitted || 0,
+  promisesTracked: r.promises_tracked || 0,
+  communityEndorsements: r.community_endorsements || 0,
+  modulesCompleted: r.modules_completed || 0,
+  challengesCompleted: r.challenges_completed || 0,
+  metricAvailability: getAspirantMetricAvailability(r),
+  isPublic: r.is_public ?? true,
+  };
 }

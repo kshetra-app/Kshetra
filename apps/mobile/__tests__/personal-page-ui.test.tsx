@@ -28,6 +28,7 @@ jest.mock('../lib/supabaseDataService', () => ({
     status: 'found', profile: { user_id: 'profile-owner', display_name: 'Test member' },
   }),
   fetchPostsByAuthor: jest.fn().mockResolvedValue({ status: 'loaded', posts: [] }),
+  fetchPublicAspirants: jest.fn().mockResolvedValue([]),
 }));
 jest.mock('../lib/api', () => ({ apiClient: { feed: { listMySubmissions: (...args: unknown[]) => mockListMySubmissions(...args) } } }));
 jest.mock('../lib/contentAccountability', () => ({ gateContentAction: jest.fn(), logContentAction: jest.fn() }));
@@ -55,6 +56,11 @@ jest.mock('../components/PostCard', () => () => null);
 jest.mock('../components/PostDetailModal', () => () => null);
 jest.mock('../components/DiscoveryHubSheet', () => () => null);
 jest.mock('../components/PersonalVideoPlayer', () => () => null);
+jest.mock('../components/ContributorWorks', () => {
+  const { Text } = require('react-native');
+  return ({ kind, memberId }: { kind: string; memberId: string }) => <Text>{kind} for {memberId}</Text>;
+});
+jest.mock('../components/LeaderProfileModal', () => () => null);
 jest.mock('../components/ComposeSheet', () => () => {
   const { Text } = require('react-native');
   return <Text>Shared composer</Text>;
@@ -91,5 +97,9 @@ describe('personal page controls', () => {
     expect(screen.queryByText('profile.submissions')).toBeNull();
     expect(screen.queryByText('Shared composer')).toBeNull();
     expect(mockListMySubmissions).not.toHaveBeenCalled();
+    await act(async () => { fireEvent.press(screen.getByRole('tab', { name: 'tabs.shorts' })); });
+    expect(screen.getByText('shorts for profile-owner')).toBeOnTheScreen();
+    await act(async () => { fireEvent.press(screen.getByRole('tab', { name: 'tabs.live' })); });
+    expect(screen.getByText('live for profile-owner')).toBeOnTheScreen();
   });
 });

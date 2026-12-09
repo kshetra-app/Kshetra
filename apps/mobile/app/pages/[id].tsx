@@ -13,6 +13,7 @@ import { CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
 import ContributorWorks from '../../components/ContributorWorks';
 import PostCard from '../../components/PostCard';
 import PostDetailModal from '../../components/PostDetailModal';
+import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 
 const PAGE_SIZE = 20;
 
@@ -61,7 +62,11 @@ function PublisherPage({ id, viewerId }: { id: string; viewerId?: string }) {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      <Stack.Screen options={{ headerShown: true, title: page?.title ?? t('pages.title') }} />
+      <Stack.Screen options={{
+        headerShown: true,
+        title: page?.title ?? t('pages.screenTitle'),
+        headerRight: () => <DiscoveryGuideButton sourceScreen="publisher_page" />,
+      }} />
       <FlatList
         contentContainerStyle={styles.body}
         data={tab === 'posts' ? posts : []}

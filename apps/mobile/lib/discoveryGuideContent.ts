@@ -709,9 +709,31 @@ export const SCREEN_GUIDES: Record<string, ScreenGuideEntry> = {
         body: 'Sign in to manage your own Page and posts. Check your visibility and open your public profile to preview what others see. Organization and party Page access uses separate roles.',
       },
       {
+        id: 'people',
+        route: '/search?scope=people',
+        title: 'Find people and manage discovery',
+        body: 'Open People from My Page to browse members who have chosen to appear there. Search by display name, or turn on Appear in People search in Edit Profile so other members can find you.',
+      },
+      {
         id: 'leader_profile',
         title: 'Aspirant profiles and posts',
         body: 'Check the owner’s name, area and verification. Browse published posts. Use follow or endorse controls when shown and confirm whether you are viewing a personal profile or an official Page.',
+      },
+    ],
+  },
+  publisher_page: {
+    screenKey: 'publisher_page',
+    titleKey: 'pages.screenTitle',
+    title: 'Organization Page',
+    purpose: 'Open an organization’s Page from a byline to see the posts and Shorts it has published on Poligram.',
+    verifiedRoute: '/pages/[id]',
+    entryRoute: '/community',
+    category: 'media',
+    topics: [
+      {
+        id: 'read',
+        title: 'Read the Page’s work',
+        body: 'Tap the organization name on a post or Short. Switch between Posts and Shorts on its Page, then select an item to read or play it.',
       },
     ],
   },
@@ -1059,8 +1081,8 @@ export const SCREEN_GUIDES: Record<string, ScreenGuideEntry> = {
     topics: [
       {
         id: 'read',
-        title: 'Read and find posts',
-        body: 'Review the name and public profile details. Open posts or other public activity where the profile displays them.',
+        title: 'Find a member’s published work',
+        body: 'Tap the member byline from Feed, Shorts or Live. Switch between Posts, Shorts and Live to see published work. Open a public aspirant profile from the same Page when the member has one.',
       },
       {
         id: 'interact',
