@@ -735,6 +735,12 @@ export const SCREEN_GUIDES: Record<string, ScreenGuideEntry> = {
         title: 'Read the Page’s work',
         body: 'Tap the organization name on a post or Short. Switch between Posts and Shorts on its Page, then select an item to read or play it.',
       },
+      {
+        id: 'member',
+        title: 'Find a member profile',
+        body: 'A member’s own byline opens their personal profile. Use People to find a member by display name and message them when that action is available.',
+        route: '/search?scope=people',
+      },
     ],
   },
   politician_portal: {
