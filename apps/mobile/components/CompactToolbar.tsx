@@ -19,14 +19,17 @@ type IconName = keyof typeof Ionicons.glyphMap;
 export function CompactToolbar({ children }: { children: ReactNode }) {
   const { colors } = useTheme();
   return (
-    <View
+    <ScrollView
+      horizontal
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={styles.toolbarContent}
       style={[
         styles.toolbar,
         { backgroundColor: colors.surface, borderBottomColor: colors.border },
       ]}
     >
       {children}
-    </View>
+    </ScrollView>
   );
 }
 
@@ -72,7 +75,7 @@ export function ToolbarButton({
     >
       {icon && <Ionicons name={icon} size={17} color={foreground} />}
       {value && (
-        <Text numberOfLines={2} style={[styles.controlLabel, { color: foreground }]}>
+        <Text numberOfLines={1} style={[styles.controlLabel, { color: foreground }]}>
           {value}
         </Text>
       )}
@@ -264,12 +267,16 @@ export function ChoiceMenu<Value extends string | null>({
 
 const styles = StyleSheet.create({
   toolbar: {
+    flexGrow: 0,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  toolbarContent: {
+    flexGrow: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
     paddingHorizontal: 12,
     paddingVertical: 4,
-    borderBottomWidth: StyleSheet.hairlineWidth,
   },
   control: {
     minHeight: 44,
@@ -281,9 +288,9 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     paddingVertical: 5,
   },
-  controlWithText: { flex: 1, minWidth: 0, paddingHorizontal: 8 },
+  controlWithText: { flexGrow: 1, flexShrink: 0, paddingHorizontal: 8 },
   iconControl: { width: 44 },
-  controlLabel: { flexShrink: 1, fontSize: 13, fontWeight: '700' },
+  controlLabel: { fontSize: 13, fontWeight: '700' },
   badge: {
     position: 'absolute',
     top: 0,

@@ -46,6 +46,7 @@ it('shows the active choice, lets users find a regional label, and closes after 
   expect(onChange).toHaveBeenCalledWith('TS');
   expect(screen.queryByLabelText('common.search')).toBeNull();
   expect(screen.getByRole('button', { name: 'Location, తెలంగాణ' })).toBeOnTheScreen();
+  expect(screen.getByText('తెలంగాణ')).toHaveProp('numberOfLines', 1);
 }, 20_000);
 
 it('keeps unavailable choices inactive and dismisses without changing the selection', () => {

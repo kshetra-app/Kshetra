@@ -69,21 +69,15 @@ export default function PodiumHistoryCard({ item, isLatest = false }: PodiumHist
       </View>
     );
   }
-  const locWinner = localizedNames?.winner?.[currentLang];
-  const validLocWinner = locWinner && !isGenericCandidate(locWinner) ? locWinner : null;
-  const winnerName = validLocWinner || getLocalizedCandidateName(cleanWinner, currentLang) || cleanWinner;
+  const winnerName = getLocalizedCandidateName({ name: cleanWinner, party: rawWinnerParty, localizedNames: localizedNames?.winner }, currentLang);
 
   const rawRu1 = item.first_runner_up_name;
   const cleanRu1 = !isGenericCandidate(rawRu1) ? rawRu1 : null;
-  const locRu1 = localizedNames?.ru1?.[currentLang];
-  const validLocRu1 = locRu1 && !isGenericCandidate(locRu1) ? locRu1 : null;
-  const ru1Name = validLocRu1 || (cleanRu1 ? getLocalizedCandidateName(cleanRu1, currentLang) : null) || cleanRu1 || '';
+  const ru1Name = cleanRu1 ? getLocalizedCandidateName({ name: cleanRu1, party: item.first_runner_up_party ?? '', localizedNames: localizedNames?.ru1 }, currentLang) : '';
 
   const rawRu2 = item.second_runner_up_name;
   const cleanRu2 = !isGenericCandidate(rawRu2) ? rawRu2 : null;
-  const locRu2 = localizedNames?.ru2?.[currentLang];
-  const validLocRu2 = locRu2 && !isGenericCandidate(locRu2) ? locRu2 : null;
-  const ru2Name = validLocRu2 || (cleanRu2 ? getLocalizedCandidateName(cleanRu2, currentLang) : null) || cleanRu2 || null;
+  const ru2Name = cleanRu2 ? getLocalizedCandidateName({ name: cleanRu2, party: item.second_runner_up_party ?? '', localizedNames: localizedNames?.ru2 }, currentLang) : null;
 
   // Parties
   const winnerParty = localizedParties?.winner?.[currentLang] || getLocalizedPartyName(rawWinnerParty, currentLang) || rawWinnerParty;

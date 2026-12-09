@@ -132,6 +132,8 @@ try {
         throw 'The local Staging branch has unpublished commits. Publish them before creating the shared Staging APK.'
     }
 
+    & (Join-Path $repo 'scripts/gen-android-icons.ps1') -AndroidOnly
+
     $gradleBytes = [IO.File]::ReadAllBytes($gradleFile)
     $gradleConfig = [Text.Encoding]::UTF8.GetString($gradleBytes)
     $abiFilter = "abiFilters 'arm64-v8a'"

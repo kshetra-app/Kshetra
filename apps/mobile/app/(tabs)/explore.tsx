@@ -10,6 +10,7 @@ import {
   Platform,
   Image,
   Keyboard,
+  ScrollView,
 } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
@@ -267,13 +268,13 @@ export default function ExploreScreen() {
         <ChiefMinisterBadge key={stateCode} stateCode={stateCode} />
 
         {/* Quick Nav — Parliament, AI Chat, Delimitation */}
-        <View style={styles.quickNavRow}>
+        <ScrollView horizontal contentContainerStyle={styles.quickNavRow} keyboardShouldPersistTaps="handled">
           <Pressable
             style={[styles.quickNavBtn, { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border }]}
             onPress={() => router.push('/parliament' as any)}
           >
             <Ionicons name="business" size={20} color={colors.teal} />
-            <Text style={[styles.quickNavText, { color: colors.text }]} numberOfLines={2}>
+            <Text style={[styles.quickNavText, { color: colors.text }]} numberOfLines={1}>
               {t('exploreExtended.mpsParliament', { defaultValue: 'Parliament & MPs' })}
             </Text>
           </Pressable>
@@ -282,7 +283,7 @@ export default function ExploreScreen() {
             onPress={() => router.push('/ai-chat' as any)}
           >
             <Ionicons name="sparkles" size={20} color={colors.gold} />
-            <Text style={[styles.quickNavText, { color: colors.text }]} numberOfLines={2}>
+            <Text style={[styles.quickNavText, { color: colors.text }]} numberOfLines={1}>
               {t('exploreExtended.aiChatAndSearch', { defaultValue: 'AI Chat & AI Search' })}
             </Text>
           </Pressable>
@@ -291,7 +292,7 @@ export default function ExploreScreen() {
             onPress={() => router.push('/delimitation' as any)}
           >
             <Ionicons name="resize" size={20} color={colors.primary} />
-            <Text style={[styles.quickNavText, { color: colors.text, fontSize: 10.5 }]} numberOfLines={1}>
+            <Text style={[styles.quickNavText, { color: colors.text }]} numberOfLines={1}>
               {t('exploreExtended.delimitation', { defaultValue: 'Delimitation' })}
             </Text>
           </Pressable>
@@ -300,11 +301,11 @@ export default function ExploreScreen() {
             onPress={() => router.push('/local-bodies' as any)}
           >
             <Ionicons name="home" size={20} color={colors.gold} />
-            <Text style={[styles.quickNavText, { color: colors.text }]} numberOfLines={2}>
+            <Text style={[styles.quickNavText, { color: colors.text }]} numberOfLines={1}>
               {t('exploreExtended.localBodies', { defaultValue: 'Local Bodies' })}
             </Text>
           </Pressable>
-        </View>
+        </ScrollView>
 
         {/* Archived until further notice: AI Smart Search (consolidated into AI Chat & AI Search) */}
         {/*
@@ -765,13 +766,15 @@ const styles = StyleSheet.create({
     borderColor: '#A8201A',
   },
   quickNavRow: {
+    flexGrow: 1,
     flexDirection: 'row',
     paddingHorizontal: 16,
     paddingVertical: 8,
     gap: 8,
   },
   quickNavBtn: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 0,
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
@@ -779,8 +782,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
     paddingVertical: 8,
-    paddingHorizontal: 3,
-    minHeight: 70,
+    paddingHorizontal: 10,
+    minHeight: 58,
     borderWidth: 1,
     borderColor: '#D8BC7E',
   },
@@ -789,8 +792,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#241814',
     textAlign: 'center',
-    lineHeight: 13,
-    includeFontPadding: false,
   },
   title: {
     fontSize: 26,

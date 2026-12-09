@@ -34,9 +34,38 @@ export const LANG_TO_SCRIPT: Record<string, string> = {
   ml: 'Mlym',
 };
 
+/** Check the letters and marks without rejecting spacing, punctuation or numbers. */
+export function isNameInIndicScript(value: string | undefined, language: string): value is string {
+  const base = SCRIPT_BASES[LANG_TO_SCRIPT[language]];
+  if (!base || !value) return false;
+
+  const lettersAndMarks = value.match(/[\p{L}\p{M}]/gu) ?? [];
+  return (
+    lettersAndMarks.length > 0 &&
+    lettersAndMarks.every((character) => {
+      const code = character.codePointAt(0)!;
+      return code >= base && code < base + 0x80;
+    })
+  );
+}
+
+const VERIFIED_TELUGU_CANDIDATE_NAMES: Readonly<Record<string, string>> = {
+  // Telangana government's January 2024 election issue, p. 44.
+  'kova laxmi': 'కోవ లక్ష్మి',
+};
+
+export function getVerifiedCandidateSpelling(name: string, language: string): string | undefined {
+  if (language !== 'te') return undefined;
+  const key = name.toLowerCase().trim().replace(/\s+/g, ' ');
+  return Object.prototype.hasOwnProperty.call(VERIFIED_TELUGU_CANDIDATE_NAMES, key)
+    ? VERIFIED_TELUGU_CANDIDATE_NAMES[key]
+    : undefined;
+}
+
 // ── Deterministic Latin to Devanagari Base Syllables ──────────────────────────
 const CONSONANT_MAP: Record<string, string> = {
   k: 'क',
+  c: 'क',
   kh: 'ख',
   g: 'ग',
   gh: 'घ',
@@ -74,6 +103,9 @@ const CONSONANT_MAP: Record<string, string> = {
   ksh: 'क्ष',
   tr: 'त्र',
   gy: 'ज्ञ',
+  q: 'क',
+  x: 'क्ष',
+  z: 'ज',
 };
 
 const VOWEL_MATRA_MAP: Record<string, string> = {
@@ -239,6 +271,10 @@ export function transliterateToAll13(
   // Retain original source text if sourceLang is one of the 13
   if (sourceLang && result[sourceLang]) {
     result[sourceLang] = sourceText;
+  }
+
+  if (sourceLang === 'en') {
+    result.te = getVerifiedCandidateSpelling(sourceText, 'te') ?? result.te;
   }
 
   return result;

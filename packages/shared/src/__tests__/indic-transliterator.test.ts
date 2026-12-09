@@ -1,7 +1,28 @@
-import { transliterateToAll13, indicToIndic } from '../i18n/indic-transliterator';
+import {
+  transliterateToAll13,
+  indicToIndic,
+  isNameInIndicScript,
+} from '../i18n/indic-transliterator';
 import { PARTIES_13_LANG, EDUCATION_13_LANG, getLocalizedTerm } from '../i18n/domain-dictionary';
 
 describe('13-Language Indic Transliterator & Domain Dictionary', () => {
+  it('keeps the sourced Telugu spelling and prevents unmapped Latin letters in new translations', () => {
+    const localized = transliterateToAll13('Kova Laxmi');
+    expect(localized.en).toBe('Kova Laxmi');
+    expect(localized.te).toBe('కోవ లక్ష్మి');
+    for (const [language, spelling] of Object.entries(
+      transliterateToAll13('C. Qasim Azmera Laxmi'),
+    )) {
+      if (language !== 'en') expect(spelling).not.toMatch(/[a-z]/i);
+    }
+  });
+
+  it('distinguishes a complete regional spelling from a legacy mixed-script spelling', () => {
+    expect(isNameInIndicScript('కోవ లక్ష్మి', 'te')).toBe(true);
+    expect(isNameInIndicScript('కోవ లxమి', 'te')).toBe(false);
+    expect(isNameInIndicScript('K. లక్ష్మి', 'te')).toBe(false);
+    expect(isNameInIndicScript('కె. లక్ష్మి', 'te')).toBe(true);
+  });
   it('should transliterate an Indian candidate name to all 13 languages', () => {
     const name = 'Rajesh Kumar';
     const localized = transliterateToAll13(name, 'en');

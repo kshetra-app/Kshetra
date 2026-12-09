@@ -347,7 +347,7 @@ export default function AdaptiveFloatingControls({
               <View style={[styles.actionButton, styles.searchButton]}>
                 <Ionicons name="search" size={19} color="#60A5FA" />
               </View>
-              <Text style={styles.actionButtonLabel} numberOfLines={1}>
+              <Text style={styles.actionButtonLabel} {...actionLabelLayout}>
                 {t('common.search')}
               </Text>
             </Pressable>
@@ -369,7 +369,7 @@ export default function AdaptiveFloatingControls({
               <View style={[styles.actionButton, styles.compareButton]}>
                 <Ionicons name="git-compare" size={19} color="#A78BFA" />
               </View>
-              <Text style={styles.actionButtonLabel} numberOfLines={1}>
+              <Text style={styles.actionButtonLabel} {...actionLabelLayout}>
                 {t('common.compare', { defaultValue: 'Compare' })}
               </Text>
             </Pressable>
@@ -417,7 +417,7 @@ export default function AdaptiveFloatingControls({
                 </Animated.View>
               </View>
 
-              <Text style={[styles.actionButtonLabel, styles.resetLabel]}>
+              <Text style={[styles.actionButtonLabel, styles.resetLabel]} {...actionLabelLayout}>
                 {t('common.reset', { defaultValue: 'Reset' })}
               </Text>
             </Pressable>
@@ -448,7 +448,7 @@ export default function AdaptiveFloatingControls({
                 styles.actionButtonLabel,
                 is3DMode && { color: '#FCD34D' },
               ]}
-              numberOfLines={2}
+              {...actionLabelLayout}
             >
               {is3DMode
                 ? t('mapExtended.view3DOn', { defaultValue: '3D on' })
@@ -481,7 +481,7 @@ export default function AdaptiveFloatingControls({
                   styles.actionButtonLabel,
                   focusedDistrict !== '' && { color: '#FCD34D' },
                 ]}
-                numberOfLines={1}
+                {...actionLabelLayout}
               >
                 {t('mapExtended.district', { defaultValue: 'District' })}
               </Text>
@@ -510,7 +510,7 @@ export default function AdaptiveFloatingControls({
               </View>
               <Text
                 style={styles.actionButtonLabel}
-                numberOfLines={1}
+                {...actionLabelLayout}
               >
                 {t('delimitationProposal.seats')}
               </Text>
@@ -537,7 +537,7 @@ export default function AdaptiveFloatingControls({
                 <Ionicons name="navigate" size={19} color="#FFFFFF" />
               )}
             </View>
-            <Text style={styles.actionButtonLabel} numberOfLines={1}>
+            <Text style={styles.actionButtonLabel} {...actionLabelLayout}>
               {t('mapExtended.locate', { defaultValue: 'Locate' })}
             </Text>
           </Pressable>
@@ -546,6 +546,12 @@ export default function AdaptiveFloatingControls({
     </Animated.View>
   );
 }
+
+const actionLabelLayout = {
+  numberOfLines: 1,
+  adjustsFontSizeToFit: true,
+  minimumFontScale: 0.78,
+} as const;
 
 const styles = StyleSheet.create({
   container: {

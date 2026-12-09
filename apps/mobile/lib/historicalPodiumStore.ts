@@ -69,13 +69,11 @@ export interface HistoricalElectionSummary {
   margin: number | null;
 }
 
-function containsNonAsciiCharacters(value: string): boolean {
-  return Array.from(value).some((character) => character.codePointAt(0)! > 0x7f);
-}
-
+import { getVerifiedCandidateSpelling, isNameInIndicScript, transliterateToAll13 } from '@kshetra/shared';
 import { API_BASE_URL } from './constants';
 import { stripHonorifics, getCanonicalCandidateName, getStaticPhoto } from './candidatePhotos';
 import { IS_LIVE_ENVIRONMENT } from './environment';
+import { transliterateToIndic } from './indicTransliteration';
 
 export function requiresVerifiedCandidatePhoto(stateCode: string): boolean {
   return IS_LIVE_ENVIRONMENT && (stateCode === 'TS' || stateCode === 'KA');
@@ -731,34 +729,26 @@ export function getLocalizedCandidateName(
   lang: string,
 ): string {
   if (!candidateOrName) return '';
-  if (lang === 'en') {
-    return typeof candidateOrName === 'string' ? candidateOrName : candidateOrName.name || '';
-  }
-
-  if (typeof candidateOrName === 'object' && candidateOrName.localizedNames) {
-    const loc = candidateOrName.localizedNames[lang];
-    if (loc && containsNonAsciiCharacters(loc)) {
-      return loc;
-    }
-  }
-
   const nameStr = typeof candidateOrName === 'string' ? candidateOrName : candidateOrName.name;
   if (!nameStr) return '';
+  const language = lang.toLowerCase().split(/[-_]/, 1)[0];
+  if (language === 'en') return nameStr;
 
-  if (COMMON_CANDIDATE_NAMES[nameStr]?.[lang]) {
-    return COMMON_CANDIDATE_NAMES[nameStr][lang];
-  }
+  const verified = getVerifiedCandidateSpelling(nameStr, language);
+  if (verified) return verified;
 
-  // Automatic high-fidelity phonetic transliteration fallback for Indian languages
-  try {
-    const { transliterateToIndic } = require('./indicTransliteration');
-    const res = transliterateToIndic(nameStr, lang);
-    if (res && res !== nameStr) {
-      return res;
-    }
-  } catch {}
+  const localized = typeof candidateOrName === 'object' ? candidateOrName.localizedNames?.[language] : undefined;
+  if (isNameInIndicScript(localized, language)) return localized;
+  if (isNameInIndicScript(nameStr, language)) return nameStr;
 
-  return nameStr;
+  const commonName = COMMON_CANDIDATE_NAMES[nameStr]?.[language];
+  if (isNameInIndicScript(commonName, language)) return commonName;
+
+  // Rebuild partial legacy names from the original spelling as a whole.
+  const transliterated = transliterateToIndic(nameStr, language);
+  if (isNameInIndicScript(transliterated, language)) return transliterated;
+  const generated = transliterateToAll13(nameStr)[language];
+  return isNameInIndicScript(generated, language) ? generated : nameStr;
 }
 
 /**

@@ -265,6 +265,7 @@ const CONSONANTS: [string, number][] = [
   ['ng', 0x19],
   ['ny', 0x1E],
   ['k', 0x15],
+  ['q', 0x15],
   ['c', 0x15],
   ['g', 0x17],
   ['j', 0x1C],
@@ -410,6 +411,12 @@ function transliterateSingleWord(word: string, lang: string): string {
         consLen = cStr.length;
         break;
       }
+    }
+
+    if (w[i] === 'x') {
+      out += String.fromCharCode(base + 0x15, base + 0x4D);
+      cons = 0x37;
+      consLen = 1;
     }
 
     if (cons !== null) {

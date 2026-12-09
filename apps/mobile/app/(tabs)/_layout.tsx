@@ -36,7 +36,7 @@ export default function TabLayout() {
 
   // Adapt tab bar to device: bottom inset covers gesture bar / soft nav
   const tabBarPaddingBottom = Math.max(insets.bottom, 6);
-  const labelSpace = Math.ceil(moderateScale(12) * 2 * fontScale);
+  const labelSpace = Math.ceil(moderateScale(17) * fontScale);
   const tabBarHeight = Math.max(58, 31 + labelSpace + tabBarPaddingBottom);
 
   return (
@@ -61,7 +61,12 @@ export default function TabLayout() {
           shadowRadius: 10,
         },
         tabBarLabel: ({ children, color }) => (
-          <Text numberOfLines={2} style={[styles.tabLabel, { color, fontSize: moderateScale(10) }]}>
+          <Text
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.75}
+            style={[styles.tabLabel, { color, fontSize: moderateScale(10) }]}
+          >
             {children}
           </Text>
         ),
