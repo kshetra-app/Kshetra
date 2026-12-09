@@ -54,10 +54,10 @@ import ConstituencyTabBar, { type ConstituencyTab } from '../../components/Const
 import PostCard from '../../components/PostCard';
 import PollCard from '../../components/PollCard';
 import IssueCard from '../../components/IssueCard';
-import HeadlineCard from '../../components/HeadlineCard';
+import ConstituencyNews from '../../components/ConstituencyNews';
 import PostDetailModal from '../../components/PostDetailModal';
 import ComposeSheet from '../../components/ComposeSheet';
-import { getHierarchicalNewsForConstituency } from '../../lib/constituencyNewsService';
+import { NEWS_LANGUAGES } from '../../lib/newsTypes';
 import type { Post } from '../../lib/feedTypes';
 import PoliticalTimelineCard from '../../components/PoliticalTimelineCard';
 import { ConstituencyCardSkeleton, TextSkeleton } from '../../components/SkeletonLoaders';
@@ -443,7 +443,6 @@ export default function ConstituencyDetailScreen() {
 
   // Civic store for issues tab
   const civicIssues = useCivicStore((s) => s.issues);
-  const civicHeadlines = useCivicStore((s) => s.headlines);
   const addIssue = useCivicStore((s) => s.addIssue);
   const civicToggleUpvote = useCivicStore((s) => s.toggleUpvote);
   const civicToggleFollow = useCivicStore((s) => s.toggleFollow);
@@ -465,7 +464,6 @@ export default function ConstituencyDetailScreen() {
   const [detailPost, setDetailPost] = useState<Post | null>(null);
   const [autoFocusReply, setAutoFocusReply] = useState(false);
   const [composeVisible, setComposeVisible] = useState(false);
-  const [newsScopeFilter, setNewsScopeFilter] = useState<'all' | 'constituency' | 'district' | 'state'>('all');
 
   const constituencyPosts = useMemo(() => {
     const direct = feedPosts.filter((p) => p.constituencyName === constituency?.name || p.constituencyId === `${stateCode}-AC-${constituency?.acNo}`);
@@ -473,17 +471,6 @@ export default function ConstituencyDetailScreen() {
     const combined = [...direct, ...stateLevel];
     return combined.length > 0 ? combined : feedPosts.filter((p) => p.stateCode === stateCode || p.stateCode === 'IN');
   }, [feedPosts, constituency, stateCode]);
-
-  const hierarchicalNews = useMemo(() => {
-    return getHierarchicalNewsForConstituency(stateCode, constituency, i18n.language);
-  }, [stateCode, constituency, i18n.language]);
-
-  const constituencyHeadlines = useMemo(() => {
-    if (newsScopeFilter === 'constituency') return hierarchicalNews.constituencyNews;
-    if (newsScopeFilter === 'district') return hierarchicalNews.districtNews;
-    if (newsScopeFilter === 'state') return hierarchicalNews.stateNews;
-    return hierarchicalNews.allNews;
-  }, [hierarchicalNews, newsScopeFilter]);
 
   const [issueFilter, setIssueFilter] = useState<'all' | 'open' | 'resolved'>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
@@ -717,7 +704,6 @@ export default function ConstituencyDetailScreen() {
           activeTab={activeTab}
           onTabChange={handleTabChange}
           issueBadge={constituencyIssues.length}
-          newsBadge={constituencyHeadlines.length}
         >
           <ToolbarButton
             label={isMyHome ? t('constituency.myHome') : t('constituency.setAsHome')}
@@ -1248,120 +1234,27 @@ export default function ConstituencyDetailScreen() {
         {/* ═══════════════════════════════════════════════════════════════ */}
         {activeTab === 'news' && (
           <View style={styles.tabContent}>
-            {hierarchicalNews.allNews.length > 0 ? (
-              <>
-                <View style={styles.tabHeader}>
-                  <View>
-                    <Text style={[styles.tabHeaderTitle, { color: colors.text }]}>{t('constituencyExtended.newsAndHeadlines')}</Text>
-                    <Text style={styles.tabHeaderCount}>{hierarchicalNews.allNews.length} {hierarchicalNews.allNews.length === 1 ? t('constituencyExtended.article', { defaultValue: 'article' }) : t('constituencyExtended.articles', { defaultValue: 'articles' })}</Text>
-                  </View>
-                </View>
-
-                {/* Hierarchy Tier Filter Pills */}
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.newsFilterScroll}>
-                  <Pressable
-                    style={[styles.newsFilterPill, newsScopeFilter === 'all' && styles.newsFilterPillActive]}
-                    onPress={() => setNewsScopeFilter('all')}
-                  >
-                    <Text style={[styles.newsFilterPillText, newsScopeFilter === 'all' && styles.newsFilterPillTextActive]}>
-                      {t('common.all', { defaultValue: 'All' })} ({hierarchicalNews.allNews.length})
-                    </Text>
-                  </Pressable>
-                  <Pressable
-                    style={[styles.newsFilterPill, newsScopeFilter === 'constituency' && styles.newsFilterPillActive]}
-                    onPress={() => setNewsScopeFilter('constituency')}
-                  >
-                    <Ionicons name="location" size={13} color={newsScopeFilter === 'constituency' ? '#FFFFFF' : '#2563EB'} style={{ marginRight: 4 }} />
-                    <Text style={[styles.newsFilterPillText, newsScopeFilter === 'constituency' && styles.newsFilterPillTextActive]}>
-                      {localizedConstName} ({hierarchicalNews.constituencyNews.length})
-                    </Text>
-                  </Pressable>
-                  <Pressable
-                    style={[styles.newsFilterPill, newsScopeFilter === 'district' && styles.newsFilterPillActive]}
-                    onPress={() => setNewsScopeFilter('district')}
-                  >
-                    <Ionicons name="business" size={13} color={newsScopeFilter === 'district' ? '#FFFFFF' : '#7C3AED'} style={{ marginRight: 4 }} />
-                    <Text style={[styles.newsFilterPillText, newsScopeFilter === 'district' && styles.newsFilterPillTextActive]}>
-                      {localizedDistrict} ({hierarchicalNews.districtNews.length})
-                    </Text>
-                  </Pressable>
-                  <Pressable
-                    style={[styles.newsFilterPill, newsScopeFilter === 'state' && styles.newsFilterPillActive]}
-                    onPress={() => setNewsScopeFilter('state')}
-                  >
-                    <Ionicons name="globe" size={13} color={newsScopeFilter === 'state' ? '#FFFFFF' : '#059669'} style={{ marginRight: 4 }} />
-                    <Text style={[styles.newsFilterPillText, newsScopeFilter === 'state' && styles.newsFilterPillTextActive]}>
-                      {getLocalizedStateName(stateCode, i18n.language)} ({hierarchicalNews.stateNews.length})
-                    </Text>
-                  </Pressable>
-                </ScrollView>
-
-                {/* News Display by Strict Hierarchy: Constituency -> District -> State */}
-                {newsScopeFilter === 'all' ? (
-                  <>
-                    {/* Tier 1: Constituency */}
-                    {hierarchicalNews.constituencyNews.length > 0 && (
-                      <View style={styles.newsHierarchySection}>
-                        <View style={styles.newsSectionHeaderRow}>
-                          <Ionicons name="location" size={15} color="#2563EB" />
-                          <Text style={[styles.newsSectionHeaderTitle, { color: colors.text }]}>
-                            {localizedConstName} {t('common.scopes.constituency', { defaultValue: 'Constituency News' })}
-                          </Text>
-                          <Text style={styles.newsSectionCountBadge}>{hierarchicalNews.constituencyNews.length}</Text>
-                        </View>
-                        {hierarchicalNews.constituencyNews.map((hl) => (
-                          <HeadlineCard key={hl.id} headline={hl} />
-                        ))}
-                      </View>
-                    )}
-
-                    {/* Tier 2: District */}
-                    {hierarchicalNews.districtNews.length > 0 && (
-                      <View style={styles.newsHierarchySection}>
-                        <View style={styles.newsSectionHeaderRow}>
-                          <Ionicons name="business" size={15} color="#7C3AED" />
-                          <Text style={[styles.newsSectionHeaderTitle, { color: colors.text }]}>
-                            {localizedDistrict} {t('common.scopes.district', { defaultValue: 'District News' })}
-                          </Text>
-                          <Text style={styles.newsSectionCountBadge}>{hierarchicalNews.districtNews.length}</Text>
-                        </View>
-                        {hierarchicalNews.districtNews.map((hl) => (
-                          <HeadlineCard key={hl.id} headline={hl} />
-                        ))}
-                      </View>
-                    )}
-
-                    {/* Tier 3: State */}
-                    {hierarchicalNews.stateNews.length > 0 && (
-                      <View style={styles.newsHierarchySection}>
-                        <View style={styles.newsSectionHeaderRow}>
-                          <Ionicons name="globe" size={15} color="#059669" />
-                          <Text style={[styles.newsSectionHeaderTitle, { color: colors.text }]}>
-                            {getLocalizedStateName(stateCode, i18n.language)} {t('common.scopes.state', { defaultValue: 'State News' })}
-                          </Text>
-                          <Text style={styles.newsSectionCountBadge}>{hierarchicalNews.stateNews.length}</Text>
-                        </View>
-                        {hierarchicalNews.stateNews.map((hl) => (
-                          <HeadlineCard key={hl.id} headline={hl} />
-                        ))}
-                      </View>
-                    )}
-                  </>
-                ) : (
-                  <View style={{ paddingHorizontal: 16 }}>
-                    {constituencyHeadlines.map((hl) => (
-                      <HeadlineCard key={hl.id} headline={hl} />
-                    ))}
-                  </View>
-                )}
-              </>
-            ) : (
-              <View style={styles.emptyState}>
-                <Ionicons name="newspaper-outline" size={48} color="#374151" />
-                <Text style={styles.emptyTitle}>{t('constituencyExtended.noLocalNews', { defaultValue: 'No Local News' })}</Text>
-                <Text style={styles.emptySubtitle}>{t('constituencyExtended.noNewsMsg', { defaultValue: 'No news articles are currently tagged to this constituency. Check back later or view state-level news in the Dashboard.' })}</Text>
-              </View>
-            )}
+            <ConstituencyNews
+              key={`${stateCode}-AC-${acNo}`}
+              stateCode={stateCode}
+              constituencyId={`${stateCode}-AC-${acNo}`}
+              labels={{
+                constituency: localizedConstName,
+                district: localizedDistrict || t('common.scopes.district'),
+                state: getLocalizedStateName(stateCode, i18n.language) ?? stateCode,
+              }}
+              names={{
+                constituency: [
+                  effectiveConstituencyName,
+                  constituency?.localName ?? '',
+                  ...Object.values(apiDetail?.localizedNames ?? constituency?.localizedNames ?? {}),
+                ],
+                district: [
+                  effectiveDistrict,
+                  ...NEWS_LANGUAGES.map(({ code }) => getLocalizedDistrictName(effectiveDistrict, code) ?? ''),
+                ],
+              }}
+            />
           </View>
         )}
 
@@ -2252,58 +2145,6 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 12,
     fontWeight: '700',
-  },
-  newsFilterScroll: {
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-  },
-  newsFilterPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
-    backgroundColor: '#FAF6EE',
-    borderWidth: 1,
-    borderColor: '#E8DED1',
-    marginRight: 8,
-  },
-  newsFilterPillActive: {
-    backgroundColor: '#A8201A',
-    borderColor: '#A8201A',
-  },
-  newsFilterPillText: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#6D5549',
-  },
-  newsFilterPillTextActive: {
-    color: '#FFFFFF',
-    fontWeight: '700',
-  },
-  newsHierarchySection: {
-    marginBottom: 16,
-    paddingHorizontal: 16,
-  },
-  newsSectionHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 8,
-    gap: 6,
-  },
-  newsSectionHeaderTitle: {
-    fontSize: 14,
-    fontWeight: '800',
-    flex: 1,
-  },
-  newsSectionCountBadge: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#6B7280',
-    backgroundColor: '#F3F4F6',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 10,
   },
   issueStatsRow: {
     flexDirection: 'row',

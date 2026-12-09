@@ -546,52 +546,17 @@ npx expo prebuild --clean
 
 2. **Pre-place the JS bundle** (see [Section 10](#10-apk-build--step-by-step-recipe))
 
-### Change the app icon WITHOUT a full prebuild
+### Regenerate the Poligram app icon
 
-`expo prebuild` is the "official" way to regenerate launcher icons from
-`app.json` → `icon` / `android.adaptiveIcon`, but it **wipes** the customized
-`android/` folder (see warning above). Since our APK recipe reuses the committed
-native project, regenerate the mipmaps in place instead. The build step
-`expo export:embed --assets-dest res/` only copies **JS-referenced** assets into
-`res/drawable-*` / `res/raw` — it does **not** touch `res/mipmap-*`, so launcher
-icons must be written directly:
+The source artwork is [Logo/POLIGRAM_symbol_transparent_native.png](Logo/POLIGRAM_symbol_transparent_native.png). After replacing it with a transparent PNG, run this command from the repository root on Windows.
 
 ```powershell
-Add-Type -AssemblyName System.Drawing
-$src = "C:\K\Logo\kshetra_appicon_transparent_512.png"   # your source (square PNG)
-$res = "C:\K\apps\mobile\android\app\src\main\res"
-$orig = [System.Drawing.Image]::FromFile($src)
-function Canvas([int]$s){ $b=New-Object System.Drawing.Bitmap($s,$s,[System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
-  $g=[System.Drawing.Graphics]::FromImage($b); $g.InterpolationMode='HighQualityBicubic'
-  $g.Clear([System.Drawing.Color]::Transparent); return ,@($b,$g) }
-# Legacy icons (full-bleed): 48/72/96/144/192
-@{ "mipmap-mdpi"=48;"mipmap-hdpi"=72;"mipmap-xhdpi"=96;"mipmap-xxhdpi"=144;"mipmap-xxxhdpi"=192 }.GetEnumerator()|%{
-  $p=Canvas $_.Value; $p[1].DrawImage($orig,0,0,$_.Value,$_.Value)
-  $p[0].Save("$res\$($_.Key)\ic_launcher.png",'Png'); $p[0].Save("$res\$($_.Key)\ic_launcher_round.png",'Png') }
-# Adaptive foreground (logo ~66% within the 108dp safe zone): 108/162/216/324/432
-@{ "mipmap-mdpi"=108;"mipmap-hdpi"=162;"mipmap-xhdpi"=216;"mipmap-xxhdpi"=324;"mipmap-xxxhdpi"=432 }.GetEnumerator()|%{
-  $p=Canvas $_.Value; $l=[int]($_.Value*0.66); $o=[int](($_.Value-$l)/2)
-  $p[1].DrawImage($orig,$o,$o,$l,$l); $p[0].Save("$res\$($_.Key)\ic_launcher_foreground.png",'Png') }
-$orig.Dispose()
+.\scripts\gen-android-icons.ps1
 ```
 
-Also update the source assets so a **future** prebuild stays consistent:
-```powershell
-Copy-Item $src "C:\K\apps\mobile\assets\icon.png" -Force
-Copy-Item $src "C:\K\apps\mobile\assets\adaptive-icon.png" -Force
-```
+The script creates the Expo icon, adaptive foreground, splash artwork, favicon, and Map branding. It also updates launcher and splash resources at each density in the local Android project. Commit the source and the generated files under apps/mobile/assets. The Staging build reads those committed assets and regenerates its Android resources.
 
-Notes:
-- The adaptive **background** is a solid color (`@color/iconBackground` in
-  `mipmap-anydpi-v26/ic_launcher.xml`), so a *transparent* source shows on that
-  color tile — Android adaptive icons can't have a truly transparent background.
-- Verify: the xxxhdpi legacy icon should be `192x192` with a transparent corner
-  (`(Get-Item ...).LastWriteTime` newer than the last build; corner pixel alpha `0`).
-- Release APKs rename resources (AAPT2), so you **cannot** find `ic_launcher.png`
-  by name inside the `.apk` — verify on the source PNGs before building instead.
-
-> Real occurrence: Sprint 56 swapped in `kshetra_appicon_transparent_512.png` this
-> way (no prebuild), preserving the `build.gradle` bundler patch and manifest edits.
+To check the packaged launcher files, use Android Build Tools aapt2 dump resources to find the generated paths for mipmap/ic_launcher, mipmap/ic_launcher_round, and mipmap/ic_launcher_foreground. Open Poligram's App info on the handset after installation to check the artwork with the device's icon shape.
 
 ---
 

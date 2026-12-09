@@ -112,7 +112,7 @@ function onYouTubeIframeAPIReady(){
           >
             <Ionicons name="help-circle-outline" size={20} color={colors.text} />
           </Pressable>
-          <Pressable hitSlop={10} style={[styles.iconBtn, { backgroundColor: colors.surfaceElevated || colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]} onPress={shareLink}>
+          <Pressable accessibilityRole="button" accessibilityLabel={i18n.t('common.share')} hitSlop={10} style={[styles.iconBtn, { backgroundColor: colors.surfaceElevated || colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]} onPress={shareLink}>
             <Ionicons name="share-social-outline" size={20} color={colors.text} />
           </Pressable>
         </View>

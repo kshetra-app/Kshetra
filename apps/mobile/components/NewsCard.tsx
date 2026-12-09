@@ -34,7 +34,7 @@ function NewsCardBase({ item, bookmarked, onToggleBookmark }: NewsCardProps) {
     } as any);
 
   return (
-    <Pressable style={[styles.card, { borderBottomColor: colors.border }]} onPress={openInApp}>
+    <Pressable accessibilityRole="link" style={[styles.card, { borderBottomColor: colors.border }]} onPress={openInApp}>
       <View style={styles.body}>
         {/* Source citation row */}
         <View style={styles.sourceRow}>
