@@ -67,8 +67,10 @@ describe('LMX (Live Media Exchange) Routes Unit Tests', () => {
         select: jest.fn().mockReturnThis(),
         in: jest.fn().mockReturnThis(),
         eq: jest.fn().mockReturnThis(),
+        is: jest.fn().mockReturnThis(),
         order: jest.fn().mockReturnThis(),
         limit: jest.fn().mockReturnThis(),
+        range: jest.fn().mockReturnThis(),
         then: result.then.bind(result),
       };
       jest.spyOn(supabase, 'from').mockReturnValue(query as any);
@@ -119,6 +121,32 @@ describe('LMX (Live Media Exchange) Routes Unit Tests', () => {
       const body = JSON.parse(res.payload);
       expect(body.code).toBe('DATABASE_ERROR');
       expect(res.payload).toContain('DB connection failure');
+    });
+
+    it('loads public playable work by member and resolves the current member byline', async () => {
+      const member = '9f707c67-83de-45d7-82d8-be5d8cae8a07';
+      const feed = mockLiveFeedQuery(
+        [{ id: 'event-id', reporter_id: member, reporter_name: 'Old name' }],
+        null,
+      );
+      const profile = {
+        select: jest.fn().mockReturnThis(),
+        in: jest.fn().mockReturnThis(),
+        eq: jest
+          .fn()
+          .mockResolvedValue({ data: [{ user_id: member, display_name: 'Current name' }] }),
+      };
+      jest
+        .spyOn(supabase, 'from')
+        .mockImplementation(((table: string) => (table === 'live_events' ? feed : profile)) as any);
+      const res = await app.inject(`/api/v1/lmx/live?contributor=${member}&offset=50`);
+      expect(res.statusCode).toBe(200);
+      expect(feed.eq).toHaveBeenCalledWith('reporter_id', member);
+      expect(feed.is).toHaveBeenCalledWith('affiliation_id', null);
+      expect(feed.is).toHaveBeenCalledWith('active_brand_kit_id', null);
+      expect(feed.range).toHaveBeenCalledWith(50, 99);
+      expect(profile.in).toHaveBeenCalledWith('user_id', [member]);
+      expect(res.json()[0].reporter_name).toBe('Current name');
     });
   });
 

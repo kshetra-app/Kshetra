@@ -53,17 +53,17 @@ export default function GlobalSearchScreen() {
   const peopleOnly = scope === 'people';
   const viewerId = useAuthStore((state) => state.user?.id);
   const [query, setQuery] = useState(() => initialQuery?.slice(0, PEOPLE_QUERY_MAX_LENGTH) ?? '');
-  const directory = usePeopleSearch(query, viewerId, true);
+  const directory = usePeopleSearch(query, viewerId, true, peopleOnly);
   const [showDiscoveryHub, setShowDiscoveryHub] = useState(false);
   const inputRef = useRef<TextInput>(null);
   const recents = useRecentsStore((s) => s.recents);
   const clearRecents = useRecentsStore((s) => s.clearRecents);
 
   useEffect(() => {
-    if (initialQuery) return;
+    if (initialQuery || initialScope === 'people') return;
     const timer = setTimeout(() => inputRef.current?.focus(), 150);
     return () => clearTimeout(timer);
-  }, [initialQuery]);
+  }, [initialQuery, initialScope]);
 
   useEffect(() => {
     if (initialQuery !== undefined) setQuery(initialQuery.slice(0, PEOPLE_QUERY_MAX_LENGTH));
@@ -198,7 +198,7 @@ export default function GlobalSearchScreen() {
         <Text style={{ color: colors.primary }}>{t('peopleSearch.unavailable')} {t('common.retry')}</Text>
       </Pressable>
     );
-    if (peopleOnly && query.trim().length < 2) return (
+    if (peopleOnly && query.trim().length === 1) return (
       <Text style={[styles.resultStatus, { color: colors.textSecondary }]}>{t('peopleSearch.enterName')}</Text>
     );
     if (directory.hasMore) return (
@@ -268,7 +268,7 @@ export default function GlobalSearchScreen() {
                 keyboardShouldPersistTaps="handled"
                 keyboardDismissMode="on-drag"
                 refreshing={false}
-                onRefresh={viewerId && query.trim().length >= 2 ? directory.retry : undefined}
+                onRefresh={viewerId && (peopleOnly || query.trim().length >= 2) ? directory.retry : undefined}
                 ListFooterComponent={resultStatus()}
               />
             </>
@@ -278,6 +278,11 @@ export default function GlobalSearchScreen() {
               <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
                 {peopleOnly ? t('peopleSearch.empty') : t('search.noResults')}
               </Text>
+              {peopleOnly && viewerId && !query.trim() && (
+                <Pressable accessibilityRole="link" onPress={() => router.push('/edit-profile')}>
+                  <Text style={[styles.emptyText, { color: colors.primary }]}>{t('peopleSearch.allow')}</Text>
+                </Pressable>
+              )}
             </View>
           )}
         </View>

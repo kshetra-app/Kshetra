@@ -113,6 +113,29 @@ async function loadLiveHost(
 const publicLiveBuffers = ['cleared', 'bypassed'];
 const reviewLiveBuffers = ['buffering', ...publicLiveBuffers, 'held'];
 
+async function projectPublicLiveBylines<T extends Record<string, any>>(events: T[]): Promise<T[]> {
+  const belongsToMember = (event: T) =>
+    !event.affiliation_id &&
+    !event.active_brand_kit_id &&
+    !event.organization_name &&
+    typeof event.reporter_id === 'string' &&
+    liveEventIdPattern.test(event.reporter_id);
+  const ids = [...new Set(events.filter(belongsToMember).map((event) => event.reporter_id))];
+  if (!ids.length) return events;
+  const { data } = await supabase
+    .from('user_profiles')
+    .select('user_id,display_name')
+    .in('user_id', ids)
+    .eq('is_suspended', false);
+  const bylines = new Map((data ?? []).map((member) => [member.user_id, member.display_name]));
+  return events.map((event) => {
+    const name = belongsToMember(event) ? bylines.get(event.reporter_id) : undefined;
+    return name
+      ? { ...event, reporter_name: event.staging_test ? `[Staging test] ${name}` : name }
+      : event;
+  });
+}
+
 // ─── AJV SCHEMAS FOR LMX ROUTES ───
 
 const lmxLiveQuerySchema = {
@@ -121,6 +144,8 @@ const lmxLiveQuerySchema = {
     properties: {
       category: { type: 'string', maxLength: 100 },
       state: { type: 'string', pattern: '^[A-Z]{2}$' },
+      contributor: { type: 'string', format: 'uuid' },
+      offset: { type: 'integer', minimum: 0, maximum: 10000 },
       status: { type: 'string', enum: ['live', 'ended', 'archive', 'all'] },
     },
   },
@@ -629,6 +654,8 @@ export async function lmxRoutes(app: FastifyInstance) {
       category?: string;
       state?: string;
       status?: 'live' | 'ended' | 'archive' | 'all';
+      contributor?: string;
+      offset?: number;
     };
   }>('/api/v1/lmx/live', { schema: lmxLiveQuerySchema }, async (request, reply) => {
     if (!isSupabaseConfigured) {
@@ -636,7 +663,7 @@ export async function lmxRoutes(app: FastifyInstance) {
     }
 
     try {
-      const { category, state, status } = request.query;
+      const { category, state, status, contributor, offset = 0 } = request.query;
       const config = getHostedLiveConfig();
       let query = supabase
         .from('live_events')
@@ -650,6 +677,14 @@ export async function lmxRoutes(app: FastifyInstance) {
 
       if (category && category !== 'all') query = query.eq('issue_category', category);
       if (state && state !== 'IN') query = query.eq('state_code', state);
+      if (contributor) {
+        query = query
+          .eq('reporter_id', contributor)
+          .is('affiliation_id', null)
+          .is('active_brand_kit_id', null)
+          .order('id')
+          .range(offset, offset + 49);
+      }
       if (config) {
         const now = new Date().toISOString();
         // Apply replay eligibility before the limit so unplayable rows cannot fill the nationwide feed.
@@ -674,19 +709,21 @@ export async function lmxRoutes(app: FastifyInstance) {
           code: 'DATABASE_ERROR',
         });
       }
-      if (!config) return reply.send(data ?? []);
+      if (!config) return reply.send(await projectPublicLiveBylines(data ?? []));
       const livePaths = await listHostedLivePaths(config);
       return reply.header('Cache-Control', 'no-store').send(
-        (data ?? [])
-          .filter((item) => {
-            if (item.status === 'live') return livePaths.has(item.id);
-            return (
-              (item.status === 'ended' || item.status === 'archived') &&
-              item.raw_recording_url &&
-              Date.parse(item.retention_expiry) > Date.now()
-            );
-          })
-          .map(({ gps_lat, gps_lng, media_ingest_url, ...item }) => item),
+        await projectPublicLiveBylines(
+          (data ?? [])
+            .filter((item) => {
+              if (item.status === 'live') return livePaths.has(item.id);
+              return (
+                (item.status === 'ended' || item.status === 'archived') &&
+                item.raw_recording_url &&
+                Date.parse(item.retention_expiry) > Date.now()
+              );
+            })
+            .map(({ gps_lat, gps_lng, media_ingest_url, ...item }) => item),
+        ),
       );
     } catch (err: any) {
       return sendApiError(
@@ -745,7 +782,8 @@ export async function lmxRoutes(app: FastifyInstance) {
         }
         if (!config && !isProductionRuntime()) return reply.send(data);
         const { gps_lat, gps_lng, media_ingest_url, lmx_department_alerts, ...item } = data;
-        return reply.header('Cache-Control', 'no-store').send(item);
+        const [publicEvent] = await projectPublicLiveBylines([item]);
+        return reply.header('Cache-Control', 'no-store').send(publicEvent);
       } catch {
         return sendApiError(reply, request, 404, 'Not Found', 'Stream not found', {
           code: 'NOT_FOUND',

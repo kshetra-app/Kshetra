@@ -10,6 +10,8 @@ import {
 } from '../lib/lmxTypes';
 import { useTheme } from '../lib/theme';
 import { useTranslation } from 'react-i18next';
+import { useRouter } from 'expo-router';
+import { contributorRoute } from '../lib/contributorRoute';
 import { useTimeAgo } from '../lib/useTimeAgo';
 import {
   localizeLocality,
@@ -29,6 +31,7 @@ export function LiveStreamCard({
   onPress: (e: LiveEvent) => void;
 }) {
   const { colors } = useTheme();
+  const router = useRouter();
   const { t, i18n } = useTranslation();
   const { timeAgo } = useTimeAgo();
   const lang = i18n.language || 'en';
@@ -49,6 +52,7 @@ export function LiveStreamCard({
 
   const orgName = event.organizationName ? localizeOrgName(event.organizationName, lang) : null;
   const reporterName = localizeReporterName(event.reporterName, lang);
+  const publisher = contributorRoute({ userId: event.reporterId, organizationName: event.organizationName || event.affiliationId || event.activeBrandKitId });
   const locationText = formatLocationText(event.districtName, event.stateCode, lang, t('lmx.card.noLocation'));
 
   return (
@@ -110,7 +114,10 @@ export function LiveStreamCard({
             <Ionicons name={tier.badgeIcon as any} size={10} color={tier.color} />
             <Text style={[styles.tierText, { color: tier.color }]}>{t(tier.labelKey)}</Text>
           </View>
-          <Text style={[styles.reporter, { color: colors.textSecondary }]} numberOfLines={1}>{reporterName}</Text>
+          <Pressable accessibilityRole={publisher ? 'link' : undefined} disabled={!publisher} hitSlop={8} style={styles.reporterLink}
+            onPress={(e) => { if (publisher) { e.stopPropagation(); router.push(publisher); } }}>
+            <Text style={[styles.reporter, { color: colors.textSecondary }]} numberOfLines={1}>{reporterName}</Text>
+          </Pressable>
         </View>
 
         <View style={styles.footRow}>
@@ -195,7 +202,8 @@ const styles = StyleSheet.create({
     borderWidth: 1, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5,
   },
   tierText: { fontSize: 9, fontWeight: '800' },
-  reporter: { flex: 1, fontSize: 12, color: '#9CA3AF', fontWeight: '600' },
+  reporterLink: { flex: 1, minWidth: 0 },
+  reporter: { fontSize: 12, color: '#9CA3AF', fontWeight: '600' },
   footRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   locRow: { flexDirection: 'row', alignItems: 'center', gap: 3, flex: 1 },
   loc: { fontSize: 11, color: '#6B7280', fontWeight: '600', flexShrink: 1 },

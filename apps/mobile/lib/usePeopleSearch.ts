@@ -10,9 +10,9 @@ type Results = {
 
 const EMPTY = { people: [], nextOffset: null } satisfies Pick<Results, 'people' | 'nextOffset'>;
 
-export function usePeopleSearch(query: string, viewerId: string | undefined, enabled: boolean) {
+export function usePeopleSearch(query: string, viewerId: string | undefined, enabled: boolean, browse = false) {
   const term = query.trim();
-  const eligible = Boolean(enabled && viewerId && term.length >= 2);
+  const eligible = Boolean(enabled && viewerId && (term.length >= 2 || (browse && term.length === 0)));
   const [revision, setRevision] = useState(0);
   const key = JSON.stringify([viewerId, term, revision, eligible]);
   const [results, setResults] = useState<Results>();

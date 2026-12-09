@@ -14,6 +14,8 @@ export interface PoliticalShort {
   description: string;
   language?: string;
   channelName: string;
+  publisherPageId?: string;
+  publisherPartyId?: string;
   channelVerified: boolean;
   stateCode: string;
   stateName: string;

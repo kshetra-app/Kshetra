@@ -164,6 +164,7 @@ export interface PageCreateRequest {
 
 export interface PageDTO {
   id: string;
+  partyId?: string;
   ownerId: string;
   title: string;
   handle: string;

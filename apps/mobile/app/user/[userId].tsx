@@ -23,6 +23,8 @@ import { CONTENT_PAGE_SIZE } from '@kshetra/shared';
 import ComposeSheet from '../../components/ComposeSheet';
 import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
 import PostCard from '../../components/PostCard';
+import ContributorWorks from '../../components/ContributorWorks';
+import LeaderProfileModal from '../../components/LeaderProfileModal';
 import PostDetailModal from '../../components/PostDetailModal';
 import PersonalVideoPlayer from '../../components/PersonalVideoPlayer';
 import { apiClient } from '../../lib/api';
@@ -32,7 +34,8 @@ import type { PostSubmission } from '../../lib/api/endpoints/feed';
 import { gateContentAction, logContentAction } from '../../lib/contentAccountability';
 import type { Post, ReactionType } from '../../lib/feedTypes';
 import { ROLE_CONFIG, type UserRole } from '../../lib/moderationTypes';
-import { fetchPostsByAuthor, fetchUserProfile, type UserProfileLookup } from '../../lib/supabaseDataService';
+import { fetchPostsByAuthor, fetchPublicAspirants, fetchUserProfile, type UserProfileLookup } from '../../lib/supabaseDataService';
+import { mapPublicAspirant } from '../../stores/aspirant';
 import { useTheme } from '../../lib/theme';
 import { useAuthStore } from '../../stores/auth';
 import { useDMStore } from '../../stores/dmStore';
@@ -77,6 +80,8 @@ function PersonalPage({
   const isFollowing = useFeedStore((state) => state.isFollowing(userId));
   const [profile, setProfile] = useState<Extract<UserProfileLookup, { status: 'found' }>['profile'] | null>(null);
   const [profileStatus, setProfileStatus] = useState<UserProfileLookup['status']>('unavailable');
+  const [aspirant, setAspirant] = useState<ReturnType<typeof mapPublicAspirant>>();
+  const [aspirantOpen, setAspirantOpen] = useState(false);
   const [posts, setPosts] = useState<Post[]>([]);
   const [postsFailed, setPostsFailed] = useState(false);
   const [nextOffset, setNextOffset] = useState<number | null>(null);
@@ -89,7 +94,7 @@ function PersonalPage({
   const [editingPost, setEditingPost] = useState<Post>();
   const [detail, setDetail] = useState<{ post: Post; reply: boolean } | null>(null);
   const [helpVisible, setHelpVisible] = useState(false);
-  const [activeTab, setActiveTab] = useState<'posts' | 'submissions'>('posts');
+  const [activeTab, setActiveTab] = useState<'posts' | 'shorts' | 'live' | 'submissions'>('posts');
   const [submissions, setSubmissions] = useState<PostSubmission[]>([]);
   const [submissionsLoading, setSubmissionsLoading] = useState(false);
   const [submissionsFailed, setSubmissionsFailed] = useState(false);
@@ -206,6 +211,9 @@ function PersonalPage({
     void getPublicPartyDeclaration(userId).then((declaration) => {
       if (active) setAffiliation(declaration);
     }).catch(() => {});
+    void fetchPublicAspirants(undefined, undefined, userId).then((rows) => {
+      if (active) setAspirant(rows?.[0] ? mapPublicAspirant(rows[0]) : undefined);
+    });
     if (viewerId && !isSelf) {
       void useFeedStore.getState().hydrateFollowing().then((loaded) => {
         if (active) setFollowingLoaded(loaded);
@@ -317,7 +325,9 @@ function PersonalPage({
   const showSubmissions = isSelf && activeTab === 'submissions';
   const items: PageItem[] = showSubmissions
     ? submissions.map((submission) => ({ submission }))
-    : posts.map((post) => ({ post }));
+    : activeTab === 'posts' ? posts.map((post) => ({ post })) : [];
+  const hasWorkTab = activeTab === 'shorts' || activeTab === 'live';
+  const timelineTabs = isSelf ? (['posts', 'shorts', 'live', 'submissions'] as const) : (['posts', 'shorts', 'live'] as const);
 
   const openConversation = async () => {
     if (!viewerId) {
@@ -437,7 +447,7 @@ function PersonalPage({
                           <Text style={{ color: colors.textSecondary }}>{t('profile.verified', { defaultValue: 'Verified' })}</Text>
                         </View>
                       )}
-                      {role !== 'citizen' && <Text style={{ color: colors.textSecondary }}>{roleConfig.label}</Text>}
+                      {role !== 'citizen' && <Text style={{ color: colors.textSecondary }}>{t(`profile.roles.${role}`, { defaultValue: roleConfig.label })}</Text>}
                     </View>
                   </View>
                   {!!bio && <Text style={[styles.bio, { color: colors.textSecondary }]}>{bio}</Text>}
@@ -488,9 +498,11 @@ function PersonalPage({
                   </View>
                 </View>
               </View>
-              {isSelf ? (
-                <View style={[styles.actions, styles.timelineTabs]}>
-                  {(['posts', 'submissions'] as const).map((tab) => (
+              {aspirant && <View style={styles.actions}>
+                {renderAction(t('pages.openAspirantProfile'), 'ribbon-outline', () => setAspirantOpen(true))}
+              </View>}
+              <View style={[styles.actions, styles.timelineTabs]}>
+                  {timelineTabs.map((tab) => (
                     <Pressable
                       key={tab}
                       accessibilityRole="tab"
@@ -499,12 +511,12 @@ function PersonalPage({
                       style={[styles.action, { borderColor: activeTab === tab ? colors.primary : colors.border, backgroundColor: activeTab === tab ? colors.primaryLight : colors.surface }]}
                     >
                       <Text style={[styles.actionText, { color: activeTab === tab ? colors.primary : colors.text }]}>
-                        {t(tab === 'posts' ? 'profile.posts' : 'profile.submissions')}
+                        {t(tab === 'posts' ? 'profile.posts' : tab === 'submissions' ? 'profile.submissions' : `tabs.${tab}`)}
                       </Text>
                     </Pressable>
                   ))}
-                </View>
-              ) : <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('profile.posts')}</Text>}
+              </View>
+              {hasWorkTab && <ContributorWorks key={activeTab} kind={activeTab} memberId={userId} />}
             </>
           )}
           renderItem={({ item }) => 'submission' in item ? (
@@ -526,7 +538,7 @@ function PersonalPage({
               onDelete={isSelf ? () => confirmDelete(item.post) : undefined}
             />
           )}
-          ListEmptyComponent={!(showSubmissions ? submissionsLoading || submissionsFailed : loading || postsFailed) ? (
+          ListEmptyComponent={!hasWorkTab && !(showSubmissions ? submissionsLoading || submissionsFailed : loading || postsFailed) ? (
             <View style={[styles.empty, { borderColor: colors.border, backgroundColor: colors.surface }]}>
               <Ionicons name="chatbox-ellipses-outline" size={28} color={colors.textMuted} />
               <Text style={[styles.statusText, { color: colors.textSecondary }]}>
@@ -535,7 +547,7 @@ function PersonalPage({
             </View>
           ) : null}
           ListFooterComponent={(
-            showSubmissions ? (
+            hasWorkTab ? null : showSubmissions ? (
               <View style={styles.footer}>
                 {submissionsLoading ? <ActivityIndicator color={colors.primary} /> : null}
                 {submissionsFailed && renderAction(t('profile.submissionsUnavailable'), 'refresh', () => void loadSubmissions())}
@@ -560,6 +572,14 @@ function PersonalPage({
               ) : null}
             </>
           )}
+        />
+      )}
+      {profile && aspirant && aspirantOpen && (
+        <LeaderProfileModal
+          visible
+          aspirant={{ ...aspirant, displayName: name, avatarUrl: avatarSource?.uri }}
+          onClose={() => setAspirantOpen(false)}
+          isOwner={isSelf}
         />
       )}
       {isSelf && profile && composeVisible && (
@@ -638,7 +658,6 @@ const styles = StyleSheet.create({
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   action: { minHeight: 46, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9, maxWidth: '100%' },
   actionText: { fontSize: 14, fontWeight: '700', flexShrink: 1 },
-  sectionTitle: { fontSize: 18, fontWeight: '800', marginTop: 20 },
   timelineTabs: { marginTop: 16 },
   submission: { padding: 16, borderWidth: 1, borderRadius: 14, gap: 8, marginBottom: 8 },
   status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },

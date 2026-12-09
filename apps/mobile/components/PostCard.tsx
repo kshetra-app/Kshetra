@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Pressable, type GestureResponderEvent } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { contributorRoute } from '../lib/contributorRoute';
 import { Image } from 'expo-image';
 import FeedAttachment from './FeedAttachment';
 import ContentTranslation from './ContentTranslation';
@@ -65,12 +66,11 @@ export default function PostCard({
   const typeInfo = TYPE_CONFIG[displayPost.type] ?? TYPE_CONFIG.discussion;
   const userReaction = displayPost.userReaction;
   const reactionMeta = userReaction ? REACTION_CONFIG[userReaction] : null;
-  const openPublisher = () => {
-    if (displayPost.publisherPartyId) {
-      router.push({ pathname: '/parties/[id]', params: { id: displayPost.publisherPartyId } });
-    } else if (!displayPost.publisherPageId && displayPost.author.id) {
-      router.push(`/user/${displayPost.author.id}` as any);
-    }
+  const publisher = contributorRoute({ userId: displayPost.author.id, pageId: displayPost.publisherPageId, partyId: displayPost.publisherPartyId });
+  const openPublisher = (event: GestureResponderEvent) => {
+    if (!publisher) return;
+    event.stopPropagation();
+    router.push(publisher);
   };
 
   return (
@@ -95,7 +95,9 @@ export default function PostCard({
         <View style={styles.header}>
           <Pressable
             style={[styles.avatar, { backgroundColor: colors.primaryLight }]}
-            onPress={openPublisher}
+            onPress={publisher ? openPublisher : undefined}
+            accessibilityRole={publisher ? 'link' : undefined}
+            accessibilityLabel={displayPost.author.displayName}
             hitSlop={6}
           >
             <Text style={[styles.avatarText, { color: colors.primary }]}>
@@ -105,7 +107,8 @@ export default function PostCard({
           <View style={styles.headerInfo}>
             <Pressable
               style={styles.nameRow}
-              onPress={openPublisher}
+              onPress={publisher ? openPublisher : undefined}
+              accessibilityRole={publisher ? 'link' : undefined}
               hitSlop={6}
             >
               <Text style={[styles.authorName, { color: colors.text }]} numberOfLines={1}>

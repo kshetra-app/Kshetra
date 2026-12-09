@@ -783,15 +783,17 @@ export class AspirantService {
         : await query.eq('handle', idOrHandle.toLowerCase().replace(/^@/, '')).maybeSingle();
 
       if (!data) return null;
+      let partyId: string | undefined;
       if (data.role === 'party') {
         const { data: claim, error } = await supabase
           .from('political_organizations')
-          .select('party_page_claims!inner(id)')
+          .select('id,party_page_claims!inner(id)')
           .eq('page_id', data.id)
           .eq('party_page_claims.status', 'approved')
           .maybeSingle();
         if (error) throw new Error('PARTY_VERIFICATION_UNAVAILABLE');
         if (!claim) return null;
+        partyId = claim.id;
       }
 
       let isFollowing = false;
@@ -807,6 +809,7 @@ export class AspirantService {
 
       return {
         id: data.id,
+        partyId,
         ownerId: data.owner_id,
         title: data.title,
         handle: data.handle,

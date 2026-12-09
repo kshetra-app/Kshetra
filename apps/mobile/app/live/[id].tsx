@@ -26,6 +26,7 @@ import { useTheme } from '../../lib/theme';
 import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
 import { IS_LIVE_ENVIRONMENT } from '../../lib/environment';
 import { apiClient } from '../../lib/api';
+import { contributorRoute } from '../../lib/contributorRoute';
 import { mapDbEventToLiveEvent } from '../../stores/liveExchange';
 import type { LiveEvent } from '../../lib/lmxTypes';
 import {
@@ -113,6 +114,7 @@ export default function LivePlayerScreen() {
 
   const orgName = event.organizationName ? localizeOrgName(event.organizationName, lang) : null;
   const reporterName = localizeReporterName(event.reporterName, lang);
+  const publisher = contributorRoute({ userId: event.reporterId, organizationName: event.organizationName || event.affiliationId || event.activeBrandKitId });
   const locationText = formatLocationText(event.districtName, event.stateCode, lang, t('lmx.card.noLocation'));
 
   // Only attempt real playback for actual stream URLs. Go-live events get a
@@ -185,7 +187,10 @@ export default function LivePlayerScreen() {
               <Ionicons name={tier.badgeIcon as any} size={11} color={tier.color} />
               <Text style={[styles.tierText, { color: tier.color }]}>{t(tier.labelKey)}</Text>
             </View>
-            <Text style={styles.reporter}>{reporterName}</Text>
+            <Pressable accessibilityRole={publisher ? 'link' : undefined} disabled={!publisher} hitSlop={8} style={styles.reporterLink}
+              onPress={() => publisher && router.push(publisher)}>
+              <Text style={styles.reporter} numberOfLines={1}>{reporterName}</Text>
+            </Pressable>
             {!IS_LIVE_ENVIRONMENT && <View style={styles.credPill}>
               <Ionicons name="pulse" size={11} color="#10B981" />
               <Text style={styles.credText}>{Math.round(event.credibilityScore)}</Text>
@@ -326,7 +331,8 @@ const styles = StyleSheet.create({
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10 },
   tierBadge: { flexDirection: 'row', alignItems: 'center', gap: 3, borderWidth: 1, paddingHorizontal: 7, paddingVertical: 3, borderRadius: 6 },
   tierText: { fontSize: 10, fontWeight: '800' },
-  reporter: { flex: 1, fontSize: 13, fontWeight: '700' },
+  reporterLink: { flex: 1, minWidth: 0 },
+  reporter: { fontSize: 13, fontWeight: '700' },
   credPill: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6 },
   credText: { fontSize: 11, fontWeight: '800' },
   chipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },

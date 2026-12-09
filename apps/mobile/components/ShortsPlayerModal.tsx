@@ -4,6 +4,8 @@ import { useDraftDismissal } from '../lib/draftNavigation';
 import ContentTranslation from './ContentTranslation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { resolveOriginalShortVideo } from '../lib/originalShortVideo';
+import { contributorRoute } from '../lib/contributorRoute';
+import { useRouter } from 'expo-router';
 
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -184,6 +186,8 @@ function ShortPageItem({
   onClose,
   incrementViews,
 }: ShortPageItemProps) {
+  const router = useRouter();
+  const publisher = contributorRoute({ userId: item.uploadedBy, pageId: item.publisherPageId, partyId: item.publisherPartyId });
   const { t: translateScreenLabel } = useScreenTranslation();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -537,6 +541,19 @@ function ShortPageItem({
         <View style={styles.metaContent}>
           {/* Channel + State */}
           <View style={styles.channelRow}>
+            <Pressable
+              accessibilityRole={publisher ? 'link' : undefined}
+              accessibilityLabel={item.channelName}
+              disabled={!publisher}
+              hitSlop={8}
+              style={styles.publisher}
+              onPress={() => {
+                if (publisher) {
+                  onClose();
+                  router.push(publisher);
+                }
+              }}
+            >
             <View style={[styles.channelAvatar, { backgroundColor: item.stateAccent }]}>
               <Text style={styles.channelAvatarText}>
                 {item.channelName.charAt(0)}
@@ -546,6 +563,7 @@ function ShortPageItem({
             {item.channelVerified && (
               <Ionicons name="checkmark-circle" size={14} color="#4F8EF7" />
             )}
+            </Pressable>
             <View style={[styles.stateBadge, { backgroundColor: item.stateAccent + '30', marginLeft: 8 }]}>
               <Text style={[styles.stateBadgeText, { color: item.stateAccent }]}>
                 {item.stateName}
@@ -828,6 +846,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     gap: 6,
   },
+  publisher: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1, minHeight: 44 },
   channelRow: {
     flexDirection: 'row',
     alignItems: 'center',

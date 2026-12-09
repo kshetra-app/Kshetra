@@ -1263,7 +1263,7 @@ export async function fetchChallenges(stateCode?: string): Promise<any[] | null>
   }
 }
 
-export async function fetchPublicAspirants(stateCode?: string, acNo?: number): Promise<any[] | null> {
+export async function fetchPublicAspirants(stateCode?: string, acNo?: number, memberId?: string): Promise<any[] | null> {
   if (!guard()) return null;
   try {
     let query = supabase
@@ -1275,6 +1275,7 @@ export async function fetchPublicAspirants(stateCode?: string, acNo?: number): P
     if (stateCode) {
       query = query.eq('state_code', stateCode);
     }
+    if (memberId) query = query.eq('user_id', memberId);
     if (acNo !== undefined && acNo !== null) {
       query = query.eq('target_constituency_ac_no', acNo);
     }
@@ -1370,6 +1371,7 @@ export async function fetchShorts(
   offset = 0,
   limit = CONTENT_PAGE_SIZE,
   linkedId?: string,
+  publisher?: { memberId: string } | { pageId: string },
 ): Promise<any[] | null> {
   if (!guard()) return null;
   try {
@@ -1384,6 +1386,10 @@ export async function fetchShorts(
 
     if (linkedId) {
       query = query.eq('id', linkedId);
+    } else if (publisher) {
+      query = 'memberId' in publisher
+        ? query.eq('uploaded_by', publisher.memberId).is('publisher_page_id', null)
+        : query.eq('publisher_page_id', publisher.pageId);
     } else {
       const cutoff = getContentArchiveCutoff();
       query = period === 'archive' ? query.lt('created_at', cutoff) : query.gte('created_at', cutoff);
@@ -1392,12 +1398,26 @@ export async function fetchShorts(
 
     const { data, error } = await query.range(offset, offset + limit - 1);
     if (error) throw error;
+    const memberIds = [...new Set((data ?? []).filter((row) => !row.publisher_page_id).map((row) => row.uploaded_by).filter(isValidUuid))];
+    const pageIds = [...new Set((data ?? []).map((row) => row.publisher_page_id).filter(isValidUuid))];
+    const [identities, parties] = await Promise.all([
+      memberIds.length
+        ? supabase.from('user_profiles').select('user_id,display_name').in('user_id', memberIds).eq('is_suspended', false)
+        : Promise.resolve({ data: [] }),
+      pageIds.length
+        ? supabase.from('political_organizations').select('id,page_id').in('page_id', pageIds)
+        : Promise.resolve({ data: [] }),
+    ]);
+    const nameByMember = new Map((identities.data ?? []).map((row) => [row.user_id, row.display_name]));
+    const partyByPage = new Map((parties.data ?? []).map((row) => [row.page_id, row.id]));
     return (data || []).map((row) => ({
       id: row.id,
       title: row.title,
       description: row.description || '',
       language: row.language ?? undefined,
-      channelName: row.channel_name,
+      channelName: (!row.publisher_page_id && nameByMember.get(row.uploaded_by)) || row.channel_name,
+      publisherPageId: row.publisher_page_id ?? undefined,
+      publisherPartyId: partyByPage.get(row.publisher_page_id),
       channelVerified: Boolean(row.channel_verified),
       stateCode: row.state_code,
       stateName: row.state_name || row.state_code,
@@ -1481,12 +1501,14 @@ export async function fetchLiveEvents(filters?: {
   category?: string;
   stateCode?: string;
   status?: string;
+  contributorId?: string;
+  offset?: number;
 }): Promise<any[]> {
   const stateCode = filters?.stateCode === 'IN' ? undefined : filters?.stateCode;
   if (IS_LIVE_ENVIRONMENT) {
     const result = await apiClient.get<any[]>('/api/v1/lmx/live', {
       authPolicy: 'public',
-      query: { category: filters?.category, state: stateCode, status: filters?.status },
+      query: { category: filters?.category, state: stateCode, status: filters?.status, contributor: filters?.contributorId, offset: filters?.offset },
     });
     return result.data;
   }

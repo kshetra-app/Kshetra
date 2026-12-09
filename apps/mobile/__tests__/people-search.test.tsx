@@ -53,3 +53,21 @@ test('keeps the first page when the next page fails and can retry it', async () 
   expect(result.current.people.map((person) => person.id)).toEqual(['first', 'second']);
   expect(result.current.hasMore).toBe(false);
 });
+
+test('browses People before typing and keeps the message picker name-only', async () => {
+  search.mockResolvedValueOnce(page('discoverable-contributor'));
+  const { result, rerender } = renderHook(
+    ({ browse, query }: { browse: boolean; query: string }) => usePeopleSearch(query, 'member', true, browse),
+    { initialProps: { browse: false, query: '' } },
+  );
+  await debounce();
+  expect(search).not.toHaveBeenCalled();
+  rerender({ browse: true, query: '' });
+  await debounce();
+  expect(search).toHaveBeenCalledWith('', 0, expect.any(AbortSignal));
+  expect(result.current.people.map((person) => person.id)).toEqual(['discoverable-contributor']);
+  rerender({ browse: true, query: 'p' });
+  await debounce();
+  expect(result.current.people).toEqual([]);
+  expect(search).toHaveBeenCalledTimes(1);
+});
