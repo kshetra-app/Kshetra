@@ -21,6 +21,7 @@ export function CompactToolbar({ children }: { children: ReactNode }) {
   return (
     <ScrollView
       horizontal
+      persistentScrollbar
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={styles.toolbarContent}
       style={[

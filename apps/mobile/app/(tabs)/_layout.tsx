@@ -37,7 +37,8 @@ export default function TabLayout() {
   // Adapt tab bar to device: bottom inset covers gesture bar / soft nav
   const tabBarPaddingBottom = Math.max(insets.bottom, 6);
   const labelSpace = Math.ceil(moderateScale(17) * fontScale);
-  const tabBarHeight = Math.max(58, 31 + labelSpace + tabBarPaddingBottom);
+  // Allow for the navigator's icon, item padding and border above the safe area.
+  const tabBarHeight = 44 + labelSpace + tabBarPaddingBottom;
 
   return (
     <Tabs

@@ -268,7 +268,12 @@ export default function ExploreScreen() {
         <ChiefMinisterBadge key={stateCode} stateCode={stateCode} />
 
         {/* Quick Nav — Parliament, AI Chat, Delimitation */}
-        <ScrollView horizontal contentContainerStyle={styles.quickNavRow} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          horizontal
+          persistentScrollbar
+          contentContainerStyle={styles.quickNavRow}
+          keyboardShouldPersistTaps="handled"
+        >
           <Pressable
             style={[styles.quickNavBtn, { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border }]}
             onPress={() => router.push('/parliament' as any)}
