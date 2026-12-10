@@ -30,9 +30,10 @@ export async function resolveOriginalShortVideo(path: string) {
 
 export async function downloadOriginalShortVideo(path: string, title: string): Promise<string | null> {
   if (!PATH.test(path)) throw new Error('Invalid Short media path');
-  let folder: Awaited<ReturnType<typeof Directory.pickDirectoryAsync>>;
+  let folder: Directory;
   try {
-    folder = await Directory.pickDirectoryAsync();
+    // The SDK wraps its picked directory in the public Directory class at runtime.
+    folder = await Directory.pickDirectoryAsync() as Directory;
   } catch (error) {
     if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'ERR_PICKER_CANCELLED') {
       return null;
