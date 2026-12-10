@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
@@ -50,13 +50,15 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [pickingMedia, setPickingMedia] = useState(false);
   const saving = useRef(false);
+  const mediaPickerOpen = useRef(false);
   const pendingUpload = useRef<{ uri: string; path: string; uploadedAt: number } | undefined>(undefined);
   const title = t(kind === 'photo' ? 'personalMedia.photo' : 'personalMedia.status');
   const dirty = Boolean(asset) || imageRemoved || text !== (item?.text ?? '') ||
     audience !== (item?.audience ?? defaultAudience) ||
     [...selected].sort().join(',') !== [...(item?.selectedIds ?? [])].sort().join(',');
-  const allowExit = useUnsavedScreenChanges(!loading && !failed && dirty, busy);
+  const allowExit = useUnsavedScreenChanges(!loading && !failed && dirty, busy || pickingMedia);
   const sameAccount = () => useAuthStore.getState().user?.id === userId;
   const load = useCallback(async () => {
     if (!userId) { setLoading(false); return; }
@@ -87,14 +89,37 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
     void load();
   }, [load]);
 
-  const pickMedia = async (video = false) => {
+  const pickMedia = async (video = false, fromCamera = false) => {
+    if (!userId || !sameAccount() || saving.current || mediaPickerOpen.current) return;
+    mediaPickerOpen.current = true;
+    setPickingMedia(true);
     try {
-      const result = await ImagePicker.launchImageLibraryAsync({
+      const options: ImagePicker.ImagePickerOptions = {
         mediaTypes: video ? ['videos'] : ['images'], allowsEditing: !video && kind === 'photo',
         ...(!video && kind === 'photo' ? { aspect: [1, 1] } : {}), quality: 0.8,
         ...(video ? { videoMaxDuration: PERSONAL_VIDEO_SECONDS[kind] } : {}),
-      });
-      if (result.canceled || !result.assets[0]) return;
+      };
+      if (fromCamera) {
+        const permission = await ImagePicker.requestCameraPermissionsAsync();
+        if (!sameAccount()) return;
+        if (!permission.granted) {
+          Alert.alert(t('personalMedia.cameraPermission'), undefined, [
+            { text: t('common.cancel'), style: 'cancel' },
+            { text: t('personalMedia.cameraSettings'), onPress: () => {
+              void Linking.openSettings().catch(() => Alert.alert(t('personalMedia.cameraPermission')));
+            } },
+          ]);
+          return;
+        }
+      }
+      const result = fromCamera
+        ? await ImagePicker.launchCameraAsync({
+          ...options,
+          cameraType: kind === 'photo' ? ImagePicker.CameraType.front : ImagePicker.CameraType.back,
+          ...(video ? { videoQuality: ImagePicker.UIImagePickerControllerQualityType.Low } : {}),
+        })
+        : await ImagePicker.launchImageLibraryAsync(options);
+      if (!sameAccount() || result.canceled || !result.assets[0]) return;
       const chosen = result.assets[0];
       if (video && ((chosen.fileSize ?? 0) > PERSONAL_VIDEO_MAX_BYTES ||
         (chosen.duration ?? 0) > (PERSONAL_VIDEO_SECONDS[kind] + 0.25) * 1000 ||
@@ -111,12 +136,17 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
       setAsset(chosen);
       setImageRemoved(false);
     } catch {
-      Alert.alert(t('editProfile.photoUnavailable'));
+      if (sameAccount()) {
+        Alert.alert(t(fromCamera ? 'personalMedia.cameraUnavailable' : 'editProfile.photoUnavailable'));
+      }
+    } finally {
+      mediaPickerOpen.current = false;
+      setPickingMedia(false);
     }
   };
 
   const save = async () => {
-    if (!userId || saving.current || !dirty || !sameAccount()) return;
+    if (!userId || saving.current || mediaPickerOpen.current || !dirty || !sameAccount()) return;
     if (kind === 'status' && !gateContentAction('create_post')) return;
     saving.current = true;
     setBusy(true);
@@ -177,12 +207,12 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
   const canSave = dirty && (kind === 'photo' ? Boolean(asset || item?.image) : Boolean(text.trim() || source)) &&
     (audience !== 'selected' || selected.length > 0);
 
-  function action(label: string, onPress: () => void, disabled = false, primary = false) {
+  function action(label: string, onPress: () => void, disabled = false, primary = false, inMediaRow = false) {
     return (
       <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress}
-        style={[styles.button, { borderColor: colors.border, backgroundColor: primary ? colors.primary : colors.surface,
+        style={[styles.button, inMediaRow && styles.mediaButton, { borderColor: colors.border, backgroundColor: primary ? colors.primary : colors.surface,
           opacity: disabled ? 0.5 : 1 }]}>
-        <Text style={{ color: primary ? '#fff' : colors.text, fontWeight: '700' }}>{label}</Text>
+        <Text style={{ color: primary ? '#fff' : colors.text, fontWeight: '700', textAlign: 'center' }}>{label}</Text>
       </Pressable>
     );
   }
@@ -209,8 +239,10 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
               : source && <Image source={source} style={kind === 'photo' ? styles.photo : styles.statusImage}
                 cachePolicy="none" contentFit={kind === 'photo' ? 'cover' : 'contain'} />}
             <View style={styles.mediaOptions}>
-              {action(t(source && !video ? 'personalMedia.changeImage' : 'personalMedia.addImage'), () => void pickMedia(), busy)}
-              {action(t(video ? 'personalMedia.changeVideo' : 'personalMedia.addVideo'), () => void pickMedia(true), busy)}
+              {action(t('personalMedia.takePhoto'), () => void pickMedia(false, true), busy || pickingMedia, false, true)}
+              {action(t('personalMedia.recordVideo'), () => void pickMedia(true, true), busy || pickingMedia, false, true)}
+              {action(t(source && !video ? 'personalMedia.changeImage' : 'personalMedia.addImage'), () => void pickMedia(), busy || pickingMedia, false, true)}
+              {action(t(video ? 'personalMedia.changeVideo' : 'personalMedia.addVideo'), () => void pickMedia(true), busy || pickingMedia, false, true)}
             </View>
             <Text style={{ color: colors.textSecondary }}>{t('personalMedia.videoLimit', { seconds: PERSONAL_VIDEO_SECONDS[kind] })}</Text>
             {asset && action(t('common.cancel'), () => {
@@ -245,7 +277,7 @@ function Editor({ userId, kind }: { userId?: string; kind: MediaKind }) {
             ))}
             {audience === 'selected' && <ConnectionPicker selected={selected} onChange={setSelected} disabled={busy} />}
             {action(t(kind === 'status' ? 'personalMedia.publish' : 'common.save'),
-              () => void save(), busy || !canSave, true)}
+              () => void save(), busy || pickingMedia || !canSave, true)}
             {(item?.active || legacyPhoto) && action(t('personalMedia.remove'), remove, busy)}
             {busy && <ActivityIndicator color={colors.primary} />}
           </>
@@ -331,4 +363,5 @@ const styles = StyleSheet.create({
   photo: { alignSelf: 'center', width: 110, height: 110, borderRadius: 55 },
   statusImage: { width: '100%', aspectRatio: 1.35, borderRadius: 12 },
   mediaOptions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  mediaButton: { flexGrow: 1, flexBasis: '45%', minWidth: 0 },
 });

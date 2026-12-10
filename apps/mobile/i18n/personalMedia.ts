@@ -20,6 +20,22 @@ const removeVideoLabels = {
   gu: 'વિડિયો હટાવો', pa: 'ਵੀਡੀਓ ਹਟਾਓ', or: 'ଭିଡିଓ ହଟାନ୍ତୁ', as: 'ভিডিঅ’ আঁতৰাওক', ne: 'भिडियो हटाउनुहोस्',
 } as const;
 
+const cameraLabels = {
+  en: ['Take photo', 'Record video', 'Allow camera access in Settings to take a photo or record a video.', 'Settings', 'Could not open the camera. Please try again.'],
+  te: ['ఫోటో తీయండి', 'వీడియో రికార్డ్ చేయండి', 'ఫోటో తీయడానికి లేదా వీడియో రికార్డ్ చేయడానికి సెట్టింగ్స్‌లో కెమెరా అనుమతి ఇవ్వండి.', 'సెట్టింగ్స్', 'కెమెరా తెరవలేకపోయాం. మళ్లీ ప్రయత్నించండి.'],
+  hi: ['फ़ोटो लें', 'वीडियो रिकॉर्ड करें', 'फ़ोटो लेने या वीडियो रिकॉर्ड करने के लिए सेटिंग में कैमरे की अनुमति दें।', 'सेटिंग', 'कैमरा नहीं खुल सका। फिर से कोशिश करें।'],
+  kn: ['ಫೋಟೋ ತೆಗೆಯಿರಿ', 'ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಿ', 'ಫೋಟೋ ತೆಗೆಯಲು ಅಥವಾ ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಕ್ಯಾಮೆರಾಗೆ ಅನುಮತಿ ನೀಡಿ.', 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು', 'ಕ್ಯಾಮೆರಾ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'],
+  mr: ['फोटो काढा', 'व्हिडिओ रेकॉर्ड करा', 'फोटो काढण्यासाठी किंवा व्हिडिओ रेकॉर्ड करण्यासाठी सेटिंग्जमध्ये कॅमेऱ्याची परवानगी द्या.', 'सेटिंग्ज', 'कॅमेरा उघडता आला नाही. पुन्हा प्रयत्न करा.'],
+  ta: ['படம் எடுக்க', 'வீடியோ பதிவு செய்ய', 'படம் எடுக்க அல்லது வீடியோ பதிவு செய்ய அமைப்புகளில் கேமரா அனுமதியை வழங்கவும்.', 'அமைப்புகள்', 'கேமராவைத் திறக்க முடியவில்லை. மீண்டும் முயலவும்.'],
+  ml: ['ഫോട്ടോ എടുക്കുക', 'വീഡിയോ റെക്കോർഡ് ചെയ്യുക', 'ഫോട്ടോ എടുക്കാനോ വീഡിയോ റെക്കോർഡ് ചെയ്യാനോ ക്രമീകരണങ്ങളിൽ ക്യാമറയ്ക്ക് അനുമതി നൽകുക.', 'ക്രമീകരണങ്ങൾ', 'ക്യാമറ തുറക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.'],
+  bn: ['ছবি তুলুন', 'ভিডিও রেকর্ড করুন', 'ছবি তুলতে বা ভিডিও রেকর্ড করতে সেটিংসে ক্যামেরার অনুমতি দিন।', 'সেটিংস', 'ক্যামেরা খোলা গেল না। আবার চেষ্টা করুন।'],
+  gu: ['ફોટો લો', 'વિડિયો રેકોર્ડ કરો', 'ફોટો લેવા અથવા વિડિયો રેકોર્ડ કરવા સેટિંગ્સમાં કૅમેરાની પરવાનગી આપો.', 'સેટિંગ્સ', 'કૅમેરો ખોલી શકાયો નહીં. ફરી પ્રયાસ કરો.'],
+  pa: ['ਫ਼ੋਟੋ ਖਿੱਚੋ', 'ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰੋ', 'ਫ਼ੋਟੋ ਖਿੱਚਣ ਜਾਂ ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰਨ ਲਈ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਕੈਮਰੇ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।', 'ਸੈਟਿੰਗਾਂ', 'ਕੈਮਰਾ ਨਹੀਂ ਖੁੱਲ੍ਹਿਆ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।'],
+  or: ['ଫଟୋ ଉଠାନ୍ତୁ', 'ଭିଡିଓ ରେକର୍ଡ କରନ୍ତୁ', 'ଫଟୋ ଉଠାଇବାକୁ କିମ୍ବା ଭିଡିଓ ରେକର୍ଡ କରିବାକୁ ସେଟିଂସ୍‌ରେ କ୍ୟାମେରାକୁ ଅନୁମତି ଦିଅନ୍ତୁ।', 'ସେଟିଂସ୍', 'କ୍ୟାମେରା ଖୋଲିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।'],
+  as: ['ফটো তোলক', 'ভিডিঅ’ ৰেকৰ্ড কৰক', 'ফটো তুলিবলৈ বা ভিডিঅ’ ৰেকৰ্ড কৰিবলৈ ছেটিংছত কেমেৰাৰ অনুমতি দিয়ক।', 'ছেটিংছ', 'কেমেৰা খুলিব পৰা নগ’ল। পুনৰ চেষ্টা কৰক।'],
+  ne: ['फोटो खिच्नुहोस्', 'भिडियो रेकर्ड गर्नुहोस्', 'फोटो खिच्न वा भिडियो रेकर्ड गर्न सेटिङमा क्यामेराको अनुमति दिनुहोस्।', 'सेटिङ', 'क्यामेरा खोल्न सकिएन। फेरि प्रयास गर्नुहोस्।'],
+} as const;
+
 function labels(
   language: keyof typeof videoLabels,
   [photo, status, addStatus, editStatus, viewStatus, publish, statusHint, statusPlaceholder]: readonly string[],
@@ -29,6 +45,7 @@ function labels(
   [findConnections, selectedCount, noConnections, morePeople, loadFailed, saveFailed, statusUnavailable]: readonly string[],
 ) {
   const [addVideo, changeVideo, playVideo, videoLimit, videoUnavailable] = videoLabels[language];
+  const [takePhoto, recordVideo, cameraPermission, cameraSettings, cameraUnavailable] = cameraLabels[language];
   return {
     photo, status, addStatus, editStatus, viewStatus, publish, statusHint, statusPlaceholder,
     addImage, changeImage, removeImage, remove, removeConfirm, legacyPhoto, audienceButton,
@@ -36,6 +53,7 @@ function labels(
     audienceHint: { everyone: publicHint, connections: connectionsHint, selected: selectedHint, only_me: privateHint },
     findConnections, selectedCount, noConnections, morePeople, loadFailed, saveFailed, statusUnavailable,
     addVideo, changeVideo, playVideo, videoLimit, videoUnavailable, removeVideo: removeVideoLabels[language],
+    takePhoto, recordVideo, cameraPermission, cameraSettings, cameraUnavailable,
   };
 }
 

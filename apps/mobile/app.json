@@ -52,8 +52,9 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Poligram uses your photos to attach evidence to civic issue reports.",
-          "cameraPermission": "Poligram uses your camera to capture evidence for civic issue reports."
+          "photosPermission": "Choose photos and videos to share on Poligram or attach to a civic issue report.",
+          "cameraPermission": "Take photos and record videos for Poligram, or take a selfie for contributor verification.",
+          "microphonePermission": "Include sound when you record a video in Poligram."
         }
       ],
       "expo-video"

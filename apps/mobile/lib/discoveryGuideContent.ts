@@ -1113,12 +1113,12 @@ export const SCREEN_GUIDES: Record<string, ScreenGuideEntry> = {
       {
         id: 'photo',
         title: 'Set your profile media',
-        body: 'Open your profile picture to choose a photo or a video. Profile videos can be up to 15 seconds. Choose who can see it and save your changes.',
+        body: 'Open your profile picture. Take a photo or record a video with your camera, or choose one from your device. Profile videos can be up to 15 seconds. Review the preview, choose who can see it and save.',
       },
       {
         id: 'status',
         title: 'Share a Status',
-        body: 'Open Add status on My Page. Write a message or attach a photo or a video up to 60 seconds. Share status publishes the update for 24 hours.',
+        body: 'Open Add status on My Page. Write a message, take a photo, record a video up to 60 seconds or choose media from your device. Review who can see it before sharing it for 24 hours.',
       },
       {
         id: 'audience',
