@@ -44,7 +44,7 @@ export async function downloadOriginalShortVideo(path: string, title: string): P
   const url = await resolveOriginalShortVideo(path);
   if (!url) throw new Error('Short media is unavailable');
   const id = path.split('/')[1].slice(0, -4);
-  const fileTitle = Array.from(title.trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_')).slice(0, 60).join('');
+  const fileTitle = Array.from(title.trim().replace(/[\\/:*?"<>|\p{Cc}]/gu, '_')).slice(0, 60).join('');
   const filename = `${fileTitle || 'Poligram'}-${id.slice(0, 8)}.mp4`;
   const temporary = new File(Paths.cache, `short-${id}-${Date.now()}.mp4`);
   let saved: File | undefined;
