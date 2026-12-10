@@ -130,9 +130,13 @@ async function projectPublicLiveBylines<T extends Record<string, any>>(events: T
   const bylines = new Map((data ?? []).map((member) => [member.user_id, member.display_name]));
   return events.map((event) => {
     const name = belongsToMember(event) ? bylines.get(event.reporter_id) : undefined;
-    return name
-      ? { ...event, reporter_name: event.staging_test ? `[Staging test] ${name}` : name }
-      : event;
+    if (!name) return event;
+    // The hosted Staging writer persists the label in the original byline.
+    const stagingTest =
+      event.staging_test === true ||
+      (typeof event.reporter_name === 'string' &&
+        event.reporter_name.startsWith('[Staging test] '));
+    return { ...event, reporter_name: stagingTest ? `[Staging test] ${name}` : name };
   });
 }
 

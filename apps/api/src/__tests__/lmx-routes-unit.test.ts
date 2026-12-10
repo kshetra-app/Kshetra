@@ -126,7 +126,10 @@ describe('LMX (Live Media Exchange) Routes Unit Tests', () => {
     it('loads public playable work by member and resolves the current member byline', async () => {
       const member = '9f707c67-83de-45d7-82d8-be5d8cae8a07';
       const feed = mockLiveFeedQuery(
-        [{ id: 'event-id', reporter_id: member, reporter_name: 'Old name' }],
+        [
+          { id: 'event-id', reporter_id: member, reporter_name: 'Old name' },
+          { id: 'staging-event', reporter_id: member, reporter_name: '[Staging test] Old name' },
+        ],
         null,
       );
       const profile = {
@@ -147,6 +150,7 @@ describe('LMX (Live Media Exchange) Routes Unit Tests', () => {
       expect(feed.range).toHaveBeenCalledWith(50, 99);
       expect(profile.in).toHaveBeenCalledWith('user_id', [member]);
       expect(res.json()[0].reporter_name).toBe('Current name');
+      expect(res.json()[1].reporter_name).toBe('[Staging test] Current name');
     });
   });
 
