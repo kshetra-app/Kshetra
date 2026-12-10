@@ -6,6 +6,7 @@ const owner = 'profile-owner';
 let mockViewerId: string;
 let mockCompose: string | undefined;
 const mockListMySubmissions = jest.fn();
+const mockLoadPersonalMedia = jest.fn();
 const mockHydrateFollowing = jest.fn().mockResolvedValue(true);
 const mockNavigationContainer = { getRootState: () => undefined };
 
@@ -34,9 +35,9 @@ jest.mock('../lib/api', () => ({ apiClient: { feed: { listMySubmissions: (...arg
 jest.mock('../lib/contentAccountability', () => ({ gateContentAction: jest.fn(), logContentAction: jest.fn() }));
 jest.mock('../lib/partyRegistry', () => ({ getPublicPartyDeclaration: jest.fn().mockResolvedValue(null) }));
 jest.mock('../lib/personalMedia', () => ({
-  loadPersonalMedia: jest.fn().mockResolvedValue({ photo: null, status: null }),
-  personalMediaImage: jest.fn(),
-  personalMediaVideo: jest.fn(),
+  loadPersonalMedia: () => mockLoadPersonalMedia(),
+  personalMediaImage: (path?: string) => path ? { uri: path } : undefined,
+  personalMediaVideo: (path?: string) => path ? { uri: path } : undefined,
 }));
 jest.mock('../stores/auth', () => ({
   useAuthStore: Object.assign(
@@ -55,7 +56,10 @@ jest.mock('../stores/dmStore', () => ({ useDMStore: {} }));
 jest.mock('../components/PostCard', () => () => null);
 jest.mock('../components/PostDetailModal', () => () => null);
 jest.mock('../components/DiscoveryHubSheet', () => () => null);
-jest.mock('../components/PersonalVideoPlayer', () => () => null);
+jest.mock('../components/PersonalVideoPlayer', () => {
+  const { Text } = require('react-native');
+  return ({ fill }: { fill?: boolean }) => fill ? <Text>Full profile video</Text> : null;
+});
 jest.mock('../components/ContributorWorks', () => {
   const { Text } = require('react-native');
   return ({ kind, memberId }: { kind: string; memberId: string }) => <Text>{kind} for {memberId}</Text>;
@@ -69,6 +73,7 @@ jest.mock('../components/ComposeSheet', () => () => {
 describe('personal page controls', () => {
   beforeEach(() => {
     mockCompose = undefined;
+    mockLoadPersonalMedia.mockReset().mockResolvedValue({ photo: null, status: null });
     mockListMySubmissions.mockReset().mockResolvedValue({
       submissions: [{ id: 'pending-doc', content: 'Awaiting approval', reviewStatus: 'pending' }],
       nextOffset: null,
@@ -101,5 +106,26 @@ describe('personal page controls', () => {
     expect(screen.getByText('shorts for profile-owner')).toBeOnTheScreen();
     await act(async () => { fireEvent.press(screen.getByRole('tab', { name: 'tabs.live' })); });
     expect(screen.getByText('live for profile-owner')).toBeOnTheScreen();
+  });
+
+  it('opens the owner photo first and keeps editing available separately', async () => {
+    mockViewerId = owner;
+    mockLoadPersonalMedia.mockResolvedValue({ photo: { image: 'https://example.com/photo' }, status: null });
+    render(<UserProfileScreen />);
+    await act(async () => {});
+    fireEvent.press(screen.getByRole('button', { name: 'personalMedia.photo' }));
+    expect(screen.getByRole('button', { name: 'personalMedia.changeImage' })).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: 'common.close' }));
+    expect(screen.queryByRole('button', { name: 'personalMedia.changeImage' })).toBeNull();
+  });
+
+  it('opens an authorized visitor’s video even when the profile has no photo', async () => {
+    mockViewerId = 'visitor';
+    mockLoadPersonalMedia.mockResolvedValue({ photo: { video: 'https://example.com/video.mp4' }, status: null });
+    render(<UserProfileScreen />);
+    await act(async () => {});
+    fireEvent.press(screen.getByRole('button', { name: 'personalMedia.playVideo' }));
+    expect(screen.getByText('Full profile video')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'personalMedia.changeVideo' })).toBeNull();
   });
 });

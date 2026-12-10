@@ -3873,6 +3873,15 @@ const gu = {
     "alertSubmittedMessage": "પ્રાથમિકતાની સમીક્ષા માટે સૂચના મોકલવામાં આવી છે."
   },
   "shortsPlayer": {
+    "play": "વિડિયો ચલાવો",
+    "pause": "વિડિયો થોભાવો",
+    "mute": "અવાજ બંધ કરો",
+    "unmute": "અવાજ ચાલુ કરો",
+    "speed": "વિડિયોની ઝડપ",
+    "seek": "વિડિયોમાં સ્થાન",
+    "download": "વિડિયો ડાઉનલોડ કરો",
+    "downloadSaved": "વિડિયો સાચવાઈ ગયો",
+    "downloadFailed": "વિડિયો સાચવી શકાયો નથી. ફરી પ્રયાસ કરો.",
     "branding": "શોર્ટ્સ",
     "videoUnavailable": "વીડિયો ઉપલબ્ધ નથી",
     "openYouTube": "YouTubeમાં ખોલો",

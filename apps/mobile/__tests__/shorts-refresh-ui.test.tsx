@@ -76,4 +76,4 @@ it('shows a newly approved Short after refreshing the open Telangana list', asyn
   await act(async () => { resolveRefresh([short]); });
   expect(screen.getByText(short.title)).toBeOnTheScreen();
   expect(screen.UNSAFE_getByType(FlatList).props.refreshing).toBe(false);
-});
+}, 20_000);

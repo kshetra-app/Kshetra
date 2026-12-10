@@ -3873,6 +3873,15 @@ const kn = {
     "alertSubmittedMessage": "ಪರಿಶೀಲನೆಗಾಗಿ ಕಳುಹಿಸಲಾಗಿದೆ."
   },
   "shortsPlayer": {
+    "play": "ವೀಡಿಯೊ ಪ್ಲೇ ಮಾಡಿ",
+    "pause": "ವೀಡಿಯೊ ನಿಲ್ಲಿಸಿ",
+    "mute": "ಧ್ವನಿ ಆಫ್ ಮಾಡಿ",
+    "unmute": "ಧ್ವನಿ ಆನ್ ಮಾಡಿ",
+    "speed": "ವೀಡಿಯೊ ವೇಗ",
+    "seek": "ವೀಡಿಯೊದಲ್ಲಿನ ಸ್ಥಾನ",
+    "download": "ವೀಡಿಯೊ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    "downloadSaved": "ವೀಡಿಯೊ ಉಳಿಸಲಾಗಿದೆ",
+    "downloadFailed": "ವೀಡಿಯೊ ಉಳಿಸಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "branding": "ಶಾರ್ಟ್ಸ್",
     "videoUnavailable": "ವೀಡಿಯೊ ಲಭ್ಯವಿಲ್ಲ",
     "openYouTube": "YouTube ನಲ್ಲಿ ತೆರೆಯಿರಿ",

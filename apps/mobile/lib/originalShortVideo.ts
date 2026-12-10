@@ -1,4 +1,4 @@
-import { File } from 'expo-file-system';
+import { Directory, File, Paths } from 'expo-file-system';
 import { CONTENT_LIMITS } from '@kshetra/shared';
 import { supabase } from './supabase';
 
@@ -26,4 +26,40 @@ export async function resolveOriginalShortVideo(path: string) {
   if (!PATH.test(path)) return null;
   const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, 600);
   return error ? null : data?.signedUrl ?? null;
+}
+
+export async function downloadOriginalShortVideo(path: string, title: string): Promise<string | null> {
+  if (!PATH.test(path)) throw new Error('Invalid Short media path');
+  let folder: Awaited<ReturnType<typeof Directory.pickDirectoryAsync>>;
+  try {
+    folder = await Directory.pickDirectoryAsync();
+  } catch (error) {
+    if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'ERR_PICKER_CANCELLED') {
+      return null;
+    }
+    throw error;
+  }
+
+  const url = await resolveOriginalShortVideo(path);
+  if (!url) throw new Error('Short media is unavailable');
+  const id = path.split('/')[1].slice(0, -4);
+  const fileTitle = Array.from(title.trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_')).slice(0, 60).join('');
+  const filename = `${fileTitle || 'Poligram'}-${id.slice(0, 8)}.mp4`;
+  const temporary = new File(Paths.cache, `short-${id}-${Date.now()}.mp4`);
+  let saved: File | undefined;
+  try {
+    const downloaded = await File.downloadFileAsync(url, temporary);
+    if (downloaded.size <= 0 || downloaded.size > CONTENT_LIMITS.short.maxBytes) {
+      throw new Error('Invalid downloaded Short size');
+    }
+    saved = folder.createFile(filename, 'video/mp4');
+    saved.write(await downloaded.bytes());
+    if (saved.size !== downloaded.size) throw new Error('The Short could not be saved completely');
+    return saved.name;
+  } catch (error) {
+    if (saved?.exists) saved.delete();
+    throw error;
+  } finally {
+    if (temporary.exists) temporary.delete();
+  }
 }

@@ -3873,6 +3873,15 @@ const hi = {
     "alertSubmittedMessage": "प्राथमिकता समीक्षा के लिए मॉडरेटर को अलर्ट भेजा गया।"
   },
   "shortsPlayer": {
+    "play": "वीडियो चलाएँ",
+    "pause": "वीडियो रोकें",
+    "mute": "आवाज़ बंद करें",
+    "unmute": "आवाज़ चालू करें",
+    "speed": "वीडियो की गति",
+    "seek": "वीडियो में स्थान",
+    "download": "वीडियो डाउनलोड करें",
+    "downloadSaved": "वीडियो सहेजा गया",
+    "downloadFailed": "वीडियो सहेजा नहीं जा सका। फिर से कोशिश करें।",
     "branding": "शॉर्ट्स",
     "videoUnavailable": "वीडियो अनुपलब्ध",
     "openYouTube": "YouTube में खोलें",

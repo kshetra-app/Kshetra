@@ -3873,6 +3873,15 @@ const or = {
     "alertSubmittedMessage": "ପ୍ରାଥମିକତା ଦେଇ ସମୀକ୍ଷା କରିବା ପାଇଁ ସୂଚନା ପଠାଗଲା।"
   },
   "shortsPlayer": {
+    "play": "ଭିଡିଓ ଚଲାନ୍ତୁ",
+    "pause": "ଭିଡିଓ ଅଟକାନ୍ତୁ",
+    "mute": "ଶବ୍ଦ ବନ୍ଦ କରନ୍ତୁ",
+    "unmute": "ଶବ୍ଦ ଚାଲୁ କରନ୍ତୁ",
+    "speed": "ଭିଡିଓର ଗତି",
+    "seek": "ଭିଡିଓରେ ସ୍ଥାନ",
+    "download": "ଭିଡିଓ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+    "downloadSaved": "ଭିଡିଓ ସେଭ୍ ହୋଇଛି",
+    "downloadFailed": "ଭିଡିଓ ସେଭ୍ କରିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
     "branding": "ସର୍ଟସ",
     "videoUnavailable": "ଭିଡିଓ ଉପଲବ୍ଧ ନାହିଁ",
     "openYouTube": "YouTubeରେ ଖୋଲନ୍ତୁ",

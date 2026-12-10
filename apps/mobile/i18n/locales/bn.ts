@@ -3873,6 +3873,15 @@ const bn = {
     "alertSubmittedMessage": "অগ্রাধিকার দিয়ে পর্যালোচনার জন্য সতর্কতা পাঠানো হয়েছে।"
   },
   "shortsPlayer": {
+    "play": "ভিডিও চালান",
+    "pause": "ভিডিও থামান",
+    "mute": "শব্দ বন্ধ করুন",
+    "unmute": "শব্দ চালু করুন",
+    "speed": "ভিডিওর গতি",
+    "seek": "ভিডিওর বর্তমান অবস্থান",
+    "download": "ভিডিও ডাউনলোড করুন",
+    "downloadSaved": "ভিডিও সেভ হয়েছে",
+    "downloadFailed": "ভিডিও সেভ করা যায়নি। আবার চেষ্টা করুন।",
     "branding": "শর্টস",
     "videoUnavailable": "ভিডিও অনুপলব্ধ",
     "openYouTube": "YouTubeএ খুলুন",

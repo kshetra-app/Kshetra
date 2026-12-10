@@ -317,7 +317,14 @@ function PersonalPage({
     (avatarUrl && !/\/personal-media\/photo\//.test(avatarUrl) ? { uri: avatarUrl } : undefined);
   const activeStatus = personalMedia?.status?.active;
   const statusImage = personalMediaImage(viewerStatus?.image, token);
-  const modalVideo = personalMediaVideo(photoOpen ? personalMedia?.photo?.video : viewerStatus?.video, token);
+  const profileVideo = personalMediaVideo(personalMedia?.photo?.video, token);
+  const statusVideo = personalMediaVideo(viewerStatus?.video, token);
+  const canEditProfileMedia = isSelf && profile?.role !== 'party';
+  const canViewProfileMedia = Boolean(avatarSource || profileVideo);
+  const editProfileMedia = () => {
+    setPhotoOpen(false);
+    router.push({ pathname: '/personal-media', params: { kind: 'photo' } });
+  };
   const bio = typeof profile?.bio === 'string' ? profile.bio : null;
   const role = (profile?.role as UserRole) || 'citizen';
   const roleConfig = ROLE_CONFIG[role] || ROLE_CONFIG.citizen;
@@ -418,11 +425,11 @@ function PersonalPage({
                 <View style={[styles.heroAccent, { backgroundColor: colors.primary }]} />
                 <View style={styles.heroBody}>
                   <View style={styles.identityRow}>
-                    <Pressable accessibilityRole="button" disabled={!avatarSource && (!isSelf || role === 'party')}
-                      accessibilityLabel={t(!isSelf && personalMedia?.photo?.video ? 'personalMedia.playVideo' : 'personalMedia.photo')}
+                    <Pressable accessibilityRole="button" disabled={!canViewProfileMedia && !canEditProfileMedia}
+                      accessibilityLabel={t(profileVideo ? 'personalMedia.playVideo' : canViewProfileMedia ? 'personalMedia.photo' : 'personalMedia.addImage')}
                       onPress={() => {
-                        if (isSelf && role !== 'party') router.push({ pathname: '/personal-media', params: { kind: 'photo' } });
-                        else setPhotoOpen(true);
+                        if (canViewProfileMedia) setPhotoOpen(true);
+                        else if (canEditProfileMedia) editProfileMedia();
                       }}>
                       {avatarSource
                         ? <Image source={avatarSource} style={[styles.avatar, { backgroundColor: colors.primaryLight }]}
@@ -432,7 +439,7 @@ function PersonalPage({
                           <Text style={[styles.avatarLetter, { color: colors.primary }]}>{name.charAt(0).toUpperCase()}</Text>
                         </View>
                         )}
-                      {!!personalMedia?.photo?.video && (
+                      {profileVideo && (
                         <View style={{ position: 'absolute', bottom: 0, right: 0, borderRadius: 14,
                           width: 26, height: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary }}>
                           <Ionicons name="play" size={13} color="#fff" />
@@ -614,7 +621,7 @@ function PersonalPage({
         />
       )}
       <DiscoveryHubSheet visible={helpVisible} onClose={() => setHelpVisible(false)} sourceScreen="user-profile" />
-      <Modal visible={Boolean(viewerStatus) || photoOpen} animationType="fade"
+      <Modal visible={Boolean(viewerStatus) || (photoOpen && canViewProfileMedia)} animationType="fade"
         onRequestClose={() => { setViewerStatus(undefined); setPhotoOpen(false); }}>
         <View style={{ flex: 1, backgroundColor: colors.background, paddingTop: insets.top, paddingBottom: insets.bottom }}>
           <View style={[styles.header, { borderBottomColor: colors.border }]}>
@@ -623,16 +630,30 @@ function PersonalPage({
               <Ionicons name="close" size={26} color={colors.primary} />
             </Pressable>
             <Text style={[styles.headerTitle, { color: colors.text }]} numberOfLines={1}>{name}</Text>
+            {photoOpen && canEditProfileMedia && (
+              <Pressable accessibilityRole="button"
+                accessibilityLabel={t(profileVideo ? 'personalMedia.changeVideo' : 'personalMedia.changeImage')}
+                onPress={editProfileMedia} style={styles.iconButton}>
+                <Ionicons name="create-outline" size={22} color={colors.primary} />
+              </Pressable>
+            )}
           </View>
-          <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 20, gap: 14 }}>
-            {modalVideo ? <PersonalVideoPlayer key={modalVideo.uri} source={modalVideo} />
-              : (photoOpen ? avatarSource : statusImage) && <Image source={photoOpen ? avatarSource : statusImage}
-                contentFit="contain" cachePolicy="none"
-                style={{ width: '100%', aspectRatio: 1, borderRadius: 12 }} />}
-            {!!viewerStatus?.text && <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 29 }}>
-              {viewerStatus.text}
-            </Text>}
-          </ScrollView>
+          {photoOpen ? (
+            <View style={styles.profileMediaPreview}>
+              {profileVideo ? <PersonalVideoPlayer key={profileVideo.uri} source={profileVideo} fill />
+                : avatarSource && <Image source={avatarSource} contentFit="contain" cachePolicy="none"
+                  accessible accessibilityLabel={t('personalMedia.photo')} style={StyleSheet.absoluteFill} />}
+            </View>
+          ) : (
+            <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 20, gap: 14 }}>
+              {statusVideo ? <PersonalVideoPlayer key={statusVideo.uri} source={statusVideo} />
+                : statusImage && <Image source={statusImage} contentFit="contain" cachePolicy="none"
+                  style={{ width: '100%', aspectRatio: 1, borderRadius: 12 }} />}
+              {!!viewerStatus?.text && <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 29 }}>
+                {viewerStatus.text}
+              </Text>}
+            </ScrollView>
+          )}
         </View>
       </Modal>
     </View>
@@ -641,6 +662,7 @@ function PersonalPage({
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
+  profileMediaPreview: { flex: 1, backgroundColor: '#000000' },
   header: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: StyleSheet.hairlineWidth, paddingHorizontal: 10 },
   headerTitle: { flex: 1, textAlign: 'center', fontWeight: '800', fontSize: 17 },
   iconButton: { minHeight: 48, minWidth: 48, alignItems: 'center', justifyContent: 'center' },

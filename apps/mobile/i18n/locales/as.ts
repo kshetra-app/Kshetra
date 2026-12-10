@@ -3873,6 +3873,15 @@ const as = {
     "alertSubmittedMessage": "অগ্ৰাধিকাৰেৰে পৰ্যালোচনা কৰিবলৈ জাননী পঠিওৱা হ’ল।"
   },
   "shortsPlayer": {
+    "play": "ভিডিঅ’ চলাওক",
+    "pause": "ভিডিঅ’ ৰখাওক",
+    "mute": "শব্দ বন্ধ কৰক",
+    "unmute": "শব্দ চালু কৰক",
+    "speed": "ভিডিঅ’ৰ গতি",
+    "seek": "ভিডিঅ’ৰ বৰ্তমান অৱস্থান",
+    "download": "ভিডিঅ’ ডাউনলোড কৰক",
+    "downloadSaved": "ভিডিঅ’ সংৰক্ষণ কৰা হ’ল",
+    "downloadFailed": "ভিডিঅ’ সংৰক্ষণ কৰিব পৰা নগ’ল। পুনৰ চেষ্টা কৰক।",
     "branding": "শ্বৰ্টছ",
     "videoUnavailable": "ভিডিঅ' উপলব্ধ নহয়",
     "openYouTube": "YouTubeত খোলক",

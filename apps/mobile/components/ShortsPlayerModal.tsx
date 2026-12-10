@@ -3,9 +3,9 @@ import { WritingKeyboardButton } from './WritingTools';
 import { useDraftDismissal } from '../lib/draftNavigation';
 import ContentTranslation from './ContentTranslation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
-import { resolveOriginalShortVideo } from '../lib/originalShortVideo';
 import { contributorRoute } from '../lib/contributorRoute';
 import { useRouter } from 'expo-router';
+import ShortVideoPlayback from './ShortVideoPlayback';
 
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -30,7 +30,6 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { WebView } from 'react-native-webview';
 import type { PoliticalShort } from '../data/politicalShortsData';
 import { formatCount } from '../data/politicalShortsData';
 import { usePoliticalShortsStore } from '../stores/politicalShorts';
@@ -124,6 +123,7 @@ export default function ShortsPlayerModal({
       presentationStyle="fullScreen"
       onRequestClose={onClose}
       statusBarTranslucent
+      navigationBarTranslucent
     >
       <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
       <View style={styles.container} onLayout={measureViewport}>
@@ -207,8 +207,6 @@ function ShortPageItem({
   const { t: translateScreenLabel } = useScreenTranslation();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const [webViewLoading, setWebViewLoading] = useState(true);
-  const [videoError, setVideoError] = useState(false);
   const [commentsVisible, setCommentsVisible] = useState(false);
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -423,70 +421,12 @@ function ShortPageItem({
     ]);
   }
 
-  const [streamUrl, setStreamUrl] = useState<string | null>(null);
-  const [playbackAttempt, setPlaybackAttempt] = useState(0);
-  useEffect(() => {
-    if (!isActive) return;
-    let current = true;
-    setVideoError(false);
-    setStreamUrl(null);
-    setWebViewLoading(true);
-    resolveOriginalShortVideo(item.videoUrl).then((url) => {
-      if (!current) return;
-      if (url) setStreamUrl(url);
-      else { setWebViewLoading(false); setVideoError(true); }
-    }).catch(() => {
-      if (current) { setWebViewLoading(false); setVideoError(true); }
-    });
-    return () => { current = false; };
-  }, [isActive, item.videoUrl, playbackAttempt]);
-
-  const playerHtml = useMemo(() => {
-    const safeUrl = (streamUrl ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-    return `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
-      <body style="margin:0;background:black">
-      <video src="${safeUrl}" style="width:100vw;height:100vh;object-fit:contain"
-        playsinline controls autoplay muted loop
-        onloadeddata="window.ReactNativeWebView.postMessage('ready')"
-        onerror="window.ReactNativeWebView.postMessage('error')"></video></body>`;
-  }, [streamUrl]);
-
   return (
     <View style={[styles.shortPage, { height: pageHeight }]}>
-      {isActive && streamUrl && !videoError && (
-        <View style={StyleSheet.absoluteFill}>
-          <WebView
-            key={streamUrl}
-            style={{ flex: 1, backgroundColor: '#000' }}
-            source={{ html: playerHtml }}
-            allowsInlineMediaPlayback
-            mediaPlaybackRequiresUserAction={false}
-            onShouldStartLoadWithRequest={(request) => request.url === 'about:blank'}
-            onMessage={(event) => {
-              setWebViewLoading(false);
-              if (event.nativeEvent.data === 'error') setVideoError(true);
-            }}
-            onError={() => { setWebViewLoading(false); setVideoError(true); }}
-          />
-        </View>
-      )}
-      {isActive && webViewLoading && !videoError && (
-        <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.loaderContainer]}>
-          <ActivityIndicator size="large" color="#4F8EF7" />
-        </View>
-      )}
-      {isActive && videoError && (
-        <View style={[StyleSheet.absoluteFill, styles.loaderContainer]}>
-          <Ionicons name="alert-circle" size={48} color="#EF4444" />
-          <Text style={{ color: '#FFFFFF' }}>{t('shortsPlayer.videoUnavailable')}</Text>
-          <Pressable onPress={() => setPlaybackAttempt((attempt) => attempt + 1)} style={{ padding: 16 }}>
-            <Text style={{ color: '#4F8EF7' }}>{t('common.retry')}</Text>
-          </Pressable>
-        </View>
-      )}
-
+      <View style={styles.playbackStage}>
+      {isActive && <ShortVideoPlayback key={item.id} path={item.videoUrl} title={item.title} />}
       {/* Right sidebar — interaction buttons */}
-      <View style={[styles.sidebar, { bottom: 140 + insets.bottom }]}>
+      <View style={styles.sidebar}>
         {/* Approve/Promote Button */}
         <Pressable style={styles.sidebarBtn} onPress={handleApproveAction} disabled={isApproved}>
           <Animated.View style={{ transform: [{ scale: isApproved ? pulseAnim : 1 }] }}>
@@ -536,6 +476,7 @@ function ShortPageItem({
           />
           <Text style={styles.sidebarCount}>{saved ? translateScreenLabel("screenLabels.ShortsPlayerModal.saved") : translateScreenLabel("common.save")}</Text>
         </Pressable>
+      </View>
       </View>
 
       {/* Bottom metadata overlay — minimal & clean */}
@@ -773,16 +714,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#000000',
   },
   shortPage: {
-    justifyContent: 'center',
-    alignItems: 'center',
     backgroundColor: '#000000',
     overflow: 'hidden',
   },
-  loaderContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#000000',
-  },
+  playbackStage: { flex: 1, minHeight: 0 },
 
   // ── Top bar ──────────────────────────────────────────────────
   topBar: {
@@ -820,8 +755,9 @@ const styles = StyleSheet.create({
   sidebar: {
     position: 'absolute',
     right: 12,
+    bottom: 104,
     alignItems: 'center',
-    gap: 20,
+    gap: 12,
     zIndex: 10,
   },
   sidebarBtn: {
@@ -836,10 +772,8 @@ const styles = StyleSheet.create({
 
   // ── Bottom overlay ───────────────────────────────────────────
   bottomOverlay: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 70, // leave space for sidebar
+    paddingTop: 8,
+    backgroundColor: '#000000',
     zIndex: 10,
   },
   bottomGradient: {

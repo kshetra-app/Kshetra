@@ -3873,6 +3873,15 @@ const mr = {
     "alertSubmittedMessage": "प्राथमिकता समीक्षा के लिए मॉडरेटर को अलर्ट भेजा गया।"
   },
   "shortsPlayer": {
+    "play": "व्हिडिओ सुरू करा",
+    "pause": "व्हिडिओ थांबवा",
+    "mute": "आवाज बंद करा",
+    "unmute": "आवाज सुरू करा",
+    "speed": "व्हिडिओचा वेग",
+    "seek": "व्हिडिओमधील स्थान",
+    "download": "व्हिडिओ डाउनलोड करा",
+    "downloadSaved": "व्हिडिओ जतन झाला",
+    "downloadFailed": "व्हिडिओ जतन करता आला नाही. पुन्हा प्रयत्न करा.",
     "branding": "शॉर्ट्स",
     "videoUnavailable": "व्हिडिओ उपलब्ध नाही",
     "openYouTube": "YouTubeवर उघडा",

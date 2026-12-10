@@ -3873,6 +3873,15 @@ const pa = {
     "alertSubmittedMessage": "ਪਹਿਲ ਦੇ ਆਧਾਰ ’ਤੇ ਸਮੀਖਿਆ ਲਈ ਸੂਚਨਾ ਭੇਜ ਦਿੱਤੀ।"
   },
   "shortsPlayer": {
+    "play": "ਵੀਡੀਓ ਚਲਾਓ",
+    "pause": "ਵੀਡੀਓ ਰੋਕੋ",
+    "mute": "ਆਵਾਜ਼ ਬੰਦ ਕਰੋ",
+    "unmute": "ਆਵਾਜ਼ ਚਾਲੂ ਕਰੋ",
+    "speed": "ਵੀਡੀਓ ਦੀ ਰਫ਼ਤਾਰ",
+    "seek": "ਵੀਡੀਓ ਵਿੱਚ ਥਾਂ",
+    "download": "ਵੀਡੀਓ ਡਾਊਨਲੋਡ ਕਰੋ",
+    "downloadSaved": "ਵੀਡੀਓ ਸੰਭਾਲ ਲਈ ਗਈ ਹੈ",
+    "downloadFailed": "ਵੀਡੀਓ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "branding": "ਸ਼ੌਰਟਸ",
     "videoUnavailable": "ਵੀਡੀਓ ਉਪਲਬਧ ਨਹੀਂ",
     "openYouTube": "YouTubeਤੇ ਖੋਲ੍ਹੋ",

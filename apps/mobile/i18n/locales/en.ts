@@ -3873,6 +3873,15 @@ const en =  {
     "alertSubmittedMessage": "Alert sent to moderators for priority review."
   },
   "shortsPlayer": {
+    "play": "Play video",
+    "pause": "Pause video",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "speed": "Playback speed",
+    "seek": "Playback position",
+    "download": "Download video",
+    "downloadSaved": "Video saved",
+    "downloadFailed": "Could not save the video. Try again.",
     "branding": "Shorts",
     "videoUnavailable": "Video Unavailable",
     "openYouTube": "Open in YouTube",
