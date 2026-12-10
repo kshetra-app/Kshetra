@@ -25,8 +25,8 @@ import {
   KeyboardAvoidingView,
   Alert,
   Share,
+  type LayoutChangeEvent,
   type ViewToken,
-  useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -56,9 +56,14 @@ export default function ShortsPlayerModal({
   initialIndex,
   onClose,
 }: ShortsPlayerModalProps) {
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { width: screenWidth, height: screenHeight } = useWindowDimensions();
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
+  const [pageHeight, setPageHeight] = useState(0);
+
+  const measureViewport = useCallback(({ nativeEvent }: LayoutChangeEvent) => {
+    setPageHeight(nativeEvent.layout.height);
+  }, []);
   
   // State from stores
   const authUser = useAuthStore((s) => s.user);
@@ -98,8 +103,7 @@ export default function ShortsPlayerModal({
         <ShortPageItem
           item={item}
           isActive={isActive}
-          screenWidth={screenWidth}
-          screenHeight={screenHeight}
+          pageHeight={pageHeight}
           userConstituencyId={userConstituencyId}
           isApproved={isApproved}
           isFlagged={isFlagged}
@@ -110,7 +114,7 @@ export default function ShortsPlayerModal({
         />
       );
     },
-    [currentIndex, screenWidth, screenHeight, userApprovals, flaggedShorts, userId, userConstituencyId, approveShort, flagShort, incrementViews, onClose]
+    [currentIndex, pageHeight, userApprovals, flaggedShorts, userId, userConstituencyId, approveShort, flagShort, incrementViews, onClose]
   );
 
   return (
@@ -122,27 +126,41 @@ export default function ShortsPlayerModal({
       statusBarTranslucent
     >
       <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
-      <View style={styles.container}>
-        <FlatList
-          data={shorts}
-          keyExtractor={(item) => item.id}
-          renderItem={renderShort}
-          pagingEnabled
-          showsVerticalScrollIndicator={false}
-          snapToAlignment="start"
-          decelerationRate="fast"
-          initialScrollIndex={initialIndex}
-          getItemLayout={(_, index) => ({
-            length: screenHeight,
-            offset: screenHeight * index,
-            index,
-          })}
-          onViewableItemsChanged={onViewableItemsChanged}
-          viewabilityConfig={viewabilityConfig}
-        />
+      <View style={styles.container} onLayout={measureViewport}>
+        {pageHeight > 0 && (
+          <FlatList
+            key={pageHeight}
+            data={shorts}
+            keyExtractor={(item) => item.id}
+            renderItem={renderShort}
+            pagingEnabled
+            showsVerticalScrollIndicator={false}
+            snapToAlignment="start"
+            decelerationRate="fast"
+            initialScrollIndex={currentIndex}
+            getItemLayout={(_, index) => ({
+              length: pageHeight,
+              offset: pageHeight * index,
+              index,
+            })}
+            onViewableItemsChanged={onViewableItemsChanged}
+            viewabilityConfig={viewabilityConfig}
+          />
+        )}
+
+        <View pointerEvents="box-none" style={[styles.topBar, { paddingTop: insets.top + 8 }]}>
+          <Pressable style={styles.closeBtn} onPress={onClose} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('common.back')}>
+            <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+          </Pressable>
+          <View style={styles.brandingRow}>
+            <Ionicons name="play-circle" size={18} color="#FF4444" />
+            <Text style={styles.brandingText}>{t('shortsPlayer.branding')}</Text>
+          </View>
+          <View style={{ width: 36 }} />
+        </View>
 
         {/* Progress dots at the top */}
-        <View style={[styles.progressContainer, { top: insets.top + 48 }]}>
+        <View pointerEvents="none" style={[styles.progressContainer, { top: insets.top + 48 }]}>
           {shorts.map((_, i) => (
             <View
               key={i}
@@ -162,8 +180,7 @@ export default function ShortsPlayerModal({
 interface ShortPageItemProps {
   item: PoliticalShort;
   isActive: boolean;
-  screenWidth: number;
-  screenHeight: number;
+  pageHeight: number;
   userConstituencyId: string | undefined;
   isApproved: boolean;
   isFlagged: boolean;
@@ -176,8 +193,7 @@ interface ShortPageItemProps {
 function ShortPageItem({
   item,
   isActive,
-  screenWidth,
-  screenHeight,
+  pageHeight,
   userConstituencyId,
   isApproved,
   isFlagged,
@@ -436,7 +452,7 @@ function ShortPageItem({
   }, [streamUrl]);
 
   return (
-    <View style={[styles.shortPage, { width: screenWidth, height: screenHeight }]}>
+    <View style={[styles.shortPage, { height: pageHeight }]}>
       {isActive && streamUrl && !videoError && (
         <View style={StyleSheet.absoluteFill}>
           <WebView
@@ -468,18 +484,6 @@ function ShortPageItem({
           </Pressable>
         </View>
       )}
-
-      {/* Top bar */}
-      <View style={[styles.topBar, { paddingTop: insets.top + 8 }]}>
-        <Pressable style={styles.closeBtn} onPress={onClose} hitSlop={12}>
-          <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
-        </Pressable>
-        <View style={styles.brandingRow}>
-          <Ionicons name="play-circle" size={18} color="#FF4444" />
-          <Text style={styles.brandingText}>{t('shortsPlayer.branding')}</Text>
-        </View>
-        <View style={{ width: 36 }} />
-      </View>
 
       {/* Right sidebar — interaction buttons */}
       <View style={[styles.sidebar, { bottom: 140 + insets.bottom }]}>
@@ -577,7 +581,7 @@ function ShortPageItem({
           {!!item.title?.trim() && (
             <View style={styles.descriptionPanel}>
               {descriptionExpanded && (
-                <ScrollView nestedScrollEnabled style={{ maxHeight: screenHeight * 0.28 }}>
+                <ScrollView nestedScrollEnabled style={{ maxHeight: pageHeight * 0.28 }}>
                   <Text selectable style={styles.shortDesc}>{item.description || item.title}</Text>
                   <ContentTranslation
                     text={[item.title, item.description].filter(Boolean).join('\n\n')}
