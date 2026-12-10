@@ -22,8 +22,9 @@ import { Alert } from 'react-native';
 import { useAuthStore } from '../stores/auth';
 import { useContributorVerificationStore } from '../stores/contributorVerification';
 import * as dataService from '../lib/supabaseDataService';
-import { submitKYC } from '../lib/contentAccountability';
+import { gateContentAction, submitKYC } from '../lib/contentAccountability';
 import type { ContributorKYCStatusRecord } from '../lib/contentAccountabilityTypes';
+import i18n from '../i18n';
 
 const pendingRecord: ContributorKYCStatusRecord = {
   id: 'server-kyc-row',
@@ -97,6 +98,22 @@ describe('Contributor KYC server-backed submission', () => {
     expect(useContributorVerificationStore.getState().showKYCSheet).toBe(true);
     store.setKYCRecord({ ...pendingRecord, status: 'verified' });
     expect(useContributorVerificationStore.getState().showKYCSheet).toBe(false);
+  });
+
+  it('explains that a publishing attempt was not sent while verification is pending', () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+    const store = useContributorVerificationStore.getState();
+    store.setKYCRecord(pendingRecord);
+
+    expect(gateContentAction('create_post')).toBe(false);
+    expect(alert).toHaveBeenCalledWith(
+      i18n.t('kycSheet.title'),
+      i18n.t('kycSheet.pendingActionMsg'),
+      expect.any(Array),
+    );
+    store.setKYCRecord({ ...pendingRecord, status: 'verified' });
+    expect(gateContentAction('create_post')).toBe(true);
+    expect(alert).toHaveBeenCalledTimes(1);
   });
 
   it('does not claim success or set a local record when the server rejects persistence', async () => {

@@ -99,8 +99,8 @@ export function gateContentAction(actionType: ContentActionType): boolean {
 
     case 'kyc_pending':
       Alert.alert(
-        'Verification Pending',
-        'Your contributor verification is being reviewed. You will be able to post once verified.',
+        i18n.t('kycSheet.title'),
+        i18n.t('kycSheet.pendingActionMsg'),
         [
           { text: i18n.t('common.ok'), style: 'cancel' },
           { text: i18n.t('common.refresh', { defaultValue: 'Refresh' }), onPress: () => void retryContributorStatus(userId, actionType) },
