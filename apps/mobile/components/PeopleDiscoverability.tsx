@@ -55,6 +55,9 @@ export function PeopleDiscoverability({ userId }: { userId: string }) {
           <Switch
             accessibilityLabel={t('peopleSearch.allow')}
             value={enabled}
+            trackColor={{ false: colors.textMuted, true: colors.primary }}
+            thumbColor="#FFFFFF"
+            ios_backgroundColor={colors.textMuted}
             onValueChange={(value) => void save(value)}
           />
         ) : null}

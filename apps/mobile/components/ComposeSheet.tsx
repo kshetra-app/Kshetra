@@ -14,6 +14,7 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
@@ -71,6 +72,7 @@ export default function ComposeSheet({
 }: ComposeSheetProps) {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
 
   const [kind, setKind] = useState(initialKind);
   const [shortTitle, setShortTitle] = useState('');
@@ -476,7 +478,12 @@ export default function ComposeSheet({
       <View
         style={[
           styles.container,
-          { backgroundColor: colors.background },
+          {
+            backgroundColor: colors.background,
+            paddingTop: insets.top,
+            paddingLeft: insets.left,
+            paddingRight: insets.right,
+          },
         ]}
       >
         <KeyboardAvoidingView
