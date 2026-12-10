@@ -315,20 +315,22 @@ export async function submitKYC(
     return false;
   }
   if (!submission.selfieUri || submission.termsAccepted !== true) return false;
+  if (store.kycLoading) return false;
 
+  const ownsSubmission = () =>
+    useAuthStore.getState().user?.id === userId &&
+    useContributorVerificationStore.getState().ownerUserId === userId;
   store.setKYCLoading(true);
 
   try {
     const existing = await getContributorKYCStatus(userId);
+    if (!ownsSubmission()) return false;
     if (!existing.success) throw new Error('Verification status could not be checked');
     if (existing.record && existing.record.status !== 'rejected') {
-      if (useAuthStore.getState().user?.id !== userId) return false;
       store.setKYCRecord(existing.record);
       if (existing.record.status === 'suspended' || existing.record.status === 'revoked') {
         throw new Error('This verification cannot be resubmitted. Please contact support if you believe this is an error.');
       }
-      store.setShowKYCSheet(false);
-      store.setKYCLoading(false);
       return true;
     }
 
@@ -358,20 +360,20 @@ export async function submitKYC(
       termsAccepted: submission.termsAccepted,
     });
     if (!result.success || !result.record) throw new Error('Verification submission could not be saved');
-    if (useAuthStore.getState().user?.id !== userId || store.ownerUserId !== userId) return false;
+    if (!ownsSubmission()) return false;
     store.setKYCRecord(result.record);
-    store.setShowKYCSheet(false);
-    store.setKYCLoading(false);
     return true;
   } catch (error) {
+    if (!ownsSubmission()) return false;
     console.error('[CCA] KYC submission failed:', error);
-    store.setKYCLoading(false);
     Alert.alert(
       'Submission Not Saved',
       error instanceof Error ? error.message : 'The service could not save your submission. Please try again.',
       [{ text: 'OK' }],
     );
     return false;
+  } finally {
+    if (ownsSubmission()) store.setKYCLoading(false);
   }
 }
 

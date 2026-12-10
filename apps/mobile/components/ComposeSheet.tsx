@@ -12,7 +12,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  StatusBar,
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -91,6 +90,25 @@ export default function ComposeSheet({
   const [linkUrl, setLinkUrl] = useState('');
 
   const inputRef = useRef<TextInput>(null);
+  const scrollRef = useRef<ScrollView>(null);
+  const shortTitleRef = useRef<TextInput>(null);
+  const shortDescriptionRef = useRef<TextInput>(null);
+  const scrollOffset = useRef(0);
+
+  // Android 10 and earlier may resize a dialog without sending a keyboard event.
+  const revealFocusedShortField = () => {
+    const input = shortTitleRef.current?.isFocused() ? shortTitleRef.current : shortDescriptionRef.current;
+    const scroll = scrollRef.current;
+    if (!scroll || !input?.isFocused()) return;
+
+    scroll.getNativeScrollRef()?.measureInWindow((_x, top, _width, height) => {
+      input.measureInWindow((_inputX, inputTop, _inputWidth, inputHeight) => {
+        if (!input.isFocused()) return;
+        const overflow = inputTop + inputHeight + 12 - (top + height);
+        if (overflow > 0) scroll.scrollTo({ y: scrollOffset.current + overflow, animated: false });
+      });
+    });
+  };
   const user = useAuthStore((s) => s.user);
   const stateCode = useActiveStateStore((s) => s.stateCode);
   const stateName = (STATES as Record<string, { name: string }>)[stateCode]?.name ?? stateCode;
@@ -454,12 +472,11 @@ export default function ComposeSheet({
 
 
   return (
-    <Modal visible={visible} onRequestClose={closeDraft} animationType="slide" statusBarTranslucent>
+    <Modal visible={visible} onRequestClose={closeDraft} animationType="slide">
       <View
         style={[
           styles.container,
           { backgroundColor: colors.background },
-          Platform.OS === 'android' && { paddingTop: StatusBar.currentHeight || 20 },
         ]}
       >
         <KeyboardAvoidingView
@@ -493,7 +510,15 @@ export default function ComposeSheet({
             </Pressable>
           </View>
 
-          <ScrollView style={styles.scroll} keyboardShouldPersistTaps="handled">
+          <ScrollView
+            ref={scrollRef}
+            style={styles.scroll}
+            contentContainerStyle={styles.scrollContent}
+            keyboardShouldPersistTaps="handled"
+            onLayout={isShort ? revealFocusedShortField : undefined}
+            onScroll={(event) => { scrollOffset.current = event.nativeEvent.contentOffset.y; }}
+            scrollEventThrottle={16}
+          >
             <DiscoveryGuideHint sourceScreen={kind === 'short' ? 'shorts' : 'feed'} topic={kind === 'short' ? 'upload' : postType === 'poll' ? 'poll' : 'compose'} />
             {publishingPage && (
               <Text style={{ color: colors.primary, fontWeight: '700', margin: 16 }}>
@@ -535,9 +560,26 @@ export default function ComposeSheet({
                   </View>}
 
                 <Text style={{color:colors.text}}>{t('uploadShort.inputTitle')}</Text>
-                <TextInput accessibilityLabel={t('uploadShort.inputTitle')} style={[styles.shortInput,{color:colors.text,borderColor:colors.border}]} value={shortTitle} onChangeText={setShortTitle} maxLength={shortLimits.title} />
+                <TextInput
+                  ref={shortTitleRef}
+                  accessibilityLabel={t('uploadShort.inputTitle')}
+                  onFocus={revealFocusedShortField}
+                  style={[styles.shortInput, { color: colors.text, borderColor: colors.border }]}
+                  value={shortTitle}
+                  onChangeText={setShortTitle}
+                  maxLength={shortLimits.title}
+                />
                 <Text style={{color:colors.text}}>{t('uploadShort.inputDescription')}</Text>
-                <TextInput accessibilityLabel={t('uploadShort.inputDescription')} style={[styles.shortInput,{color:colors.text,borderColor:colors.border}]} value={shortDescription} onChangeText={setShortDescription} multiline maxLength={shortLimits.description} />
+                <TextInput
+                  ref={shortDescriptionRef}
+                  accessibilityLabel={t('uploadShort.inputDescription')}
+                  onFocus={revealFocusedShortField}
+                  style={[styles.shortInput, styles.shortDescription, { color: colors.text, borderColor: colors.border }]}
+                  value={shortDescription}
+                  onChangeText={setShortDescription}
+                  multiline
+                  maxLength={shortLimits.description}
+                />
                 <Text style={{color: colors.textMuted}}>{shortDescription.length}/{shortLimits.description}</Text>
                 <Pressable onPress={pickShortVideo} accessibilityRole="button" style={[styles.shortInput, {borderColor: colors.border}]}>
                   <Text style={{color: colors.primary}}>{shortVideo ? t('uploadShort.changeDeviceVideo', {defaultValue: 'Change selected video'}) : t('uploadShort.chooseDeviceVideo', {defaultValue: 'Choose video from device'})}</Text>
@@ -830,7 +872,6 @@ export default function ComposeSheet({
             )}
 
             </>)}
-            <View style={{ height: 40 }} />
           </ScrollView>
         </KeyboardAvoidingView>
       </View>
@@ -852,6 +893,9 @@ const styles = StyleSheet.create({
     borderBottomWidth: 0.5,
   },
   headerTitle: {
+    flex: 1,
+    textAlign: 'center',
+    marginHorizontal: 8,
     fontSize: 17,
     fontWeight: '800',
   },
@@ -870,7 +914,10 @@ const styles = StyleSheet.create({
   },
   scroll: {
     flex: 1,
+  },
+  scrollContent: {
     paddingHorizontal: 16,
+    paddingBottom: 40,
   },
   sectionRow: {
     marginTop: 12,
@@ -936,6 +983,7 @@ const styles = StyleSheet.create({
   },
   shortFields:{gap:10,marginTop:16},
   shortInput:{borderWidth:1,borderRadius:10,paddingHorizontal:14,paddingVertical:10,fontSize:16},
+  shortDescription: { minHeight: 96, maxHeight: 144, textAlignVertical: 'top' },
   shortAgreement:{flexDirection:'row',alignItems:'center',gap:8,minHeight:44},
   charCount: {
     fontSize: 12,

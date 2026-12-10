@@ -1,6 +1,6 @@
 import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   View,
@@ -43,18 +43,8 @@ export default function KYCVerificationSheet() {
   const [selfieUri, setSelfieUri] = useState<string | null>(null);
   const [selfieMimeType, setSelfieMimeType] = useState<string | null>(null);
   const [termsAccepted, setTermsAccepted] = useState(false);
-  const [step, setStep] = useState<'info' | 'selfie' | 'terms' | 'done'>('info');
-
-  useEffect(() => {
-    if (!visible) {
-      setStep('info');
-      setFullName('');
-      setPhone('');
-      setSelfieUri(null);
-      setSelfieMimeType(null);
-      setTermsAccepted(false);
-    }
-  }, [visible]);
+  const [step, setStep] = useState<'info' | 'selfie' | 'terms'>('info');
+  const submitted = kycRecord?.status === 'pending';
 
   const completeness = getKYCCompleteness({
     fullLegalName: fullName,
@@ -99,31 +89,20 @@ export default function KYCVerificationSheet() {
       return;
     }
 
-    const userId = user.id;
-    const success = await submitKYC(userId, {
+    await submitKYC(user.id, {
       fullLegalName: fullName,
       phoneNumber: phone,
       selfieUri,
       selfieMimeType,
       termsAccepted,
     });
-
-    if (success) {
-      setStep('done');
-      setTimeout(() => setShowKYCSheet(false), 1500);
-    }
   };
 
   const onClose = useDraftDismissal(
-    step !== 'done' && Boolean(fullName.trim() || phone.trim() || selfieUri || termsAccepted),
+    !submitted && Boolean(fullName.trim() || phone.trim() || selfieUri || termsAccepted),
     kycLoading,
     () => setShowKYCSheet(false),
   );
-
-  // If already verified, show status
-  if (kycRecord?.status === 'verified') {
-    return null;
-  }
 
   return (
     <Modal
@@ -151,14 +130,22 @@ export default function KYCVerificationSheet() {
           <View style={{ width: 24 }} />
         </View>
 
-        {step === 'done' ? (
-          <View style={styles.doneContainer}>
+        {submitted ? (
+          <ScrollView contentContainerStyle={styles.doneContainer}>
             <Ionicons name="shield-checkmark" size={64} color="#10B981" />
-            <Text style={styles.doneTitle}>{t('kycSheet.submitted')}</Text>
+            <Text accessibilityRole="header" style={styles.doneTitle}>{t('kycSheet.submitted')}</Text>
             <Text style={styles.doneSubtitle}>
               {t('kycSheet.pendingReviewMsg')}
             </Text>
-          </View>
+            <Pressable
+              accessibilityRole="button"
+              style={styles.submitButton}
+              onPress={onClose}
+              disabled={kycLoading}
+            >
+              <Text style={styles.submitButtonText}>{t('common.done')}</Text>
+            </Pressable>
+          </ScrollView>
         ) : (
           <ScrollView style={styles.scroll} keyboardShouldPersistTaps="handled">
             <DiscoveryGuideHint sourceScreen="profile" topic={step === 'info' ? 'identity_details' : step} />
@@ -635,11 +622,12 @@ const styles = StyleSheet.create({
     opacity: 0.4,
   },
   doneContainer: {
-    flex: 1,
+    flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
     gap: 12,
     paddingHorizontal: 40,
+    paddingVertical: 24,
   },
   doneTitle: {
     fontSize: 24,

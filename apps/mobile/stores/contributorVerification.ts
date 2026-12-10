@@ -128,8 +128,15 @@ export const useContributorVerificationStore = create<ContributorVerificationSta
       },
 
       setKYCRecord: (record) => {
-        if (record.userId !== get().ownerUserId) return;
-        set({ kycRecord: record, kycLoadState: 'ready' });
+        set((state) => {
+          if (record.userId !== state.ownerUserId) return state;
+          return {
+            kycRecord: record,
+            kycLoadState: 'ready',
+            showKYCSheet: state.showKYCSheet &&
+              (record.status === 'pending' || record.status === 'rejected'),
+          };
+        });
       },
 
       clearServerStatus: (userId) => {

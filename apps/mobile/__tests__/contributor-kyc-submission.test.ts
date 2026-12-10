@@ -55,6 +55,9 @@ describe('Contributor KYC server-backed submission', () => {
   });
 
   it('sets local status only after the server confirms a persisted pending record', async () => {
+    const store = useContributorVerificationStore.getState();
+    store.clearServerStatus('account-a');
+    store.setShowKYCSheet(true);
     const getStatus = jest.spyOn(dataService, 'getContributorKYCStatus').mockResolvedValue({
       success: true,
       record: null,
@@ -76,7 +79,24 @@ describe('Contributor KYC server-backed submission', () => {
     expect(success).toBe(true);
     expect(getStatus).toHaveBeenCalledWith('account-a');
     expect(submit).toHaveBeenCalledWith('account-a', expect.objectContaining({ termsAccepted: true }));
-    expect(useContributorVerificationStore.getState().kycRecord).toEqual(pendingRecord);
+    expect(useContributorVerificationStore.getState()).toMatchObject({
+      kycRecord: pendingRecord,
+      showKYCSheet: true,
+      kycLoading: false,
+    });
+    store.setShowKYCSheet(false);
+    store.setShowKYCSheet(true);
+    expect(useContributorVerificationStore.getState().showKYCSheet).toBe(false);
+  });
+
+  it('closes an open verification sheet when a refreshed record is approved', () => {
+    const store = useContributorVerificationStore.getState();
+    store.clearServerStatus('account-a');
+    store.setShowKYCSheet(true);
+    store.setKYCRecord(pendingRecord);
+    expect(useContributorVerificationStore.getState().showKYCSheet).toBe(true);
+    store.setKYCRecord({ ...pendingRecord, status: 'verified' });
+    expect(useContributorVerificationStore.getState().showKYCSheet).toBe(false);
   });
 
   it('does not claim success or set a local record when the server rejects persistence', async () => {
