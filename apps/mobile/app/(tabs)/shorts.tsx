@@ -2,7 +2,7 @@ import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import CommunityGeographySelector from '../../components/CommunityGeographySelector';
 import { useCommunityGeography } from '../../lib/useCommunityGeography';
 import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import {
   View,
   Text,
@@ -55,6 +55,7 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
   const [uploadVisible, setUploadVisible] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [linkedShort, setLinkedShort] = useState<PoliticalShort | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
 
   useFocusEffect(useCallback(() => {
     if (hideHeader || !authReady || typeof shortId !== 'string' || !shortId) return;
@@ -72,9 +73,18 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
     return () => { focused = false; };
   }, [authReady, hideHeader, router, shortId, t, viewerId]));
 
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
     void hydrateShorts(shortStateCode, period);
-  }, [hydrateShorts, period, shortStateCode]);
+  }, [hydrateShorts, period, shortStateCode]));
+
+  const refreshShorts = async () => {
+    setRefreshing(true);
+    try {
+      await hydrateShorts(shortStateCode, period);
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   // Geography narrows browse results. All approved Shorts can appear in National.
   const shorts = useMemo(() => {
@@ -141,12 +151,14 @@ export default function ShortsScreen({ hideHeader = false, searchQuery = '' }: S
       {/* Grid */}
       <FlatList
         data={shorts}
+        refreshing={refreshing}
+        onRefresh={refreshShorts}
         keyExtractor={(item) => item.id}
         numColumns={2}
         columnWrapperStyle={{ gap: 10, paddingHorizontal: 16 }}
         contentContainerStyle={{ gap: 10, paddingBottom: 100, paddingTop: 4 }}
         onEndReached={() => {
-          if (shortsHasMore[period] && shortsLoadingMore === null) {
+          if (!refreshing && shortsHasMore[period] && shortsLoadingMore === null) {
             void loadMoreShorts(shortStateCode, period);
           }
         }}

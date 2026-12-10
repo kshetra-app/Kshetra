@@ -3929,7 +3929,7 @@ const or = {
     "alertTermsRequired": "ଅପଲୋଡ କରନେ କେ ଲିଏ କୃପଯା ଶର୍ତୋଂ କୋ ସ୍ୱୀକାର କରେଂ।",
     "alertConstituencyRequired": "ଅପଲୋଡ କରନେ ସେ ପହଲେ ଆପକା ନିର୍ୱାଚନ କ୍ଷେତ୍ର ସତ୍ଯାପିତ ହୋନା ଚାହିଏ।",
     "alertSuccessTitle": "ଅପଲୋଡ ସଫଲ",
-    "alertSuccessMessage": "ଆପଣଙ୍କ ଛୋଟ ଭିଡିଓ ସମୀକ୍ଷା ପାଇଁ ପଠାଯାଇଛି। ଅନୁମୋଦନ ପରେ ଏହା ଫିଡ୍‌ରେ ଦେଖାଯିବ।"
+    "alertSuccessMessage": "ଆପଣଙ୍କ ଛୋଟ ଭିଡିଓ ସମୀକ୍ଷା ପାଇଁ ପଠାଯାଇଛି। ଅନୁମୋଦନ ପରେ ଏହା ଶର୍ଟସ୍‌ରେ ଦେଖାଯିବ।"
   },
   "moduleDetail": {
     "keyTakeaways": "ମୁଖ୍ୟ ଅଂଶ",

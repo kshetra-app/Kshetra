@@ -3929,7 +3929,7 @@ const en =  {
     "alertTermsRequired": "Please accept the terms to upload.",
     "alertConstituencyRequired": "Your constituency must be verified before uploading.",
     "alertSuccessTitle": "Upload Successful",
-    "alertSuccessMessage": "Your short was submitted for review. It will appear in the feed after approval."
+    "alertSuccessMessage": "Your short was submitted for review. It will appear in Shorts after approval."
   },
   "moduleDetail": {
     "keyTakeaways": "Key Takeaways",
