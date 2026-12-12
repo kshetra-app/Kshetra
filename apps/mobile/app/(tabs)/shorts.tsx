@@ -19,6 +19,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PoliticalShort } from '../../data/politicalShortsData';
 import { formatCount, formatDuration } from '../../data/politicalShortsData';
 import ShortsPlayerModal from '../../components/ShortsPlayerModal';
+import ShortCover from '../../components/ShortCover';
 import ComposeSheet from '../../components/ComposeSheet';
 import { usePoliticalShortsStore } from '../../stores/politicalShorts';
 import { useTheme } from '../../lib/theme';
@@ -199,9 +200,7 @@ function ShortCard({ item, width, height, onPress }: { item: PoliticalShort; wid
     item.visibilityLevel === 'constituency' ? colors.gold : item.visibilityLevel === 'state' ? colors.teal : colors.primary;
   return (
     <Pressable onPress={onPress} style={[styles.card, { width, height, borderColor: colors.goldBorder || colors.border }]}>
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: item.gradientColors[0], borderRadius: 16 }]}>
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: item.gradientColors[1], opacity: 0.45, borderRadius: 16 }]} />
-      </View>
+      <ShortCover shortId={item.id} />
       {item.duration > 0 && <View style={styles.durationBadge}>
         <Ionicons name="time-outline" size={10} color="#FFFFFF" />
         <Text style={styles.durationText}>{formatDuration(item.duration)}</Text>
@@ -213,8 +212,8 @@ function ShortCard({ item, width, height, onPress }: { item: PoliticalShort; wid
         </View>
       </View>
       <View style={styles.cardBottom}>
-        <View style={[styles.stateBadge, { backgroundColor: item.stateAccent + '35' }]}>
-          <Text style={[styles.stateBadgeText, { color: item.stateAccent }]}>{item.stateName}</Text>
+        <View style={styles.stateBadge}>
+          <Text style={styles.stateBadgeText}>{item.stateName}</Text>
         </View>
         <Text style={styles.cardTitle} numberOfLines={2}>{item.title}</Text>
         <View style={styles.viewsRow}>
@@ -237,15 +236,15 @@ const styles = StyleSheet.create({
   title: { fontSize: 22, fontWeight: '800' },
   periodHint: { marginLeft: 'auto', fontSize: 11, fontWeight: '600', textAlign: 'center' },
   chipActive: {},
-  card: { borderRadius: 16, overflow: 'hidden', borderWidth: 1 },
+  card: { borderRadius: 16, overflow: 'hidden', borderWidth: 1, backgroundColor: '#191919' },
   durationBadge: { position: 'absolute', top: 8, right: 8, flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.6)', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8, gap: 3, zIndex: 5 },
   durationText: { fontSize: 10, fontWeight: '700', color: '#FFFFFF' },
   visibilityDot: { position: 'absolute', top: 10, left: 10, width: 8, height: 8, borderRadius: 4, zIndex: 5 },
   playIconWrap: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  playIcon: { width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(255,255,255,0.2)', justifyContent: 'center', alignItems: 'center', borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.4)' },
-  cardBottom: { paddingHorizontal: 10, paddingBottom: 10, gap: 4 },
-  stateBadge: { alignSelf: 'flex-start', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6 },
-  stateBadgeText: { fontSize: 9, fontWeight: '800', letterSpacing: 0.3 },
+  playIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center' },
+  cardBottom: { backgroundColor: 'rgba(0,0,0,0.72)', paddingHorizontal: 10, paddingVertical: 8, gap: 4 },
+  stateBadge: { alignSelf: 'flex-start' },
+  stateBadgeText: { color: '#F4EBE1', fontSize: 10, fontWeight: '700' },
   cardTitle: { fontSize: 12, fontWeight: '700', color: '#FFFFFF', lineHeight: 16 },
   viewsRow: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   viewsText: { fontSize: 10, color: '#F4EBE1', fontWeight: '600' },

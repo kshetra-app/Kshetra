@@ -9,7 +9,65 @@ import { supabase } from '../lib/supabase';
 const run = promisify(execFile);
 let activeProbes = 0;
 export const SHORT_VIDEO_BUCKET = 'short-videos';
+const SHORT_THUMBNAIL_BUCKET = 'post-media';
 export class ShortInspectionUnavailable extends Error {}
+
+export function shortThumbnailPath(videoPath: string) {
+  return `short-thumbnails/${videoPath.replace(/\.mp4$/, '.jpg')}`;
+}
+
+export async function signShortThumbnail(path: string) {
+  const { data } = await supabase.storage.from(SHORT_THUMBNAIL_BUCKET).createSignedUrl(path, 120);
+  return data?.signedUrl ?? null;
+}
+
+async function saveShortThumbnail(file: string, videoPath: string, duration: number) {
+  const path = shortThumbnailPath(videoPath);
+  const { stdout } = await run(
+    'ffmpeg',
+    [
+      '-v',
+      'error',
+      '-nostdin',
+      '-protocol_whitelist',
+      'file,pipe',
+      '-f',
+      'mov',
+      '-ss',
+      String(Math.min(duration / 4, 2)),
+      '-threads',
+      '1',
+      '-i',
+      file,
+      '-map',
+      '0:V:0',
+      '-frames:v',
+      '1',
+      '-an',
+      '-filter_threads',
+      '1',
+      '-vf',
+      'scale=480:480:force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1',
+      '-threads',
+      '1',
+      '-q:v',
+      '4',
+      '-f',
+      'image2pipe',
+      '-c:v',
+      'mjpeg',
+      'pipe:1',
+    ],
+    { encoding: 'buffer', timeout: 6000, maxBuffer: 512 * 1024, windowsHide: true },
+  );
+  if (!stdout.length) return null;
+  const { error } = await supabase.storage.from(SHORT_THUMBNAIL_BUCKET).upload(path, stdout, {
+    contentType: 'image/jpeg',
+    cacheControl: '120',
+    upsert: true,
+  });
+  return error ? null : path;
+}
 
 export async function inspectOriginalShort(path: string) {
   if (activeProbes >= 2) throw new ShortInspectionUnavailable();
@@ -72,8 +130,10 @@ export async function inspectOriginalShort(path: string) {
         video.side_data_list?.find((data) => Number.isFinite(data.rotation))?.rotation ?? 0;
       const [frames, seconds] = (video.avg_frame_rate ?? '').split('/').map(Number);
       const frameRate = frames / seconds;
+      const thumbnailPath = await saveShortThumbnail(file, path, duration).catch(() => null);
       return {
         durationSeconds: Math.ceil(duration),
+        ...(thumbnailPath ? { thumbnailPath } : {}),
         metadata: {
           mimeType: 'video/mp4',
           bytes: data.size,

@@ -15,6 +15,7 @@ jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 jest.mock('../lib/theme', () => ({ useTheme: () => ({ colors: {} }) }));
 jest.mock('../lib/environment', () => ({ IS_LIVE_ENVIRONMENT: true }));
+jest.mock('../lib/constants', () => ({ API_BASE_URL: 'https://poligram.example' }));
 jest.mock('../lib/useCommunityGeography', () => ({
   useCommunityGeography: () => ({ stateCode: 'TS', scope: 'state' }),
 }));
@@ -75,5 +76,8 @@ it('shows a newly approved Short after refreshing the open Telangana list', asyn
 
   await act(async () => { resolveRefresh([short]); });
   expect(screen.getByText(short.title)).toBeOnTheScreen();
+  expect(screen.UNSAFE_getByType(require('expo-image').Image).props.source).toBe(
+    'https://poligram.example/api/v1/shorts/approved-short/thumbnail',
+  );
   expect(screen.UNSAFE_getByType(FlatList).props.refreshing).toBe(false);
 }, 20_000);

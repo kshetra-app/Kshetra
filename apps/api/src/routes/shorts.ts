@@ -5,7 +5,12 @@
  */
 
 import { CONTENT_LIMITS, STATES } from '@kshetra/shared';
-import { inspectOriginalShort, ShortInspectionUnavailable } from '../services/originalShortVideo';
+import {
+  inspectOriginalShort,
+  ShortInspectionUnavailable,
+  shortThumbnailPath,
+  signShortThumbnail,
+} from '../services/originalShortVideo';
 import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { sendApiError } from '../lib/replyHelper';
@@ -274,7 +279,7 @@ export async function submitCreatorShort(
         title,
         video_url: videoPath,
         status: 'pending',
-        thumbnail_url: null,
+        thumbnail_url: inspectedVideo.thumbnailPath ?? null,
         description: body.description?.trim() || null,
         channel_name: channelName,
         ...(body.publisherPageId ? { publisher_page_id: body.publisherPageId } : {}),
@@ -389,6 +394,56 @@ async function requirePublishedShort(
 }
 
 export async function shortsRoutes(app: FastifyInstance) {
+  const pendingThumbnails = new Map<string, Promise<string | undefined>>();
+
+  app.get<{ Params: { id: string } }>('/api/v1/shorts/:id/thumbnail', async (request, reply) => {
+    const { id } = request.params;
+    if (!SHORT_ID_PATTERN.test(id)) return reply.code(404).send();
+    if (!isSupabaseConfigured) return reply.code(503).send();
+    const { data: short, error } = await supabase
+      .from('political_shorts')
+      .select('uploaded_by,video_url,thumbnail_url')
+      .eq('id', id)
+      .eq('status', 'approved')
+      .maybeSingle();
+    if (error) return reply.code(503).send();
+    if (!short?.uploaded_by || short.video_url !== `${short.uploaded_by}/${id}.mp4`) {
+      return reply.code(404).send();
+    }
+
+    const path = shortThumbnailPath(short.video_url);
+    if (short.thumbnail_url !== path) {
+      // Existing published Shorts use the same renderer as new uploads.
+      let pending = pendingThumbnails.get(id);
+      if (!pending) {
+        const videoPath = short.video_url;
+        pending = inspectOriginalShort(videoPath)
+          .then(async (inspected) => {
+            if (inspected?.thumbnailPath !== path) return;
+            const { data } = await supabase
+              .from('political_shorts')
+              .update({ thumbnail_url: path })
+              .eq('id', id)
+              .eq('status', 'approved')
+              .eq('video_url', videoPath)
+              .select('id')
+              .maybeSingle();
+            return data?.id;
+          })
+          .finally(() => pendingThumbnails.delete(id));
+        pendingThumbnails.set(id, pending);
+      }
+      try {
+        if (!(await pending)) return reply.code(503).send();
+      } catch {
+        return reply.code(503).send();
+      }
+    }
+    const url = await signShortThumbnail(path);
+    if (!url) return reply.code(503).send();
+    return reply.header('Cache-Control', 'private, max-age=45').redirect(url);
+  });
+
   /**
    * 1. POST /api/v1/shorts/:id/view
    * Increment view counter for a political short (Class B Method 43: incrementShortView)

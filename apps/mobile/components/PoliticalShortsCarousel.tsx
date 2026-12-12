@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import type { PoliticalShort } from '../data/politicalShortsData';
 import { formatCount, formatDuration } from '../data/politicalShortsData';
 import ShortsPlayerModal from './ShortsPlayerModal';
+import ShortCover from './ShortCover';
 import ComposeSheet from './ComposeSheet';
 import { usePoliticalShortsStore } from '../stores/politicalShorts';
 import { useCommunityGeography } from '../lib/useCommunityGeography';
@@ -180,19 +181,7 @@ function ShortThumbnailCard({ item, onPress }: ThumbnailProps) {
       <Animated.View
         style={[styles.card, { transform: [{ scale: scaleAnim }] }]}
       >
-        {/* Thumbnail Preview representation */}
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: item.gradientColors[0], borderRadius: 16 }]}>
-          <View
-            style={[
-              StyleSheet.absoluteFill,
-              {
-                backgroundColor: item.gradientColors[1],
-                opacity: 0.45,
-                borderRadius: 16,
-              },
-            ]}
-          />
-        </View>
+        <ShortCover shortId={item.id} />
 
         {/* Top Right: Duration badge */}
         {item.duration > 0 && <View style={styles.durationBadge}>
@@ -213,8 +202,8 @@ function ShortThumbnailCard({ item, onPress }: ThumbnailProps) {
         {/* Bottom overlay */}
         <View style={styles.cardBottom}>
           {/* State badge */}
-          <View style={[styles.stateBadge, { backgroundColor: item.stateAccent + '35' }]}>
-            <Text style={[styles.stateBadgeText, { color: item.stateAccent }]}>
+          <View style={styles.stateBadge}>
+            <Text style={styles.stateBadgeText}>
               {item.stateName}
             </Text>
           </View>
@@ -327,6 +316,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: '#191919',
   },
   durationBadge: {
     position: 'absolute',
@@ -371,8 +361,9 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255,255,255,0.4)',
   },
   cardBottom: {
+    backgroundColor: 'rgba(0,0,0,0.72)',
     paddingHorizontal: 10,
-    paddingBottom: 10,
+    paddingVertical: 8,
     gap: 4,
   },
   stateBadge: {
@@ -382,6 +373,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   stateBadgeText: {
+    color: '#F4EBE1',
     fontSize: 9,
     fontWeight: '800',
     letterSpacing: 0.3,

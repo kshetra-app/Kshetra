@@ -30,6 +30,32 @@ describe('Political short comments production contract', () => {
     setSupabaseConfiguredForTesting(true);
   });
 
+  it('redirects to the generated frame for an approved Short and hides unapproved media', async () => {
+    const videoPath = `${USER_ID}/${SHORT_ID}.mp4`;
+    const thumbnailPath = originalVideo.shortThumbnailPath(videoPath);
+    const select = {
+      eq: jest.fn().mockReturnThis(),
+      maybeSingle: jest
+        .fn()
+        .mockResolvedValueOnce({
+          data: { uploaded_by: USER_ID, video_url: videoPath, thumbnail_url: thumbnailPath },
+        })
+        .mockResolvedValueOnce({ data: null }),
+    };
+    jest.spyOn(supabase, 'from').mockReturnValue({ select: () => select } as never);
+    const signer = jest
+      .spyOn(originalVideo, 'signShortThumbnail')
+      .mockResolvedValue('https://storage.example/cover.jpg');
+    const url = `/api/v1/shorts/${SHORT_ID}/thumbnail`;
+    const first = await app.inject({ method: 'GET', url });
+    expect(first.statusCode).toBe(302);
+    expect(first.headers.location).toBe('https://storage.example/cover.jpg');
+    expect(select.eq).toHaveBeenCalledWith('status', 'approved');
+    expect(signer).toHaveBeenCalledWith(thumbnailPath);
+    expect((await app.inject({ method: 'GET', url })).statusCode).toBe(404);
+    expect(signer).toHaveBeenCalledTimes(1);
+  });
+
   it('lists persisted comments and returns the exact database count', async () => {
     const parentQuery = {
       eq: jest.fn().mockReturnThis(),
