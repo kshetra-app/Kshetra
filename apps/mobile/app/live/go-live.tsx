@@ -243,11 +243,12 @@ export default function GoLiveScreen() {
               editable={!opening}
             />
             {categories.length > 0 ? (
-              <View style={{ alignSelf: 'flex-start' }}>
+              <View style={styles.categoryRow}>
                 <ChoiceMenu<string | null>
                   searchable
                   label={t('lmx.goLiveScreen.category')}
                   value={category}
+                  selected={category !== null}
                   onChange={(code) => { if (!processing.current) setCategory(code); }}
                   options={categories.map((topic) => ({ value: topic.code, label: communityTopicLabel(topic, i18n.language, t) }))}
                 />
@@ -330,6 +331,7 @@ const styles = StyleSheet.create({
   form: { padding: 18, gap: 16 },
   label: { fontSize: 15, fontWeight: '700' },
   tap: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
+  categoryRow: { flexDirection: 'row' },
   input: {
     minHeight: 48,
     borderWidth: 1,

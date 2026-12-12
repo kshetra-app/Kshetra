@@ -561,10 +561,10 @@ export default function ComposeSheet({
               <WritingKeyboardButton />
             </View>
             {!editPost && !replyTo && availableTopics.length > 0 && (
-              <View style={{ alignSelf: 'flex-start', marginHorizontal: 16 }}>
+              <View style={{ flexDirection: 'row', marginHorizontal: 16 }}>
                 <ChoiceMenu<string | null>
                   searchable label={t('lmx.goLiveScreen.category')} icon="pricetag-outline"
-                  value={topicCode ?? undefined} onChange={setTopicCode}
+                  value={topicCode ?? undefined} onChange={setTopicCode} selected={topicCode !== null}
                   options={[
                     { value: null, label: t('common.none') },
                     ...availableTopics.map((topic) => ({ value: topic.code, label: communityTopicLabel(topic, i18n.language, t) })),
