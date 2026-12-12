@@ -1,12 +1,15 @@
 import { useState, type ReactNode } from 'react';
 import {
   Keyboard,
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -43,6 +46,7 @@ export function ToolbarButton({
   expanded,
   count,
   primary,
+  fit,
 }: {
   label: string;
   icon?: IconName;
@@ -52,6 +56,7 @@ export function ToolbarButton({
   expanded?: boolean;
   count?: number;
   primary?: boolean;
+  fit?: boolean;
 }) {
   const { colors } = useTheme();
   const foreground = primary ? '#FFFFFF' : selected ? colors.primary : colors.text;
@@ -64,6 +69,7 @@ export function ToolbarButton({
       style={[
         styles.control,
         value ? styles.controlWithText : styles.iconControl,
+        fit && styles.fitControl,
         {
           backgroundColor: primary
             ? colors.primary
@@ -76,7 +82,7 @@ export function ToolbarButton({
     >
       {icon && <Ionicons name={icon} size={17} color={foreground} />}
       {value && (
-        <Text numberOfLines={1} style={[styles.controlLabel, { color: foreground }]}>
+        <Text numberOfLines={1} style={[styles.controlLabel, fit && styles.fitLabel, { color: foreground }]}>
           {value}
         </Text>
       )}
@@ -94,21 +100,36 @@ export function ToolbarSheet({
   title,
   onClose,
   children,
+  compact,
 }: {
   title: string;
   onClose: () => void;
   children: ReactNode;
+  compact?: boolean;
 }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
   const { t } = useTranslation();
   return (
     <Modal transparent animationType="fade" onRequestClose={onClose}>
-      <View style={[styles.overlay, { paddingTop: insets.top + 8, paddingBottom: insets.bottom }]}>
+      <KeyboardAvoidingView
+        behavior={compact && Platform.OS === 'ios' ? 'padding' : undefined}
+        style={[
+          styles.overlay,
+          compact && styles.compactOverlay,
+          { paddingTop: insets.top + 8, paddingBottom: insets.bottom + (compact ? 8 : 0) },
+        ]}
+      >
         <Pressable accessible={false} style={StyleSheet.absoluteFill} onPress={onClose} />
         <View
           accessibilityViewIsModal
-          style={[styles.sheet, { backgroundColor: colors.surface, borderColor: colors.border }]}
+          style={[
+            styles.sheet,
+            compact && styles.compactSheet,
+            compact && { maxHeight: Math.min(300, Math.round(height * 0.48)) },
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
         >
           <View style={styles.sheetHeader}>
             <Text accessibilityRole="header" style={[styles.sheetTitle, { color: colors.text }]}>
@@ -125,7 +146,7 @@ export function ToolbarSheet({
           </View>
           {children}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
@@ -143,11 +164,13 @@ export function ChoiceList<Value extends string | null>({
   value,
   onChange,
   searchable,
+  compact,
 }: {
   options: readonly ChoiceOption<Value>[];
   value?: Value;
   onChange: (value: Value) => void;
   searchable?: boolean;
+  compact?: boolean;
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -172,7 +195,7 @@ export function ChoiceList<Value extends string | null>({
           autoCorrect={false}
         />
       )}
-      <ScrollView keyboardShouldPersistTaps="handled">
+      <ScrollView keyboardShouldPersistTaps="handled" style={compact && styles.compactOptions}>
         {visibleOptions.map((option) => {
           const selected = option.value === value;
           const color = option.disabled
@@ -225,6 +248,7 @@ export function ChoiceMenu<Value extends string | null>({
   onChange,
   selected,
   searchable,
+  compact,
 }: {
   label: string;
   valueLabel?: string;
@@ -234,6 +258,7 @@ export function ChoiceMenu<Value extends string | null>({
   onChange: (value: Value) => void;
   selected?: boolean;
   searchable?: boolean;
+  compact?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -243,6 +268,7 @@ export function ChoiceMenu<Value extends string | null>({
         value={valueLabel ?? options.find((option) => option.value === value)?.label ?? label}
         icon={icon}
         selected={selected}
+        fit={compact}
         expanded={open}
         onPress={() => {
           Keyboard.dismiss();
@@ -250,11 +276,12 @@ export function ChoiceMenu<Value extends string | null>({
         }}
       />
       {open && (
-        <ToolbarSheet title={label} onClose={() => setOpen(false)}>
+        <ToolbarSheet title={label} compact={compact} onClose={() => setOpen(false)}>
           <ChoiceList
             options={options}
             value={value}
             searchable={searchable}
+            compact={compact}
             onChange={(next) => {
               setOpen(false);
               onChange(next);
@@ -290,8 +317,10 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   controlWithText: { flexGrow: 1, flexShrink: 0, paddingHorizontal: 8 },
+  fitControl: { flex: 1, minWidth: 0 },
   iconControl: { width: 44 },
   controlLabel: { fontSize: 13, fontWeight: '700' },
+  fitLabel: { flexShrink: 1 },
   badge: {
     position: 'absolute',
     top: 0,
@@ -310,6 +339,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#00000066',
   },
+  compactOverlay: { paddingHorizontal: 12, backgroundColor: '#00000040' },
   sheet: {
     width: '100%',
     maxWidth: 600,
@@ -320,6 +350,8 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 18,
     overflow: 'hidden',
   },
+  compactSheet: { borderRadius: 18, flexShrink: 1, maxWidth: 440 },
+  compactOptions: { flexGrow: 0, flexShrink: 1 },
   sheetHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 6 },
   sheetTitle: { flex: 1, fontSize: 18, fontWeight: '800', paddingVertical: 8 },
   close: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },

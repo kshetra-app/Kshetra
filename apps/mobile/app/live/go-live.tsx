@@ -245,6 +245,7 @@ export default function GoLiveScreen() {
             {categories.length > 0 ? (
               <View style={styles.categoryRow}>
                 <ChoiceMenu<string | null>
+                  compact
                   searchable
                   label={t('lmx.goLiveScreen.category')}
                   value={category}
