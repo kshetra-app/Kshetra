@@ -563,7 +563,7 @@ export default function ComposeSheet({
             {!editPost && !replyTo && availableTopics.length > 0 && (
               <View style={{ flexDirection: 'row', marginHorizontal: 16 }}>
                 <ChoiceMenu<string | null>
-                  compact searchable label={t('lmx.goLiveScreen.category')} icon="pricetag-outline"
+                  compact fit searchable label={t('lmx.goLiveScreen.category')} icon="pricetag-outline"
                   value={topicCode ?? undefined} onChange={setTopicCode} selected={topicCode !== null}
                   options={[
                     { value: null, label: t('common.none') },

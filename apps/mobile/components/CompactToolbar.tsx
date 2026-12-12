@@ -3,7 +3,6 @@ import {
   Keyboard,
   KeyboardAvoidingView,
   Modal,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -114,7 +113,7 @@ export function ToolbarSheet({
   return (
     <Modal transparent animationType="fade" onRequestClose={onClose}>
       <KeyboardAvoidingView
-        behavior={compact && Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={compact ? 'padding' : undefined}
         style={[
           styles.overlay,
           compact && styles.compactOverlay,
@@ -249,6 +248,7 @@ export function ChoiceMenu<Value extends string | null>({
   selected,
   searchable,
   compact,
+  fit,
 }: {
   label: string;
   valueLabel?: string;
@@ -259,6 +259,7 @@ export function ChoiceMenu<Value extends string | null>({
   selected?: boolean;
   searchable?: boolean;
   compact?: boolean;
+  fit?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -268,7 +269,7 @@ export function ChoiceMenu<Value extends string | null>({
         value={valueLabel ?? options.find((option) => option.value === value)?.label ?? label}
         icon={icon}
         selected={selected}
-        fit={compact}
+        fit={fit}
         expanded={open}
         onPress={() => {
           Keyboard.dismiss();
@@ -339,7 +340,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#00000066',
   },
-  compactOverlay: { paddingHorizontal: 12, backgroundColor: '#00000040' },
+  compactOverlay: { justifyContent: 'flex-start', paddingHorizontal: 12, backgroundColor: '#00000040' },
   sheet: {
     width: '100%',
     maxWidth: 600,

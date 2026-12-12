@@ -138,6 +138,7 @@ export default function LiveTabScreen({ hideHeader = false, searchQuery = '' }: 
         {!hideHeader && <DiscoveryGuideButton sourceScreen="live_feed" topic="browse" />}
         <CommunityGeographySelector />
         <ChoiceMenu
+          compact
           searchable
           label={t('lmx.goLiveScreen.category')}
           valueLabel={category === 'all' ? t('lmx.goLiveScreen.category') : undefined}
