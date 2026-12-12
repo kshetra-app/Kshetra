@@ -131,7 +131,7 @@ export default function KYCVerificationSheet() {
         </View>
 
         {submitted ? (
-          <ScrollView contentContainerStyle={styles.doneContainer}>
+          <ScrollView contentContainerStyle={[styles.doneContainer, { paddingBottom: Math.max(insets.bottom, 24) }]}>
             <Ionicons name="shield-checkmark" size={64} color="#10B981" />
             <Text accessibilityRole="header" style={styles.doneTitle}>{t('kycSheet.submitted')}</Text>
             <Text style={styles.doneSubtitle}>
@@ -139,11 +139,11 @@ export default function KYCVerificationSheet() {
             </Text>
             <Pressable
               accessibilityRole="button"
-              style={styles.submitButton}
+              style={[styles.submitButton, styles.doneButton]}
               onPress={onClose}
               disabled={kycLoading}
             >
-              <Text style={styles.submitButtonText}>{t('common.done')}</Text>
+              <Text style={[styles.submitButtonText, styles.doneButtonText]}>{t('common.done')}</Text>
             </Pressable>
           </ScrollView>
         ) : (
@@ -626,9 +626,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: 12,
-    paddingHorizontal: 40,
+    paddingHorizontal: 24,
     paddingVertical: 24,
   },
+  doneButton: {
+    flex: 0,
+    width: '100%',
+    maxWidth: 280,
+    minHeight: 48,
+    paddingHorizontal: 16,
+  },
+  doneButtonText: { textAlign: 'center', flexShrink: 1 },
   doneTitle: {
     fontSize: 24,
     fontWeight: '900',

@@ -41,7 +41,9 @@ it('replaces the verification form with a dismissible receipt for the saved pend
     }));
     expect(screen.queryByText('kycSheet.whyNeeded')).toBeNull();
     expect(screen.getByText('kycSheet.pendingReviewMsg')).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('button', { name: 'common.done' }));
+    const done = screen.getByRole('button', { name: 'common.done' });
+    expect(done).toHaveStyle({ flex: 0, minHeight: 48, width: '100%', maxWidth: 280 });
+    fireEvent.press(done);
     expect(useContributorVerificationStore.getState().showKYCSheet).toBe(false);
     expect(useContributorVerificationStore.getState().kycRecord?.status).toBe('pending');
   } finally {
