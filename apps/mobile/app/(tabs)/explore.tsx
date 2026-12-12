@@ -62,6 +62,7 @@ export default function ExploreScreen() {
   const [query, setQuery] = useState('');
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [showAISearch, setShowAISearch] = useState(false);
+  const [showStatePicker, setShowStatePicker] = useState(false);
   const [filterPanel, setFilterPanel] = useState<'all' | 'sort' | 'party' | 'district' | 'type' | null>(null);
   const [showDiscoveryHub, setShowDiscoveryHub] = useState(false);
   const [partyFilter, setPartyFilter] = useState<string | null>(null);
@@ -116,6 +117,10 @@ export default function ExploreScreen() {
   }, [allConstituencies]);
 
   const activeFilterCount = [partyFilter, districtFilter, typeFilter].filter(Boolean).length;
+  const openStatePicker = useCallback(() => {
+    Keyboard.dismiss();
+    setShowStatePicker(true);
+  }, []);
   const partyLabel = (party: string) => getLocalizedPartyName(party, i18n.language) || party;
   const districtLabel = (district: string) => getLocalizedDistrictName(district, i18n.language) || district;
   const typeLabel = (type: string) => getLocalizedReservation(type, i18n.language) || type;
@@ -353,10 +358,18 @@ export default function ExploreScreen() {
     if (stateCode === 'IN') {
       return (
         <View style={styles.emptyState}>
-          <View style={[styles.emptyIconWrap, { backgroundColor: colors.goldLight, borderColor: colors.goldBorder || colors.border }]}>
-            <Ionicons name="map" size={38} color={colors.gold} />
-          </View>
-          <Text style={[styles.emptyTitle, { color: colors.text }]}>{t('exploreExtended.selectAState')}</Text>
+          <Pressable
+            onPress={openStatePicker}
+            accessibilityRole="button"
+            accessibilityLabel={t('exploreExtended.selectAState')}
+            accessibilityState={{ expanded: showStatePicker }}
+            style={({ pressed }) => [styles.emptyStatePicker, pressed && { opacity: 0.72 }]}
+          >
+            <View style={[styles.emptyIconWrap, { backgroundColor: colors.goldLight, borderColor: colors.goldBorder || colors.border }]}>
+              <Ionicons name="map" size={38} color={colors.gold} />
+            </View>
+            <Text style={[styles.emptyTitle, { color: colors.text }]}>{t('exploreExtended.selectAState')}</Text>
+          </Pressable>
           <Text style={[styles.emptyText, { color: colors.textMuted }]}>
             {t('exploreExtended.pleaseSelectState')}
           </Text>
@@ -427,7 +440,7 @@ export default function ExploreScreen() {
         )}
       </View>
     );
-  }, [stateCode, colors, t, showFavoritesOnly, activeFilterCount, clearAllFilters]);
+  }, [stateCode, colors, t, showFavoritesOnly, activeFilterCount, clearAllFilters, openStatePicker, showStatePicker]);
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -448,7 +461,7 @@ export default function ExploreScreen() {
             )}
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 0 }}>
-            <StateSwitcher />
+            <StateSwitcher picker={{ visible: showStatePicker, setVisible: setShowStatePicker }} />
             <Pressable
               style={[
                 styles.favFilterButton,
@@ -857,6 +870,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 32,
     paddingTop: 60,
   },
+  emptyStatePicker: { alignItems: 'center', alignSelf: 'stretch' },
   emptyIconWrap: {
     width: 76,
     height: 76,

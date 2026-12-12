@@ -20,14 +20,18 @@ export default function StateSwitcher({
   allowWideLabel = false,
   fitToolbar = false,
   onStateSelected,
+  picker,
 }: {
   allowWideLabel?: boolean;
   fitToolbar?: boolean;
   onStateSelected?: (code: string) => void;
+  picker?: { visible: boolean; setVisible: (visible: boolean) => void };
 }) {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
-  const [visible, setVisible] = useState(false);
+  const [localVisible, setLocalVisible] = useState(false);
+  const visible = picker?.visible ?? localVisible;
+  const setVisible = picker?.setVisible ?? setLocalVisible;
   const stateCode = useActiveStateStore((s) => s.stateCode);
   const setStateCode = useActiveStateStore((s) => s.setStateCode);
   const currentState = STATES[stateCode];
@@ -56,6 +60,7 @@ export default function StateSwitcher({
         accessibilityRole="button"
         accessibilityLabel={triggerLabel}
         accessibilityHint={t('stateSwitcher.selectState')}
+        accessibilityState={{ expanded: visible }}
       >
         <Ionicons name="location" size={14} color={colors.primary} />
         <Text style={[styles.triggerText, allowWideLabel && styles.wideTriggerText, fitToolbar && styles.toolbarLabel, { color: colors.text }]} numberOfLines={allowWideLabel ? undefined : 1}>{triggerLabel}</Text>
