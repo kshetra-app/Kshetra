@@ -12,6 +12,7 @@ import { usePushNotifications } from '../lib/usePushNotifications';
 import { useNetworkStore } from '../lib/networkStatus';
 import OfflineBanner from '../components/OfflineBanner';
 import { useContributorVerificationStore } from '../stores/contributorVerification';
+import { CONTRIBUTOR_STATUS_REFRESH_MS, hydrateContributorKYC } from '../lib/contributorKycService';
 import { bootstrapSupabase, refreshSupabaseDataOnForeground } from '../lib/supabaseBootstrap';
 import { useProductAnalytics } from '../lib/useProductAnalytics';
 import { useCaptureInitialLink } from '../lib/navigation';
@@ -87,6 +88,17 @@ export default function RootLayout() {
       }
     };
   }, [initializeAuth, startNetworkMonitoring]);
+
+  useEffect(() => {
+    if (!authReady || !userId) return;
+    const timer = setInterval(() => {
+      const { isConnected, isInternetReachable } = useNetworkStore.getState();
+      if (AppState.currentState === 'active' && isConnected && isInternetReachable !== false) {
+        void hydrateContributorKYC(userId, { background: true });
+      }
+    }, CONTRIBUTOR_STATUS_REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [authReady, userId]);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

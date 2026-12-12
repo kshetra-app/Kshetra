@@ -1,7 +1,7 @@
 import { useReturnToOrigin } from '../../lib/navigation';
 import { useUnsavedScreenChanges } from '../../lib/draftNavigation';
 import { useCallback, useRef, useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { AppState, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { LiveHostAccessResponse } from '@kshetra/shared';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -9,11 +9,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WritingKeyboardButton } from '../../components/WritingTools';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '../../stores/auth';
+import { useContributorVerificationStore } from '../../stores/contributorVerification';
 import { useUserProfileStore } from '../../stores/userProfile';
 import { useLiveExchangeStore } from '../../stores/liveExchange';
 import { useActiveStateStore } from '../../stores/activeState';
 import { gateContentAction } from '../../lib/contentAccountability';
 import { hydrateContributorKYC } from '../../lib/contributorKycService';
+import { useNetworkStore } from '../../lib/networkStatus';
 import {
   ISSUE_CATEGORY_CONFIG,
   type AccreditationTier,
@@ -42,6 +44,9 @@ export default function GoLiveScreen() {
   const user = useAuthStore((state) => state.user);
   const profile = useUserProfileStore((state) => state.profile);
   const userId = user?.id;
+  const verificationStatus = useContributorVerificationStore((state) =>
+    state.ownerUserId === userId ? state.kycRecord?.status : undefined,
+  );
   const stateCode = useActiveStateStore((state) => state.stateCode);
   const startLiveEvent = useLiveExchangeStore((state) => state.startLiveEvent);
   const [hostCheck, setHostCheck] = useState<{
@@ -63,7 +68,6 @@ export default function GoLiveScreen() {
   const refreshAccess = useCallback(async () => {
     if (!userId) return;
     const requestId = ++accessRequest.current;
-    setHostCheck(undefined);
     try {
       const { data } = await apiClient.get<LiveHostAccessResponse>('/api/v1/lmx/host-access', {
         authPolicy: 'authenticated',
@@ -81,8 +85,21 @@ export default function GoLiveScreen() {
   useFocusEffect(
     useCallback(() => {
       void refreshAccess();
-      return () => { accessRequest.current += 1; };
-    }, [refreshAccess]),
+      const appState = AppState.addEventListener('change', (state) => {
+        if (state === 'active') void refreshAccess();
+      });
+      const stopNetwork = useNetworkStore.subscribe((next, previous) => {
+        if (next.isConnected && next.isInternetReachable !== false &&
+          (!previous.isConnected || previous.isInternetReachable === false) && AppState.currentState === 'active') {
+          void refreshAccess();
+        }
+      });
+      return () => {
+        accessRequest.current += 1;
+        appState.remove();
+        stopNetwork();
+      };
+    }, [refreshAccess, verificationStatus]),
   );
 
   const canOpen = Boolean(user && access && access.mode !== 'blocked' && access.publishAvailable);
@@ -90,7 +107,9 @@ export default function GoLiveScreen() {
   async function showVerification() {
     if (!userId) return;
     await hydrateContributorKYC(userId);
-    if (useAuthStore.getState().user?.id === userId) gateContentAction('go_live');
+    if (useAuthStore.getState().user?.id !== userId) return;
+    if (useContributorVerificationStore.getState().kycRecord?.status === 'verified') void refreshAccess();
+    else gateContentAction('go_live');
   }
 
   async function openStudio() {

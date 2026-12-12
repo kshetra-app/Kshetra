@@ -3,15 +3,19 @@ import { useContributorVerificationStore } from '../stores/contributorVerificati
 import { getContributorKYCStatus } from './supabaseDataService';
 
 let latestRequest = 0;
+export const CONTRIBUTOR_STATUS_REFRESH_MS = 30_000;
 
 /** Hydrate only the signed-in user's non-sensitive review state from the API. */
-export async function hydrateContributorKYC(userId: string): Promise<void> {
+export async function hydrateContributorKYC(
+  userId: string,
+  { background = false }: { background?: boolean } = {},
+): Promise<void> {
   const store = useContributorVerificationStore.getState();
   if (store.ownerUserId !== userId) return;
   const request = ++latestRequest;
   const recordBeforeRequest = store.kycRecord;
 
-  store.setKYCLoadState(userId, 'loading');
+  if (!background) store.setKYCLoadState(userId, 'loading');
   const result = await getContributorKYCStatus(userId);
 
   if (
@@ -24,6 +28,7 @@ export async function hydrateContributorKYC(userId: string): Promise<void> {
   }
 
   if (!result.success) {
+    if (background && store.kycLoadState === 'ready') return;
     useContributorVerificationStore.getState().setKYCLoadState(userId, 'unavailable');
     return;
   }

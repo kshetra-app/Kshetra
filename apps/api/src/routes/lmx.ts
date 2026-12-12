@@ -82,7 +82,7 @@ async function loadLiveHost(
   }
   const { data: profile, error: profileError } = await supabase
     .from('user_profiles')
-    .select('role, verification_status, display_name')
+    .select('role, verification_status, display_name, is_suspended')
     .eq('user_id', actor.id)
     .maybeSingle();
   if (profileError) return { access: { mode: 'blocked', reason: 'VERIFICATION_UNAVAILABLE' } };
@@ -99,9 +99,9 @@ async function loadLiveHost(
     access: decideLiveHostAccess({
       hosted: Boolean(hosted),
       confirmedEmail: actor.confirmedEmail,
-      role: profile.role,
       verification: verification.data?.status,
       verificationUnavailable: Boolean(verification.error),
+      suspended: profile.is_suspended,
       stagingTester:
         actor.appMetadata?.poligram_staging_live_test === true &&
         isStagingLiveDeployment(hosted?.studioOrigin),

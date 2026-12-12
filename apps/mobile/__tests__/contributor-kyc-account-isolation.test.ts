@@ -113,4 +113,23 @@ describe('Contributor verification account isolation', () => {
     expect(store.requestAction('create_post')).toEqual({ allowed: false, reason: 'kyc_required' });
     expect(useContributorVerificationStore.getState().showKYCSheet).toBe(true);
   });
+
+  it('applies approval in the background without dropping the last known status on a failed poll', async () => {
+    const approved = recordFor('account-a');
+    const pending = { ...approved, status: 'pending' as const };
+    useAuthStore.setState({ user: { id: 'account-a' } as any });
+    const store = useContributorVerificationStore.getState();
+    store.setOwnerUserId('account-a');
+    store.setKYCRecord(pending);
+    jest.spyOn(dataService, 'getContributorKYCStatus')
+      .mockResolvedValueOnce({ success: false, record: null })
+      .mockResolvedValueOnce({ success: true, record: approved });
+
+    await hydrateContributorKYC('account-a', { background: true });
+    expect(useContributorVerificationStore.getState().kycRecord).toEqual(pending);
+    expect(useContributorVerificationStore.getState().kycLoadState).toBe('ready');
+    await hydrateContributorKYC('account-a', { background: true });
+    expect(store.requestAction('create_post').allowed).toBe(true);
+    expect(store.requestAction('go_live').allowed).toBe(true);
+  });
 });

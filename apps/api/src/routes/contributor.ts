@@ -18,6 +18,7 @@ export async function contributorRoutes(app: FastifyInstance) {
    * Identity documents and forensic fields are intentionally never returned.
    */
   app.get('/api/v1/contributor/kyc/status', async (request, reply) => {
+    reply.header('Cache-Control', 'no-store');
     const auth = await resolveAuthenticatedUser(request, reply);
     if (!auth) return;
 

@@ -145,6 +145,7 @@ describe('FIX-3: Server-side Live Gating Authentication & Role Checks', () => {
       confirmedEmail: boolean;
       verification: string | null;
       role: string;
+      suspended: boolean;
     };
     const original = { ...process.env };
 
@@ -157,6 +158,7 @@ describe('FIX-3: Server-side Live Gating Authentication & Role Checks', () => {
         confirmedEmail: true,
         verification: null,
         role: 'citizen',
+        suspended: false,
       };
       jest.spyOn(media, 'getHostedLiveConfig').mockReturnValue({
         host: 'media.railway.internal',
@@ -192,6 +194,7 @@ describe('FIX-3: Server-side Live Gating Authentication & Role Checks', () => {
                       role: authorization.role,
                       display_name: 'QA Broadcaster',
                       verification_status: 'verified',
+                      is_suspended: authorization.suspended,
                     }
                   : authorization.verification
                     ? { status: authorization.verification }
@@ -241,8 +244,9 @@ describe('FIX-3: Server-side Live Gating Authentication & Role Checks', () => {
       for (const [changes, reason] of [
         [{ confirmedEmail: false }, 'UNVERIFIED_EMAIL'],
         [{ confirmedEmail: true, verification: 'suspended' }, 'SUSPENDED'],
-        [{ appMetadata: false, verification: null }, 'INELIGIBLE_ROLE'],
+        [{ appMetadata: false, verification: null }, 'UNVERIFIED'],
         [{ role: 'journalist' }, 'UNVERIFIED'],
+        [{ verification: 'verified', suspended: true }, 'SUSPENDED'],
       ] as const) {
         Object.assign(authorization, changes);
         const gate = await app.inject({ method: 'GET', url: '/api/v1/lmx/host-access', headers });
@@ -271,7 +275,7 @@ describe('FIX-3: Server-side Live Gating Authentication & Role Checks', () => {
       const gate = await app.inject({ method: 'GET', url: '/api/v1/lmx/host-access', headers });
       expect(gate.json()).toEqual({
         mode: 'blocked',
-        reason: 'INELIGIBLE_ROLE',
+        reason: 'UNVERIFIED',
         publishAvailable: false,
       });
       authorization.role = 'journalist';
@@ -282,6 +286,41 @@ describe('FIX-3: Server-side Live Gating Authentication & Role Checks', () => {
         headers,
       });
       expect(reviewerFlow.json()).toEqual({ mode: 'reviewed', publishAvailable: true });
+    });
+
+    it('opens reviewed hosting after a citizen receives contributor approval', async () => {
+      authorization.appMetadata = false;
+      authorization.verification = 'pending';
+      const path = '/api/v1/lmx/host-access';
+      const before = await app.inject({ method: 'GET', url: path, headers });
+      expect(before.json()).toEqual({
+        mode: 'blocked',
+        reason: 'UNVERIFIED',
+        publishAvailable: false,
+      });
+
+      authorization.verification = 'verified';
+      const approved = await app.inject({ method: 'GET', url: path, headers });
+      expect(approved.json()).toEqual({ mode: 'reviewed', publishAvailable: true });
+      expect(approved.headers['cache-control']).toBe('no-store');
+      const rpc = jest.spyOn(supabase, 'rpc').mockResolvedValue({
+        data: { id: userId, status: 'preparing', buffer_state: 'buffering' },
+        error: null,
+      } as never);
+      const created = await app.inject({
+        method: 'POST',
+        url: '/api/v1/lmx/live',
+        headers,
+        payload: validLiveEventBody(),
+      });
+      expect(created.statusCode).toBe(201);
+      expect(rpc).toHaveBeenCalledWith(
+        'create_hosted_live_event',
+        expect.objectContaining({
+          p_reporter_id: userId,
+          p_event: expect.objectContaining({ staging_test: false, buffer_state: 'buffering' }),
+        }),
+      );
     });
   });
 });

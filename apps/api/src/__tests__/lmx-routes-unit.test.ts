@@ -249,14 +249,14 @@ describe('LMX (Live Media Exchange) Routes Unit Tests', () => {
       expect(body.code).toBe('PROFILE_NOT_FOUND');
     });
 
-    it('rejects caller with ineligible citizen role with 403 INELIGIBLE_ROLE', async () => {
+    it('rejects a suspended contributor with 403 SUSPENDED even with a verified profile', async () => {
       jest.spyOn(supabase, 'from').mockImplementation(((table: string) => {
         if (table === 'user_profiles') {
           return {
             select: () => ({
               eq: () => ({
                 maybeSingle: async () => ({
-                  data: { role: 'citizen', verification_status: 'verified' },
+                  data: { role: 'citizen', verification_status: 'verified', is_suspended: true },
                   error: null,
                 }),
               }),
@@ -275,7 +275,7 @@ describe('LMX (Live Media Exchange) Routes Unit Tests', () => {
 
       expect(res.statusCode).toBe(403);
       const body = JSON.parse(res.payload);
-      expect(body.code).toBe('INELIGIBLE_ROLE');
+      expect(body.code).toBe('SUSPENDED');
     });
 
     it('rejects unverified contributor with 403 UNVERIFIED', async () => {
