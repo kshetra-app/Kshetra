@@ -28,13 +28,7 @@ export type AccreditationTier =
   | 'editor'
   | 'organization';
 
-export type IssueCategory =
-  | 'emergency'
-  | 'traffic'
-  | 'weather'
-  | 'civic'
-  | 'breaking_news'
-  | 'general';
+export type IssueCategory = string;
 
 export type DepartmentType =
   | 'police'
@@ -289,6 +283,7 @@ export interface ReporterCredibility {
 export interface LiveEvent {
   id: string;
   streamId: string;
+  title?: string | null;
   reporterId: string;
   reporterName: string;
   accreditationTier: AccreditationTier;

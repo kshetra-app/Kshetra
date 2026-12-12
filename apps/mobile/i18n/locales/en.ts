@@ -2931,6 +2931,8 @@ const en =  {
       "subtitle": "Be the first — tap Go Live to broadcast from here."
     },
     "goLiveScreen": {
+      "broadcastTitle": "Broadcast title",
+      "requiredDetails": "Enter a title and choose a category to open the studio.",
       "stagingTestNotice": "Staging test broadcast. It appears in the Staging Live feed once Studio connects.",
       "hostSuspended": "This account cannot host a broadcast.",
       "profileRequired": "Complete your Poligram profile before broadcasting.",

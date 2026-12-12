@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   View,
@@ -7,6 +7,7 @@ import {
   Pressable,
   Modal,
   ScrollView,
+  TextInput,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { STATES } from '@kshetra/shared';
@@ -21,17 +22,23 @@ export default function StateSwitcher({
   fitToolbar = false,
   onStateSelected,
   picker,
+  searchable = false,
 }: {
   allowWideLabel?: boolean;
   fitToolbar?: boolean;
   onStateSelected?: (code: string) => void;
-  picker?: { visible: boolean; setVisible: (visible: boolean) => void };
+  picker?: { visible: boolean; setVisible: (visible: boolean) => void; focusSearch?: boolean };
+  searchable?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const [localVisible, setLocalVisible] = useState(false);
   const visible = picker?.visible ?? localVisible;
   const setVisible = picker?.setVisible ?? setLocalVisible;
+  const [search, setSearch] = useState('');
+  useEffect(() => {
+    if (!visible) setSearch('');
+  }, [visible]);
   const stateCode = useActiveStateStore((s) => s.stateCode);
   const setStateCode = useActiveStateStore((s) => s.setStateCode);
   const currentState = STATES[stateCode];
@@ -48,9 +55,19 @@ export default function StateSwitcher({
     prefetch(code);
   };
 
-  const triggerLabel = stateCode === 'IN'
-    ? getLocalizedStateName('IN', i18n.language, 'India')
-    : getLocalizedStateName(stateCode, i18n.language, currentState?.name ?? stateCode);
+  const language = (i18n.resolvedLanguage ?? i18n.language ?? 'en').split('-')[0];
+  const triggerLabel = getLocalizedStateName(stateCode, language, currentState?.name ?? 'India');
+  const normalize = (value: string) => value.normalize('NFKC').replace(/\p{Cf}/gu, '').trim().toLocaleLowerCase(language);
+  const query = normalize(search);
+  const matches = (...names: string[]) => !query || names.some((name) => {
+    const candidate = normalize(name);
+    return candidate.startsWith(query) || candidate.split(/[\s-]+/).some((word) => word.startsWith(query));
+  });
+  const showIndia = matches(t('stateSwitcherExtended.nationalView'), getLocalizedStateName('IN', language, 'India'), 'India');
+  const states = Object.values(STATES).map((state) => ({
+    ...state,
+    localizedName: getLocalizedStateName(state.code, language, state.name),
+  })).filter((state) => state.code !== 'IN' && matches(state.localizedName, state.name));
 
   return (
     <>
@@ -76,8 +93,22 @@ export default function StateSwitcher({
         <Pressable style={styles.overlay} onPress={() => setVisible(false)}>
           <View style={[styles.sheet, { backgroundColor: colors.surface, borderColor: colors.goldBorder || colors.border, borderWidth: 1 }]}>
             <Text style={[styles.sheetTitle, { color: colors.text }]}>{t('stateSwitcher.selectState')}</Text>
-            <ScrollView style={styles.scrollArea} showsVerticalScrollIndicator={false}>
-              <Pressable
+            {searchable && (
+              <TextInput
+                accessibilityLabel={t('common.search')}
+                placeholder={t('common.search')}
+                placeholderTextColor={colors.textMuted}
+                style={[styles.search, { borderColor: colors.border, color: colors.text }]}
+                autoFocus={picker?.focusSearch}
+                autoCorrect={false}
+                autoCapitalize="none"
+                maxLength={80}
+                value={search}
+                onChangeText={setSearch}
+              />
+            )}
+            <ScrollView style={styles.scrollArea} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+              {showIndia && <Pressable
                 key="IN"
                 style={[
                   styles.stateRow,
@@ -102,9 +133,9 @@ export default function StateSwitcher({
                 {stateCode === 'IN' && (
                   <Ionicons name="checkmark-circle" size={20} color={colors.primary} />
                 )}
-              </Pressable>
+              </Pressable>}
 
-              {Object.values(STATES).map((state) => {
+              {states.map((state) => {
                 const supported = isStateSupported(state.code);
                 const isActive = state.code === stateCode;
                 const data = supported ? getStateData(state.code) : null;
@@ -129,7 +160,7 @@ export default function StateSwitcher({
                           !supported && { color: colors.textMuted },
                         ]}
                       >
-                        {getLocalizedStateName(state.code, i18n.language, state.name)}
+                        {state.localizedName}
                       </Text>
                       <Text style={[styles.stateSeats, { color: colors.textMuted }]}>
                         {state.assemblySeats} {t('stateSwitcher.constituencies')}
@@ -156,6 +187,9 @@ export default function StateSwitcher({
                   </Pressable>
                 );
               })}
+              {!showIndia && states.length === 0 && (
+                <Text style={[styles.empty, { color: colors.textMuted }]}>{t('common.noResults')}</Text>
+              )}
             </ScrollView>
           </View>
         </Pressable>
@@ -208,6 +242,8 @@ const styles = StyleSheet.create({
   scrollArea: {
     maxHeight: 480,
   },
+  search: { minHeight: 44, borderWidth: 1, borderRadius: 10, marginBottom: 8, paddingHorizontal: 12 },
+  empty: { textAlign: 'center', padding: 18 },
   sheetTitle: {
     fontSize: 18,
     fontWeight: '800',

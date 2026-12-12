@@ -3,11 +3,11 @@ import { Ionicons } from '@expo/vector-icons';
 import type { LiveEvent } from '../lib/lmxTypes';
 import { IS_LIVE_ENVIRONMENT } from '../lib/environment';
 import {
-  ISSUE_CATEGORY_CONFIG,
   TIER_CONFIG,
   DEPARTMENT_CONFIG,
   hasAI,
 } from '../lib/lmxTypes';
+import { useLiveTopic } from '../lib/communityTopics';
 import { useTheme } from '../lib/theme';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'expo-router';
@@ -36,7 +36,7 @@ export function LiveStreamCard({
   const { timeAgo } = useTimeAgo();
   const lang = i18n.language || 'en';
 
-  const cat = ISSUE_CATEGORY_CONFIG[event.issueCategory];
+  const cat = useLiveTopic(event.issueCategory, lang, t);
   const tier = TIER_CONFIG[event.accreditationTier];
   const isLive = event.status === 'live';
   const aiOn = hasAI(event);
@@ -47,8 +47,9 @@ export function LiveStreamCard({
   const locationLabel = localizedLocality || localizedDistrict || localizedState;
 
   const headline =
+    event.title?.trim() ||
     event.ai?.autoHeadline?.trim() ||
-    formatLiveHeadline(t(cat.labelKey), locationLabel, lang);
+    formatLiveHeadline(cat.name, locationLabel, lang);
 
   const orgName = event.organizationName ? localizeOrgName(event.organizationName, lang) : null;
   const reporterName = localizeReporterName(event.reporterName, lang);
@@ -100,7 +101,7 @@ export function LiveStreamCard({
       <View style={styles.body}>
         <View style={styles.rowBetween}>
           <View style={[styles.catTag, { backgroundColor: cat.color + '22' }]}>
-            <Text style={[styles.catTagText, { color: cat.color }]}>{t(cat.labelKey)}</Text>
+            <Text style={[styles.catTagText, { color: cat.color }]}>{cat.name}</Text>
           </View>
           <Text style={styles.time}>{timeAgo(event.startedAt)}</Text>
         </View>

@@ -204,6 +204,7 @@ export function mapDbEventToLiveEvent(row: any): LiveEvent {
   return {
     id: row.id,
     streamId: row.stream_id ?? row.id,
+    title: row.title,
     reporterId: row.reporter_id,
     reporterName: row.reporter_name ?? 'Unknown',
     accreditationTier: row.accreditation_tier ?? 'citizen',
@@ -359,6 +360,7 @@ interface LiveExchangeState {
 }
 
 export interface StartLiveInput {
+  title: string;
   reporterId: string;
   reporterName: string;
   accreditationTier: AccreditationTier;
@@ -609,6 +611,7 @@ export const useLiveExchangeStore = create<LiveExchangeState>()(
         const event: LiveEvent = {
           id,
           streamId,
+          title: input.title,
           reporterId: input.reporterId,
           reporterName: input.reporterName,
           accreditationTier: input.accreditationTier,
@@ -689,6 +692,7 @@ export const useLiveExchangeStore = create<LiveExchangeState>()(
           const [device, app] = await Promise.all([captureDeviceFingerprint(), captureAppFingerprint()]);
           persistedEvent = await dataService.createLiveEvent({
             stream_id: event.streamId,
+            title: input.title,
             reporter_id: event.reporterId,
             reporter_name: event.reporterName,
             accreditation_tier: event.accreditationTier,

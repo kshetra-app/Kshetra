@@ -9,6 +9,8 @@ const validLiveEventBody = () => ({
   stream_id: 'stream-auth-test',
   reporter_id: 'spoofed-user-id',
   reporter_name: 'Untrusted Reporter Name',
+  title: 'Live community meeting',
+  issue_category: 'general',
 });
 
 describe('FIX-3: Server-side Live Gating Authentication & Role Checks', () => {

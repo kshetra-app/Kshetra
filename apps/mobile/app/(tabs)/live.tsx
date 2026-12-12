@@ -19,23 +19,12 @@ import { useTranslation } from 'react-i18next';
 import { mapDbEventToLiveEvent, useLiveExchangeStore } from '../../stores/liveExchange';
 import { useAuthStore } from '../../stores/auth';
 import { LiveStreamCard } from '../../components/LiveStreamCard';
-import type { IssueCategory, LiveEvent } from '../../lib/lmxTypes';
-import { ISSUE_CATEGORY_CONFIG } from '../../lib/lmxTypes';
+import type { LiveEvent } from '../../lib/lmxTypes';
+import { communityTopicLabel, useCommunityTopics } from '../../lib/communityTopics';
 import { useTheme } from '../../lib/theme';
 import { isInContentPeriod } from '@kshetra/shared';
 
 type FreshnessFilter = 'recent' | 'live' | 'replay' | 'archive';
-type CategoryFilter = IssueCategory | 'all';
-
-const CATEGORY_ORDER: CategoryFilter[] = [
-  'all',
-  'emergency',
-  'breaking_news',
-  'traffic',
-  'weather',
-  'civic',
-  'general',
-];
 
 export interface LiveTabScreenProps {
   hideHeader?: boolean;
@@ -44,7 +33,7 @@ export interface LiveTabScreenProps {
 
 export default function LiveTabScreen({ hideHeader = false, searchQuery = '' }: LiveTabScreenProps = {}) {
   const { colors } = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   // Zustand v5 has no built-in selector memoization, so a selector that returns
@@ -59,7 +48,8 @@ export default function LiveTabScreen({ hideHeader = false, searchQuery = '' }: 
   const role = useAuthStore((s) => s.user?.app_metadata?.role);
   const canReview = ['moderator', 'admin', 'super_admin', 'compliance_officer'].includes(role);
 
-  const [category, setCategory] = useState<CategoryFilter>('all');
+  const [category, setCategory] = useState('all');
+  const catalog = useCommunityTopics();
   const [freshness, setFreshness] = useState<FreshnessFilter>('recent');
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -115,7 +105,7 @@ export default function LiveTabScreen({ hideHeader = false, searchQuery = '' }: 
         const matchesOrg = e.organizationName?.toLowerCase().includes(q);
         const matchesLoc = e.districtName?.toLowerCase().includes(q) || e.locality?.toLowerCase().includes(q);
         const matchesTag = e.tags?.some((t: string) => t.toLowerCase().includes(q));
-        const matchesHeadline = e.ai?.autoHeadline?.toLowerCase().includes(q) || e.ai?.summary?.toLowerCase().includes(q);
+        const matchesHeadline = e.title?.toLowerCase().includes(q) || e.ai?.autoHeadline?.toLowerCase().includes(q) || e.ai?.summary?.toLowerCase().includes(q);
         if (!matchesReporter && !matchesOrg && !matchesLoc && !matchesTag && !matchesHeadline) return false;
       }
       return true;
@@ -148,15 +138,17 @@ export default function LiveTabScreen({ hideHeader = false, searchQuery = '' }: 
         {!hideHeader && <DiscoveryGuideButton sourceScreen="live_feed" topic="browse" />}
         <CommunityGeographySelector />
         <ChoiceMenu
+          searchable
           label={t('lmx.goLiveScreen.category')}
           valueLabel={category === 'all' ? t('lmx.goLiveScreen.category') : undefined}
           value={category}
           selected={category !== 'all'}
           onChange={setCategory}
-          options={CATEGORY_ORDER.map((value) => ({
-            value,
-            label: value === 'all' ? t('lmx.filters.all') : t(ISSUE_CATEGORY_CONFIG[value].labelKey),
-          }))}
+          options={[
+            { value: 'all', label: t('lmx.filters.all') },
+            ...catalog.topics.filter((topic) => topic.for_live && (topic.enabled || scopedEvents.some((event) => event.issueCategory === topic.code)))
+              .map((topic) => ({ value: topic.code, label: communityTopicLabel(topic, i18n.language, t) })),
+          ]}
         />
         <ChoiceMenu<FreshnessFilter>
           label={t('common.archive')}

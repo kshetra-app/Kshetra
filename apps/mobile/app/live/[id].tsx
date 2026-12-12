@@ -15,13 +15,13 @@ import { useAuthStore } from '../../stores/auth';
 import { useLiveExchangeStore } from '../../stores/liveExchange';
 import { HlsPlayer } from '../../components/HlsPlayer';
 import {
-  ISSUE_CATEGORY_CONFIG,
   TIER_CONFIG,
   DEPARTMENT_CONFIG,
   VISIBILITY_CONFIG,
   ACK_CONFIG,
   hasAI,
 } from '../../lib/lmxTypes';
+import { useLiveTopic } from '../../lib/communityTopics';
 import { useTheme } from '../../lib/theme';
 import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
 import { IS_LIVE_ENVIRONMENT } from '../../lib/environment';
@@ -53,6 +53,7 @@ export default function LivePlayerScreen() {
   const [confirmedEvent, setConfirmedEvent] = useState<LiveEvent | null>(null);
   const [loading, setLoading] = useState(IS_LIVE_ENVIRONMENT);
   const event = IS_LIVE_ENVIRONMENT ? confirmedEvent : cachedEvent;
+  const cat = useLiveTopic(event?.issueCategory ?? 'general', lang, t);
   const allAlerts = useLiveExchangeStore((s) => s.alerts);
   const alerts = useMemo(() => allAlerts.filter((a) => a.liveEventId === id), [allAlerts, id]);
   const incrementViewers = useLiveExchangeStore((s) => s.incrementViewers);
@@ -96,7 +97,6 @@ export default function LivePlayerScreen() {
     );
   }
 
-  const cat = ISSUE_CATEGORY_CONFIG[event.issueCategory];
   const tier = TIER_CONFIG[event.accreditationTier];
   const vis = VISIBILITY_CONFIG[event.visibilityMode];
   const isLive = event.status === 'live';
@@ -109,8 +109,9 @@ export default function LivePlayerScreen() {
   const locationLabel = localizedLocality || localizedDistrict || localizedState;
 
   const headline =
+    event.title?.trim() ||
     event.ai?.autoHeadline?.trim() ||
-    formatLiveHeadline(t(cat.labelKey), locationLabel, lang);
+    formatLiveHeadline(cat.name, locationLabel, lang);
 
   const orgName = event.organizationName ? localizeOrgName(event.organizationName, lang) : null;
   const reporterName = localizeReporterName(event.reporterName, lang);
@@ -200,7 +201,7 @@ export default function LivePlayerScreen() {
           <View style={styles.chipsRow}>
             <View style={[styles.pill, { backgroundColor: cat.color + '22' }]}>
               <Ionicons name={cat.icon as any} size={11} color={cat.color} />
-              <Text style={[styles.pillText, { color: cat.color }]}>{t(cat.labelKey)}</Text>
+              <Text style={[styles.pillText, { color: cat.color }]}>{cat.name}</Text>
             </View>
             <View style={[styles.pill, { backgroundColor: vis.color + '22' }]}>
               <Ionicons name={vis.icon as any} size={11} color={vis.color} />

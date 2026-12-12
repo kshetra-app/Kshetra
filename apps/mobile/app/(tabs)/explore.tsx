@@ -63,6 +63,7 @@ export default function ExploreScreen() {
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [showAISearch, setShowAISearch] = useState(false);
   const [showStatePicker, setShowStatePicker] = useState(false);
+  const [focusStateSearch, setFocusStateSearch] = useState(false);
   const [filterPanel, setFilterPanel] = useState<'all' | 'sort' | 'party' | 'district' | 'type' | null>(null);
   const [showDiscoveryHub, setShowDiscoveryHub] = useState(false);
   const [partyFilter, setPartyFilter] = useState<string | null>(null);
@@ -119,8 +120,13 @@ export default function ExploreScreen() {
   const activeFilterCount = [partyFilter, districtFilter, typeFilter].filter(Boolean).length;
   const openStatePicker = useCallback(() => {
     Keyboard.dismiss();
+    setFocusStateSearch(false);
     setShowStatePicker(true);
   }, []);
+  const changeStatePickerVisibility = (visible: boolean) => {
+    setFocusStateSearch(false);
+    setShowStatePicker(visible);
+  };
   const partyLabel = (party: string) => getLocalizedPartyName(party, i18n.language) || party;
   const districtLabel = (district: string) => getLocalizedDistrictName(district, i18n.language) || district;
   const typeLabel = (type: string) => getLocalizedReservation(type, i18n.language) || type;
@@ -461,7 +467,7 @@ export default function ExploreScreen() {
             )}
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 0 }}>
-            <StateSwitcher picker={{ visible: showStatePicker, setVisible: setShowStatePicker }} />
+            <StateSwitcher searchable picker={{ visible: showStatePicker, setVisible: changeStatePickerVisibility, focusSearch: focusStateSearch }} />
             <Pressable
               style={[
                 styles.favFilterButton,
@@ -501,7 +507,13 @@ export default function ExploreScreen() {
               color={colors.textMuted}
               style={styles.searchIcon}
             />
-            <TextInput
+            {stateCode === 'IN' ? (
+              <Pressable style={styles.stateSearchTrigger} accessibilityRole="button"
+                accessibilityLabel={t('common.search')} accessibilityHint={t('stateSwitcher.selectState')}
+                onPress={() => { setFocusStateSearch(true); setShowStatePicker(true); }}>
+                <Text style={[styles.stateSearchLabel, { color: colors.textMuted }]}>{t('common.search')}</Text>
+              </Pressable>
+            ) : <TextInput
               style={[styles.searchInput, { color: colors.text }]}
               accessibilityLabel={t('explore.searchPlaceholder')}
               placeholder={t('common.search')}
@@ -513,7 +525,7 @@ export default function ExploreScreen() {
               blurOnSubmit={false}
               autoCorrect={false}
               autoCapitalize="none"
-            />
+            />}
             {query.length > 0 && (
               <Pressable onPress={() => setQuery('')} hitSlop={8}>
                 <Ionicons name="close-circle" size={18} color={colors.textMuted} />
@@ -863,6 +875,8 @@ const styles = StyleSheet.create({
     color: '#241814',
     height: 44,
   },
+  stateSearchTrigger: { flex: 1, minHeight: 44, justifyContent: 'center' },
+  stateSearchLabel: { fontSize: 15 },
   emptyState: {
     flex: 1,
     justifyContent: 'center',

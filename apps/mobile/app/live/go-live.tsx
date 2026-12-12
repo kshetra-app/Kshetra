@@ -3,7 +3,7 @@ import { useUnsavedScreenChanges } from '../../lib/draftNavigation';
 import { useCallback, useRef, useState } from 'react';
 import { AppState, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import type { LiveHostAccessResponse } from '@kshetra/shared';
+import { CONTENT_LIMITS, type LiveHostAccessResponse } from '@kshetra/shared';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WritingKeyboardButton } from '../../components/WritingTools';
@@ -16,24 +16,13 @@ import { useActiveStateStore } from '../../stores/activeState';
 import { gateContentAction } from '../../lib/contentAccountability';
 import { hydrateContributorKYC } from '../../lib/contributorKycService';
 import { useNetworkStore } from '../../lib/networkStatus';
-import {
-  ISSUE_CATEGORY_CONFIG,
-  type AccreditationTier,
-  type IssueCategory,
-} from '../../lib/lmxTypes';
+import type { AccreditationTier } from '../../lib/lmxTypes';
+import { ChoiceMenu } from '../../components/CompactToolbar';
+import { communityTopicLabel, useCommunityTopics } from '../../lib/communityTopics';
 import { useTheme } from '../../lib/theme';
 import { apiClient } from '../../lib/api';
 import { API_BASE_URL } from '../../lib/constants';
 import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
-
-const CATEGORIES: IssueCategory[] = [
-  'general',
-  'civic',
-  'breaking_news',
-  'traffic',
-  'weather',
-  'emergency',
-];
 
 export default function GoLiveScreen() {
   const { t, i18n } = useTranslation();
@@ -56,14 +45,17 @@ export default function GoLiveScreen() {
   const accessRequest = useRef(0);
   const access = hostCheck?.ownerId === userId ? hostCheck?.access : undefined;
   const stagingTest = access?.mode === 'staging_test';
-  const [category, setCategory] = useState<IssueCategory>('general');
+  const [title, setTitle] = useState('');
+  const [category, setCategory] = useState<string | null>(null);
+  const catalog = useCommunityTopics();
+  const categories = catalog.topics.filter((topic) => topic.enabled && topic.for_live);
   const [tags, setTags] = useState('');
   const [opening, setOpening] = useState(false);
-  const finishStudio = useUnsavedScreenChanges(Boolean(tags.trim() || category !== 'general'), opening);
+  const finishStudio = useUnsavedScreenChanges(Boolean(title.trim() || category || tags.trim()), opening);
   const [error, setError] = useState<string | null>(null);
   const [helpVisible, setHelpVisible] = useState(false);
   const processing = useRef(false);
-  const studioLink = useRef<{ href: string; ownerId: string } | null>(null);
+  const studioLink = useRef<{ href: string; ownerId: string; draft: string } | null>(null);
 
   const refreshAccess = useCallback(async () => {
     if (!userId) return;
@@ -103,6 +95,8 @@ export default function GoLiveScreen() {
   );
 
   const canOpen = Boolean(user && access && access.mode !== 'blocked' && access.publishAvailable);
+  const validDetails = Array.from(title.trim()).length >= CONTENT_LIMITS.live.titleMin &&
+    /[\p{L}\p{N}]/u.test(title) && categories.some((topic) => topic.code === category);
 
   async function showVerification() {
     if (!userId) return;
@@ -113,14 +107,16 @@ export default function GoLiveScreen() {
   }
 
   async function openStudio() {
-    if (!canOpen || !user || processing.current) return;
+    if (!canOpen || !validDetails || !category || !user || processing.current) return;
+    const draft = JSON.stringify([title.trim(), category, tags, stateCode, i18n.language]);
     processing.current = true;
     setOpening(true);
     setError(null);
     try {
-      if (studioLink.current?.ownerId !== user.id) {
+      if (studioLink.current?.ownerId !== user.id || studioLink.current.draft !== draft) {
         const tier: AccreditationTier = profile?.id === user.id && profile.role === 'journalist' ? 'accredited' : 'citizen';
         const event = await startLiveEvent({
+          title: title.trim(),
           reporterId: user.id,
           reporterName: (profile?.id === user.id ? profile.displayName : undefined) || t('common.guest'),
           accreditationTier: tier,
@@ -145,7 +141,7 @@ export default function GoLiveScreen() {
         ) {
           throw new Error('The server returned an invalid studio link');
         }
-        studioLink.current = { href: url.href, ownerId: user.id };
+        studioLink.current = { href: url.href, ownerId: user.id, draft };
       }
       if (useAuthStore.getState().user?.id !== user.id) return;
       await Linking.openURL(studioLink.current.href);
@@ -236,29 +232,33 @@ export default function GoLiveScreen() {
           </>
         ) : (
           <>
-            <Text style={[styles.label, { color: colors.text }]}>
-              {t('lmx.goLiveScreen.category')}
-            </Text>
-            <View style={styles.options}>
-              {CATEGORIES.map((item) => (
-                <Pressable
-                  key={item}
-                  accessibilityRole="radio"
-                  accessibilityState={{ checked: category === item }}
-                  disabled={opening}
-                  onPress={() => setCategory(item)}
-                  style={[
-                    styles.option,
-                    { borderColor: category === item ? colors.primary : colors.border },
-                  ]}
-                >
-                  <Text style={{ color: category === item ? colors.primary : colors.text }}>
-                    {t(ISSUE_CATEGORY_CONFIG[item].labelKey)}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
             <WritingKeyboardButton />
+            <Text style={[styles.label, { color: colors.text }]}>{t('lmx.goLiveScreen.broadcastTitle')}</Text>
+            <TextInput
+              accessibilityLabel={t('lmx.goLiveScreen.broadcastTitle')}
+              style={[styles.input, { color: colors.text, borderColor: colors.border }]}
+              value={title}
+              onChangeText={setTitle}
+              maxLength={CONTENT_LIMITS.live.title}
+              editable={!opening}
+            />
+            {categories.length > 0 ? (
+              <View style={{ alignSelf: 'flex-start' }}>
+                <ChoiceMenu<string | null>
+                  searchable
+                  label={t('lmx.goLiveScreen.category')}
+                  value={category}
+                  onChange={(code) => { if (!processing.current) setCategory(code); }}
+                  options={categories.map((topic) => ({ value: topic.code, label: communityTopicLabel(topic, i18n.language, t) }))}
+                />
+              </View>
+            ) : catalog.status === 'loading' ? (
+              <Text style={{ color: colors.textSecondary }}>{t('common.loading')}</Text>
+            ) : (
+              <Pressable accessibilityRole="button" style={styles.tap} onPress={catalog.retry}>
+                <Text style={[styles.label, { color: colors.primary }]}>{t('common.retry')}</Text>
+              </Pressable>
+            )}
             <TextInput
               style={[styles.input, { color: colors.text, borderColor: colors.border }]}
               placeholder={t('lmx.goLiveScreen.tagsLabel', {
@@ -292,12 +292,13 @@ export default function GoLiveScreen() {
         <View
           style={[styles.footer, { paddingBottom: insets.bottom + 12, borderColor: colors.border }]}
         >
+          {!validDetails && <Text style={{ color: colors.textSecondary, marginBottom: 8 }}>{t('lmx.goLiveScreen.requiredDetails')}</Text>}
           <Pressable
             accessibilityRole="button"
-            accessibilityState={{ disabled: opening, busy: opening }}
-            style={[styles.submit, { backgroundColor: colors.primary, opacity: opening ? 0.6 : 1 }]}
+            accessibilityState={{ disabled: opening || !validDetails, busy: opening }}
+            style={[styles.submit, { backgroundColor: colors.primary, opacity: opening || !validDetails ? 0.55 : 1 }]}
             onPress={openStudio}
-            disabled={opening}
+            disabled={opening || !validDetails}
           >
             <Text style={styles.submitLabel}>
               {opening
@@ -329,15 +330,6 @@ const styles = StyleSheet.create({
   form: { padding: 18, gap: 16 },
   label: { fontSize: 15, fontWeight: '700' },
   tap: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
-  options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  option: {
-    minHeight: 44,
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    justifyContent: 'center',
-  },
   input: {
     minHeight: 48,
     borderWidth: 1,

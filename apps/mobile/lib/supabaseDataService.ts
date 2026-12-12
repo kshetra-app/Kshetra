@@ -22,7 +22,7 @@ import type { ShortCommentDTO, ShortCommentsResponseDTO } from './api/endpoints/
 import type { ChallengeParticipation, CivicBadge, CommunityChallenge } from './aspirantTypes';
 import type { Poll, PostReviewStatus } from './feedTypes';
 import type { ContributorKYCStatusRecord } from './contentAccountabilityTypes';
-import { CONTENT_PAGE_SIZE, getContentArchiveCutoff, type ContentPeriod } from '@kshetra/shared';
+import { CONTENT_PAGE_SIZE, extractContentHashtags, getContentArchiveCutoff, type ContentPeriod } from '@kshetra/shared';
 import { LEGACY_SYNTHETIC_POSTS_FILTER } from './legacySyntheticPosts';
 
 // ─── Helpers ─────────────────────────────────────────────────────────
@@ -1056,7 +1056,7 @@ async function fetchPostTimeline(
 ) {
     let query = supabase
       .from('feed_posts_with_publisher')
-      .select('id,author_id,publisher_page_id,publisher_party_id,publisher_title,publisher_avatar_url,publisher_verified,constituency_id,state_code,content,type,parent_id,reply_count,reaction_count,is_pinned,is_deleted,language,created_at,updated_at,post_media(id,media_type,url,alt_text,sort_order),polls(id,question,total_votes,is_closed,expires_at,poll_options(id,label,vote_count,sort_order))')
+      .select('id,author_id,publisher_page_id,publisher_party_id,publisher_title,publisher_avatar_url,publisher_verified,constituency_id,state_code,content,type,parent_id,reply_count,reaction_count,is_pinned,is_deleted,language,created_at,updated_at,post_hashtags(hashtags(tag)),post_media(id,media_type,url,alt_text,sort_order),polls(id,question,total_votes,is_closed,expires_at,poll_options(id,label,vote_count,sort_order))')
       .eq('is_deleted', false)
       .not('id', 'in', LEGACY_SYNTHETIC_POSTS_FILTER);
 
@@ -1114,6 +1114,13 @@ async function fetchPostTimeline(
       const poll = Array.isArray(post.polls) ? post.polls[0] : post.polls;
       return {
         ...post,
+        hashtags: [...new Set([
+          ...extractContentHashtags(post.content ?? ''),
+          ...(post.post_hashtags ?? []).flatMap((entry) => {
+            const tags = entry.hashtags as { tag: string } | { tag: string }[] | null;
+            return tags ? (Array.isArray(tags) ? tags.map(({ tag }) => tag) : [tags.tag]) : [];
+          }),
+        ])],
         author_display_name: post.publisher_page_id ? post.publisher_title ?? 'Party Page' : profile?.display_name,
         author_avatar_url: post.publisher_page_id ? post.publisher_avatar_url : profile?.avatar_url,
         author_is_verified: post.publisher_page_id ? post.publisher_verified : profile?.verification_status === 'verified',

@@ -16,7 +16,8 @@ import { useShallow } from 'zustand/react/shallow';
 import { useTranslation } from 'react-i18next';
 import { mapDbEventToLiveEvent, useLiveExchangeStore } from '../../stores/liveExchange';
 import type { HumanDecision, LiveEvent } from '../../lib/lmxTypes';
-import { ISSUE_CATEGORY_CONFIG, TIER_CONFIG, hasAI } from '../../lib/lmxTypes';
+import { TIER_CONFIG, hasAI } from '../../lib/lmxTypes';
+import { useLiveTopic } from '../../lib/communityTopics';
 import { useTheme } from '../../lib/theme';
 import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
 import { IS_LIVE_ENVIRONMENT } from '../../lib/environment';
@@ -175,10 +176,10 @@ function QueueCard({
   onOpen: () => void;
   saving: boolean;
 }) {
-  const cat = ISSUE_CATEGORY_CONFIG[event.issueCategory];
   const tier = TIER_CONFIG[event.accreditationTier];
   const aiOn = hasAI(event);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const cat = useLiveTopic(event.issueCategory, i18n.language, t);
   const flags: string[] = [];
   if (aiOn) {
     if (event.ai?.violenceFlag) flags.push('violence');
@@ -194,7 +195,7 @@ function QueueCard({
         </View>
         <View style={{ flex: 1 }}>
           <Text style={styles.cardTitle} numberOfLines={1}>
-            {t(cat.labelKey)} · {event.locality || event.districtName || event.stateCode}
+            {event.title || cat.name} · {event.locality || event.districtName || event.stateCode}
           </Text>
           <Text style={styles.cardMeta}>
             {event.reporterName} · {event.streamId}

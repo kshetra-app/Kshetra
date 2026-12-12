@@ -1,5 +1,7 @@
 import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import AttachmentToolbar from './AttachmentToolbar';
+import { ChoiceMenu } from './CompactToolbar';
+import { communityTopicLabel, useCommunityTopics } from '../lib/communityTopics';
 import { ContentLanguagePicker, WritingKeyboardButton } from './WritingTools';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
@@ -84,6 +86,9 @@ export default function ComposeSheet({
   const shortRetry = useRef<{draft:string; id:string} | null>(null);
   const [content, setContent] = useState('');
   const [postType, setPostType] = useState<PostType>('discussion');
+  const [topicCode, setTopicCode] = useState<string | null>(null);
+  const { topics } = useCommunityTopics(visible && !editPost && !replyTo);
+  const availableTopics = topics.filter((topic) => topic.enabled && topic.for_posts);
   const [targetScope, setTargetScope] = useState<FeedScope>('state');
   const [language, setLanguage] = useState(i18n.language || 'en');
   const [pollOptions, setPollOptions] = useState<string[]>(['', '']);
@@ -164,6 +169,7 @@ export default function ComposeSheet({
       shortRetry.current = null;
       setContent('');
       setPostType('discussion');
+      setTopicCode(null);
       setPollOptions(['', '']);
       setMediaItems([]);
       setShowLinkInput(false);
@@ -181,7 +187,7 @@ export default function ComposeSheet({
     : content.trim().length > 0;
   const closeDraft = useDraftDismissal(
     changedText || Boolean(shortTitle.trim() || shortDescription.trim() || shortVideo ||
-      validPollOptions.length || linkUrl.trim() || (!editPost && mediaItems.length)),
+      validPollOptions.length || linkUrl.trim() || topicCode || (!editPost && mediaItems.length)),
     saving,
     onClose,
   );
@@ -300,6 +306,11 @@ export default function ComposeSheet({
   };
 
   const submitForm = async () => {
+    const topic = availableTopics.find((item) => item.code === topicCode);
+    const getHashtags = (text: string) => [...new Set([
+      ...(topic ? [topic.code] : []),
+      ...extractContentHashtags(text),
+    ])];
     if (isShort) {
       if (!gateContentAction('create_post')) return;
       if (stateCode === 'IN' || !user?.id || !shortVideo || !shortTerms || !shortTitle.trim()) return;
@@ -312,7 +323,7 @@ export default function ComposeSheet({
         stateCode, stateName,
         constituencyId: effectiveTargetScope === 'constituency' && activeConstituency
           ? `${stateCode}-AC-${activeConstituency.acNo}` : undefined,
-        hashtags: extractContentHashtags(shortDescription),
+        hashtags: getHashtags(shortDescription).slice(0, 20),
       };
       const draft = JSON.stringify([user.id, shortVideo.uri, short]);
       if (shortRetry.current?.draft !== draft) shortRetry.current = {draft, id:uuid.v4()};
@@ -357,7 +368,7 @@ export default function ComposeSheet({
 
     const now = new Date().toISOString();
     const authorName = user?.email?.split('@')[0] ?? 'Citizen';
-    const hashtags = extractContentHashtags(content);
+    const hashtags = getHashtags(content);
 
     // Dynamically resolve target state and constituency based on user scope choice
     let targetState = stateCode === 'IN' ? 'NATIONAL' : stateCode;
@@ -549,6 +560,18 @@ export default function ComposeSheet({
               </View>
               <WritingKeyboardButton />
             </View>
+            {!editPost && !replyTo && availableTopics.length > 0 && (
+              <View style={{ alignSelf: 'flex-start', marginHorizontal: 16 }}>
+                <ChoiceMenu<string | null>
+                  searchable label={t('lmx.goLiveScreen.category')} icon="pricetag-outline"
+                  value={topicCode ?? undefined} onChange={setTopicCode}
+                  options={[
+                    { value: null, label: t('common.none') },
+                    ...availableTopics.map((topic) => ({ value: topic.code, label: communityTopicLabel(topic, i18n.language, t) })),
+                  ]}
+                />
+              </View>
+            )}
 
             {isShort ? (
               <View style={styles.shortFields}>

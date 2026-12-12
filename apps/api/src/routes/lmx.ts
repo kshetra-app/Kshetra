@@ -26,6 +26,7 @@ import { resolveAdminActor } from '../lib/adminAuthorization';
 import { resolveAuthenticatedUser } from '../lib/userAuth';
 import { renderReviewPreviewHtml, renderStudioHtml } from '../modules/broadcast/studioHtml';
 import {
+  CONTENT_LIMITS,
   getContentArchiveCutoff,
   type LiveHostAccess,
   type LiveHostAccessResponse,
@@ -168,12 +169,13 @@ const lmxStreamIdParamSchema = {
 const createLiveEventBodySchema = {
   body: {
     type: 'object',
-    required: ['stream_id', 'reporter_id', 'reporter_name'],
+    required: ['stream_id', 'reporter_id', 'reporter_name', 'title', 'issue_category'],
     additionalProperties: false,
     properties: {
       stream_id: { type: 'string', minLength: 1, maxLength: 128 },
       reporter_id: { type: 'string', minLength: 1, maxLength: 128 },
       reporter_name: { type: 'string', minLength: 1, maxLength: 100 },
+      title: { type: 'string', maxLength: CONTENT_LIMITS.live.title },
       accreditation_tier: {
         type: 'string',
         enum: ['citizen', 'stringer', 'accredited', 'senior', 'editor', 'organization'],
@@ -188,7 +190,7 @@ const createLiveEventBodySchema = {
       locality: { anyOf: [{ type: 'string', maxLength: 200 }, { type: 'null' }] },
       issue_category: {
         type: 'string',
-        enum: ['emergency', 'traffic', 'weather', 'civic', 'breaking_news', 'general'],
+        pattern: '^[a-z][a-z0-9_]{0,39}$',
       },
       tags: { type: 'array', items: { type: 'string', maxLength: 80 }, maxItems: 20 },
       language: { type: 'string', minLength: 2, maxLength: 10 },
@@ -418,11 +420,15 @@ export async function lmxRoutes(app: FastifyInstance) {
         return reply.code(401).send();
       const { data, error } = await supabase
         .from('live_events')
-        .select('status,created_at')
+        .select('title,status,created_at')
         .eq('id', id)
         .maybeSingle();
       if (error) return reply.code(503).send();
-      if (data?.status !== 'preparing' || Date.now() - Date.parse(data.created_at) > 10 * 60_000) {
+      if (
+        data?.status !== 'preparing' ||
+        !data.title ||
+        Date.now() - Date.parse(data.created_at) > 10 * 60_000
+      ) {
         return reply.code(409).send();
       }
       if (typeof request.body !== 'string' || !request.body.startsWith('v=0'))
@@ -464,13 +470,13 @@ export async function lmxRoutes(app: FastifyInstance) {
     if (!(await isHostedStreamReady(config, id))) return reply.code(409).send();
     const { data, error } = await supabase
       .from('live_events')
-      .select('id,status,buffer_state')
+      .select('id,title,status,buffer_state')
       .eq('id', id)
       .maybeSingle();
     if (error) return reply.code(503).send();
     if (data?.status === 'live')
       return { published: publicLiveBuffers.includes(data.buffer_state) };
-    if (data?.status !== 'preparing') return reply.code(409).send();
+    if (data?.status !== 'preparing' || !data.title) return reply.code(409).send();
     let stagingTest = false;
     if (isStagingLiveDeployment(config.studioOrigin)) {
       const audit = await supabase
@@ -617,7 +623,7 @@ export async function lmxRoutes(app: FastifyInstance) {
     const { data, error } = await supabase
       .from('live_events')
       .select(
-        'id,stream_id,reporter_name,issue_category,accreditation_tier,state_code,started_at,status,buffer_state',
+        'id,stream_id,title,reporter_name,issue_category,accreditation_tier,state_code,started_at,status,buffer_state',
       )
       .eq('status', 'live')
       .eq('visibility_mode', 'public')
@@ -802,6 +808,12 @@ export async function lmxRoutes(app: FastifyInstance) {
     { schema: createLiveEventBodySchema },
     async (request, reply) => {
       const body = request.body || {};
+      const title = body.title.trim();
+      if (Array.from(title).length < CONTENT_LIMITS.live.titleMin || !/[\p{L}\p{N}]/u.test(title)) {
+        return sendApiError(reply, request, 422, 'Invalid title', 'Enter a broadcast title.', {
+          code: 'LIVE_TITLE_REQUIRED',
+        });
+      }
       const hosted = getHostedLiveConfig();
 
       let actor = await liveActor(request.headers.authorization);
@@ -850,7 +862,7 @@ export async function lmxRoutes(app: FastifyInstance) {
       const pipeline = selectPipeline(
         {
           streamId: body.stream_id,
-          issueCategory: body.issue_category || 'general',
+          issueCategory: body.issue_category,
           alertDepartments: body.alert_departments || [],
           visibilityMode: body.visibility_mode || 'public',
         },
@@ -882,6 +894,7 @@ export async function lmxRoutes(app: FastifyInstance) {
             : pipeline.playbackHls;
         const event = {
           ...safeBody,
+          title,
           ...(id
             ? {
                 id,
@@ -925,6 +938,11 @@ export async function lmxRoutes(app: FastifyInstance) {
           : await supabase.from('live_events').insert(event).select().single();
 
         if (error) {
+          if (error.code === '23514' && error.message === 'Select an available Live category') {
+            return sendApiError(reply, request, 422, 'Invalid category', error.message, {
+              code: 'LIVE_CATEGORY_UNAVAILABLE',
+            });
+          }
           if (hosted) {
             if (error.code === '42501') {
               return sendApiError(

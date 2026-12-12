@@ -6,6 +6,8 @@ const validLiveEventBody = (overrides: Record<string, unknown> = {}) => ({
   stream_id: 'stream-unit-test',
   reporter_id: 'untrusted-reporter-id',
   reporter_name: 'Untrusted Reporter Name',
+  title: 'Live street update',
+  issue_category: 'general',
   ...overrides,
 });
 
@@ -213,6 +215,22 @@ describe('LMX (Live Media Exchange) Routes Unit Tests', () => {
   });
 
   describe('4. Create Live Event Endpoint (/api/v1/lmx/live)', () => {
+    it('requires an explicit category and a meaningful title before creating a studio', async () => {
+      const blank = await app.inject({
+        method: 'POST',
+        url: '/api/v1/lmx/live',
+        payload: validLiveEventBody({ title: '   ' }),
+      });
+      expect(blank.statusCode).toBe(422);
+      expect(blank.json().code).toBe('LIVE_TITLE_REQUIRED');
+      const missingCategory = await app.inject({
+        method: 'POST',
+        url: '/api/v1/lmx/live',
+        payload: validLiveEventBody({ issue_category: undefined }),
+      });
+      expect(missingCategory.statusCode).toBe(400);
+    });
+
     it('rejects unauthenticated caller with 401', async () => {
       const res = await app.inject({
         method: 'POST',
