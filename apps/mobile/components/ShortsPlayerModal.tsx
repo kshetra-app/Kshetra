@@ -103,7 +103,6 @@ export default function ShortsPlayerModal({
           item={item}
           isActive={isActive}
           pageHeight={pageHeight}
-          userConstituencyId={userConstituencyId}
           isApproved={isApproved}
           isFlagged={isFlagged}
           onApprove={() => approveShort(item.id, userId, userConstituencyId || '')}
@@ -126,50 +125,38 @@ export default function ShortsPlayerModal({
       navigationBarTranslucent
     >
       <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
-      <View style={styles.container} onLayout={measureViewport}>
-        {pageHeight > 0 && (
-          <FlatList
-            key={pageHeight}
-            data={shorts}
-            keyExtractor={(item) => item.id}
-            renderItem={renderShort}
-            pagingEnabled
-            showsVerticalScrollIndicator={false}
-            snapToAlignment="start"
-            decelerationRate="fast"
-            initialScrollIndex={currentIndex}
-            getItemLayout={(_, index) => ({
-              length: pageHeight,
-              offset: pageHeight * index,
-              index,
-            })}
-            onViewableItemsChanged={onViewableItemsChanged}
-            viewabilityConfig={viewabilityConfig}
-          />
-        )}
-
-        <View pointerEvents="box-none" style={[styles.topBar, { paddingTop: insets.top + 8 }]}>
-          <Pressable style={styles.closeBtn} onPress={onClose} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('common.back')}>
+      <View style={styles.container}>
+        <View style={[styles.topBar, { paddingTop: insets.top }]}>
+          <Pressable style={styles.closeBtn} onPress={onClose} accessibilityRole="button" accessibilityLabel={t('common.back')}>
             <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
           </Pressable>
           <View style={styles.brandingRow}>
             <Ionicons name="play-circle" size={18} color="#FF4444" />
             <Text style={styles.brandingText}>{t('shortsPlayer.branding')}</Text>
           </View>
-          <View style={{ width: 36 }} />
+          <View style={styles.headerSpacer} />
         </View>
-
-        {/* Progress dots at the top */}
-        <View pointerEvents="none" style={[styles.progressContainer, { top: insets.top + 48 }]}>
-          {shorts.map((_, i) => (
-            <View
-              key={i}
-              style={[
-                styles.progressDot,
-                i === currentIndex && styles.progressDotActive,
-              ]}
+        <View style={styles.viewport} onLayout={measureViewport}>
+          {pageHeight > 0 && (
+            <FlatList
+              key={pageHeight}
+              data={shorts}
+              keyExtractor={(item) => item.id}
+              renderItem={renderShort}
+              pagingEnabled
+              showsVerticalScrollIndicator={false}
+              snapToAlignment="start"
+              decelerationRate="fast"
+              initialScrollIndex={currentIndex}
+              getItemLayout={(_, index) => ({
+                length: pageHeight,
+                offset: pageHeight * index,
+                index,
+              })}
+              onViewableItemsChanged={onViewableItemsChanged}
+              viewabilityConfig={viewabilityConfig}
             />
-          ))}
+          )}
         </View>
       </View>
     </Modal>
@@ -181,7 +168,6 @@ interface ShortPageItemProps {
   item: PoliticalShort;
   isActive: boolean;
   pageHeight: number;
-  userConstituencyId: string | undefined;
   isApproved: boolean;
   isFlagged: boolean;
   onApprove: () => void;
@@ -194,7 +180,6 @@ function ShortPageItem({
   item,
   isActive,
   pageHeight,
-  userConstituencyId,
   isApproved,
   isFlagged,
   onApprove,
@@ -211,9 +196,6 @@ function ShortPageItem({
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const [saved, setSaved] = useState(false);
 
-  // Curation popup states
-  const [showCurationPrompt, setShowCurationPrompt] = useState(false);
-  const [hasCurationPromptShown, setHasCurationPromptShown] = useState(false);
   const pulseAnim = useRef(new Animated.Value(1)).current;
 
   // Curation comments list state
@@ -288,42 +270,9 @@ function ShortPageItem({
     return () => { commentRequest.current++; };
   }, [commentsVisible, refreshComments]);
 
-  // Curation eligibility check
-  const matchesCurationTarget = useMemo(() => {
-    if (item.visibilityLevel === 'national') return false;
-    if (!userConstituencyId) return false;
-
-    if (item.visibilityLevel === 'constituency') {
-      // Must be same constituency
-      return userConstituencyId === item.constituencyId;
-    }
-    if (item.visibilityLevel === 'state') {
-      // Must be different constituency in the same state
-      return userConstituencyId !== item.constituencyId;
-    }
-    return false;
-  }, [item.visibilityLevel, item.constituencyId, userConstituencyId]);
-
-  // Handle Playback Activation / View logging
   useEffect(() => {
-    if (isActive) {
-      incrementViews();
-      // Reset prompt state when scrolling away and back
-      setHasCurationPromptShown(false);
-      setShowCurationPrompt(false);
-    }
+    if (isActive) incrementViews();
   }, [isActive]);
-
-  // 10-Second Watch Curation Timer
-  useEffect(() => {
-    if (isActive && matchesCurationTarget && !hasCurationPromptShown && !isApproved && !isFlagged) {
-      const timer = setTimeout(() => {
-        setShowCurationPrompt(true);
-        setHasCurationPromptShown(true);
-      }, 10000); // 10 seconds watch time
-      return () => clearTimeout(timer);
-    }
-  }, [isActive, matchesCurationTarget, hasCurationPromptShown, isApproved, isFlagged]);
 
   const handleApproveAction = useCallback(() => {
     onApprove();
@@ -332,20 +281,14 @@ function ShortPageItem({
       Animated.timing(pulseAnim, { toValue: 1.4, duration: 150, useNativeDriver: true }),
       Animated.timing(pulseAnim, { toValue: 1, duration: 150, useNativeDriver: true }),
     ]).start();
-    setShowCurationPrompt(false);
   }, [onApprove, pulseAnim]);
 
   const handleFlagAction = useCallback(() => {
     onFlag();
-    setShowCurationPrompt(false);
     if (Platform.OS !== 'web') {
       Alert.alert(t('shortsPlayer.alertReportedTitle'), t('shortsPlayer.alertReportedMessage'));
     }
   }, [onFlag]);
-
-  const handleSkipCuration = useCallback(() => {
-    setShowCurationPrompt(false);
-  }, []);
 
   const handleNativeShare = useCallback(async () => {
     try {
@@ -424,65 +367,56 @@ function ShortPageItem({
   return (
     <View style={[styles.shortPage, { height: pageHeight }]}>
       <View style={styles.playbackStage}>
-      {isActive && <ShortVideoPlayback key={item.id} path={item.videoUrl} title={item.title} />}
-      {/* Right sidebar — interaction buttons */}
-      <View style={styles.sidebar}>
-        {/* Approve/Promote Button */}
-        <Pressable style={styles.sidebarBtn} onPress={handleApproveAction} disabled={isApproved}>
+        {isActive && <ShortVideoPlayback key={item.id} path={item.videoUrl} title={item.title} />}
+      </View>
+      <View style={styles.engagementBar}>
+        <Pressable style={styles.engagementButton} onPress={handleApproveAction} disabled={isApproved}
+          accessibilityRole="button" accessibilityLabel={isApproved ? t('partyRegistry.claim.approved') : t('shortsPlayer.approve')}>
           <Animated.View style={{ transform: [{ scale: isApproved ? pulseAnim : 1 }] }}>
             <Ionicons
               name={isApproved ? 'checkmark-circle' : 'checkmark-circle-outline'}
-              size={30}
+              size={24}
               color={isApproved ? '#10B981' : '#FFFFFF'}
             />
           </Animated.View>
-          <Text style={styles.sidebarCount}>
-            {isApproved ? translateScreenLabel("partyRegistry.claim.approved") : translateScreenLabel("shortsPlayer.approve")}
-          </Text>
         </Pressable>
 
         {/* Comments Button */}
-        <Pressable style={styles.sidebarBtn} onPress={() => setCommentsVisible(true)}>
-          <Ionicons name="chatbubble-outline" size={26} color="#FFFFFF" />
-          <Text style={styles.sidebarCount}>
-            {commentsTotal === null ? t('shortsPlayer.comments') : formatCount(commentsTotal)}
-          </Text>
+        <Pressable style={styles.engagementButton} onPress={() => setCommentsVisible(true)}
+          accessibilityRole="button" accessibilityLabel={t('shortsPlayer.comments')}
+          accessibilityValue={commentsTotal === null ? undefined : { text: formatCount(commentsTotal) }}>
+          <Ionicons name="chatbubble-outline" size={22} color="#FFFFFF" />
         </Pressable>
 
         {/* Share Button */}
-        <Pressable style={styles.sidebarBtn} onPress={handleNativeShare}>
-          <Ionicons name="share-social-outline" size={26} color="#FFFFFF" />
-          <Text style={styles.sidebarCount}>{t('shortsPlayer.share')}</Text>
+        <Pressable style={styles.engagementButton} onPress={handleNativeShare}
+          accessibilityRole="button" accessibilityLabel={t('shortsPlayer.share')}>
+          <Ionicons name="share-social-outline" size={22} color="#FFFFFF" />
         </Pressable>
 
         {/* Flag Button */}
-        <Pressable style={styles.sidebarBtn} onPress={handleFlagAction} disabled={isFlagged}>
+        <Pressable style={styles.engagementButton} onPress={handleFlagAction} disabled={isFlagged}
+          accessibilityRole="button" accessibilityLabel={isFlagged ? t('contentGate.flagged') : t('common.report')}>
           <Ionicons
             name={isFlagged ? 'flag' : 'flag-outline'}
-            size={26}
+            size={22}
             color={isFlagged ? '#EF4444' : '#FFFFFF'}
           />
-          <Text style={[styles.sidebarCount, isFlagged && { color: '#EF4444' }]}>
-            {isFlagged ? translateScreenLabel("contentGate.flagged") : translateScreenLabel("common.report")}
-          </Text>
         </Pressable>
 
         {/* Bookmark Button */}
-        <Pressable style={styles.sidebarBtn} onPress={() => setSaved(!saved)}>
+        <Pressable style={styles.engagementButton} onPress={() => setSaved(!saved)} accessibilityRole="button"
+          accessibilityLabel={saved ? t('screenLabels.ShortsPlayerModal.saved') : t('common.save')}
+          accessibilityState={{ selected: saved }}>
           <Ionicons
             name={saved ? 'bookmark' : 'bookmark-outline'}
-            size={26}
+            size={22}
             color={saved ? '#FFD700' : '#FFFFFF'}
           />
-          <Text style={styles.sidebarCount}>{saved ? translateScreenLabel("screenLabels.ShortsPlayerModal.saved") : translateScreenLabel("common.save")}</Text>
         </Pressable>
       </View>
-      </View>
 
-      {/* Bottom metadata overlay — minimal & clean */}
-      <View style={[styles.bottomOverlay, { paddingBottom: insets.bottom + 12 }]}>
-        <View style={styles.bottomGradient} />
-
+      <View style={[styles.metadata, { paddingBottom: insets.bottom + 6 }]}>
         <View style={styles.metaContent}>
           {/* Channel + State */}
           <View style={styles.channelRow}>
@@ -538,7 +472,7 @@ function ShortPageItem({
                 onPress={() => setDescriptionExpanded((expanded) => !expanded)}
                 style={styles.descriptionToggle}
               >
-                <Text style={styles.shortDesc} numberOfLines={descriptionExpanded ? undefined : 2}>
+                <Text style={styles.shortDesc} numberOfLines={1}>
                   {descriptionExpanded ? t('common.showLess') : item.description || t('common.more')}
                 </Text>
                 <Ionicons name={descriptionExpanded ? 'chevron-down' : 'chevron-up'} size={16} color="#FFFFFF" />
@@ -546,48 +480,15 @@ function ShortPageItem({
             </View>
           )}
 
-          {/* Single hashtag row */}
-          <View style={styles.tagsRow}>
+          {descriptionExpanded && item.hashtags.length > 0 && <View style={styles.tagsRow}>
             {item.hashtags.slice(0, 3).map((tag) => (
               <Text key={tag} style={styles.hashtagText}>
                 #{tag}
               </Text>
             ))}
-          </View>
+          </View>}
         </View>
       </View>
-
-      {/* Post-Watch Curation Prompt Popup */}
-      {showCurationPrompt && (
-        <View style={[styles.curationPromptContainer, { bottom: 220 + insets.bottom }]}>
-          <View style={styles.curationPromptContent}>
-            <View style={styles.curationPromptHeader}>
-              <Ionicons name="shield-checkmark" size={20} color="#F59E0B" />
-              <Text style={styles.curationPromptTitle}>{t('shortsPlayer.democraticCuration')}</Text>
-            </View>
-            <Text style={styles.curationPromptText}>
-              {item.visibilityLevel === 'constituency'
-                ? translateScreenLabel("screenLabels.ShortsPlayerModal.asAVerifiedConstituentOfValue1Is", { value1: item.stateName })
-                : translateScreenLabel("screenLabels.ShortsPlayerModal.helpVerifyThisVideoFromValue1To", { value1: item.stateName })}
-            </Text>
-            <View style={styles.curationPromptActions}>
-              <Pressable style={[styles.promptBtn, styles.promptBtnApprove]} onPress={handleApproveAction}>
-                <Ionicons name="thumbs-up" size={16} color="#000000" />
-                <Text style={styles.promptBtnApproveText}>{t('shortsPlayer.approve')}</Text>
-              </Pressable>
-              
-              <Pressable style={[styles.promptBtn, styles.promptBtnFlag]} onPress={handleFlagAction}>
-                <Ionicons name="flag" size={16} color="#FFFFFF" />
-                <Text style={styles.promptBtnFlagText}>{t('shortsPlayer.flagShort')}</Text>
-              </Pressable>
-              
-              <Pressable style={[styles.promptBtn, styles.promptBtnSkip]} onPress={handleSkipCuration}>
-                <Text style={styles.promptBtnSkipText}>{t('shortsPlayer.skip')}</Text>
-              </Pressable>
-            </View>
-          </View>
-        </View>
-      )}
 
       {/* Persisted comments modal */}
       <Modal
@@ -717,33 +618,28 @@ const styles = StyleSheet.create({
     backgroundColor: '#000000',
     overflow: 'hidden',
   },
+  viewport: { flex: 1 },
   playbackStage: { flex: 1, minHeight: 0 },
 
   // ── Top bar ──────────────────────────────────────────────────
   topBar: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingBottom: 8,
-    zIndex: 10,
+    paddingHorizontal: 8,
   },
   closeBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    width: 48,
+    height: 48,
     justifyContent: 'center',
     alignItems: 'center',
   },
+  headerSpacer: { width: 48 },
   brandingRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
+    flexShrink: 1,
   },
   brandingText: {
     fontSize: 16,
@@ -751,45 +647,30 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
 
-  // ── Sidebar ──────────────────────────────────────────────────
-  sidebar: {
-    position: 'absolute',
-    right: 12,
-    bottom: 104,
+  engagementBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
     alignItems: 'center',
-    gap: 12,
-    zIndex: 10,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#303030',
   },
-  sidebarBtn: {
+  engagementButton: {
+    flex: 1,
+    minHeight: 48,
     alignItems: 'center',
-    gap: 4,
-  },
-  sidebarCount: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#FFFFFF',
+    justifyContent: 'center',
   },
 
-  // ── Bottom overlay ───────────────────────────────────────────
-  bottomOverlay: {
-    paddingTop: 8,
-    backgroundColor: '#000000',
-    zIndex: 10,
-  },
-  bottomGradient: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'transparent',
-  },
+  metadata: { paddingTop: 4 },
   metaContent: {
     paddingHorizontal: 16,
-    gap: 6,
+    gap: 2,
   },
   publisher: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1, minHeight: 44 },
   channelRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    marginBottom: 4,
   },
   channelAvatar: {
     width: 32,
@@ -820,10 +701,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   descriptionPanel: {
-    borderRadius: 8,
-    backgroundColor: 'rgba(0,0,0,0.78)',
-    paddingHorizontal: 10,
-    paddingTop: 4,
+    paddingBottom: 2,
   },
   descriptionToggle: {
     minHeight: 44,
@@ -866,100 +744,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: '#9CA3AF',
     fontWeight: '600',
-  },
-
-  // ── Progress dots ────────────────────────────────────────────
-  progressContainer: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 4,
-    zIndex: 20,
-  },
-  progressDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: 'rgba(255,255,255,0.3)',
-  },
-  progressDotActive: {
-    backgroundColor: '#FFFFFF',
-    width: 18,
-    borderRadius: 3,
-  },
-
-  // ── Curation Prompt Popup ────────────────────────────────────
-  curationPromptContainer: {
-    position: 'absolute',
-    left: 16,
-    right: 86, // leave space for sidebar
-    zIndex: 30,
-    alignItems: 'center',
-  },
-  curationPromptContent: {
-    width: '100%',
-    backgroundColor: 'rgba(15, 15, 26, 0.85)',
-    borderWidth: 1,
-    borderColor: 'rgba(245, 158, 11, 0.4)',
-    borderRadius: 12,
-    padding: 12,
-    gap: 8,
-  },
-  curationPromptHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  curationPromptTitle: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: '#F59E0B',
-  },
-  curationPromptText: {
-    fontSize: 11,
-    color: '#E5E7EB',
-    lineHeight: 15,
-  },
-  curationPromptActions: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: 8,
-    marginTop: 4,
-  },
-  promptBtn: {
-    flex: 1,
-    height: 32,
-    borderRadius: 6,
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 4,
-  },
-  promptBtnApprove: {
-    backgroundColor: '#F59E0B',
-  },
-  promptBtnApproveText: {
-    fontSize: 11,
-    fontWeight: '800',
-    color: '#000000',
-  },
-  promptBtnFlag: {
-    backgroundColor: '#EF4444',
-  },
-  promptBtnFlagText: {
-    fontSize: 11,
-    fontWeight: '800',
-    color: '#FFFFFF',
-  },
-  promptBtnSkip: {
-    backgroundColor: '#374151',
-  },
-  promptBtnSkipText: {
-    fontSize: 11,
-    fontWeight: '800',
-    color: '#9CA3AF',
   },
 
   // ── Comments Sheet UI ────────────────────────────────────────

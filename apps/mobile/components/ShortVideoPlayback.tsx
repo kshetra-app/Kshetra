@@ -97,8 +97,8 @@ export default function ShortVideoPlayback({ path, title }: { path: string; titl
               maximumValue={duration || 1}
               value={position}
               disabled={duration <= 0}
-              minimumTrackTintColor="#B5CEFF"
-              maximumTrackTintColor="#55647E"
+              minimumTrackTintColor="#E4E4E4"
+              maximumTrackTintColor="#555555"
               thumbTintColor="#FFFFFF"
               onSlidingStart={setSeekTime}
               onValueChange={(value) => { if (seekTime !== null) setSeekTime(value); }}
@@ -147,10 +147,10 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   video: { flex: 1, backgroundColor: '#000000' },
   centerOverlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', gap: 8 },
-  controls: { backgroundColor: '#111B2D', paddingHorizontal: 12, paddingBottom: 4 },
+  controls: { backgroundColor: '#000000', paddingHorizontal: 12, paddingBottom: 4 },
   progress: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   slider: { flex: 1, minWidth: 0, height: 36 },
-  time: { color: '#DEE6F7', fontVariant: ['tabular-nums'], fontSize: 12 },
+  time: { color: '#E4E4E4', fontVariant: ['tabular-nums'], fontSize: 12 },
   actions: { flexDirection: 'row', justifyContent: 'space-evenly', gap: 4 },
   control: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4,
     minHeight: 48, minWidth: 48, paddingHorizontal: 8, borderRadius: 10 },
