@@ -37,7 +37,7 @@ jest.mock('../stores/activeState', () => ({
   useActiveStateStore: { getState: () => ({ stateCode: 'TS' }) },
 }));
 jest.mock('../stores/myConstituency', () => ({
-  useMyConstituencyStore: { getState: () => ({ home: { acNo: 61 } }) },
+  useMyConstituencyStore: { getState: jest.fn(() => ({ home: { stateCode: 'TS', acNo: 61 } })) },
 }));
 jest.mock('../lib/notificationTriggers', () => ({
   notifyCivicIssueNearYou: jest.fn(),
@@ -87,6 +87,31 @@ describe('Realtime snapshot refresh', () => {
     );
     expect(civicStore.__loadIssuesForScope).toHaveBeenCalledWith('constituency', 'TS', 'TS-AC-61', true);
     unsubscribe();
+  });
+
+  it('never infers a Telangana home from a seat number in a different state', async () => {
+    const db = jest.requireMock('../lib/supabase');
+    const civic = jest.requireMock('../stores/civic');
+    const homes = jest.requireMock('../stores/myConstituency');
+    homes.useMyConstituencyStore.getState.mockReturnValueOnce({ home: { stateCode: 'AP', acNo: 61 } });
+    const unsubscribe = subscribeToCivicIssues();
+    db.__handlers.find((h: any) => h.filter.event === 'UPDATE').callback({
+      new: { title: 'Road repair', status: 'open' }, old: { status: 'open' },
+    });
+    await jest.advanceTimersByTimeAsync(150);
+    expect(civic.__loadIssuesForScope).not.toHaveBeenCalled();
+    unsubscribe();
+  });
+
+  it('refreshes the selected seat even when the saved home differs', async () => {
+    const db = jest.requireMock('../lib/supabase');
+    const civic = jest.requireMock('../stores/civic');
+    setCivicIssueRealtimeScope('constituency', 'TS', 'TS-AC-89');
+    db.__handlers.find((h: any) => h.filter.event === 'UPDATE').callback({
+      new: { title: 'Road repair', status: 'open' }, old: { status: 'open' },
+    });
+    await jest.advanceTimersByTimeAsync(150);
+    expect(civic.__loadIssuesForScope).toHaveBeenCalledWith('constituency', 'TS', 'TS-AC-89', true);
   });
 
   it('switches civic realtime filters with constituency, state, and national dashboard scopes', () => {
