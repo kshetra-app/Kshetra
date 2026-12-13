@@ -72,7 +72,7 @@ function ConstituencyPicker({
   const [q, setQ] = useState('');
 
   const results = useMemo(() => {
-    if (!q.trim()) return constituencies.slice(0, 20);
+    if (!q.trim()) return constituencies;
     const query = q.trim().toLocaleLowerCase();
     return constituencies
       .filter(
@@ -81,8 +81,7 @@ function ConstituencyPicker({
           nameFor(c).toLocaleLowerCase().includes(query) ||
           c.district.toLowerCase().includes(query) ||
           String(c.acNo).includes(query),
-      )
-      .slice(0, 20);
+      );
   }, [q, constituencies, nameFor]);
 
   return (
@@ -100,11 +99,17 @@ function ConstituencyPicker({
       </View>
       <FlatList
         data={results}
+        ListEmptyComponent={<Text style={styles.emptyText}>{t('mapSearch.noResults')}</Text>}
         keyExtractor={(c) => String(c.acNo)}
         keyboardShouldPersistTaps="handled"
         style={styles.pickerList}
         renderItem={({ item }) => (
-          <Pressable style={styles.pickerItem} onPress={() => onSelect(item)}>
+          <Pressable
+            style={styles.pickerItem}
+            accessibilityRole="button"
+            accessibilityLabel={nameFor(item)}
+            onPress={() => onSelect(item)}
+          >
             <View style={[styles.pickerDot, { backgroundColor: getPartyColor(item.currentParty) }]} />
             <Text style={styles.pickerName}>{nameFor(item)}</Text>
             <Text style={styles.pickerAc}>#{item.acNo}</Text>
@@ -184,6 +189,7 @@ export default function CompareSheet({
               </Pressable>
             </View>
             <ConstituencyPicker
+              key={pickingSide}
               constituencies={constituencies.filter((seat) => seat.acNo !== (pickingSide === 'left' ? rightAcNo : leftAcNo))}
               nameFor={nameFor}
               onSelect={(seat) => {
