@@ -173,12 +173,12 @@ export function ShareCardPreview({ card, onClose }: { card: ShareCard; onClose: 
           </ScrollView>
           {error && <Text accessibilityRole="alert" style={[styles.error, { color: colors.danger }]}>{t('shareCard.failed')}</Text>}
           <View style={styles.actions}>
-            <Pressable accessibilityRole="button" disabled={busy} onPress={() => void send(false)}
+            <Pressable accessibilityRole="button" accessibilityLabel={t('shareCard.link')} disabled={busy} onPress={() => void send(false)}
               style={[styles.action, { backgroundColor: colors.primary }]}>
               <Ionicons name="link-outline" size={20} color="#FFFFFF" />
               <Text style={[styles.actionLabel, { color: '#FFFFFF' }]}>{t('shareCard.link')}</Text>
             </Pressable>
-            <Pressable accessibilityRole="button" disabled={busy || !measured || !imageReady}
+            <Pressable accessibilityRole="button" accessibilityLabel={t('shareCard.image')} disabled={busy || !measured || !imageReady}
               accessibilityState={{ disabled: busy || !measured || !imageReady }} onPress={() => void send(true)}
               style={[styles.action, { backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, opacity: !imageReady ? .62 : 1 }]}>
               {busy ? <ActivityIndicator size="small" color={colors.text} /> : <Ionicons name="image-outline" size={20} color={colors.text} />}

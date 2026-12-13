@@ -66,9 +66,9 @@ export function makePostShare(post: Post, t: TFunction, language: string): Share
   if (!url || post.isDeleted || (post.syncStatus && post.syncStatus !== 'SYNCED')) return;
   const kind = t(`postCard.${post.poll ? 'poll' : post.type}`, { defaultValue: t('tabs.feed') });
   const body = post.content.replace(/\s+/gu, ' ').trim();
-  const lead = post.poll?.question || body.match(/^.{18,100}?[.!?।](?=\s|$)/u)?.[0] || body;
-  const title = shareExcerpt(lead, 100);
-  const remainder = title.endsWith('…') ? body.slice(title.length - 1).trimStart() : body.slice(title.length).trimStart();
+  const sentence = body.match(/^.{18,150}?[.!?।][”’"']?(?=\s|$)/u)?.[0];
+  const title = shareExcerpt(post.poll?.question || sentence || body, 150);
+  const summary = sentence ? body.slice(sentence.length).trimStart() : body.length > 150 ? body : '';
   return {
     label: kind,
     theme: 'conversation',
@@ -76,7 +76,7 @@ export function makePostShare(post: Post, t: TFunction, language: string): Share
     context: [post.author.displayName, sharePlace(post.stateCode, language, post.constituencyName), shareDate(post.createdAt, language)].filter(Boolean).join(' · '),
     summary: post.poll
       ? post.poll.options.map(({ label }) => label).join('  /  ')
-      : shareExcerpt(remainder, 250),
+      : shareExcerpt(summary, 250),
     facts: post.poll ? [{
       label: t('screenLabels.BroadcastPollCard.value1Votes', { value1: new Intl.NumberFormat(language).format(post.poll.totalVotes) }),
       value: t(post.poll.isClosed ? 'pollCard.closed' : 'pollCard.castVote', { defaultValue: post.poll.isClosed ? 'Closed' : 'Vote' }),
