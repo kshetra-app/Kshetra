@@ -1,3 +1,5 @@
+import { supabase } from '../lib/supabase';
+
 /**
  * Notification Trigger Service
  *
@@ -43,6 +45,8 @@ interface ExpoPushMessage {
   channelId?: string;
 }
 
+export const expoPushTokenPattern = /^(?:ExponentPushToken|ExpoPushToken)\[[a-zA-Z0-9_-]+\]$/;
+
 const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 
 /**
@@ -77,6 +81,7 @@ export async function sendExpoPush(
     try {
       const res = await fetch(EXPO_PUSH_URL, {
         method: 'POST',
+        signal: AbortSignal.timeout(5000),
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
@@ -99,6 +104,44 @@ export async function sendExpoPush(
   }
 
   return { successCount, failCount };
+}
+
+export async function dispatchDirectMessagePush(input: {
+  recipientId: string;
+  conversationId: string;
+  messageId: string;
+  request: boolean;
+}) {
+  const [{ data, error }, preference] = await Promise.all([
+    supabase
+      .from('push_tokens')
+      .select('token')
+      .eq('user_id', input.recipientId)
+      .eq('is_active', true),
+    supabase
+      .from('notification_preferences')
+      .select('push_enabled')
+      .eq('user_id', input.recipientId)
+      .eq('trigger_type', 'system')
+      .maybeSingle(),
+  ]);
+  if (error || preference.error)
+    throw new Error('Could not resolve recipient push devices or preferences');
+  if (preference.data?.push_enabled === false) return { successCount: 0, failCount: 0 };
+  const tokens = (data ?? [])
+    .map((row) => row.token)
+    .filter((token) => expoPushTokenPattern.test(token));
+  return sendExpoPush(tokens, {
+    title: input.request ? 'New message request' : 'New message',
+    body: input.request
+      ? 'Open Poligram to review the request.'
+      : 'Open Poligram to read your message.',
+    data: {
+      conversationId: input.conversationId,
+      messageId: input.messageId,
+      recipientId: input.recipientId,
+    },
+  });
 }
 
 /**

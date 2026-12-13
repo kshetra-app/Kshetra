@@ -72,3 +72,5 @@ outputs/
 .kshetra_runtime/
 supabase/.start.log
 
+# Local Android Firebase client configuration
+/apps/mobile/google-services.json

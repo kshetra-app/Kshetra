@@ -58,6 +58,10 @@ export class NotificationsEndpoint {
     return res.data;
   }
 
+  async unregisterToken(token: string): Promise<void> {
+    await this.client.post('/api/v1/notifications/unregister-token', { token }, { authPolicy: 'authenticated' });
+  }
+
   /**
    * 2. Get user notification preferences
    */

@@ -1,8 +1,30 @@
 import { isProductionLikeRuntime } from '../lib/runtimeEnvironment';
-import type { FastifyPluginAsync } from 'fastify';
+import type { FastifyPluginAsync, FastifyBaseLogger } from 'fastify';
+import { dispatchDirectMessagePush } from '../services/notifications';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { sendApiError } from '../lib/replyHelper';
 import { resolveAuthenticatedUser, assertActingUserMatch } from '../lib/userAuth';
+
+async function notifyDirectMessage(
+  logger: FastifyBaseLogger,
+  recipientId: string,
+  conversationId: string,
+  messageId: string,
+  request: boolean,
+) {
+  if (!isProductionRuntime()) return;
+  try {
+    const result = await dispatchDirectMessagePush({
+      recipientId,
+      conversationId,
+      messageId,
+      request,
+    });
+    if (result.failCount > 0) logger.warn({ ...result }, 'Some DM push requests were rejected');
+  } catch {
+    logger.warn('DM push dispatch failed');
+  }
+}
 
 function isProductionRuntime(): boolean {
   return isProductionLikeRuntime();
@@ -558,6 +580,21 @@ export const dmRoutes: FastifyPluginAsync = async (app) => {
       );
     }
 
+    const firstMessageId = result.initialMessage?.id;
+    if (
+      result.messageCreated &&
+      result.notificationTriggered &&
+      typeof firstMessageId === 'string'
+    ) {
+      await notifyDirectMessage(
+        request.log,
+        recipientId,
+        result.conversation.id,
+        firstMessageId,
+        result.conversation.status === 'pending',
+      );
+    }
+
     return reply.status(result.created ? 201 : 200).send({
       success: true,
       conversation: result.conversation,
@@ -736,16 +773,21 @@ export const dmRoutes: FastifyPluginAsync = async (app) => {
         notificationTitle = 'New Message Request';
         notificationBody = 'You have received a new message request';
 
-        // Mark first notification as sent so subsequent messages don't buzz
-        await supabase
+        const claimed = await supabase
           .from('conversations')
           .update({ first_notification_sent: true })
-          .eq('id', conversationId);
+          .eq('id', conversationId)
+          .eq('first_notification_sent', false)
+          .select('id')
+          .maybeSingle();
+        if (claimed.error)
+          request.log.warn({ code: claimed.error.code }, 'Could not claim DM request alert');
+        shouldNotify = Boolean(claimed.data);
       }
 
       if (shouldNotify) {
         try {
-          await supabase.from('notification_log').insert({
+          const { error } = await supabase.from('notification_log').insert({
             user_id: recipientId,
             trigger_type: 'system',
             title: notificationTitle,
@@ -757,7 +799,16 @@ export const dmRoutes: FastifyPluginAsync = async (app) => {
             },
             read: false,
           });
+          if (error) throw error;
+          await notifyDirectMessage(
+            request.log,
+            recipientId,
+            conversationId,
+            newMsg.id,
+            conv.status === 'pending',
+          );
         } catch (notifErr) {
+          shouldNotify = false;
           app.log.warn({ err: notifErr }, 'Failed to insert into notification_log for DM');
         }
       }

@@ -21,7 +21,10 @@ export type LiveHostAccess =
       reason: LiveHostBlockReason;
     };
 
-export type LiveHostAccessResponse = LiveHostAccess & { publishAvailable: boolean };
+export type LiveHostAccessResponse = LiveHostAccess & {
+  publishAvailable: boolean;
+  reviewRequired?: boolean;
+};
 
 export interface RepresentativeCivicResponseCreateRequest {
   issueId: string;

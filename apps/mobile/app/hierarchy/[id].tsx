@@ -49,7 +49,7 @@ type LiveHierarchyState = {
 };
 
 export default function HierarchyScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -242,6 +242,22 @@ export default function HierarchyScreen() {
             </Pressable>
           )}
 
+          {atBodyList && !!liveData?.mandals?.length && (
+            <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+              <Text style={[styles.cardTitle, { color: colors.text }]}>{t('hierarchy.mandals')}</Text>
+              {liveData.mandals.map((item) => (
+                <Text key={item.id} style={[styles.note, { color: colors.text, marginTop: 8 }]}>
+                  {i18n.language === 'te' && item.localName ? item.localName : item.name}
+                </Text>
+              ))}
+              {[...new Set(liveData.mandals.flatMap((item) => item.sourceUrl ? [item.sourceUrl] : []))].map((sourceUrl) => (
+                <Pressable key={sourceUrl} accessibilityRole="link" onPress={() => void Linking.openURL(sourceUrl)} style={{ marginTop: 12 }}>
+                  <Text style={[styles.note, { color: colors.primary }]}>{t('partyRegistry.source', { defaultValue: 'View official source' })}</Text>
+                </Pressable>
+              ))}
+            </View>
+          )}
+
           {liveHierarchy.status === 'loading' ? (
             <View style={{ paddingVertical: 28, alignItems: 'center' }}>
               <ActivityIndicator color={colors.primary} />
@@ -267,7 +283,7 @@ export default function HierarchyScreen() {
               sourceNote="Persisted constituency geography records"
             />
           ) : liveBodies.length === 0 && liveBooths.length === 0 ? (
-            !liveData.pollingStationList && (
+            !liveData.pollingStationList && !liveData.mandals?.length && (
               <DataPendingCard
                 title={t("screenLabels.hierarchy.value1Records", { value1: t('hierarchy.constituency') })}
                 message={t('hierarchy.noDataAvailable')}

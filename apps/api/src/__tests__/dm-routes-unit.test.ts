@@ -998,90 +998,102 @@ describe('DM Routes & Rate Limiting Unit Tests (Direct Route Injection)', () => 
       setSupabaseConfiguredForTesting(origConfig);
     });
 
-    it('dispatches generic notification on first pending message request and marks first_notification_sent', async () => {
-      let markedSent = false;
-      jest.spyOn(supabase, 'from').mockImplementation(((table: string) => {
-        if (table === 'user_profiles') {
-          return {
-            select: () => ({
-              eq: () => ({
-                maybeSingle: async () => ({ data: { role: 'citizen' }, error: null }),
-              }),
-            }),
-          } as any;
-        }
-        if (table === 'conversations') {
-          return {
-            select: () => ({
-              eq: () => ({
-                maybeSingle: async () => ({
-                  data: {
-                    id: 'conv-first-pending',
-                    participant_one: 'usr-sender',
-                    participant_two: 'usr-recipient',
-                    status: 'pending',
-                    first_notification_sent: false,
-                  },
-                  error: null,
-                }),
-              }),
-            }),
-            update: (payload: any) => ({
-              eq: async () => {
-                if (payload.first_notification_sent) markedSent = true;
-                return { data: null, error: null };
-              },
-            }),
-          } as any;
-        }
-        if (table === 'blocked_users') {
-          return {
-            select: () => ({
-              or: () => ({
-                maybeSingle: async () => ({ data: null, error: null }),
-              }),
-            }),
-          } as any;
-        }
-        if (table === 'messages') {
-          return {
-            insert: () => ({
+    it.each([true, false])(
+      'saves a first pending message and reports the persisted alert accurately (storage works: %s)',
+      async (storageWorks) => {
+        let markedSent = false;
+        jest.spyOn(supabase, 'from').mockImplementation(((table: string) => {
+          if (table === 'user_profiles') {
+            return {
               select: () => ({
-                single: async () => ({
-                  data: {
-                    id: 'msg-first-1',
-                    conversation_id: 'conv-first-pending',
-                    content: 'Hello stranger',
-                  },
-                  error: null,
+                eq: () => ({
+                  maybeSingle: async () => ({ data: { role: 'citizen' }, error: null }),
                 }),
               }),
-            }),
-          } as any;
-        }
-        if (table === 'notification_log') {
-          return {
-            insert: async () => {
-              throw new Error('Push service transient failure');
-            },
-          } as any;
-        }
-        return {} as any;
-      }) as any);
+            } as any;
+          }
+          if (table === 'conversations') {
+            return {
+              select: () => ({
+                eq: () => ({
+                  maybeSingle: async () => ({
+                    data: {
+                      id: 'conv-first-pending',
+                      participant_one: 'usr-sender',
+                      participant_two: 'usr-recipient',
+                      status: 'pending',
+                      first_notification_sent: false,
+                    },
+                    error: null,
+                  }),
+                }),
+              }),
+              update: (payload: any) => ({
+                eq: () => ({
+                  eq: () => ({
+                    select: () => ({
+                      maybeSingle: async () => {
+                        if (payload.first_notification_sent) markedSent = true;
+                        return { data: { id: 'conv-first-pending' }, error: null };
+                      },
+                    }),
+                  }),
+                }),
+              }),
+            } as any;
+          }
+          if (table === 'blocked_users') {
+            return {
+              select: () => ({
+                or: () => ({
+                  maybeSingle: async () => ({ data: null, error: null }),
+                }),
+              }),
+            } as any;
+          }
+          if (table === 'messages') {
+            return {
+              insert: () => ({
+                select: () => ({
+                  single: async () => ({
+                    data: {
+                      id: 'msg-first-1',
+                      conversation_id: 'conv-first-pending',
+                      content: 'Hello stranger',
+                    },
+                    error: null,
+                  }),
+                }),
+              }),
+            } as any;
+          }
+          if (table === 'notification_log') {
+            return {
+              insert: async () => {
+                return {
+                  data: null,
+                  error: storageWorks ? null : { message: 'Notification storage unavailable' },
+                };
+              },
+            } as any;
+          }
+          return {} as any;
+        }) as any);
 
-      const res = await app.inject({
-        method: 'POST',
-        url: '/api/v1/dm/conversations/conv-first-pending/messages',
-        headers: { 'x-user-id': 'usr-sender' },
-        payload: { content: 'Hello stranger' },
-      });
+        const res = await app.inject({
+          method: 'POST',
+          url: '/api/v1/dm/conversations/conv-first-pending/messages',
+          headers: { 'x-user-id': 'usr-sender' },
+          payload: { content: 'Hello stranger' },
+        });
 
-      expect(res.statusCode).toBe(201);
-      const body = JSON.parse(res.payload);
-      expect(body.notificationTriggered).toBe(true);
-      expect(body.notificationDetails.title).toBe('New Message Request');
-      expect(markedSent).toBe(true);
-    });
+        expect(res.statusCode).toBe(201);
+        const body = JSON.parse(res.payload);
+        expect(body.notificationTriggered).toBe(storageWorks);
+        if (storageWorks) expect(body.notificationDetails.title).toBe('New Message Request');
+        expect(markedSent).toBe(true);
+      },
+    );
 
     it('returns 500 when message insertion fails in database', async () => {
       jest.spyOn(supabase, 'from').mockImplementation(((table: string) => {

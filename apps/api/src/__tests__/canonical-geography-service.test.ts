@@ -634,6 +634,14 @@ describe('Canonical Geography Service & Decoupled State Data Adapter', () => {
             gp_ward_internal_id: 'gpw-internal-1',
           },
         ],
+        mandal_constituency_map: [
+          {
+            mandals: { id: 'TS-MDL-50', name: 'Recorded mandal' },
+            dataset_versions: {
+              metadata: { source_url: 'https://suryapet.telangana.gov.in/constituencies/' },
+            },
+          },
+        ],
         ulb_wards: [],
         gp_wards: [
           {
@@ -662,7 +670,9 @@ describe('Canonical Geography Service & Decoupled State Data Adapter', () => {
         const eq =
           table === 'polling_booths'
             ? jest.fn().mockReturnValue({ order: jest.fn().mockResolvedValue(result) })
-            : jest.fn().mockResolvedValue(result);
+            : table === 'mandal_constituency_map'
+              ? jest.fn().mockReturnValue({ in: jest.fn().mockResolvedValue(result) })
+              : jest.fn().mockResolvedValue(result);
         const inFilter = jest
           .fn()
           .mockResolvedValue({ data: rowsByTable[table] ?? [], error: null });
@@ -675,6 +685,17 @@ describe('Canonical Geography Service & Decoupled State Data Adapter', () => {
 
       expect(hierarchy?.pollingBooths.map((booth) => booth.totalVoters)).toEqual([null, 950]);
       expect(hierarchy?.constituency.internalId).toBe('TS-AC-1-INTERNAL');
+      expect(hierarchy?.mandals).toEqual([
+        {
+          id: 'TS-MDL-50',
+          name: 'Recorded mandal',
+          sourceUrl: 'https://suryapet.telangana.gov.in/constituencies/',
+        },
+      ]);
+      expect(queryCalls.mandal_constituency_map[0].eq).toHaveBeenCalledWith(
+        'constituency_internal_id',
+        'TS-AC-1-INTERNAL',
+      );
       expect(queryCalls.polling_booths[0].eq).toHaveBeenCalledWith('constituency_id', 'TS-AC-1');
       expect(queryCalls.gp_wards[0].in).toHaveBeenCalledWith('internal_id', ['gpw-internal-1']);
       expect(queryCalls.gram_panchayats[0].in).toHaveBeenCalledWith('id', ['TS-GP-501']);
@@ -712,6 +733,8 @@ describe('Canonical Geography Service & Decoupled State Data Adapter', () => {
       };
       jest.spyOn(supabase, 'from').mockImplementation(((table: string) => {
         if (table === 'dataset_versions') return { select: () => releaseQuery };
+        if (table === 'mandal_constituency_map')
+          return { select: () => ({ eq: () => ({ in: () => empty }) }) };
         const booths = { ...empty, in: jest.fn().mockResolvedValue(empty) };
         const records = table === 'polling_booths' ? { order: () => booths } : empty;
         return { select: () => ({ eq: () => records }) };

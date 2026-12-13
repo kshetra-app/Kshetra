@@ -1,5 +1,28 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
+import Constants from 'expo-constants';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const PUSH_REGISTRATION_KEY = 'poligram-active-push-device';
+
+export async function storedPushRegistration(): Promise<{ userId: string; token: string } | null> {
+  try {
+    const raw = await AsyncStorage.getItem(PUSH_REGISTRATION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return typeof parsed?.userId === 'string' && typeof parsed?.token === 'string' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function savePushRegistration(registration: { userId: string; token: string }) {
+  await AsyncStorage.setItem(PUSH_REGISTRATION_KEY, JSON.stringify(registration));
+}
+
+export async function forgetPushRegistration() {
+  await AsyncStorage.removeItem(PUSH_REGISTRATION_KEY);
+}
 
 /** Configure notification handler for foreground */
 try {
@@ -29,6 +52,15 @@ export type AlertCategory =
 
 /** Request notification permissions */
 export async function requestPermissions(): Promise<boolean> {
+  if (Platform.OS === 'android') {
+    // Android 13 requires a channel before requesting notification permission.
+    await Notifications.setNotificationChannelAsync('default', {
+      name: 'Poligram Alerts',
+      importance: Notifications.AndroidImportance.HIGH,
+      vibrationPattern: [0, 250, 250, 250],
+      lightColor: '#4F8EF7',
+    });
+  }
   const { status: existing } = await Notifications.getPermissionsAsync();
   let finalStatus = existing;
 
@@ -42,12 +74,6 @@ export async function requestPermissions(): Promise<boolean> {
   }
 
   if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync('default', {
-      name: 'Poligram Alerts',
-      importance: Notifications.AndroidImportance.HIGH,
-      vibrationPattern: [0, 250, 250, 250],
-      lightColor: '#4F8EF7',
-    });
     await Notifications.setNotificationChannelAsync('civic', {
       name: 'Civic Issues',
       importance: Notifications.AndroidImportance.DEFAULT,
@@ -71,10 +97,11 @@ export async function requestPermissions(): Promise<boolean> {
 export async function getPushToken(): Promise<string | null> {
   try {
     const token = await Notifications.getExpoPushTokenAsync({
-      projectId: process.env.EXPO_PUBLIC_EAS_PROJECT_ID,
+      projectId: process.env.EXPO_PUBLIC_EAS_PROJECT_ID || Constants.easConfig?.projectId || Constants.expoConfig?.extra?.eas?.projectId,
     });
     return token.data;
-  } catch {
+  } catch (error) {
+    console.warn('[Notifications] Device could not register for remote alerts:', error instanceof Error ? error.message : 'native registration failed');
     return null;
   }
 }

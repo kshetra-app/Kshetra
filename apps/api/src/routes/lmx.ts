@@ -32,7 +32,11 @@ import {
   type LiveHostAccessResponse,
   type LiveHostBlockReason,
 } from '@kshetra/shared';
-import { decideLiveHostAccess, isStagingLiveDeployment } from '../lib/liveHostAccess';
+import {
+  canPublishLiveWithoutReview,
+  decideLiveHostAccess,
+  isStagingLiveDeployment,
+} from '../lib/liveHostAccess';
 
 const isProductionRuntime = () => isProductionLikeRuntime();
 type HostedConfig = ReturnType<typeof getHostedLiveConfig>;
@@ -371,6 +375,8 @@ export async function lmxRoutes(app: FastifyInstance) {
       const { access } = await loadLiveHost(actor, hosted);
       const result: LiveHostAccessResponse = {
         ...access,
+        ...(access.mode !== 'blocked' &&
+          canPublishLiveWithoutReview(hosted?.studioOrigin) && { reviewRequired: false }),
         publishAvailable:
           access.mode !== 'blocked' && Boolean(hosted && (await isHostedLiveReady(hosted))),
       };
@@ -477,20 +483,6 @@ export async function lmxRoutes(app: FastifyInstance) {
     if (data?.status === 'live')
       return { published: publicLiveBuffers.includes(data.buffer_state) };
     if (data?.status !== 'preparing' || !data.title) return reply.code(409).send();
-    let stagingTest = false;
-    if (isStagingLiveDeployment(config.studioOrigin)) {
-      const audit = await supabase
-        .from('action_fingerprints')
-        .select('id')
-        .eq('content_id', id)
-        .eq('content_type', 'live_stream')
-        .eq('action_type', 'go_live')
-        .eq('screen_name', 'go_live_staging_test')
-        .limit(1)
-        .maybeSingle();
-      if (audit.error) return reply.code(503).send();
-      stagingTest = Boolean(audit.data);
-    }
     const now = new Date().toISOString();
     const saved = await supabase
       .from('live_events')
@@ -498,7 +490,7 @@ export async function lmxRoutes(app: FastifyInstance) {
         status: 'live',
         started_at: now,
         updated_at: now,
-        ...(stagingTest && { buffer_state: 'bypassed' }),
+        ...(canPublishLiveWithoutReview(config.studioOrigin) && { buffer_state: 'bypassed' }),
       })
       .eq('id', id)
       .eq('status', 'preparing')

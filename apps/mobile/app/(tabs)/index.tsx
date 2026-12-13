@@ -826,6 +826,7 @@ function FullMapScreen() {
             return;
           }
           setCompareSelected(target);
+          setShowCompare(true);
           if (clickLng != null && clickLat != null) {
             cameraRef.current?.setCamera({
               centerCoordinate: [clickLng, clickLat],
@@ -2062,35 +2063,8 @@ function FullMapScreen() {
               <Ionicons name="close" size={18} color="#9CA3AF" />
             </Pressable>
           </View>
-          <View style={styles.compareBody}>
-            {/* Left Seat */}
-            <View style={[styles.compareCol, styles.compareColLeft]}>
-              <Text style={styles.compareSeatName} numberOfLines={1}>{selected.name ?? ''}</Text>
-              <Text style={styles.compareParty}>{translateScreenLabel("screenLabels.tabs.value1AcValue2", { value1: selected.winner || '—', value2: selected.acNo ?? -1 })}</Text>
-              <Text style={styles.compareStatLabel}>{t('mapExtended.margin')}</Text>
-              <Text style={styles.compareStatValue}>{selected.margin != null ? `${selected.margin.toLocaleString()} ${t('mapExtended.votes')}` : '—'}</Text>
-              <Text style={styles.compareStatLabel}>{t('mapExtended.winnerVotes')}</Text>
-              <Text style={styles.compareStatValue}>{selected.votes != null ? selected.votes.toLocaleString() : '—'}</Text>
-            </View>
-
-            {/* Right Seat */}
-            {compareSelected ? (
-              <View style={[styles.compareCol, styles.compareColRight]}>
-                <Text style={styles.compareSeatName} numberOfLines={1}>{compareSelected.name ?? ''}</Text>
-                <Text style={styles.compareParty}>{translateScreenLabel("screenLabels.tabs.value1AcValue2", { value1: compareSelected.winner || '—', value2: compareSelected.acNo ?? -1 })}</Text>
-                <Text style={styles.compareStatLabel}>{t('mapExtended.margin')}</Text>
-                <Text style={styles.compareStatValue}>{compareSelected.margin != null ? `${compareSelected.margin.toLocaleString()} ${t('mapExtended.votes')}` : '—'}</Text>
-                <Text style={styles.compareStatLabel}>{t('mapExtended.winnerVotes')}</Text>
-                <Text style={styles.compareStatValue}>{compareSelected.votes != null ? compareSelected.votes.toLocaleString() : '—'}</Text>
-              </View>
-            ) : (
-              <View style={styles.compareCol}>
-                <Text style={[styles.compareSeatName, { color: '#9CA3AF', fontSize: 13, fontStyle: 'italic', marginTop: 10, textAlign: 'center' }]}>
-                  {t('mapExtended.tapToCompare')}
-                </Text>
-              </View>
-            )}
-          </View>
+          <Text style={styles.compareSeatName}>{selected.name}</Text>
+          <Text style={styles.compareStatLabel}>{t('mapExtended.tapToCompare')}</Text>
         </View>
       )}
 
@@ -2132,7 +2106,11 @@ function FullMapScreen() {
       {/* Compare sheet — mount only when needed to avoid Fabric Modal crash */}
       {showCompare && (
         <CompareSheet
+          key={stateCode}
           visible={showCompare}
+          stateCode={stateCode}
+          constituencies={stateConstituencies}
+          initialOtherAcNo={compareSelected?.acNo}
           initialAcNo={selected && !Number.isNaN(selected.acNo) ? selected.acNo : undefined}
           onClose={() => setShowCompare(false)}
         />

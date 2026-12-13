@@ -13,6 +13,13 @@ export function isStagingLiveDeployment(
   );
 }
 
+export function canPublishLiveWithoutReview(
+  studioOrigin: string | undefined,
+  env: NodeJS.ProcessEnv = process.env,
+): boolean {
+  return isStagingLiveDeployment(studioOrigin, env) && env.LMX_STAGING_REVIEW_REQUIRED !== 'true';
+}
+
 export function decideLiveHostAccess(input: {
   hosted: boolean;
   confirmedEmail: boolean;

@@ -44,7 +44,7 @@ export default function GoLiveScreen() {
   }>();
   const accessRequest = useRef(0);
   const access = hostCheck?.ownerId === userId ? hostCheck?.access : undefined;
-  const stagingTest = access?.mode === 'staging_test';
+  const stagingTest = access?.reviewRequired === false;
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState<string | null>(null);
   const catalog = useCommunityTopics();

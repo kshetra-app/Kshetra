@@ -5,6 +5,7 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { resolveAuthenticatedUser, assertActingUserMatch } from '../lib/userAuth';
 import {
   TRIGGER_CONFIG,
+  expoPushTokenPattern,
   type NotificationTrigger,
   type NotificationPayload,
 } from '../services/notifications';
@@ -17,9 +18,9 @@ const registerTokenSchema = {
     type: 'object',
     required: ['token', 'platform'],
     properties: {
-      token: { type: 'string', minLength: 1 },
+      token: { type: 'string', minLength: 1, maxLength: 256 },
       platform: { type: 'string', enum: ['ios', 'android', 'web'] },
-      deviceName: { type: 'string' },
+      deviceName: { type: 'string', maxLength: 128 },
     },
   },
   response: {
@@ -163,14 +164,14 @@ const getTriggersSchema = {
 /**
  * Notification API Routes
  *
- * POST /api/v1/notifications/register-token   — Register/update a push token (Non-DB logging stub)
+ * POST /api/v1/notifications/register-token   — Register/update the signed-in member's device
  * POST /api/v1/notifications/send             — Send a notification (service-to-service)
  * GET  /api/v1/notifications/preferences      — Get user notification preferences
  * PUT  /api/v1/notifications/preferences      — Update user notification preferences
  * GET  /api/v1/notifications/triggers         — List available trigger types
  */
 export async function notificationRoutes(app: FastifyInstance) {
-  // 1. Register push token (Non-DB logging route)
+  // 1. Register push token
   app.post<{
     Body: { token: string; platform: 'ios' | 'android' | 'web'; deviceName?: string };
   }>(
@@ -183,21 +184,35 @@ export async function notificationRoutes(app: FastifyInstance) {
       if (!auth) return;
       const userId = auth.userId;
 
-      if (isProductionRuntime) {
-        return sendApiError(
-          reply,
-          request,
-          503,
-          'Service Unavailable',
-          'Push token storage is not connected',
-          { code: 'NOTIFICATION_STORAGE_UNAVAILABLE' },
-        );
-      }
-
       const { token, platform, deviceName } = request.body;
-
-      // Non-DB invariant: Do NOT insert into device_tokens table. Return success with token info.
-      app.log.info({ userId, platform, deviceName }, 'Push token registered');
+      if (!expoPushTokenPattern.test(token)) {
+        return sendApiError(reply, request, 400, 'Bad Request', 'Invalid Expo push token', {
+          code: 'INVALID_PUSH_TOKEN',
+        });
+      }
+      if (isProductionRuntime) {
+        const saved = isSupabaseConfigured
+          ? await supabase.rpc('register_poligram_push_token', {
+              p_user_id: userId,
+              p_token: token,
+              p_platform: platform,
+              p_device_name: deviceName ?? null,
+            })
+          : null;
+        if (!saved || saved.error) {
+          request.log.warn({ code: saved?.error?.code }, 'Push token registration failed');
+          return sendApiError(
+            reply,
+            request,
+            503,
+            'Service Unavailable',
+            'Push token storage is unavailable',
+            {
+              code: 'NOTIFICATION_STORAGE_UNAVAILABLE',
+            },
+          );
+        }
+      }
 
       return reply.send({
         success: true,
@@ -208,6 +223,45 @@ export async function notificationRoutes(app: FastifyInstance) {
           deviceName: deviceName ?? null,
         },
       });
+    },
+  );
+
+  app.post<{ Body: { token: string } }>(
+    '/api/v1/notifications/unregister-token',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['token'],
+          properties: { token: { type: 'string', minLength: 1, maxLength: 256 } },
+          additionalProperties: false,
+        },
+      },
+    },
+    async (request, reply) => {
+      const auth = await resolveAuthenticatedUser(request, reply);
+      if (!auth) return;
+      if (!isProductionRuntime) return reply.send({ success: true });
+      const result = isSupabaseConfigured
+        ? await supabase
+            .from('push_tokens')
+            .update({ is_active: false })
+            .eq('user_id', auth.userId)
+            .eq('token', request.body.token)
+        : null;
+      if (!result || result.error) {
+        return sendApiError(
+          reply,
+          request,
+          503,
+          'Service Unavailable',
+          'Push token storage is unavailable',
+          {
+            code: 'NOTIFICATION_STORAGE_UNAVAILABLE',
+          },
+        );
+      }
+      return reply.send({ success: true });
     },
   );
 

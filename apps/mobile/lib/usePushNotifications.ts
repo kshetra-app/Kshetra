@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRootNavigationState, useRouter } from 'expo-router';
-import { requestPermissions, getPushToken } from './notifications';
+import { requestPermissions, getPushToken, storedPushRegistration, savePushRegistration, forgetPushRegistration } from './notifications';
 import { useNotificationsStore } from '../stores/notifications';
 import { useAuthStore } from '../stores/auth';
-import { registerPushToken } from './supabaseDataService';
 import { apiClient } from './api';
 import type { AlertCategory } from './notifications';
 
@@ -25,7 +24,11 @@ export function getNotificationTap(response: Notifications.NotificationResponse)
   }
   const data = content.data;
   const category = typeof data?.category === 'string' ? data.category : undefined;
-  return { id: request.identifier, route: resolveNotificationRoute(data, category) };
+  return {
+    id: request.identifier,
+    route: resolveNotificationRoute(data, category),
+    ...(typeof data?.recipientId === 'string' && { recipientId: data.recipientId }),
+  };
 }
 
 /**
@@ -116,56 +119,66 @@ export function usePushNotifications() {
   const addNotification = useNotificationsStore((s) => s.addNotification);
   const enabled = useNotificationsStore((s) => s.enabled);
 
-  const registeredTokenRef = useRef<string | null>(null);
+  const userId = user?.id;
 
-  // Register push token
   useEffect(() => {
-    if (!enabled) return;
-
-    let mounted = true;
+    if (!userId || !enabled || Platform.OS === 'web') return;
+    let active = true;
+    let running = false;
 
     async function register() {
-      const granted = await requestPermissions();
-      if (!granted || !mounted) return;
-
-      const token = await getPushToken();
-      if (!token || !mounted) return;
-
-      setExpoPushToken(token);
-
-      // Register with Supabase and backend if user is authenticated
-      if (user?.id) {
-        // Only register if token/user has not already been registered in this session
-        const registrationKey = `${user.id}:${token}`;
-        if (registeredTokenRef.current === registrationKey) {
+      if (!active || running) return;
+      running = true;
+      try {
+        const granted = await requestPermissions();
+        if (!active) return;
+        if (!granted) {
+          const saved = await storedPushRegistration();
+          if (saved && saved.userId === userId) {
+            await apiClient.notifications.unregisterToken(saved.token);
+            await forgetPushRegistration();
+          }
           return;
         }
-
-        try {
-          const platform = Platform.OS === 'ios' ? 'ios' : 'android';
-          await registerPushToken(user.id, token, platform);
-          registeredTokenRef.current = registrationKey;
-
-          // Register with Fastify notification gateway
-          await apiClient.notifications.registerToken(
-            token,
-            platform,
-            `${Platform.OS} ${Platform.Version}`,
-          ).catch((e) => {
-            console.warn('[usePushNotifications] API gateway token registration warning:', e?.message || e);
-          });
-        } catch (err) {
-          console.warn('[usePushNotifications] Failed to register push token:', err);
+        const token = await getPushToken();
+        if (!token || !active || useAuthStore.getState().user?.id !== userId) return;
+        const saved = await storedPushRegistration();
+        if (!active) return;
+        if (saved && saved.userId === userId && saved.token !== token) {
+          await apiClient.notifications.unregisterToken(saved.token);
         }
+        const platform = Platform.OS === 'ios' ? 'ios' : 'android';
+        const result = await apiClient.notifications.registerToken(token, platform);
+        if (!result.success || !userId) return;
+        await savePushRegistration({ userId, token });
+        if (active) setExpoPushToken(token);
+      } catch {
+        console.warn('[Notifications] Remote alert registration will retry when the app reopens.');
+      } finally {
+        running = false;
       }
     }
 
-    register();
-
+    void register();
+    const foreground = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void register();
+    });
+    const tokenChanges = Notifications.addPushTokenListener(() => { void register(); });
     return () => {
-      mounted = false;
+      active = false;
+      foreground.remove();
+      tokenChanges.remove();
     };
-  }, [enabled, user?.id]);
+  }, [enabled, userId]);
+
+  useEffect(() => {
+    if (enabled || !userId) return;
+    void storedPushRegistration().then(async (saved) => {
+      if (saved?.userId !== userId) return;
+      await apiClient.notifications.unregisterToken(saved.token);
+      await forgetPushRegistration();
+    }).catch(() => {});
+  }, [enabled, userId]);
 
   // Listen for incoming notifications (foreground)
   useEffect(() => {
@@ -173,6 +186,11 @@ export function usePushNotifications() {
       notificationListener.current = Notifications.addNotificationReceivedListener(
         (notification) => {
           const { title, body, data } = notification.request.content;
+          if (typeof data?.recipientId === 'string' && data.recipientId !== userId) return;
+          if (typeof data?.conversationId === 'string' && userId) {
+            void useNotificationsStore.getState().fetchNotifications(userId);
+            return;
+          }
           if (title && body) {
             addNotification({
               title,
@@ -190,7 +208,7 @@ export function usePushNotifications() {
     return () => {
       try { notificationListener.current?.remove(); } catch {}
     };
-  }, [addNotification]);
+  }, [addNotification, userId]);
 
   // Listen for notification taps (background -> foreground)
   useEffect(() => {
@@ -204,7 +222,7 @@ export function usePushNotifications() {
     const handleTap = (response: Notifications.NotificationResponse) => {
       try { Notifications.clearLastNotificationResponse(); } catch {}
       const tap = getNotificationTap(response);
-      if (!tap) return;
+      if (!tap || ('recipientId' in tap && tap.recipientId !== userId)) return;
       void handledTaps.then((seen) => {
         if (!active || seen.includes(tap.id)) return;
         seen.push(tap.id);
@@ -227,7 +245,7 @@ export function usePushNotifications() {
       active = false;
       subscription?.remove();
     };
-  }, [authReady, navigationReady, router]);
+  }, [authReady, navigationReady, router, userId]);
 
   return { expoPushToken };
 }

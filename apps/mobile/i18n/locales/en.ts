@@ -3562,6 +3562,7 @@ const en =  {
     "disclaimer": "This profile is for civic engagement on Poligram and is not a nomination or registration with the Election Commission of India. Filing an actual nomination follows the legal process covered in the Leadership Academy."
   },
   "compare": {
+    "swap": "Swap constituencies",
     "title": "Compare",
     "selectA": "Select A",
     "selectB": "Select B",

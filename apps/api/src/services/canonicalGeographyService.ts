@@ -1104,6 +1104,7 @@ export class CanonicalGeographyService {
     }
     const constituencyInternalId = brief.internalId ?? brief.id;
 
+    let mandals: SubConstituencyHierarchyDTO['mandals'];
     let ulbs: SubConstituencyHierarchyDTO['urbanLocalBodies'] = [];
     let gps: SubConstituencyHierarchyDTO['gramPanchayats'] = [];
     let booths: SubConstituencyHierarchyDTO['pollingBooths'] = [];
@@ -1285,6 +1286,37 @@ export class CanonicalGeographyService {
       }
     }
 
+    if (this.isAvailable()) {
+      try {
+        const result = await supabase
+          .from('mandal_constituency_map')
+          .select('mandals(id,name,local_name),dataset_versions!inner(default_status,metadata)')
+          .eq('constituency_internal_id', constituencyInternalId)
+          .in('dataset_versions.default_status', ['OFFICIAL', 'VERIFIED']);
+        if (result.error) throw result.error;
+        const rows = (result.data ?? []) as unknown as Array<{
+          mandals: { id: string; name: string; local_name?: string } | null;
+          dataset_versions: { metadata?: { source_url?: string } } | null;
+        }>;
+        mandals = rows
+          .flatMap((row) => {
+            if (!row.mandals?.id || !row.mandals.name) return [];
+            const sourceUrl = row.dataset_versions?.metadata?.source_url;
+            return [
+              {
+                id: row.mandals.id,
+                name: row.mandals.name,
+                localName: row.mandals.local_name || undefined,
+                sourceUrl: sourceUrl?.startsWith('https://') ? sourceUrl : undefined,
+              },
+            ];
+          })
+          .sort((left, right) => left.name.localeCompare(right.name));
+      } catch (error) {
+        console.warn('[CanonicalGeography] Cannot resolve published mandal links:', error);
+      }
+    }
+
     // Keep the hand-authored hierarchy available only for local/demo use. Never
     // report sample wards, booths, or voter counts as live campaign geography.
     if (
@@ -1374,6 +1406,7 @@ export class CanonicalGeographyService {
         district: brief.district,
         reservationStatus: brief.reservationStatus,
       },
+      ...(mandals?.length ? { mandals } : {}),
       urbanLocalBodies: ulbs,
       gramPanchayats: gps,
       pollingBooths: booths,

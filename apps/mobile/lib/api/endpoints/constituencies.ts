@@ -216,7 +216,20 @@ export function validateConstituencyHierarchy(data: unknown): SubConstituencyHie
       pollingStationList = { publishedOn, sourceUrl };
     }
   }
-  return { constituency, urbanLocalBodies, gramPanchayats, pollingBooths, ...(pollingStationList ? { pollingStationList } : {}) };
+  const mandals = root.mandals === undefined ? undefined : hierarchyArray(root.mandals, 'mandals').map((value, index) => {
+    const context = 'mandals[' + index + ']';
+    const row = hierarchyRecord(value, context);
+    return {
+      id: hierarchyString(row.id, context + '.id'),
+      name: hierarchyString(row.name, context + '.name'),
+      ...(typeof row.localName === 'string' && row.localName && { localName: row.localName }),
+      ...(typeof row.sourceUrl === 'string' && row.sourceUrl.startsWith('https://') && { sourceUrl: row.sourceUrl }),
+    };
+  });
+  return { constituency, urbanLocalBodies, gramPanchayats, pollingBooths,
+    ...(mandals ? { mandals } : {}),
+    ...(pollingStationList ? { pollingStationList } : {}),
+  };
 }
 
 export interface SearchConstituenciesOptions {

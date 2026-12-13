@@ -25,6 +25,12 @@ export interface ConstituencyCensusStatistics {
 }
 
 export interface SubConstituencyHierarchyDTO {
+  mandals?: Array<{
+    id: string;
+    name: string;
+    localName?: string;
+    sourceUrl?: string;
+  }>;
   pollingStationList?: {
     publishedOn: string;
     sourceUrl: string;

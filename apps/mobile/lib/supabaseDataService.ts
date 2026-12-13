@@ -853,30 +853,6 @@ export async function markAllNotificationsRead(userId: string): Promise<boolean>
   }
 }
 
-/** Register push token with Supabase for this user */
-export async function registerPushToken(
-  userId: string,
-  token: string,
-  platform: 'ios' | 'android',
-): Promise<boolean> {
-  try {
-    addBreadcrumb('notifications', 'register_push_token', { platform });
-    const res = await fetch(`${API_BASE_URL}/api/v1/notifications/register-token`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-user-id': userId,
-        ...telemetry.getTracingHeaders(),
-      },
-      body: JSON.stringify({ token, platform, userId }),
-    });
-    return res.ok;
-  } catch (err) {
-    captureException(err as Error, { op: 'register_push_token' });
-    return false;
-  }
-}
-
 // ─── Data Fetching (read operations) ─────────────────────────────────
 
 export async function globalSearch(

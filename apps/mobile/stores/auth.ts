@@ -3,6 +3,7 @@ import type { Session, User } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { bootstrapSupabase, teardownSupabase } from '../lib/supabaseBootstrap';
 import { apiClient } from '../lib/api';
+import { forgetPushRegistration, storedPushRegistration } from '../lib/notifications';
 import { trackProductEvent } from '../lib/analytics';
 import { useNotificationsStore } from './notifications';
 import { useUserProfileStore } from './userProfile';
@@ -113,6 +114,15 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
 
   signOut: async () => {
     set({ loading: true });
+    try {
+      const registration = await storedPushRegistration();
+      if (registration && registration.userId === get().user?.id) {
+        await apiClient.notifications.unregisterToken(registration.token);
+        await forgetPushRegistration();
+      }
+    } catch {
+      // The next device registration rebinds the token if sign-out occurs offline.
+    }
     teardownSupabase();
     await supabase.auth.signOut();
     set({ session: null, user: null, loading: false });

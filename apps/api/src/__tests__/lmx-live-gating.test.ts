@@ -2,7 +2,7 @@ import fastify, { type FastifyInstance } from 'fastify';
 import { isSupabaseConfigured, setSupabaseConfiguredForTesting, supabase } from '../lib/supabase';
 import * as media from '../lib/mediaPipeline';
 import { lmxRoutes } from '../routes/lmx';
-import { isStagingLiveDeployment } from '../lib/liveHostAccess';
+import { canPublishLiveWithoutReview, isStagingLiveDeployment } from '../lib/liveHostAccess';
 import { ENVIRONMENT_CONFIGS } from '@kshetra/shared';
 
 const validLiveEventBody = () => ({
@@ -215,7 +215,11 @@ describe('FIX-3: Server-side Live Gating Authentication & Role Checks', () => {
 
     it('starts a labeled broadcast for a real allowed citizen and forwards the audit data', async () => {
       const gate = await app.inject({ method: 'GET', url: '/api/v1/lmx/host-access', headers });
-      expect(gate.json()).toEqual({ mode: 'staging_test', publishAvailable: true });
+      expect(gate.json()).toEqual({
+        mode: 'staging_test',
+        publishAvailable: true,
+        reviewRequired: false,
+      });
       const rpc = jest.spyOn(supabase, 'rpc').mockResolvedValue({
         data: { id: userId, status: 'preparing', buffer_state: 'buffering' },
         error: null,
@@ -267,6 +271,13 @@ describe('FIX-3: Server-side Live Gating Authentication & Role Checks', () => {
     it('requires the Staging deployment, database and Studio origin together', async () => {
       expect(isStagingLiveDeployment(stage.apiBaseUrl)).toBe(true);
       expect(isStagingLiveDeployment(production.apiBaseUrl)).toBe(false);
+      expect(canPublishLiveWithoutReview(production.apiBaseUrl)).toBe(false);
+      expect(
+        canPublishLiveWithoutReview(stage.apiBaseUrl, {
+          ...process.env,
+          LMX_STAGING_REVIEW_REQUIRED: 'true',
+        }),
+      ).toBe(false);
       expect(
         isStagingLiveDeployment(stage.apiBaseUrl, {
           ...process.env,
@@ -290,7 +301,7 @@ describe('FIX-3: Server-side Live Gating Authentication & Role Checks', () => {
       expect(reviewerFlow.json()).toEqual({ mode: 'reviewed', publishAvailable: true });
     });
 
-    it('opens reviewed hosting after a citizen receives contributor approval', async () => {
+    it('gives verified contributors instant publication in Staging without treating them as test accounts', async () => {
       authorization.appMetadata = false;
       authorization.verification = 'pending';
       const path = '/api/v1/lmx/host-access';
@@ -303,7 +314,11 @@ describe('FIX-3: Server-side Live Gating Authentication & Role Checks', () => {
 
       authorization.verification = 'verified';
       const approved = await app.inject({ method: 'GET', url: path, headers });
-      expect(approved.json()).toEqual({ mode: 'reviewed', publishAvailable: true });
+      expect(approved.json()).toEqual({
+        mode: 'reviewed',
+        publishAvailable: true,
+        reviewRequired: false,
+      });
       expect(approved.headers['cache-control']).toBe('no-store');
       const rpc = jest.spyOn(supabase, 'rpc').mockResolvedValue({
         data: { id: userId, status: 'preparing', buffer_state: 'buffering' },
