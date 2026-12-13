@@ -149,8 +149,8 @@ export function ShareCardPreview({ card, onClose }: { card: ShareCard; onClose: 
               {card.image && !imageFailed && <RemoteImage
                 accessibilityIgnoresInvertColors
                 source={card.image}
-                contentFit="cover"
-                style={styles.media}
+                contentFit="contain"
+                style={[styles.media, { backgroundColor: tone.ink }]}
                 onLoadEnd={() => setImageReady(true)}
                 onError={() => { setImageReady(true); setImageFailed(true); }}
               />}
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
   category: { fontSize: 14, fontWeight: '800' },
   title: { color: '#FFFFFF', fontSize: 25, fontWeight: '800' },
   context: { color: '#F4F7FA', fontSize: 13, lineHeight: 19 },
-  media: { width: '100%', aspectRatio: 16 / 9 },
+  media: { width: '100%', height: 180 },
   body: { padding: 14, gap: 8 },
   summary: { fontSize: 15, lineHeight: 22 },
   fact: { borderLeftWidth: 4, backgroundColor: '#FFFFFF', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
