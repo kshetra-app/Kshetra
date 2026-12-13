@@ -119,15 +119,19 @@ try {
         $locked = $true
     }
     if (!$locked) { throw 'A Staging APK build is already running.' }
-    if (Invoke-RepositoryGit status --porcelain --untracked-files=normal) {
+    $trackedChanges = Invoke-RepositoryGit status --porcelain --untracked-files=no
+    $untrackedBuildInputs = Invoke-RepositoryGit ls-files --others --exclude-standard -- apps/mobile packages/shared
+    if ($trackedChanges -or $untrackedBuildInputs) {
         throw 'Save the repository changes first so the Staging build can use a clean checkout.'
     }
     $originalBranch = Invoke-RepositoryGit rev-parse --abbrev-ref HEAD
     $originalCommit = Invoke-RepositoryGit rev-parse HEAD
-    if ($originalBranch -ne $branch) {
-        Invoke-RepositoryGit switch $branch
+    if ($originalCommit -ne $source) {
+        if ($originalBranch -ne $branch) {
+            Invoke-RepositoryGit switch $branch
+        }
+        Invoke-RepositoryGit merge --ff-only $source
     }
-    Invoke-RepositoryGit merge --ff-only $source
     if ((Invoke-RepositoryGit rev-parse HEAD) -ne $source) {
         throw 'The local Staging branch has unpublished commits. Publish them before creating the shared Staging APK.'
     }
@@ -136,6 +140,14 @@ try {
 
     $gradleBytes = [IO.File]::ReadAllBytes($gradleFile)
     $gradleConfig = [Text.Encoding]::UTF8.GetString($gradleBytes)
+    $rootGradle = Join-Path $androidRoot 'build.gradle'
+    $nativeFirebase = Join-Path $androidRoot 'app/google-services.json'
+    $stagingFirebase = Join-Path $repo 'apps/mobile/google-services.staging.json'
+    $hasStagingFirebase = Test-Path -LiteralPath $stagingFirebase -PathType Leaf
+    $rootGradleBytes = $null
+    $nativeFirebaseBytes = $null
+    $wroteNativeFirebase = $false
+    $gradleNetworkMode = @('--offline')
     $abiFilter = "abiFilters 'arm64-v8a'"
     if (Select-String -LiteralPath $gradleFile -SimpleMatch $abiFilter -Quiet) {
         $dualAbi = $gradleConfig.Replace($abiFilter, "abiFilters 'arm64-v8a', 'armeabi-v7a'")
@@ -143,18 +155,52 @@ try {
         $dualAbi = $gradleConfig
     }
     try {
+        if ($hasStagingFirebase) {
+            $firebase = Get-Content -LiteralPath $stagingFirebase -Raw | ConvertFrom-Json
+            $packageNames = @($firebase.client | ForEach-Object { $_.client_info.android_client_info.package_name })
+            if ($firebase.project_info.project_id -notmatch '^poligram-staging-push-[a-z0-9]+$' -or 'in.kshetra.app' -notin $packageNames) {
+                throw 'The Firebase file must identify the Poligram Android client in its Staging project.'
+            }
+            $rootGradleBytes = [IO.File]::ReadAllBytes($rootGradle)
+            $rootConfig = [Text.Encoding]::UTF8.GetString($rootGradleBytes)
+            if ($rootConfig -notmatch 'com\.google\.gms:google-services') {
+                $classpath = [regex]'dependencies\s*\{'
+                if (!$classpath.IsMatch($rootConfig)) { throw 'Could not locate Android build dependencies.' }
+                $rootConfig = $classpath.Replace($rootConfig, "dependencies {`n    classpath 'com.google.gms:google-services:4.4.1'", 1)
+                [IO.File]::WriteAllText($rootGradle, $rootConfig, [Text.UTF8Encoding]::new($false))
+            }
+            if ($dualAbi -notmatch 'com\.google\.gms\.google-services') {
+                $dualAbi += "`napply plugin: 'com.google.gms.google-services'`n"
+            }
+            if (Test-Path -LiteralPath $nativeFirebase) {
+                $nativeFirebaseBytes = [IO.File]::ReadAllBytes($nativeFirebase)
+            }
+            Copy-Item -LiteralPath $stagingFirebase -Destination $nativeFirebase -Force
+            $wroteNativeFirebase = $true
+            $gradleNetworkMode = @()
+        } elseif ($dualAbi -match 'com\.google\.gms\.google-services') {
+            throw 'Add the Staging Firebase client file before building from this Android configuration.'
+        }
         if ($dualAbi -ne $gradleConfig) {
             [IO.File]::WriteAllText($gradleFile, $dualAbi, [Text.UTF8Encoding]::new($false))
         }
         Push-Location -LiteralPath $androidRoot
         try {
-            .\gradlew.bat ':app:assembleRelease' '-PreactNativeArchitectures=arm64-v8a,armeabi-v7a' --offline --console=plain --max-workers=3
+            .\gradlew.bat ':app:assembleRelease' '-PreactNativeArchitectures=arm64-v8a,armeabi-v7a' @gradleNetworkMode --console=plain --max-workers=3
             if ($LASTEXITCODE -ne 0) { throw 'The Android build failed.' }
         } finally {
             Pop-Location
         }
     } finally {
         if ($dualAbi -ne $gradleConfig) { [IO.File]::WriteAllBytes($gradleFile, $gradleBytes) }
+        if ($null -ne $rootGradleBytes) { [IO.File]::WriteAllBytes($rootGradle, $rootGradleBytes) }
+        if ($wroteNativeFirebase) {
+            if ($null -ne $nativeFirebaseBytes) {
+                [IO.File]::WriteAllBytes($nativeFirebase, $nativeFirebaseBytes)
+            } else {
+                Remove-Item -LiteralPath $nativeFirebase
+            }
+        }
     }
 
     $apk = Join-Path $androidRoot 'app/build/outputs/apk/release/app-release.apk'
