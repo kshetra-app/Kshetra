@@ -162,6 +162,11 @@ export default function DelimitationHub() {
                 facts: [
                   { label: t('parliament.lokSabha'), value: formatComparison(current.lokSabha) },
                   ...(current.assembly ? [{ label: t('delimitationProposal.assembly'), value: formatComparison(current.assembly) }] : []),
+                  ...(data.parliament.bills ?? []).map((bill) => ({
+                    label: t(`delimitationProposal.billScope${bill.number}`, { defaultValue: bill.title }),
+                    value: t(`delimitationProposal.${bill.stage}`),
+                    detail: bill.date ? date(bill.date) : undefined,
+                  })),
                 ],
                 source: t('delimitationProposal.draftSource'),
                 sourceUrl: data.draftUrl,

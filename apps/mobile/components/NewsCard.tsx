@@ -29,6 +29,8 @@ function NewsCardBase({ item, bookmarked, onToggleBookmark }: NewsCardProps) {
         url: item.sourceUrl,
         title: item.title,
         source: item.source.name,
+        summary: item.summary,
+        publishedAt: item.publishedAt,
         ...(item.video?.provider === 'youtube' ? { videoId: item.video.embedId, provider: 'youtube' } : {}),
       },
     } as any);

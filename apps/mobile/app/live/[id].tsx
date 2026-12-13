@@ -120,7 +120,8 @@ export default function LivePlayerScreen() {
   const reporterName = localizeReporterName(event.reporterName, lang);
   const publisher = contributorRoute({ userId: event.reporterId, organizationName: event.organizationName || event.affiliationId || event.activeBrandKitId });
   const locationText = formatLocationText(event.districtName, event.stateCode, lang, t('lmx.card.noLocation'));
-  const shareUrl = event.visibilityMode === 'public' ? publicShareUrl('live', event.id) : undefined;
+  const shareUrl = event.visibilityMode === 'public' && ['cleared', 'bypassed'].includes(event.bufferState) &&
+    ['live', 'ended', 'archived'].includes(event.status) ? publicShareUrl('live', event.id) : undefined;
 
   // Only attempt real playback for actual stream URLs. Go-live events get a
   // placeholder kshetra.in URL (no media plane provisioned yet), so we show a
@@ -172,7 +173,9 @@ export default function LivePlayerScreen() {
             onPress={() => share({
               theme: 'video', label: isLive ? t('lmx.player.live') : t('lmx.player.replay'),
               title: headline, context: [orgName || reporterName, locationLabel, shareDate(event.startedAt ?? undefined, lang)].filter(Boolean).join(' · '),
-              summary: cat.name, url: shareUrl,
+              facts: [{ label: t('lmx.goLiveScreen.category'), value: cat.name }],
+              image: event.thumbnailUrl?.startsWith('https://') ? event.thumbnailUrl : undefined,
+              url: shareUrl,
             })}
           >
             <Ionicons name="share-social-outline" size={19} color="#FFFFFF" />

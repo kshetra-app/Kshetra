@@ -761,7 +761,6 @@ export default function LegislatorProfileScreen() {
         visible={showShareModal}
         onClose={() => setShowShareModal(false)}
         data={{
-          type: 'legislator',
           id: String(id),
           title: name,
           subtitle: constName,
@@ -772,6 +771,7 @@ export default function LegislatorProfileScreen() {
           photoUrl,
           criminalCases: podiumDetail?.criminalCases ?? winnerAffidavit?.criminalCases,
           totalAssets: podiumDetail?.totalAssets ?? winnerAffidavit?.totalAssets,
+          totalLiabilities: podiumDetail?.totalLiabilities ?? winnerAffidavit?.totalLiabilities,
           sourceUrl: affidavitUrl,
         }}
       />

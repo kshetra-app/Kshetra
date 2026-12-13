@@ -1,5 +1,5 @@
 import { useShareCard } from '../../components/ShareCardPreview';
-import { makeIssueShare, makePostShare } from '../../lib/shareContent';
+import { constituencyShare, makeIssueShare, makePostShare } from '../../lib/shareContent';
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { ToolbarButton } from '../../components/CompactToolbar';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
@@ -50,7 +50,6 @@ import DefectionBadge from '../../components/DefectionBadge';
 import AIAnalysisCard from '../../components/AIAnalysisCard';
 import AffidavitCard from '../../components/AffidavitCard';
 import PhotoViewerModal from '../../components/PhotoViewerModal';
-import ShareableCardModal from '../../components/ShareableCardModal';
 import ReportIssueSheet from '../../components/ReportIssueSheet';
 import ConstituencyTabBar, { type ConstituencyTab } from '../../components/ConstituencyTabBar';
 import PostCard from '../../components/PostCard';
@@ -434,7 +433,6 @@ export default function ConstituencyDetailScreen() {
   const [activeTab, setActiveTab] = useState<ConstituencyTab>(view === 'history' ? 'history' : 'overview');
   const [reportIssueVisible, setReportIssueVisible] = useState(false);
   const [photoViewer, setPhotoViewer] = useState<{ uri: string | null; name: string; party: string } | null>(null);
-  const [showShareModal, setShowShareModal] = useState(false);
   const isFavorite = useFavoritesStore((s) => s.isFavorite(acNo));
   const toggleFavorite = useFavoritesStore((s) => s.toggleFavorite);
   const addRecent = useRecentsStore((s) => s.addRecent);
@@ -630,7 +628,16 @@ export default function ConstituencyDetailScreen() {
             <View style={styles.heroButtons}>
               <Pressable
                 style={[styles.heroButton, { borderColor: colors.goldBorder || colors.border, backgroundColor: colors.surface }]}
-                onPress={() => setShowShareModal(true)}
+                onPress={() => share(constituencyShare({
+                  id: stateCode + '-AC-' + acNo,
+                  title: localizedConstName,
+                  stateCode,
+                  district: localizedDistrict,
+                  currentRepresentative: currentRepresentativeName,
+                  currentParty: currentRepresentativeParty,
+                  result: canonicalPodium,
+                  participation: apiDetail?.electoralStatistics,
+                }, t, i18n.language))}
                 hitSlop={8}
                 accessibilityRole="button"
                 accessibilityLabel={translateScreenLabel("screenLabels.constituency.shareConstituencyCard")}
@@ -1594,26 +1601,6 @@ export default function ConstituencyDetailScreen() {
         party={photoViewer?.party ?? ''}
         subtitle={constituency ? `${constituency.name} · ${constituency.district}` : undefined}
         onClose={() => setPhotoViewer(null)}
-      />
-
-      <ShareableCardModal
-        visible={showShareModal}
-        onClose={() => setShowShareModal(false)}
-        data={{
-          type: 'constituency',
-          id: stateCode + '-AC-' + acNo,
-          title: localizedConstName,
-          stateCode,
-          district: localizedDistrict,
-          year: canonicalPodium?.year,
-          winnerName: canonicalPodium?.winner?.name ? effectiveWinnerName : undefined,
-          winnerParty: canonicalPodium?.winner?.party,
-          winnerVotes: canonicalPodium?.winner?.votes ?? undefined,
-          runnerUpName: canonicalPodium?.firstRunnerUp?.name ? effectiveRunnerUpName : undefined,
-          runnerUpVotes: canonicalPodium?.firstRunnerUp?.votes ?? undefined,
-          margin: canonicalPodium?.marginWinnerToRunnerUp1 ?? undefined,
-          sourceUrl: canonicalPodium?.resultSourceUrl,
-        }}
       />
 
       {reportIssueVisible && (

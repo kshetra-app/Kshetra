@@ -33,7 +33,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PoliticalShort } from '../data/politicalShortsData';
-import { formatCount } from '../data/politicalShortsData';
+import { formatCount, formatDuration } from '../data/politicalShortsData';
 import { usePoliticalShortsStore } from '../stores/politicalShorts';
 import { useActiveStateStore } from '../stores/activeState';
 import { resolveConstituencyForState, useMyConstituencyStore } from '../stores/myConstituency';
@@ -298,8 +298,9 @@ function ShortPageItem({
     const url = publicShareUrl('short', item.id);
     share(url ? {
       theme: 'video', label: t('tabs.shorts'), title: item.title, url,
-      context: [item.channelName, sharePlace(item.stateCode, i18n.language), shareDate(item.createdAt, i18n.language)].filter(Boolean).join(' · '),
-      summary: shareExcerpt(item.description, 250),
+      context: [item.channelName, sharePlace(item.stateCode, i18n.language, item.districtName), shareDate(item.createdAt, i18n.language), item.duration > 0 ? formatDuration(item.duration) : ''].filter(Boolean).join(' · '),
+      summary: shareExcerpt(item.description, 460),
+      facts: item.hashtags.length ? [{ label: t('feed.hashtags', { defaultValue: 'Tags' }), value: item.hashtags.slice(0, 5).map((tag) => '#' + tag.replace(/^#/, '')).join('  ') }] : undefined,
       image: `${API_BASE_URL}/api/v1/shorts/${encodeURIComponent(item.id)}/thumbnail`,
     } : undefined);
   };

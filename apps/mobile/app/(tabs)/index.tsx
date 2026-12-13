@@ -1,5 +1,5 @@
 import { useShareCard } from '../../components/ShareCardPreview';
-import { publicShareUrl, sharePlace } from '../../lib/shareContent';
+import { constituencyShare } from '../../lib/shareContent';
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useCallback, useMemo, useRef, useState, useEffect } from 'react';
@@ -2740,14 +2740,16 @@ function FullMapScreen() {
                       style={[styles.s1SecondaryBtn, { flex: 0.6 }]}
                       onPress={() => {
                         tapLight();
-                        const url = publicShareUrl('constituency', stateCode + '-AC-' + selected.acNo);
-                        share(url ? {
-                          theme: 'election',
-                          label: t('tabs.explore'),
+                        share(constituencyShare({
+                          id: stateCode + '-AC-' + selected.acNo,
                           title: getLocalizedConstituencyName(selected.acNo, stateCode, selected.name, i18n.language, selected.localName, selected.localizedNames),
-                          context: sharePlace(stateCode, i18n.language, selected.district),
-                          url,
-                        } : undefined);
+                          stateCode,
+                          district: selected.district,
+                          currentRepresentative: selected.currentMLA ? getLocalizedCandidateName(selected.currentMLA, i18n.language) || selected.currentMLA : undefined,
+                          currentParty: selected.currentParty,
+                          result: IS_LIVE_ENVIRONMENT ? selectedContest : podium,
+                          participation: electoralStatistics,
+                        }, t, i18n.language));
                       }}
                     >
                       <Ionicons name="share-social-outline" size={14} color="#002B7F" />

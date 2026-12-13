@@ -1,5 +1,5 @@
 import { useShareCard } from '../components/ShareCardPreview';
-import { shareExcerpt } from '../lib/shareContent';
+import { shareDate, shareExcerpt } from '../lib/shareContent';
 import { useReturnToOrigin } from '../lib/navigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useMemo, useRef, useState } from 'react';
@@ -45,6 +45,8 @@ export default function ReaderScreen() {
     url?: string;
     title?: string;
     source?: string;
+    summary?: string;
+    publishedAt?: string;
     videoId?: string;
     provider?: string;
   }>();
@@ -86,8 +88,9 @@ function onYouTubeIframeAPIReady(){
     const link = isVideo ? `https://www.youtube.com/watch?v=${videoId}` : uri;
     if (link) share({
       theme: 'news', label: i18n.t(isVideo ? 'common.newsCategories.video' : 'screenLabels.reader.article'),
-      title: shareExcerpt(params.title, 160) || new URL(link).hostname,
-      context: params.source, url: link,
+      title: shareExcerpt(params.title, 200) || new URL(link).hostname,
+      context: [params.source, shareDate(params.publishedAt, i18n.language)].filter(Boolean).join(' · '),
+      summary: shareExcerpt(params.summary, 380), url: link,
     });
   };
 

@@ -30,8 +30,8 @@ export default function InviteScreen() {
     try {
       if (channel === 'share') {
         share({
-          theme: 'identity', label: t('invite.title'),
-          title: t('invite.heading'), summary: t(IS_STAGING ? 'invite.testMessage' : 'invite.message'), url,
+          theme: 'identity', label: t('invite.title'), wordmark: false,
+          title: t('invite.heading'), summary: t('invite.welcomeBody'), url,
         });
       } else if (await SMS.isAvailableAsync()) {
         // The phone's Messages app owns both the recipient selection and the send action.

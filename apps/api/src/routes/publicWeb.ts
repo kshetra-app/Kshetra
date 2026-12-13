@@ -10,9 +10,10 @@
 
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { ApiSuccessEnvelope } from '@kshetra/shared';
-import { resolveEnvironment } from '@kshetra/shared';
+import { getEnvironmentConfig, resolveEnvironment, shareAppPath } from '@kshetra/shared';
 import { PublicWebDataUnavailableError, publicWebService } from '../services/publicWebService';
 import { sendApiError } from '../lib/replyHelper';
+import { readConstituencyShare, renderPublicSharePage } from './sharePages';
 
 function sendSuccess<T>(reply: FastifyReply, request: FastifyRequest, data: T, statusCode = 200) {
   const envelope: ApiSuccessEnvelope<T> = {
@@ -135,13 +136,24 @@ ${android && ios ? '' : `<p>${installHelp}</p>`}
 
   // B. GET /public/constituency/:acId (SSR HTML)
   app.get<{ Params: { acId: string } }>('/public/constituency/:acId', async (request, reply) => {
+    const key = request.params.acId.trim().toUpperCase();
+    const path = shareAppPath('constituency', key);
+    if (!path) return reply.status(404).type('text/html').send('<h1>Constituency not found</h1>');
     try {
-      const profile = await publicWebService.getConstituencyProfile(request.params.acId);
-      if (!profile)
-        return reply.status(404).type('text/html').send('<h1>Constituency not found</h1>');
-      return reply.type('text/html').send(publicWebService.renderConstituencyHtml(profile));
+      const page = await readConstituencyShare(app, key);
+      if (!page) return reply.status(404).type('text/html').send('<h1>Constituency not found</h1>');
+      const origins = getEnvironmentConfig(
+        process.env.APP_ENV ?? process.env.RAILWAY_ENVIRONMENT_NAME ?? process.env.NODE_ENV,
+      );
+      return reply
+        .type('text/html; charset=utf-8')
+        .send(renderPublicSharePage(page, path, origins.apiBaseUrl, '#753505'));
     } catch (error) {
-      return sendUnavailable(reply, request, error, true);
+      request.log.warn({ err: error }, 'Public constituency summary unavailable');
+      return reply
+        .status(503)
+        .type('text/html')
+        .send('<h1>Constituency temporarily unavailable</h1>');
     }
   });
 

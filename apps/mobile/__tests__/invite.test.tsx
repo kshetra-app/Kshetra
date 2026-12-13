@@ -68,7 +68,7 @@ it('keeps sharing available if the phone has no text messaging', async () => {
   fireEvent.press(screen.getByRole('button', { name: 'shareCard.link' }));
   await waitFor(() => expect(share).toHaveBeenCalledWith({
     title: 'invite.heading',
-    message: ['Poligram · invite.title', 'invite.heading', stagingInvite.replace('\n', '\n\n')].join('\n'),
+    message: ['invite.title\ninvite.heading', 'invite.welcomeBody', 'https://stage.example.org/join'].join('\n\n'),
   }));
 });
 

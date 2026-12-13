@@ -81,8 +81,6 @@ export function ShareCardPreview({ card, onClose }: { card: ShareCard; onClose: 
   const [imageFailed, setImageFailed] = useState(false);
   const tone = palette[card.theme];
   const target = new URL(card.url);
-  const mobileLink = target.pathname.startsWith('/share/') || target.pathname.startsWith('/embed/') || target.pathname === '/join';
-  const linkLabel = mobileLink ? 'Poligram' : target.hostname.replace(/^www\./, '');
 
   async function send(asImage: boolean) {
     if (sharing.current) return;
@@ -90,7 +88,7 @@ export function ShareCardPreview({ card, onClose }: { card: ShareCard; onClose: 
     setBusy(true);
     setError(false);
     try {
-      const message = shareMessage(card);
+      const message = shareMessage(card, !asImage);
       if (!asImage) {
         await Share.share({ title: card.title, message });
       } else if (graphic.current && await Sharing.isAvailableAsync()) {
@@ -136,14 +134,14 @@ export function ShareCardPreview({ card, onClose }: { card: ShareCard; onClose: 
                 <View style={styles.heroTop}>
                   <View style={styles.brand}>
                     <Image source={require('../assets/icon.png')} style={styles.logo} accessibilityIgnoresInvertColors />
-                    <Text style={styles.brandText}>Poligram</Text>
+                    {card.wordmark !== false && <Text style={styles.brandText}>Poligram</Text>}
                   </View>
                   <View style={[styles.emblem, { backgroundColor: tone.mark }]}>
                     <Ionicons name={tone.icon} size={23} color={tone.ink} />
                   </View>
                 </View>
                 <Text style={[styles.category, { color: tone.mark }]}>{card.label}</Text>
-                <Text style={styles.title}>{shareExcerpt(card.title, 170)}</Text>
+                <Text style={styles.title}>{shareExcerpt(card.title, 200)}</Text>
                 {Boolean(card.context) && <Text style={styles.context}>{shareExcerpt(card.context, 160)}</Text>}
               </View>
               {card.image && !imageFailed && <RemoteImage
@@ -155,34 +153,40 @@ export function ShareCardPreview({ card, onClose }: { card: ShareCard; onClose: 
                 onError={() => { setImageReady(true); setImageFailed(true); }}
               />}
               <View style={styles.body}>
-                {Boolean(card.summary) && <Text style={[styles.summary, { color: tone.ink }]}>{shareExcerpt(card.summary, 220)}</Text>}
-                {card.facts?.slice(0, 4).map(({ label, value }, index) => (
+                {Boolean(card.summary) && <Text style={[styles.summary, { color: tone.ink }]}>{shareExcerpt(card.summary, 460)}</Text>}
+                {card.options?.map((option, index) => (
+                  <View key={index} style={[styles.option, { borderColor: tone.accent }]}>
+                    <View style={[styles.optionMarker, { borderColor: tone.accent }]} />
+                    <Text style={[styles.optionText, { color: tone.ink }]}>{option}</Text>
+                  </View>
+                ))}
+                {card.facts?.map(({ label, value, detail }, index) => (
                   <View key={`${index}-${label}`} style={[styles.fact, { borderLeftColor: tone.mark }]}>
                     <Text style={[styles.factLabel, { color: tone.accent }]}>{label}</Text>
-                    <Text style={[styles.factValue, { color: tone.ink }]}>{shareExcerpt(value, 96)}</Text>
+                    <Text style={[styles.factValue, { color: tone.ink }]}>{shareExcerpt(value, 220)}</Text>
+                    {Boolean(detail) && <Text style={[styles.factDetail, { color: tone.accent }]}>{detail}</Text>}
                   </View>
                 ))}
                 {Boolean(card.source) && <Text style={[styles.source, { color: tone.ink }]}>{shareExcerpt(card.source, 120)}</Text>}
-                <View style={styles.footerRow}>
-                  <Text style={[styles.footer, { color: tone.accent }]}>{linkLabel}</Text>
-                  {target.href.length <= 300 && <Text style={[styles.qrLabel, { color: tone.accent }]}>{t('shareCard.scan')}</Text>}
+                {target.href.length <= 300 && <View style={[styles.footerRow, { borderColor: tone.mark }]}>
+                  <Text style={[styles.qrLabel, { color: tone.accent }]}>{t('shareCard.scan')}</Text>
                   <ShareQr url={target.href} />
-                </View>
+                </View>}
               </View>
             </View>
           </ScrollView>
           {error && <Text accessibilityRole="alert" style={[styles.error, { color: colors.danger }]}>{t('shareCard.failed')}</Text>}
           <View style={styles.actions}>
-            <Pressable accessibilityRole="button" accessibilityLabel={t('shareCard.link')} disabled={busy} onPress={() => void send(false)}
-              style={[styles.action, { backgroundColor: colors.primary }]}>
-              <Ionicons name="link-outline" size={20} color="#FFFFFF" />
-              <Text style={[styles.actionLabel, { color: '#FFFFFF' }]}>{t('shareCard.link')}</Text>
-            </Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel={t('shareCard.image')} disabled={busy || !measured || !imageReady}
               accessibilityState={{ disabled: busy || !measured || !imageReady }} onPress={() => void send(true)}
-              style={[styles.action, { backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, opacity: !imageReady ? .62 : 1 }]}>
-              {busy ? <ActivityIndicator size="small" color={colors.text} /> : <Ionicons name="image-outline" size={20} color={colors.text} />}
-              <Text style={[styles.actionLabel, { color: colors.text }]}>{t('shareCard.image')}</Text>
+              style={[styles.action, { backgroundColor: colors.primary, opacity: !imageReady ? .62 : 1 }]}>
+              {busy ? <ActivityIndicator size="small" color="#FFFFFF" /> : <Ionicons name="image-outline" size={20} color="#FFFFFF" />}
+              <Text style={[styles.actionLabel, { color: '#FFFFFF' }]}>{t('shareCard.image')}</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('shareCard.link')} disabled={busy} onPress={() => void send(false)}
+              style={[styles.action, { backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1 }]}>
+              <Ionicons name="link-outline" size={20} color={colors.text} />
+              <Text style={[styles.actionLabel, { color: colors.text }]}>{t('shareCard.link')}</Text>
             </Pressable>
           </View>
         </View>
@@ -212,13 +216,16 @@ const styles = StyleSheet.create({
   media: { width: '100%', height: 180 },
   body: { padding: 14, gap: 8 },
   summary: { fontSize: 15, lineHeight: 22 },
+  option: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 8, borderRadius: 8, borderWidth: StyleSheet.hairlineWidth },
+  optionMarker: { width: 12, height: 12, borderWidth: 1.5, borderRadius: 6 },
+  optionText: { flex: 1, fontSize: 14, fontWeight: '600' },
   fact: { borderLeftWidth: 4, backgroundColor: '#FFFFFF', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
   factLabel: { fontSize: 12, fontWeight: '700' },
   factValue: { fontSize: 16, fontWeight: '800' },
+  factDetail: { marginTop: 3, fontSize: 13 },
   source: { fontSize: 12, lineHeight: 17 },
-  footerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  footer: { flexShrink: 1, fontSize: 13, fontWeight: '800' },
-  qrLabel: { flex: 1, textAlign: 'right', fontSize: 11, fontWeight: '700' },
+  footerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, borderTopWidth: StyleSheet.hairlineWidth, marginTop: 4, paddingTop: 8 },
+  qrLabel: { flex: 1, fontSize: 12, fontWeight: '700' },
   actions: { padding: 12, gap: 8, flexDirection: 'row', flexWrap: 'wrap' },
   action: { minWidth: 120, flexGrow: 1, minHeight: 48, padding: 9, borderRadius: 10, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 7 },
   actionLabel: { flexShrink: 1, fontSize: 14, fontWeight: '700' },

@@ -20,6 +20,35 @@ const query = {
 describe('public share links', () => {
   const app = Fastify();
   beforeAll(async () => {
+    app.get('/api/v1/states/TS/constituencies/1', async () => ({
+      name: 'Sirpur',
+      stateCode: 'TS',
+      district: 'Kumuram Bheem Asifabad',
+      currentMLA: 'Palvai Harish Babu',
+      currentParty: 'BJP',
+      electoralStatistics: {
+        year: 2023,
+        registeredElectors: 227164,
+        votesPolled: 187057,
+        turnoutPercent: 82.34,
+        sourceUrl: 'https://www.eci.gov.in/electors.pdf',
+      },
+    }));
+    app.get('/api/v1/states/TS/constituencies/1/podium', async () => [
+      {
+        year: 2024,
+        constituencyName: 'Different historical seat',
+        winner: { name: 'Different candidate' },
+      },
+      {
+        year: 2023,
+        constituencyName: 'Sirpur',
+        winner: { name: 'Palvai Harish Babu', votes: 63702 },
+        firstRunnerUp: { name: 'Koneru Konappa', votes: 60614 },
+        marginWinnerToRunnerUp1: 3088,
+        resultSourceUrl: 'https://www.eci.gov.in/results.pdf',
+      },
+    ]);
     app.get('/api/v1/lmx/live/:id', async () => ({
       title: 'Private stream',
       visibility_mode: 'private',
@@ -27,6 +56,48 @@ describe('public share links', () => {
       status: 'live',
     }));
     await app.register(sharePageRoutes);
+  });
+
+  it('shows a dated election and participation alongside current representation', async () => {
+    const response = await app.inject({ url: '/share/constituency/TS-AC-1' });
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toContain('Current MLA');
+    expect(response.body).toContain('2023 Assembly election');
+    expect(response.body).toContain('Koneru Konappa');
+    expect(response.body).toContain('3,088');
+    expect(response.body).toContain('2,27,164');
+    expect(response.body).toContain('82.34%');
+    expect(response.body).toContain('https://www.eci.gov.in/results.pdf');
+    expect(response.body).toContain('https://www.eci.gov.in/electors.pdf');
+    expect(response.body).not.toContain('Different candidate');
+    expect(response.body).not.toContain('Not available');
+    expect(response.body).not.toContain('Explore in browser');
+  });
+
+  it('shows the actual published poll choices in their stored order', async () => {
+    query.maybeSingle.mockResolvedValue({
+      data: {
+        content: 'Which local issue should we discuss first?',
+        type: 'poll',
+        polls: [
+          {
+            question: 'Which local issue should we discuss first?',
+            total_votes: 0,
+            is_closed: false,
+            poll_options: [
+              { label: 'Safe crossings', sort_order: 1 },
+              { label: 'Bus connections', sort_order: 0 },
+            ],
+          },
+        ],
+      },
+    });
+    const response = await app.inject({ url: '/share/post/' + id });
+    expect(response.statusCode).toBe(200);
+    expect(response.body.indexOf('Bus connections')).toBeLessThan(
+      response.body.indexOf('Safe crossings'),
+    );
+    expect(response.body).toContain('Votes recorded</dt><dd>0');
   });
   beforeEach(() => {
     jest.clearAllMocks();
