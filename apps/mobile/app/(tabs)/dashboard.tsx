@@ -1,3 +1,5 @@
+import { useShareCard } from '../../components/ShareCardPreview';
+import { makeIssueShare } from '../../lib/shareContent';
 import { useReturnToOrigin } from '../../lib/navigation';
 import { ChoiceList, ChoiceMenu, CompactToolbar, ToolbarButton, ToolbarSheet } from '../../components/CompactToolbar';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
@@ -13,7 +15,6 @@ import {
   ScrollView,
   Pressable,
   Platform,
-  Share,
   ActivityIndicator,
   RefreshControl,
 } from 'react-native';
@@ -104,6 +105,7 @@ export default function DashboardScreen() {
 function DashboardContent() {
   const { t: translateScreenLabel } = useScreenTranslation();
   const { t, i18n: translations } = useTranslation();
+  const share = useShareCard();
   const { colors } = useTheme();
   const router = useRouter();
   const goBack = useReturnToOrigin(router, '/(tabs)/more');
@@ -124,7 +126,6 @@ function DashboardContent() {
   const allHeadlines = useCivicStore((s) => s.headlines);
   const toggleUpvote = useCivicStore((s) => s.toggleUpvote);
   const toggleFollow = useCivicStore((s) => s.toggleFollow);
-  const shareIssue = useCivicStore((s) => s.shareIssue);
   const addIssue = useCivicStore((s) => s.addIssue);
   const setIssueFilter = useCivicStore((s) => s.setIssueFilter);
   const setStatusFilter = useCivicStore((s) => s.setStatusFilter);
@@ -565,10 +566,7 @@ function DashboardContent() {
                       screenName: 'dashboard',
                     });
                   }}
-                  onShare={async () => {
-                    const text = shareIssue(issue.id);
-                    try { await Share.share({ message: text }); } catch (_) {}
-                  }}
+                  onShare={() => share(makeIssueShare(issue, t, translations.language))}
                   onPress={() => router.push(`/issue/${issue.id}` as any)}
                 />
               ))

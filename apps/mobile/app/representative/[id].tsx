@@ -1,3 +1,5 @@
+import { useShareCard } from '../../components/ShareCardPreview';
+import { publicShareUrl, sharePlace } from '../../lib/shareContent';
 /**
  * RepresentativeProfileScreen — unified profile for any local-body office
  * (Mayor, Corporator, Sarpanch, ZPTC/MPTC member, GP ward member …).
@@ -10,7 +12,7 @@
 import { useReturnToOrigin } from '../../lib/navigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable, Share, Linking, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, Linking, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams, Stack, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -27,6 +29,7 @@ import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
 import i18n from '../../i18n';
 
 export default function RepresentativeProfileScreen() {
+  const share = useShareCard();
   const { t: translateScreenLabel } = useScreenTranslation();
   const { id, jurisdiction, office, state } = useLocalSearchParams<{
     id: string;
@@ -113,12 +116,14 @@ export default function RepresentativeProfileScreen() {
     ? profile.partyOfficial ? profile.party : `${profile.party} (unofficial)`
     : '—';
 
-  const handleShare = async () => {
-    try {
-      await Share.share({
-        message: `${profile.name || profile.officeLabel} — ${profile.officeLabel}\n${profile.jurisdictionName}, ${profile.stateCode}\n\nExplore on Poligram`,
-      });
-    } catch { /* noop */ }
+  const handleShare = () => {
+    const url = publicShareUrl('representative', String(id ?? profile.id));
+    share(url && !isPending ? {
+      theme: 'identity', label: profile.officeLabel, title: profile.name,
+      context: sharePlace(profile.stateCode, i18n.language, profile.jurisdictionName),
+      summary: profile.party || undefined,
+      url,
+    } : undefined);
   };
 
   const handleClaim = () => {

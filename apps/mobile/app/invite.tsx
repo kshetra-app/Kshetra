@@ -1,6 +1,7 @@
+import { useShareCard } from '../components/ShareCardPreview';
 import { DiscoveryGuideButton } from '../components/DiscoveryGuideButton';
 import { useRef, useState } from 'react';
-import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack } from 'expo-router';
 import * as SMS from 'expo-sms';
@@ -12,6 +13,7 @@ import { useTheme } from '../lib/theme';
 
 export default function InviteScreen() {
   const { t } = useTranslation();
+  const share = useShareCard();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const sending = useRef(false);
@@ -27,7 +29,10 @@ export default function InviteScreen() {
     setError('');
     try {
       if (channel === 'share') {
-        await Share.share({ message });
+        share({
+          theme: 'identity', label: t('invite.title'),
+          title: t('invite.heading'), summary: t(IS_STAGING ? 'invite.testMessage' : 'invite.message'), url,
+        });
       } else if (await SMS.isAvailableAsync()) {
         // The phone's Messages app owns both the recipient selection and the send action.
         await SMS.sendSMSAsync([], message);

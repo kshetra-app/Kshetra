@@ -2,6 +2,13 @@
  * KN translation
  */
 const kn = {
+  "shareCard": {
+    "preview": "ಹಂಚುವ ಮೊದಲು ನೋಡಿ",
+    "link": "ಲಿಂಕ್ ಹಂಚಿ",
+    "image": "ಚಿತ್ರ ಹಂಚಿ",
+    "unavailable": "ಪ್ರಕಟಿಸಿದ ವಿಷಯವನ್ನು ಹಂಚಬಹುದು.",
+    "failed": "ಹಂಚಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಲಿಂಕ್ ಹಂಚಿ."
+  },
   "invite": {
     "title": "ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ",
     "menuDescription": "Poligram ಸೇರಲು ಲಿಂಕ್ ಕಳುಹಿಸಿ",

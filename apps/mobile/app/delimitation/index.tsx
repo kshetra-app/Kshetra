@@ -1,7 +1,8 @@
+import { useShareCard } from '../../components/ShareCardPreview';
 import { useReturnToOrigin } from '../../lib/navigation';
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, AppState, Linking, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, AppState, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +20,7 @@ export default function DelimitationHub() {
   const router = useRouter();
   const goBack = useReturnToOrigin(router, '/(tabs)/more');
   const { t, i18n } = useTranslation();
+  const share = useShareCard();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { tab, state } = useLocalSearchParams<{ tab?: string; state?: string }>();
@@ -148,9 +150,23 @@ export default function DelimitationHub() {
           />
           {current && (
             <ToolbarButton label={t('common.share')} icon="share-social-outline" onPress={() => {
-              const url = `${CANONICAL_API_URL}/embed/delimitation/${current.code}`;
-              void Share.share({ message: `${stateLabel(current)} · ${t('delimitation.title')}\n${url}` })
-                .catch(() => Alert.alert(t('common.error')));
+              const url = CANONICAL_API_URL + '/embed/delimitation/' + current.code;
+              const formatComparison = (row: { current: number; draftArithmetic: number }) =>
+                number.format(row.current) + ' → ' + number.format(row.draftArithmetic);
+              share({
+                theme: 'election',
+                label: t('delimitation.title'),
+                title: stateLabel(current),
+                context: t('delimitationProposal.seats'),
+                summary: t('delimitationProposal.arithmetic', { percent: number.format(data.increasePercent) }),
+                facts: [
+                  { label: t('parliament.lokSabha'), value: formatComparison(current.lokSabha) },
+                  ...(current.assembly ? [{ label: t('delimitationProposal.assembly'), value: formatComparison(current.assembly) }] : []),
+                ],
+                source: t('delimitationProposal.draftSource'),
+                sourceUrl: data.draftUrl,
+                url,
+              });
             }} />
           )}
         </CompactToolbar>

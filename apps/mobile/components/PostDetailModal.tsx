@@ -15,7 +15,6 @@ import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
-  Share,
   Alert,
   StatusBar,
   Keyboard,
@@ -24,6 +23,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import FeedAttachment from './FeedAttachment';
 import ContentTranslation from './ContentTranslation';
+import { useShareCard } from './ShareCardPreview';
+import { makePostShare } from '../lib/shareContent';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../lib/theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -63,6 +64,7 @@ export default function PostDetailModal({
   onPostChanged,
 }: PostDetailModalProps) {
   const { t, i18n } = useTranslation();
+  const share = useShareCard();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const feedPost = useFeedStore((state) => state.posts.find((entry) => entry.id === initialPost?.id));
@@ -219,14 +221,6 @@ export default function PostDetailModal({
     }
   }, [post, commentText, commentLanguage, rawComments, ownProfile, userId, i18n.language, i18n.resolvedLanguage, isSendingComment, commentLoading, addComment, editComment, editingId, t]);
 
-  const handleShare = useCallback(async () => {
-    if (!post) return;
-    try {
-      await Share.share({
-        message: `${post.content.slice(0, 200)}${post.content.length > 200 ? '...' : ''}\n\n— via Poligram App`,
-      });
-    } catch (_) {}
-  }, [post]);
 
   const handleDeleteSelfPost = useCallback(() => {
     if (!post) return;
@@ -323,7 +317,7 @@ export default function PostDetailModal({
             {t('postDetail.title')}
           </Text>
           <View style={styles.headerRight}>
-            <Pressable onPress={handleShare} hitSlop={8}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('common.share')} onPress={() => share(makePostShare(post, t, i18n.language))} hitSlop={8}>
               <Ionicons name="share-outline" size={20} color={colors.text} />
             </Pressable>
             {isOwner ? (

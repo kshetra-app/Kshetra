@@ -11,7 +11,6 @@ import {
   StyleSheet,
   FlatList,
   Pressable,
-  Share,
   RefreshControl,
   Alert,
   TextInput,
@@ -21,6 +20,8 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { tapLight } from '../../lib/haptics';
 import { mapSupabasePost, useFeedStore } from '../../stores/feed';
 import { fetchLinkedPost } from '../../lib/supabaseDataService';
+import { useShareCard } from '../../components/ShareCardPreview';
+import { makePostShare } from '../../lib/shareContent';
 import { useAuthStore } from '../../stores/auth';
 import { getFeedReadScope } from '../../lib/feedReadScope';
 import PostCard from '../../components/PostCard';
@@ -274,13 +275,8 @@ export default function FeedScreen({ hideHeader = false }: FeedScreenProps = {})
     void refreshFeed(feedState, feedConstituency, period);
   };
 
-  const handleShare = useCallback(async (post: Post) => {
-    try {
-      await Share.share({
-        message: `${post.content.slice(0, 200)}${post.content.length > 200 ? '...' : ''}\n\n— via Poligram`,
-      });
-    } catch (_) {}
-  }, []);
+  const share = useShareCard();
+  const handleShare = (post: Post) => share(makePostShare(post, t, i18n.language));
 
   const handleEdit = useCallback((post: Post) => {
     setEditingPost(post);

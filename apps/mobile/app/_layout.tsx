@@ -4,6 +4,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ShareCardProvider } from '../components/ShareCardPreview';
 import * as SplashScreen from 'expo-splash-screen';
 import { useAuthStore } from '../stores/auth';
 import ErrorBoundary from '../components/ErrorBoundary';
@@ -104,6 +105,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <ErrorBoundary>
+          <ShareCardProvider>
           <StatusBar style={colors.statusBar === 'light-content' ? 'light' : 'dark'} />
           <OfflineBanner />
           {showKYCSheet && (
@@ -362,6 +364,7 @@ export default function RootLayout() {
           }}
         />
       </Stack>
+          </ShareCardProvider>
         </ErrorBoundary>
       </SafeAreaProvider>
     </GestureHandlerRootView>

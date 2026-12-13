@@ -3,6 +3,8 @@ import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useShareCard } from '../../components/ShareCardPreview';
+import { publicShareUrl } from '../../lib/shareContent';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PartyAction, PartyField } from '../../components/PartyActions';
@@ -25,6 +27,7 @@ export default function PartyProfileScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { t, i18n } = useTranslation();
+  const share = useShareCard();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const userId = useAuthStore((state) => state.user?.id);
@@ -210,6 +213,15 @@ export default function PartyProfileScreen() {
               <PartyAction label={t('partyRegistry.source')}
                 onPress={() => void Linking.openURL(party.sourceUrl!)} />
             )}
+            <PartyAction label={t('common.share')} onPress={() => {
+              const url = publicShareUrl('party', party.id);
+              share(url ? {
+                theme: 'identity', label: t('partyRegistry.title'), title: name ?? party.name,
+                context: party.short_name,
+                summary: latestElection ? t('partyRegistry.profileSummary.' + latestElection.category, { election: electionTitle(latestElection) }) : undefined,
+                url,
+              } : undefined);
+            }} />
             {officialPage && page && (
               <>
                 <Text style={{ color: colors.textMuted }}>{t('partyRegistry.followers', {

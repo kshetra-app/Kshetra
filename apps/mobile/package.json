@@ -49,6 +49,7 @@
     "expo-video": "~3.0.16",
     "i18next": "^26.0.8",
     "intl-pluralrules": "^2.0.1",
+    "qrcode-generator": "2.0.4",
     "react": "19.1.0",
     "react-i18next": "^17.0.6",
     "react-native": "0.81.5",
@@ -59,10 +60,11 @@
     "react-native-screens": "~4.16.0",
     "react-native-svg": "15.12.1",
     "react-native-url-polyfill": "^3.0.0",
+    "react-native-view-shot": "4.0.3",
     "react-native-webview": "^13.16.1",
     "react-native-worklets": "0.5.1",
-    "zustand": "^5.0.0",
-    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zustand": "^5.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.25.0",

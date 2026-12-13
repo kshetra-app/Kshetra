@@ -1,3 +1,5 @@
+import { useShareCard } from '../../components/ShareCardPreview';
+import { makeIssueShare, makePostShare } from '../../lib/shareContent';
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { ToolbarButton } from '../../components/CompactToolbar';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
@@ -14,7 +16,7 @@ import {
 } from '../../lib/historicalPodiumStore';
 import { loadHistoricalResultsForState, getHistoricalResults } from '../../lib/seedDataLoader';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Platform, Pressable, Share, Image, Alert, Linking, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Platform, Pressable, Image, Alert, Linking, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams, Stack, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -79,6 +81,7 @@ import { IS_LIVE_ENVIRONMENT } from '../../lib/environment';
 export default function ConstituencyDetailScreen() {
   const { t: translateScreenLabel } = useScreenTranslation();
   const { t, i18n } = useTranslation();
+  const share = useShareCard();
   const { colors } = useTheme();
   const router = useRouter();
   const { id, view, year, recordedName, contestType } = useLocalSearchParams<{
@@ -446,10 +449,6 @@ export default function ConstituencyDetailScreen() {
   const addIssue = useCivicStore((s) => s.addIssue);
   const civicToggleUpvote = useCivicStore((s) => s.toggleUpvote);
   const civicToggleFollow = useCivicStore((s) => s.toggleFollow);
-  const civicShareIssue = (issueId: string) => {
-    const iss = civicIssues.find((i) => i.id === issueId);
-    return iss ? `${iss.title}\n\n— via Poligram` : '';
-  };
 
   // Feed store for community posts & polls
   const feedPosts = useFeedStore((s) => s.posts);
@@ -1070,10 +1069,7 @@ export default function ConstituencyDetailScreen() {
                     onUpvote={() => civicToggleUpvote(issue.id)}
                     onPress={() => router.push(`/issue/${issue.id}` as any)}
                     onFollow={() => civicToggleFollow(issue.id)}
-                    onShare={async () => {
-                      const text = civicShareIssue(issue.id);
-                      if (text) try { await Share.share({ message: text }); } catch (_) {}
-                    }}
+                    onShare={() => share(makeIssueShare(issue, t, i18n.language))}
                   />
                 ))}
 
@@ -1179,13 +1175,7 @@ export default function ConstituencyDetailScreen() {
                           screenName: 'constituency_detail',
                         });
                       }}
-                      onShare={async () => {
-                        try {
-                          await Share.share({
-                            message: `${post.content.slice(0, 200)}${post.content.length > 200 ? '...' : ''}\n\n— via Poligram`,
-                          });
-                        } catch (_) {}
-                      }}
+                      onShare={() => share(makePostShare(post, t, i18n.language))}
                     />
                     {post.poll && (
                       <View style={{ paddingHorizontal: 16, marginTop: -4, marginBottom: 10 }}>
@@ -1611,21 +1601,18 @@ export default function ConstituencyDetailScreen() {
         onClose={() => setShowShareModal(false)}
         data={{
           type: 'constituency',
+          id: stateCode + '-AC-' + acNo,
           title: localizedConstName,
           stateCode,
           district: localizedDistrict,
-          category: localizedReservation,
-          acNo,
-          winnerName: effectiveWinnerName,
-          winnerParty: effectiveWinnerParty,
-          winnerVotes: effectiveWinnerVotes ?? undefined,
-          winnerVoteShare: canonicalPodium?.winner?.voteShare ?? undefined,
-          runnerUpName: effectiveRunnerUpName || undefined,
-          runnerUpParty: effectiveRunnerUp || undefined,
+          year: canonicalPodium?.year,
+          winnerName: canonicalPodium?.winner?.name ? effectiveWinnerName : undefined,
+          winnerParty: canonicalPodium?.winner?.party,
+          winnerVotes: canonicalPodium?.winner?.votes ?? undefined,
+          runnerUpName: canonicalPodium?.firstRunnerUp?.name ? effectiveRunnerUpName : undefined,
           runnerUpVotes: canonicalPodium?.firstRunnerUp?.votes ?? undefined,
-          margin: effectiveMargin ?? undefined,
-          turnoutPercent: demo?.turnout2023 != null && demo.turnout2023 > 0 ? demo.turnout2023 : undefined,
-          shareUrl: `https://poligram.in/constituency/${stateCode}-AC-${acNo}`,
+          margin: canonicalPodium?.marginWinnerToRunnerUp1 ?? undefined,
+          sourceUrl: canonicalPodium?.resultSourceUrl,
         }}
       />
 

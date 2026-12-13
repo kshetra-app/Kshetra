@@ -1,8 +1,10 @@
+import { useShareCard } from '../../components/ShareCardPreview';
+import { makeIssueShare } from '../../lib/shareContent';
 import { useReturnToOrigin } from '../../lib/navigation';
 import { useUnsavedScreenChanges } from '../../lib/draftNavigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable, Alert, Share, TextInput, KeyboardAvoidingView, Platform, ActivityIndicator, Linking, Keyboard } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, Alert, TextInput, KeyboardAvoidingView, Platform, ActivityIndicator, Linking, Keyboard } from 'react-native';
 import { useLocalSearchParams, useRouter, useFocusEffect, Stack } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
@@ -34,7 +36,8 @@ export default function IssueDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const goBack = useReturnToOrigin(router, '/(tabs)/dashboard');
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const share = useShareCard();
   const { timeAgo } = useTimeAgo(true);
   const { formatDate } = useLocalizedDate();
   const { colors } = useTheme();
@@ -54,7 +57,6 @@ export default function IssueDetailScreen() {
   const disputeResolution = useCivicStore((s) => s.disputeResolution);
   const addComment = useCivicStore((s) => s.addComment);
   const updateStatus = useCivicStore((s) => s.updateIssueStatus);
-  const shareIssue = useCivicStore((s) => s.shareIssue);
 
   const issue = useMemo(() => issues.find((i) => i.id === id), [issues, id]);
   const comments = useMemo(
@@ -143,12 +145,7 @@ export default function IssueDetailScreen() {
     ? t('issueDetail.legacyAcknowledgment')
     : t(`content.issueStatus.${issue.status}`, statusConfig.label);
 
-  const handleShare = async () => {
-    const text = shareIssue(issue.id);
-    try {
-      await Share.share({ message: text });
-    } catch (_) {}
-  };
+  const handleShare = () => share(makeIssueShare(issue, t, i18n.language));
 
   const handleTagMLA = () => {
     if (issue.mlaTagged) {

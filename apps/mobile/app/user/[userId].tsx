@@ -1,3 +1,5 @@
+import { useShareCard } from '../../components/ShareCardPreview';
+import { makePostShare, publicShareUrl } from '../../lib/shareContent';
 import { useReturnToOrigin } from '../../lib/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -8,7 +10,6 @@ import {
   Modal,
   Pressable,
   ScrollView,
-  Share,
   StyleSheet,
   Text,
   View,
@@ -18,7 +19,6 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { createURL } from 'expo-linking';
 import { CONTENT_PAGE_SIZE } from '@kshetra/shared';
 import ComposeSheet from '../../components/ComposeSheet';
 import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
@@ -65,7 +65,8 @@ function PersonalPage({
   viewerId?: string;
   openComposer: boolean;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n: translations } = useTranslation();
+  const share = useShareCard();
   const { colors } = useTheme();
   const router = useRouter();
   const goBack = useReturnToOrigin(router, '/search');
@@ -500,7 +501,8 @@ function PersonalPage({
                       </>
                     )}
                     {renderAction(t('common.share', { defaultValue: 'Share' }), 'share-social-outline', () => {
-                      void Share.share({ message: `${name}\n${createURL(`/user/${encodeURIComponent(userId)}`)}` }).catch(() => {});
+                      const url = publicShareUrl('member', userId);
+                      share(url ? { theme: 'identity', label: t('profile.title'), title: name, url } : undefined);
                     })}
                   </View>
                 </View>
@@ -540,7 +542,7 @@ function PersonalPage({
               onPress={() => setDetail({ post: item.post, reply: false })}
               onReact={(reaction) => void changeReaction(item.post, reaction)}
               onReply={() => setDetail({ post: item.post, reply: true })}
-              onShare={() => void Share.share({ message: item.post.content }).catch(() => {})}
+              onShare={() => share(makePostShare(item.post, t, translations.language))}
               onEdit={isSelf ? () => openEditor(item.post) : undefined}
               onDelete={isSelf ? () => confirmDelete(item.post) : undefined}
             />

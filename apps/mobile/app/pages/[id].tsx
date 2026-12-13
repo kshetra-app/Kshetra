@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useShareCard } from '../../components/ShareCardPreview';
+import { makePostShare, publicShareUrl, shareExcerpt } from '../../lib/shareContent';
 import { useTranslation } from 'react-i18next';
 import type { PageDTO } from '@kshetra/shared';
 import { apiClient } from '../../lib/api';
@@ -24,7 +26,8 @@ export default function PublisherPageRoute() {
 }
 
 function PublisherPage({ id, viewerId }: { id: string; viewerId?: string }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const share = useShareCard();
   const { colors } = useTheme();
   const router = useRouter();
   const [page, setPage] = useState<PageDTO>();
@@ -71,12 +74,16 @@ function PublisherPage({ id, viewerId }: { id: string; viewerId?: string }) {
         contentContainerStyle={styles.body}
         data={tab === 'posts' ? posts : []}
         keyExtractor={(post) => post.id}
-        renderItem={({ item }) => <PostCard post={item} onPress={() => setDetail(item)} onReply={() => setDetail(item)} />}
+        renderItem={({ item }) => <PostCard post={item} onPress={() => setDetail(item)} onReply={() => setDetail(item)} onShare={() => share(makePostShare(item, t, i18n.language))} />}
         ListHeaderComponent={page ? <View style={styles.header}>
           <Text style={[styles.title, { color: colors.text }]}>{page.title}</Text>
           <Text style={{ color: colors.textSecondary }}>@{page.handle}</Text>
           {page.bio && <Text style={{ color: colors.text }}>{page.bio}</Text>}
           <CompactToolbar>
+            <ToolbarButton label={t('common.share')} icon="share-social-outline" onPress={() => {
+              const url = publicShareUrl('page', page.id);
+              share(url ? { theme: 'identity', label: t('pages.title'), title: page.title, context: '@' + page.handle, summary: shareExcerpt(page.bio, 220), url } : undefined);
+            }} />
             <ToolbarButton label={t('profile.posts')} value={t('profile.posts')} selected={tab === 'posts'} onPress={() => setTab('posts')} />
             <ToolbarButton label={t('tabs.shorts')} value={t('tabs.shorts')} selected={tab === 'shorts'} onPress={() => setTab('shorts')} />
           </CompactToolbar>

@@ -6,6 +6,9 @@ import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { contributorRoute } from '../lib/contributorRoute';
 import { useRouter } from 'expo-router';
 import ShortVideoPlayback from './ShortVideoPlayback';
+import { useShareCard } from './ShareCardPreview';
+import { publicShareUrl, shareDate, shareExcerpt, sharePlace } from '../lib/shareContent';
+import { API_BASE_URL } from '../lib/constants';
 
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -24,7 +27,6 @@ import {
   TextInput,
   KeyboardAvoidingView,
   Alert,
-  Share,
   type LayoutChangeEvent,
   type ViewToken,
 } from 'react-native';
@@ -290,13 +292,17 @@ function ShortPageItem({
     }
   }, [onFlag]);
 
-  const handleNativeShare = useCallback(async () => {
-    try {
-      await Share.share({
-        message: `${item.title}\n\n— via Poligram Shorts`,
-      });
-    } catch {}
-  }, [item.title, item.videoUrl]);
+  const share = useShareCard();
+  const { i18n } = useTranslation();
+  const handleNativeShare = () => {
+    const url = publicShareUrl('short', item.id);
+    share(url ? {
+      theme: 'video', label: t('tabs.shorts'), title: item.title, url,
+      context: [item.channelName, sharePlace(item.stateCode, i18n.language), shareDate(item.createdAt, i18n.language)].filter(Boolean).join(' · '),
+      summary: shareExcerpt(item.description, 250),
+      image: `${API_BASE_URL}/api/v1/shorts/${encodeURIComponent(item.id)}/thumbnail`,
+    } : undefined);
+  };
 
   const handlePostComment = useCallback(async () => {
     const commentBody = commentText.trim();

@@ -1,3 +1,5 @@
+import { useShareCard } from '../../components/ShareCardPreview';
+import { publicShareUrl, sharePlace } from '../../lib/shareContent';
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useCallback, useMemo, useRef, useState, useEffect } from 'react';
@@ -11,7 +13,6 @@ import {
   Image,
   Animated,
   Linking,
-  Share,
   useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -202,6 +203,7 @@ function FullMapScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { t, i18n } = useTranslation();
+  const share = useShareCard();
   const cameraRef = useRef<any>(null);
   const bottomSheetRef = useRef<BottomSheet>(null);
   const [bottomSheetIndex, setBottomSheetIndex] = useState(-1);
@@ -2736,15 +2738,16 @@ function FullMapScreen() {
 
                     <Pressable
                       style={[styles.s1SecondaryBtn, { flex: 0.6 }]}
-                      onPress={async () => {
+                      onPress={() => {
                         tapLight();
-                        try {
-                          await Share.share({
-                            message: selected.winner && selected.margin != null
-                              ? `${selected.name} (${selected.district}, ${stateCode}): ${selected.winner} won by ${selected.margin.toLocaleString()} votes on Poligram.`
-                              : `${selected.name} (${selected.district}, ${stateCode}) on Poligram.`,
-                          });
-                        } catch {}
+                        const url = publicShareUrl('constituency', stateCode + '-AC-' + selected.acNo);
+                        share(url ? {
+                          theme: 'election',
+                          label: t('tabs.explore'),
+                          title: getLocalizedConstituencyName(selected.acNo, stateCode, selected.name, i18n.language, selected.localName, selected.localizedNames),
+                          context: sharePlace(stateCode, i18n.language, selected.district),
+                          url,
+                        } : undefined);
                       }}
                     >
                       <Ionicons name="share-social-outline" size={14} color="#002B7F" />

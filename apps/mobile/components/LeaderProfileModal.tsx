@@ -1,3 +1,5 @@
+import { useShareCard } from '../components/ShareCardPreview';
+import { publicShareUrl, shareExcerpt, sharePlace } from '../lib/shareContent';
 import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useState, useMemo, useEffect } from 'react';
@@ -8,7 +10,6 @@ import {
   ScrollView,
   Pressable,
   Modal,
-  Share,
   Alert,
 } from 'react-native';
 import { Image } from 'expo-image';
@@ -43,6 +44,7 @@ export default function LeaderProfileModal({
 }: LeaderProfileModalProps) {
   const { t: translateScreenLabel } = useScreenTranslation();
   const { t, i18n } = useTranslation();
+  const share = useShareCard();
   const isTelugu = i18n.language === 'te';
   const unavailableLabel = t('constituency.dataUnavailable', { defaultValue: 'Unavailable' });
   const insets = useSafeAreaInsets();
@@ -162,14 +164,13 @@ export default function LeaderProfileModal({
 
   if (!aspirant) return null;
 
-  const handleShare = async () => {
-    try {
-      await Share.share({
-        message: `View ${aspirant.displayName}'s profile on Poligram: https://poligram.app/aspirant/${aspirant.id}`,
-      });
-    } catch {
-      // dismissed
-    }
+  const handleShare = () => {
+    const url = aspirant.isPublic ? publicShareUrl('member', aspirant.userId) : undefined;
+    share(url ? {
+      theme: 'identity', label: t('pages.openAspirantProfile'),
+      title: aspirant.displayName, summary: shareExcerpt(aspirant.bio, 240),
+      context: sharePlace(aspirant.stateCode, i18n.language, aspirant.targetConstituencyName), url,
+    } : undefined);
   };
 
   const handleFollowToggle = async () => {

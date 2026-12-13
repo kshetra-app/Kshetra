@@ -24,6 +24,8 @@ import {
 import { useLiveTopic } from '../../lib/communityTopics';
 import { useTheme } from '../../lib/theme';
 import DiscoveryHubSheet from '../../components/DiscoveryHubSheet';
+import { useShareCard } from '../../components/ShareCardPreview';
+import { publicShareUrl, shareDate } from '../../lib/shareContent';
 import { IS_LIVE_ENVIRONMENT } from '../../lib/environment';
 import { apiClient } from '../../lib/api';
 import { contributorRoute } from '../../lib/contributorRoute';
@@ -46,6 +48,7 @@ export default function LivePlayerScreen() {
   const goBack = useReturnToOrigin(router, '/(tabs)/live');
   const { colors } = useTheme();
   const { t, i18n } = useTranslation();
+  const share = useShareCard();
   const lang = i18n.language || 'en';
 
   const allEvents = useLiveExchangeStore((s) => s.events);
@@ -117,6 +120,7 @@ export default function LivePlayerScreen() {
   const reporterName = localizeReporterName(event.reporterName, lang);
   const publisher = contributorRoute({ userId: event.reporterId, organizationName: event.organizationName || event.affiliationId || event.activeBrandKitId });
   const locationText = formatLocationText(event.districtName, event.stateCode, lang, t('lmx.card.noLocation'));
+  const shareUrl = event.visibilityMode === 'public' ? publicShareUrl('live', event.id) : undefined;
 
   // Only attempt real playback for actual stream URLs. Go-live events get a
   // placeholder kshetra.in URL (no media plane provisioned yet), so we show a
@@ -161,6 +165,18 @@ export default function LivePlayerScreen() {
             <Ionicons name="eye" size={12} color="#FFFFFF" />
             <Text style={styles.viewerText}>{t('lmx.player.viewers', { count: event.viewerCount })}</Text>
           </View>}
+          {shareUrl && <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('common.share')}
+            style={[styles.viewerBadge, { minWidth: 44, minHeight: 44, justifyContent: 'center' }]}
+            onPress={() => share({
+              theme: 'video', label: isLive ? t('lmx.player.live') : t('lmx.player.replay'),
+              title: headline, context: [orgName || reporterName, locationLabel, shareDate(event.startedAt ?? undefined, lang)].filter(Boolean).join(' · '),
+              summary: cat.name, url: shareUrl,
+            })}
+          >
+            <Ionicons name="share-social-outline" size={19} color="#FFFFFF" />
+          </Pressable>}
           <Pressable
             accessibilityLabel={t('discovery.pageHelp.openHelp', { defaultValue: 'Page Help' })}
             style={[styles.viewerBadge, { marginLeft: 4 }]}

@@ -1,3 +1,5 @@
+import { useShareCard } from '../components/ShareCardPreview';
+import { shareExcerpt } from '../lib/shareContent';
 import { useReturnToOrigin } from '../lib/navigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useMemo, useRef, useState } from 'react';
@@ -7,7 +9,6 @@ import {
   StyleSheet,
   Pressable,
   ActivityIndicator,
-  Share,
 } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { Ionicons } from '@expo/vector-icons';
@@ -36,6 +37,7 @@ function publisherUrl(value?: string): string | null {
 export default function ReaderScreen() {
   const { t: translateScreenLabel } = useScreenTranslation();
   const router = useRouter();
+  const share = useShareCard();
   const goBack = useReturnToOrigin(router, '/(tabs)/news');
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
@@ -82,7 +84,11 @@ function onYouTubeIframeAPIReady(){
 
   const shareLink = () => {
     const link = isVideo ? `https://www.youtube.com/watch?v=${videoId}` : uri;
-    if (link) Share.share({ message: link }).catch(() => {});
+    if (link) share({
+      theme: 'news', label: i18n.t(isVideo ? 'common.newsCategories.video' : 'screenLabels.reader.article'),
+      title: shareExcerpt(params.title, 160) || new URL(link).hostname,
+      context: params.source, url: link,
+    });
   };
 
   return (

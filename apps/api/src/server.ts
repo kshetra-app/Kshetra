@@ -48,6 +48,7 @@ import { politicalCampaignRoutes } from './routes/politicalCampaigns';
 import { commercialAdRoutes } from './routes/commercialAds';
 import { developerPlatformRoutes } from './routes/developerPlatform';
 import { publicWebRoutes } from './routes/publicWeb';
+import { sharePageRoutes } from './routes/sharePages';
 import { embedRoutes } from './routes/embeds';
 import { universalAnalyticsRoutes } from './routes/universalAnalytics';
 import { productDashboardRoutes } from './routes/productDashboard';
@@ -277,6 +278,7 @@ export async function buildApp(): Promise<FastifyInstance> {
   await app.register(commercialAdRoutes, { prefix: '/api/v1/commercial-ads' });
   await app.register(developerPlatformRoutes);
   await app.register(publicWebRoutes);
+  await app.register(sharePageRoutes);
   await app.register(embedRoutes);
   await app.register(universalAnalyticsRoutes);
   await app.register(productDashboardRoutes);

@@ -2,6 +2,13 @@
  * English (en) — Base translation
  */
 const en =  {
+  "shareCard": {
+    "preview": "Share preview",
+    "link": "Share link",
+    "image": "Share image",
+    "unavailable": "Sharing is available for published content.",
+    "failed": "Could not open sharing. Try again or share the link."
+  },
   "invite": {
     "title": "Invite friends",
     "menuDescription": "Send someone a link to join Poligram",

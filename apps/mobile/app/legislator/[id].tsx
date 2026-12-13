@@ -762,19 +762,17 @@ export default function LegislatorProfileScreen() {
         onClose={() => setShowShareModal(false)}
         data={{
           type: 'legislator',
+          id: String(id),
           title: name,
-          subtitle: `${constName}${district ? `, ${district}` : ''}`,
+          subtitle: constName,
           stateCode,
-          district,
-          acNo,
-          winnerName: name,
+          year: electionYear,
+          contest: contestType,
           winnerParty: party,
-          terms,
-          photoUrl: photoUrl,
-          education: winnerAffidavit?.education ?? undefined,
-          criminalCases: winnerAffidavit?.criminalCases ?? undefined,
-          totalAssets: winnerAffidavit?.totalAssets ?? undefined,
-          shareUrl: `https://poligram.in/legislator/${id}`,
+          photoUrl,
+          criminalCases: podiumDetail?.criminalCases ?? winnerAffidavit?.criminalCases,
+          totalAssets: podiumDetail?.totalAssets ?? winnerAffidavit?.totalAssets,
+          sourceUrl: affidavitUrl,
         }}
       />
     </View>
