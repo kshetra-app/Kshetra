@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, Pressable, Platform, RefreshControl } from 'react-native';
+import { Alert, View, Text, StyleSheet, Pressable, Platform, RefreshControl } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useRouter, type Href } from 'expo-router';
@@ -50,6 +50,18 @@ export default function NotificationsScreen() {
   const fetchNotifications = useNotificationsStore((s) => s.fetchNotifications);
   const insets = useSafeAreaInsets();
   const [helpVisible, setHelpVisible] = useState(false);
+
+  const [saving, setSaving] = useState(false);
+  const updateInbox = async (clear: boolean) => {
+    if (!userId || saving) return;
+    setSaving(true);
+    try {
+      const ok = await (clear ? clearAll(userId) : markAllRead(userId));
+      if (!ok) Alert.alert(t('common.error'), t('issueDetail.actionFailed'));
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const handlePress = (item: NotificationItem) => {
     markRead(item.id, user?.id);
@@ -117,12 +129,12 @@ export default function NotificationsScreen() {
       {items.length > 0 && (
         <View style={styles.actions}>
           {unreadCount > 0 && (
-            <Pressable style={styles.actionButton} onPress={() => markAllRead(user?.id)}>
+            <Pressable style={styles.actionButton} disabled={saving} onPress={() => void updateInbox(false)}>
               <Ionicons name="checkmark-done" size={16} color="#4F8EF7" />
               <Text style={styles.actionText}>{t('notifications.markAllRead', { defaultValue: 'Mark all read' })}</Text>
             </Pressable>
           )}
-          <Pressable style={styles.actionButton} onPress={clearAll}>
+          <Pressable style={styles.actionButton} disabled={saving} onPress={() => void updateInbox(true)}>
             <Ionicons name="trash" size={16} color="#EF4444" />
             <Text style={[styles.actionText, { color: '#EF4444' }]}>{t('notifications.clearAll', { defaultValue: 'Clear all' })}</Text>
           </Pressable>

@@ -343,43 +343,6 @@ export default function ProfileScreen() {
 </View>
       </View>
 
-      {/* Explore Features */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>{t('profileExtended.exploreFeatures')}</Text>
-        <View style={styles.card}>
-          <SettingRow
-            icon="business"
-            label={t('profileExtended.parliamentMPs')}
-            onPress={() => router.push('/parliament' as any)}
-            color="#8B5CF6"
-          />
-          <SettingRow
-            icon="sparkles"
-            label={t('profileExtended.aiChatAsk')}
-            onPress={() => router.push('/ai-chat' as any)}
-            color="#F59E0B"
-          />
-          <SettingRow
-            icon="map"
-            label={t('profileExtended.delimitationTracker')}
-            onPress={() => router.push('/delimitation' as any)}
-            color="#10B981"
-          />
-          <SettingRow
-            icon="school"
-            label={t('profileExtended.leadershipAcademy')}
-            onPress={() => router.push('/leadership-academy' as any)}
-            color="#8B5CF6"
-          />
-          <SettingRow
-            icon="rocket"
-            label={t('profileExtended.becomeAspirant')}
-            onPress={() => router.push('/pages?tab=my_page' as any)}
-            color="#06B6D4"
-          />
-        </View>
-      </View>
-
       {/* Activity */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>{t('profileExtended.activity')}</Text>

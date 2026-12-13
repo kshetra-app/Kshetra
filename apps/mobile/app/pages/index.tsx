@@ -1,4 +1,4 @@
-import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
+import { ChoiceMenu, CompactToolbar } from '../../components/CompactToolbar';
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import {
   View,
@@ -193,7 +193,6 @@ export default function PagesScreen() {
             { value: 'my_page', label: t('pages.tabMyPage'), icon: 'person-circle-outline' },
           ]}
         />
-        <ToolbarButton label={t('partyRegistry.title')} value={t('partyRegistry.title')} onPress={() => router.push('/parties')} />
       </CompactToolbar>
 
       <ScrollView

@@ -1,7 +1,9 @@
+import { getLocalizedConstituencyName } from '../../lib/stateTranslations';
+import ConstituencySelectorSheet from '../../components/ConstituencySelectorSheet';
 import { useShareCard } from '../../components/ShareCardPreview';
 import { makeIssueShare } from '../../lib/shareContent';
 import { useReturnToOrigin } from '../../lib/navigation';
-import { ChoiceList, ChoiceMenu, CompactToolbar, ToolbarButton, ToolbarSheet } from '../../components/CompactToolbar';
+import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { apiClient } from '../../lib/api';
 import { validWebLink } from '../../lib/feedAttachments';
@@ -42,12 +44,6 @@ import { gateContentAction, logContentAction } from '../../lib/contentAccountabi
 import { setCivicIssueRealtimeScope } from '../../lib/realtimeService';
 import StateSwitcher from '../../components/StateSwitcher';
 import { getLocalizedStateName } from '../../lib/seedTranslations';
-
-const SCOPE_OPTIONS: { key: CivicScope; icon: string; tKey: string }[] = [
-  { key: 'constituency', icon: 'location', tKey: 'common.scopes.myConstituency' },
-  { key: 'state', icon: 'map', tKey: 'common.scopes.myState' },
-  { key: 'national', icon: 'globe', tKey: 'common.scopes.national' },
-];
 
 // ─── Error Boundary to prevent Fabric native crashes ───
 class DashboardErrorBoundary extends Component<
@@ -118,7 +114,7 @@ function DashboardContent() {
   // Stores — select raw state, never call methods inside selectors
   const stateCode = useActiveStateStore((s) => s.stateCode);
   const myHome = useMyConstituencyStore((s) => s.home);
-  const scopeFilter = useCivicStore((s) => s.scopeFilter);
+  const storedScope = useCivicStore((s) => s.scopeFilter);
   const setScopeFilter = useCivicStore((s) => s.setScopeFilter);
   const issueFilter = useCivicStore((s) => s.issueFilter);
   const statusFilter = useCivicStore((s) => s.statusFilter);
@@ -153,8 +149,11 @@ function DashboardContent() {
   const toggleFollowPromise = usePromiseStore((s) => s.toggleFollowPromise);
   const loadPromisesForState = usePromiseStore((s) => s.loadForState);
 
-  const home = resolveConstituencyForState(stateCode, null, myHome, getUnifiedConstituenciesForState(stateCode));
-  const constituencyId = home ? `${stateCode}-AC-${home.acNo}` : undefined;
+  const [seat, setSeat] = useState<{ id: string; acNo: number; name: string } | null>(null);
+  const directory = getUnifiedConstituenciesForState(stateCode);
+  const home = resolveConstituencyForState(stateCode, seat, seat ? null : myHome, directory);
+  const scopeFilter = resolvePromiseScope(stateCode, Boolean(home), promiseSelection);
+  const constituencyId = scopeFilter === 'constituency' && home ? `${stateCode}-AC-${home.acNo}` : undefined;
   const issueScopeKey = getCivicIssueScopeKey(scopeFilter, stateCode, constituencyId, issueFilter, statusFilter);
   const issueScopeReady = !IS_LIVE_ENVIRONMENT || (
     issueLoadScopeKey === issueScopeKey &&
@@ -164,20 +163,18 @@ function DashboardContent() {
     issueLoadStatus === 'idle' || issueLoadScopeKey !== issueScopeKey;
   const hasMoreIssues = IS_LIVE_ENVIRONMENT && issueLoadTotal !== null &&
     issueLoadPage * issueLoadLimit < issueLoadTotal;
-  const promiseScope = resolvePromiseScope(stateCode, Boolean(home), promiseSelection);
+  const promiseScope = scopeFilter;
   const promiseQueryState = promiseScope === 'national' ? 'NATIONAL' : stateCode;
   const promiseScopeLoaded = promiseLoadState === promiseQueryState && promiseViewer === viewerId;
   const displayedScope = activeTab === 'promises' ? promiseScope : scopeFilter;
 
   const selectDisplayedScope = (scope: CivicScope) => {
-    if (activeTab === 'promises') {
-      setPromiseSelection({ stateCode, scope });
-    } else {
-      setScopeFilter(scope);
-    }
+    setPromiseSelection({ stateCode, scope });
+    setScopeFilter(scope);
   };
 
   const selectDashboardState = (code: string) => {
+    setSeat(null);
     setPromiseSelection(null);
     setScopeFilter(code === 'IN' ? 'national' : 'state');
   };
@@ -187,12 +184,8 @@ function DashboardContent() {
   }, [scopeFilter, stateCode, constituencyId]);
 
   useEffect(() => {
-    if (stateCode === 'IN') {
-      if (scopeFilter === 'state' || scopeFilter === 'constituency') {
-        setScopeFilter('national');
-      }
-    }
-  }, [stateCode, scopeFilter, setScopeFilter]);
+    if (storedScope !== scopeFilter) setScopeFilter(scopeFilter);
+  }, [storedScope, scopeFilter, setScopeFilter]);
 
   useFocusEffect(
     useCallback(() => {
@@ -273,7 +266,7 @@ function DashboardContent() {
   const currentStateName = getLocalizedStateName(stateCode, translations.language, STATES[stateCode]?.name ?? stateCode);
 
   const labelForScope = (scope: CivicScope) => {
-    if (scope === 'constituency' && home) return home.name;
+    if (scope === 'constituency' && home) return getLocalizedConstituencyName(home.acNo, stateCode, home.name, translations.language);
     return scope === 'state' ? currentStateName : t('common.scopes.allIndia');
   };
   const scopeLabel = labelForScope(displayedScope);
@@ -298,7 +291,7 @@ function DashboardContent() {
   }, [issues]);
 
   const { insets } = useResponsive();
-  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -343,39 +336,28 @@ function DashboardContent() {
         <View style={{ flex: 1.3, minWidth: 0 }}>
           <StateSwitcher allowWideLabel onStateSelected={selectDashboardState} />
         </View>
-        <ChoiceMenu
-          label={t('feed.selectRegion')}
-          value={displayedScope}
-          onChange={selectDisplayedScope}
-          options={SCOPE_OPTIONS.map((option) => ({
-            value: option.key,
-            label: t(option.tKey),
-            detail: option.key === 'state' && stateCode !== 'IN' ? currentStateName : option.key === 'constituency' ? myHome?.name : undefined,
-            disabled: (option.key === 'constituency' && !home) || (stateCode === 'IN' && option.key !== 'national'),
-          }))}
-        />
+        {stateCode !== 'IN' && directory.length > 0 && (
+          <ToolbarButton label={t('feed.selectConstituency')}
+            value={displayedScope === 'constituency' ? scopeLabel : t('feed.selectConstituency')}
+            onPress={() => setPickerOpen(true)} />
+        )}
         <ChoiceMenu
           label={t('dashboard.title')}
           value={activeTab}
           onChange={setActiveTab}
           options={TAB_KEYS.map((tab) => ({ value: tab.key, label: t(tab.tKey) }))}
         />
-        <ToolbarButton icon="ellipsis-horizontal" label={t('tabs.more')} onPress={() => setShortcutsOpen(true)} />
       </CompactToolbar>
-
-      {shortcutsOpen && (
-        <ToolbarSheet title={t('tabs.more')} onClose={() => setShortcutsOpen(false)}>
-          <ChoiceList
-            options={[
-              { value: '/civic-metrics', label: t('dashboardExtended.civicMetrics'), icon: 'bar-chart-outline' },
-              { value: '/live-election', label: t('more.tiles.electionResults'), icon: 'stats-chart-outline' },
-            ]}
-            onChange={(route) => {
-              setShortcutsOpen(false);
-              router.push(route);
-            }}
-          />
-        </ToolbarSheet>
+      {pickerOpen && (
+        <ConstituencySelectorSheet visible stateCode={stateCode} stateName={currentStateName}
+          selectedAcNo={displayedScope === 'constituency' ? home?.acNo : undefined}
+          allowSetHome={false} showHomeShortcut
+          onClose={() => setPickerOpen(false)}
+          onSelect={(item) => {
+            setSeat(item);
+            selectDisplayedScope('constituency');
+          }}
+        />
       )}
 
       {/* ── Content ── */}
@@ -703,6 +685,7 @@ function DashboardContent() {
       {/* Report Issue Sheet */}
       {reportVisible && (
         <ReportIssueSheet
+          constituency={scopeFilter === 'constituency' && home && constituencyId ? {id: constituencyId, name: home.name} : undefined}
           visible={reportVisible}
           onClose={() => setReportVisible(false)}
           onSubmit={async (issue) => {

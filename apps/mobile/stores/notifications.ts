@@ -40,8 +40,8 @@ interface NotificationsState {
   addNotification: (item: Omit<NotificationItem, 'id' | 'timestamp' | 'read'>) => void;
   fetchNotifications: (userId: string) => Promise<void>;
   markRead: (id: string, userId?: string) => Promise<void>;
-  markAllRead: (userId?: string) => Promise<void>;
-  clearAll: () => void;
+  markAllRead: (userId?: string, clear?: boolean) => Promise<boolean>;
+  clearAll: (userId?: string) => Promise<boolean>;
   subscribeToUserNotifications: (userId: string) => () => void;
 }
 
@@ -64,6 +64,8 @@ function mapTriggerToCategory(trigger: string): AlertCategory {
       return 'app_updates';
   }
 }
+
+let inboxRevision = 0;
 
 export const useNotificationsStore = create<NotificationsState>()(
   persist(
@@ -120,17 +122,19 @@ export const useNotificationsStore = create<NotificationsState>()(
           !userId ||
           !isNotificationInboxOwnedBy(get(), userId)
         ) return;
+        const revision = ++inboxRevision;
         set({ loading: true });
         try {
           const { data, error } = await supabase
             .from('notification_log')
             .select('*')
             .eq('user_id', userId)
+            .is('cleared_at', null)
             .order('created_at', { ascending: false })
             .limit(50);
 
           if (error) throw error;
-          if (data) {
+          if (data && revision === inboxRevision) {
             const mapped: NotificationItem[] = data.map((row) => ({
               id: row.id,
               title: row.title,
@@ -182,34 +186,24 @@ export const useNotificationsStore = create<NotificationsState>()(
         });
       },
 
-      markAllRead: async (userId?: string) => {
-        const effectiveUserId = userId ?? get().ownerUserId ?? undefined;
-        if (effectiveUserId && !isNotificationInboxOwnedBy(get(), effectiveUserId)) return;
-        if (effectiveUserId) {
-          try {
-            const success = await markAllNotificationsRead(effectiveUserId);
-            if (!success) {
-              console.warn('[NotificationsStore] markAllNotificationsRead returned false');
-              return;
-            }
-          } catch (err) {
-            console.error('[NotificationsStore] Error calling markAllNotificationsRead:', err);
-            return;
-          }
-        }
-
-        // Only update local state after backend succeeds
-        set((s) => {
-          if (effectiveUserId && !isNotificationInboxOwnedBy(s, effectiveUserId)) return s;
-          return {
-            items: s.items.map((n) => ({ ...n, read: true })),
-            unreadCount: 0,
-          };
+      markAllRead: async (userId, clear = false) => {
+        const owner = userId ?? get().ownerUserId;
+        if (!owner || !isNotificationInboxOwnedBy(get(), owner)) return false;
+        const snapshot = new Set(get().items.map(item => item.id));
+        if (!(await markAllNotificationsRead(owner, clear))) return false;
+        if (!isNotificationInboxOwnedBy(get(), owner)) return false;
+        ++inboxRevision;
+        set(s => {
+          const items = clear
+            ? s.items.filter(item => !snapshot.has(item.id))
+            : s.items.map(item => snapshot.has(item.id) ? { ...item, read: true } : item);
+          return { items, unreadCount: items.filter(item => !item.read).length };
         });
+        await get().fetchNotifications(owner);
+        return true;
       },
 
-      clearAll: () =>
-        set({ items: [], unreadCount: 0 }),
+      clearAll: (userId) => get().markAllRead(userId, true),
 
       subscribeToUserNotifications: (userId: string) => {
         if (!isSupabaseConfigured || !userId) return () => {};
@@ -247,6 +241,20 @@ export const useNotificationsStore = create<NotificationsState>()(
                   items,
                   unreadCount: items.filter((n) => !n.read).length,
                 };
+              });
+            },
+          )
+          .on(
+            'postgres_changes',
+            { event: 'UPDATE', schema: 'public', table: 'notification_log', filter: `user_id=eq.${userId}` },
+            ({ new: row }) => {
+              if (!row.read && !row.cleared_at) return;
+              set(s => {
+                if (!isNotificationInboxOwnedBy(s, userId)) return s;
+                const items = row.cleared_at
+                  ? s.items.filter(item => item.id !== row.id)
+                  : s.items.map(item => item.id === row.id ? { ...item, read: true } : item);
+                return { items, unreadCount: items.filter(item => !item.read).length };
               });
             },
           )

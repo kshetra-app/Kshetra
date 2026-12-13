@@ -819,9 +819,12 @@ export async function upsertContributorDevice(device: {
 
 export async function markNotificationRead(notificationId: string, userId?: string): Promise<boolean> {
   try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session || session.user.id !== userId) return false;
     const res = await fetch(`${API_BASE_URL}/api/v1/notifications/read`, {
       method: 'PATCH',
       headers: {
+        Authorization: `Bearer ${session.access_token}`,
         'Content-Type': 'application/json',
         ...(userId ? { 'x-user-id': userId } : {}),
         ...telemetry.getTracingHeaders(),
@@ -835,16 +838,19 @@ export async function markNotificationRead(notificationId: string, userId?: stri
   }
 }
 
-export async function markAllNotificationsRead(userId: string): Promise<boolean> {
+export async function markAllNotificationsRead(userId: string, clear = false): Promise<boolean> {
   try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session || session.user.id !== userId) return false;
     const res = await fetch(`${API_BASE_URL}/api/v1/notifications/read`, {
       method: 'PATCH',
       headers: {
+        Authorization: `Bearer ${session.access_token}`,
         'Content-Type': 'application/json',
         'x-user-id': userId,
         ...telemetry.getTracingHeaders(),
       },
-      body: JSON.stringify({ all: true, userId }),
+      body: JSON.stringify({ all: true, userId, clear }),
     });
     return res.ok;
   } catch (err) {
@@ -1175,6 +1181,7 @@ export async function fetchNotifications(userId: string, limit = 50): Promise<an
       .from('notification_log')
       .select('*')
       .eq('user_id', userId)
+      .is('cleared_at', null)
       .order('created_at', { ascending: false })
       .limit(limit);
     if (error) throw error;

@@ -84,20 +84,20 @@ export default function MoreScreen() {
             accessibilityRole="button"
             style={[
               styles.featuredCard,
-              { backgroundColor: colors.primary, borderColor: colors.goldBorder || colors.gold },
+              { backgroundColor: colors.surface, borderColor: colors.border },
             ]}
             onPress={() => go(featuredPagesAndLeaders)}
           >
             <View style={styles.featuredContent}>
               <View
-                style={[styles.featuredIconWrap, { backgroundColor: 'rgba(255, 255, 255, 0.2)' }]}
+                style={[styles.featuredIconWrap, { backgroundColor: colors.background }]}
               >
-                <Ionicons name="people" size={24} color="#FFFFFF" />
+                <Ionicons name="people" size={24} color={colors.textSecondary} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={styles.featuredTitle}>{t(featuredPagesAndLeaders.titleKey)}</Text>
+                <Text style={[styles.featuredTitle, { color: colors.text }]}>{t(featuredPagesAndLeaders.titleKey)}</Text>
               </View>
-              <Ionicons name="chevron-forward" size={18} color="#FFFFFF" />
+              <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
             </View>
           </Pressable>
         )}

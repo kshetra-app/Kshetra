@@ -399,7 +399,7 @@ export async function notificationRoutes(app: FastifyInstance) {
 
   // 6. Mark notification(s) as read (Strangler Migration — Class B)
   app.patch<{
-    Body: { notificationId?: string; all?: boolean; userId?: string };
+    Body: { notificationId?: string; all?: boolean; clear?: boolean; userId?: string };
   }>(
     '/api/v1/notifications/read',
     {
@@ -409,6 +409,7 @@ export async function notificationRoutes(app: FastifyInstance) {
           properties: {
             notificationId: { type: 'string' },
             all: { type: 'boolean' },
+            clear: { type: 'boolean' },
             userId: { type: 'string' },
           },
         },
@@ -423,7 +424,10 @@ export async function notificationRoutes(app: FastifyInstance) {
       }
 
       const userId = auth.userId;
-      const { notificationId, all } = request.body || {};
+      const { notificationId, all, clear } = request.body || {};
+      if ((!all && !notificationId) || (all && notificationId) || (clear && !all)) {
+        return sendApiError(reply, request, 400, 'Bad Request', 'Choose one notification or all');
+      }
       app.log.info({ userId, notificationId, all }, 'Marking notification(s) as read');
 
       if (!isSupabaseConfigured) {
@@ -441,9 +445,15 @@ export async function notificationRoutes(app: FastifyInstance) {
 
       try {
         let query = supabase
-          .from('notifications')
-          .update({ read: true, read_at: new Date().toISOString() })
-          .eq('user_id', userId);
+          .from('notification_log')
+          .update(
+            clear
+              ? { read: true, cleared_at: new Date().toISOString() }
+              : { read: true, read_at: new Date().toISOString() },
+          )
+          .eq('user_id', userId)
+          .is('cleared_at', null);
+        if (!clear) query = query.eq('read', false);
         if (notificationId && !all) {
           query = query.eq('id', notificationId);
         }

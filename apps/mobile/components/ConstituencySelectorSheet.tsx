@@ -30,6 +30,7 @@ interface ConstituencySelectorSheetProps {
   stateCode: string;
   stateName: string;
   selectedAcNo?: number;
+  showHomeShortcut?: boolean;
   allowSetHome?: boolean;
   onClose: () => void;
   onSelect: (constituency: { id: string; acNo: number; name: string }) => void;
@@ -40,6 +41,7 @@ export default function ConstituencySelectorSheet({
   stateCode,
   stateName,
   selectedAcNo,
+  showHomeShortcut = false,
   allowSetHome = true,
   onClose,
   onSelect,
@@ -56,18 +58,20 @@ export default function ConstituencySelectorSheet({
   }, [stateCode]);
   const homeBelongsToState = homeConstituencyBelongsToState(home, stateCode, constituencies);
 
+  const shortcut = showHomeShortcut && homeBelongsToState && constituencies.find(c => c.acNo === home?.acNo);
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return constituencies;
     return constituencies.filter(
       (c) =>
+        getLocalizedConstituencyName(c.acNo, stateCode, c.name, i18n.language, (c as any).localName).toLowerCase().includes(q) ||
         c.name.toLowerCase().includes(q) ||
         c.district.toLowerCase().includes(q) ||
         String(c.acNo).includes(q) ||
         (c.currentParty ?? '').toLowerCase().includes(q) ||
         (c.currentMLA ?? '').toLowerCase().includes(q),
     );
-  }, [constituencies, search]);
+  }, [constituencies, search, stateCode, i18n.language]);
 
   const handleChoose = (item: ConstituencyBrief) => {
     Keyboard.dismiss();
@@ -148,6 +152,11 @@ export default function ConstituencySelectorSheet({
           )}
         </View>
 
+        {shortcut && (
+          <Pressable accessibilityRole="button" onPress={() => handleChoose(shortcut)} style={{padding: 14}}>
+            <Text style={{color: colors.primary, fontWeight: '700'}}>{t('common.scopes.myConstituency')} · {getLocalizedConstituencyName(shortcut.acNo, stateCode, shortcut.name, i18n.language)}</Text>
+          </Pressable>
+        )}
         {/* List */}
         <FlatList
           data={filtered}
