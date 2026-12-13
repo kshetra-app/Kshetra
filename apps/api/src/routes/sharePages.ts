@@ -3,6 +3,7 @@ import {
   getEnvironmentConfig,
   LEGACY_SYNTHETIC_CIVIC_ISSUE_IDS,
   LEGACY_SYNTHETIC_POST_IDS,
+  STATES,
   shareAppPath,
 } from '@kshetra/shared';
 import { isPublicSupabaseConfigured, publicSupabase } from '../lib/supabase';
@@ -52,6 +53,11 @@ const text = (value: unknown, limit = 320) =>
     ? Array.from(value.replace(/\s+/g, ' ').trim()).slice(0, limit).join('')
     : '';
 
+function place(value: unknown) {
+  const code = text(value, 8);
+  return STATES[code]?.name ?? '';
+}
+
 async function readSharePage(kind: string, id: string): Promise<SharePage | null> {
   const label = labels[kind];
   if (kind === 'member')
@@ -78,7 +84,7 @@ async function readSharePage(kind: string, id: string): Promise<SharePage | null
     return {
       label,
       title: record.name,
-      context: [record.districtName, record.stateCode].filter(Boolean).join(' · '),
+      context: [record.districtName, place(record.stateCode)].filter(Boolean).join(' · '),
       summary: record.currentRepresentative?.name,
       browserPath: `/public/constituency/${id}`,
     };
@@ -125,9 +131,7 @@ async function readSharePage(kind: string, id: string): Promise<SharePage | null
       label: data.type === 'poll' ? 'Community poll' : label,
       title: text(data.content, 120) || label,
       summary: text(data.content).length > 120 ? text(data.content) : undefined,
-      context: [text(data.publisher_title, 80), text(data.state_code, 8)]
-        .filter(Boolean)
-        .join(' · '),
+      context: [text(data.publisher_title, 80), place(data.state_code)].filter(Boolean).join(' · '),
     };
   }
   if (kind === 'issue') {
@@ -143,7 +147,7 @@ async function readSharePage(kind: string, id: string): Promise<SharePage | null
       label,
       title: text(data.title, 160),
       summary: text(data.description),
-      context: [text(data.category, 40).replaceAll('_', ' '), text(data.state_code, 8)]
+      context: [text(data.category, 40).replaceAll('_', ' '), place(data.state_code)]
         .filter(Boolean)
         .join(' · '),
     };
@@ -161,7 +165,7 @@ async function readSharePage(kind: string, id: string): Promise<SharePage | null
       label,
       title: text(data.title, 160),
       summary: text(data.description),
-      context: text(data.state_code, 8),
+      context: place(data.state_code),
       imagePath: `/api/v1/shorts/${id}/thumbnail`,
     };
   }
@@ -217,7 +221,7 @@ export async function sharePageRoutes(app: FastifyInstance) {
         .header('X-Robots-Tag', 'noindex, nofollow')
         .header(
           'Content-Security-Policy',
-          "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'",
+          `default-src 'none'; style-src 'unsafe-inline'; img-src 'self' ${new URL(env.supabaseUrl).origin}; base-uri 'none'; frame-ancestors 'none'`,
         )
         .header('Referrer-Policy', 'no-referrer')
         .type('text/html; charset=utf-8');
@@ -235,7 +239,7 @@ export async function sharePageRoutes(app: FastifyInstance) {
               ? {
                   label: live.status === 'live' ? 'Live on Poligram' : 'Poligram replay',
                   title: text(live.title, 160) || labels.live,
-                  context: [text(live.state_code, 8), text(live.reporter_name, 80)]
+                  context: [place(live.state_code), text(live.reporter_name, 80)]
                     .filter(Boolean)
                     .join(' · '),
                 }

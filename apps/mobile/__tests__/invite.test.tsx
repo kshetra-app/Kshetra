@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import * as SMS from 'expo-sms';
 import InviteScreen from '../app/invite';
 import WelcomeScreen from '../app/welcome';
+import { ShareCardProvider } from '../components/ShareCardPreview';
 
 const mockPush = jest.fn();
 const mockReplace = jest.fn();
@@ -14,6 +15,8 @@ jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush, replace: mockReplace }),
 }));
 jest.mock('expo-sms', () => ({ isAvailableAsync: jest.fn(), sendSMSAsync: jest.fn() }));
+jest.mock('expo-sharing', () => ({ isAvailableAsync: jest.fn(), shareAsync: jest.fn() }));
+jest.mock('react-native-view-shot', () => ({ captureRef: jest.fn() }));
 jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ bottom: 0 }) }));
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
@@ -53,15 +56,20 @@ it('opens a native draft with the previewed link and leaves recipient selection 
 it('keeps sharing available if the phone has no text messaging', async () => {
   jest.mocked(SMS.isAvailableAsync).mockResolvedValue(false);
   const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.dismissedAction });
-  render(<InviteScreen />);
+  render(<ShareCardProvider><InviteScreen /></ShareCardProvider>);
 
   fireEvent.press(screen.getByRole('button', { name: 'invite.textContact' }));
   expect(await screen.findByRole('alert')).toHaveTextContent('invite.smsUnavailable');
   expect(SMS.sendSMSAsync).not.toHaveBeenCalled();
 
   fireEvent.press(screen.getByRole('button', { name: 'invite.share' }));
-  await waitFor(() => expect(share).toHaveBeenCalledWith({ message: stagingInvite }));
   await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
+  expect(screen.getByRole('header', { name: 'shareCard.preview' })).toBeOnTheScreen();
+  fireEvent.press(screen.getByRole('button', { name: 'shareCard.link' }));
+  await waitFor(() => expect(share).toHaveBeenCalledWith({
+    title: 'invite.heading',
+    message: ['Poligram · invite.title', 'invite.heading', stagingInvite.replace('\n', '\n\n')].join('\n'),
+  }));
 });
 
 it('takes signed-out invitees into the existing signup or sign-in flow', () => {

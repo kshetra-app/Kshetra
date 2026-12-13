@@ -4,9 +4,10 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Image as RemoteImage } from 'expo-image';
+import { File, Paths } from 'expo-file-system';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Sharing from 'expo-sharing';
-import { captureRef } from 'react-native-view-shot';
+import { captureRef, releaseCapture } from 'react-native-view-shot';
 import qrcode from 'qrcode-generator';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
@@ -96,7 +97,14 @@ export function ShareCardPreview({ card, onClose }: { card: ShareCard; onClose: 
         const uri = await captureRef(graphic, { format: 'png', result: 'tmpfile' });
         const file = uri.startsWith('file://') ? uri : `file://${uri}`;
         if (Platform.OS === 'android' && campaignMediaShare) {
-          await campaignMediaShare.share(file, 'image/png', message);
+          // ViewShot may select external cache. The Android share provider accepts internal cache files.
+          const cardFile = new File(Paths.cache, `Poligram-${Date.now()}.png`);
+          try {
+            new File(file).copy(cardFile);
+          } finally {
+            releaseCapture(file);
+          }
+          await campaignMediaShare.share(cardFile.uri, 'image/png', message);
         } else {
           await Sharing.shareAsync(file, { UTI: 'public.png', mimeType: 'image/png', dialogTitle: card.title });
         }
@@ -157,6 +165,7 @@ export function ShareCardPreview({ card, onClose }: { card: ShareCard; onClose: 
                 {Boolean(card.source) && <Text style={[styles.source, { color: tone.ink }]}>{shareExcerpt(card.source, 120)}</Text>}
                 <View style={styles.footerRow}>
                   <Text style={[styles.footer, { color: tone.accent }]}>{linkLabel}</Text>
+                  {target.href.length <= 300 && <Text style={[styles.qrLabel, { color: tone.accent }]}>{t('shareCard.scan')}</Text>}
                   <ShareQr url={target.href} />
                 </View>
               </View>
@@ -209,6 +218,7 @@ const styles = StyleSheet.create({
   source: { fontSize: 12, lineHeight: 17 },
   footerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   footer: { flexShrink: 1, fontSize: 13, fontWeight: '800' },
+  qrLabel: { flex: 1, textAlign: 'right', fontSize: 11, fontWeight: '700' },
   actions: { padding: 12, gap: 8, flexDirection: 'row', flexWrap: 'wrap' },
   action: { minWidth: 120, flexGrow: 1, minHeight: 48, padding: 9, borderRadius: 10, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 7 },
   actionLabel: { flexShrink: 1, fontSize: 14, fontWeight: '700' },

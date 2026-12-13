@@ -62,6 +62,23 @@ describe('public share links', () => {
     expect(privateLive.body).not.toContain('Private stream');
   });
 
+  it('publishes the approved Short cover and permits the configured storage redirect', async () => {
+    const restore = jest.replaceProperty(process, 'env', { ...process.env, APP_ENV: 'staging' });
+    try {
+      query.maybeSingle.mockResolvedValue({
+        data: { title: 'A Short', uploaded_by: 'owner', video_url: `owner/${id}.mp4` },
+      });
+      const response = await app.inject({ url: '/share/short/' + id });
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toContain(`src="/api/v1/shorts/${id}/thumbnail"`);
+      expect(response.headers['content-security-policy']).toContain(
+        "img-src 'self' https://fkpigozcqnmcvofuksar.supabase.co",
+      );
+    } finally {
+      restore.restore();
+    }
+  });
+
   it('links a historical candidate to the same contest and accepts only recognized destinations', async () => {
     const response = await app.inject({
       url: '/share/legislator/MLA_TS_2019_89_W?contest=by-election',

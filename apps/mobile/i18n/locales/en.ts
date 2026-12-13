@@ -3,6 +3,7 @@
  */
 const en =  {
   "shareCard": {
+    "scan": "Scan to open",
     "preview": "Share preview",
     "link": "Share link",
     "image": "Share image",
