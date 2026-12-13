@@ -1,3 +1,4 @@
+import { saveAccountHome } from '../../lib/accountHome';
 import { useShareCard } from '../../components/ShareCardPreview';
 import { constituencyShare, makeIssueShare, makePostShare } from '../../lib/shareContent';
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
@@ -438,8 +439,7 @@ export default function ConstituencyDetailScreen() {
   const addRecent = useRecentsStore((s) => s.addRecent);
   const isHome = useMyConstituencyStore((s) => s.isHome(stateCode, acNo));
   const isMyHome = isHome;
-  const setHome = useMyConstituencyStore((s) => s.setHome);
-  const clearHome = useMyConstituencyStore((s) => s.clearHome);
+
   const scrollRef = useRef<ScrollView>(null);
 
   // Civic store for issues tab
@@ -715,19 +715,19 @@ export default function ConstituencyDetailScreen() {
             label={isMyHome ? t('constituency.myHome') : t('constituency.setAsHome')}
             icon={isMyHome ? 'home' : 'home-outline'}
             selected={isMyHome}
-            onPress={() => {
+            onPress={async () => {
               if (isMyHome) {
-                clearHome();
+                await saveAccountHome(null);
                 return;
               }
-              setHome({
+              const saved = await saveAccountHome({
                 stateCode,
                 acNo,
                 name: effectiveConstituencyName,
                 district: effectiveDistrict,
                 party: currentRepresentativeParty || effectiveWinnerParty,
               });
-              if (!isFavorite) toggleFavorite(acNo);
+              if (saved && !isFavorite) toggleFavorite(acNo);
             }}
           />
           <ToolbarButton

@@ -1,3 +1,4 @@
+import { useMyConstituencyStore } from '../../stores/myConstituency';
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useState } from 'react';
 import {
@@ -77,6 +78,7 @@ export default function ProfileScreen() {
   const notifEnabled = useNotificationsStore((s) => s.enabled);
   const toggleNotif = useNotificationsStore((s) => s.toggleEnabled);
   const userProfile = useUserProfileStore((s) => s.profile);
+  const homeName = useMyConstituencyStore(s => s.home?.name ?? null);
   const activeUserProfile = selectUserProfileForAccount(userProfile, userId);
   const activeStateCode = useActiveStateStore((s) => s.stateCode);
   const latestElectionYear = getUnifiedConstituenciesForState(activeStateCode).reduce(
@@ -239,7 +241,7 @@ export default function ProfileScreen() {
             avatarUrl={activeUserProfile.avatarUrl}
             bio={activeUserProfile.bio}
             reputation={activeUserProfile.reputation}
-            constituencyName={activeUserProfile.homeConstituencyName}
+            constituencyName={homeName}
             postsCount={activeUserProfile.postsCount}
             followersCount={activeUserProfile.followersCount}
             followingCount={activeUserProfile.followingCount}

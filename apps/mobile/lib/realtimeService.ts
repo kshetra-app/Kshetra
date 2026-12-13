@@ -196,7 +196,9 @@ async function refreshCivicIssues(): Promise<void> {
   const stateCode = useActiveStateStore.getState().stateCode;
   const civicStore = useCivicStore.getState();
   const home = useMyConstituencyStore.getState().home;
-  const constituencyId = home ? `${stateCode}-AC-${home.acNo}` : undefined;
+  const constituencyId = activeCivicSubscriptionKey?.startsWith(`constituency:${stateCode}-AC-`)
+    ? activeCivicSubscriptionKey.slice('constituency:'.length)
+    : home?.stateCode === stateCode ? `${stateCode}-AC-${home.acNo}` : undefined;
   if (civicStore.scopeFilter === 'constituency' && !constituencyId) return;
   await civicStore.loadIssuesForScope(civicStore.scopeFilter, stateCode, constituencyId, true);
 }

@@ -80,26 +80,14 @@ export default function MoreScreen() {
         contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}
       >
         {featuredPagesAndLeaders && (
-          <Pressable
-            accessibilityRole="button"
-            style={[
-              styles.featuredCard,
-              { backgroundColor: colors.surface, borderColor: colors.border },
-            ]}
-            onPress={() => go(featuredPagesAndLeaders)}
-          >
-            <View style={styles.featuredContent}>
-              <View
-                style={[styles.featuredIconWrap, { backgroundColor: colors.background }]}
-              >
-                <Ionicons name="people" size={24} color={colors.textSecondary} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={[styles.featuredTitle, { color: colors.text }]}>{t(featuredPagesAndLeaders.titleKey)}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
-            </View>
-          </Pressable>
+          <View style={styles.sectionWrap}>
+            <Pressable accessibilityRole="button"
+              style={[styles.groupTrigger, { backgroundColor: colors.surface, borderColor: colors.border }]}
+              onPress={() => go(featuredPagesAndLeaders)}>
+              <Text style={[styles.rowTitle, styles.rowTextWrap, { color: colors.text }]}>{t(featuredPagesAndLeaders.titleKey)}</Text>
+              <Ionicons name="chevron-forward" size={17} color={colors.textSecondary} />
+            </Pressable>
+          </View>
         )}
 
         {moreSections.map((section) => (
@@ -238,36 +226,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-  },
-  featuredCard: {
-    marginHorizontal: 16,
-    marginBottom: 12,
-    borderRadius: 12,
-    padding: 8,
-    borderWidth: 1,
-    overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.25,
-    shadowRadius: 5,
-    elevation: 4,
-  },
-  featuredContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  featuredIconWrap: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  featuredTitle: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: '#FFFFFF',
   },
   sectionWrap: {
     marginBottom: 6,

@@ -1,3 +1,4 @@
+import { refreshAccountHome } from './accountHome';
 /**
  * Supabase Bootstrap — Central orchestrator for backend connectivity.
  *
@@ -66,6 +67,7 @@ export async function bootstrapSupabase(): Promise<void> {
     // 1. If user is authenticated, ensure profile and sync user-specific data
     if (user) {
       await ensureUserProfile(user.id, user.email ?? '');
+      await refreshAccountHome(user.id);
       await hydrateContributorKYC(user.id);
       await syncLocalToServer(user.id);
       await useNotificationsStore.getState().fetchNotifications(user.id);
@@ -115,7 +117,7 @@ export async function bootstrapSupabase(): Promise<void> {
  */
 export async function refreshSupabaseDataOnForeground(): Promise<void> {
   const userId = useAuthStore.getState().user?.id;
-  if (userId) await hydrateContributorKYC(userId);
+  if (userId) await Promise.all([refreshAccountHome(userId), hydrateContributorKYC(userId)]);
   await refreshServerSnapshot(false);
 }
 
@@ -189,7 +191,6 @@ async function ensureUserProfile(userId: string, email: string): Promise<void> {
       const localProfile = storedProfile?.id === userId ? storedProfile : null;
       const displayName = localProfile?.displayName || email.split('@')[0] || 'User';
       const stateCode = useActiveStateStore.getState().stateCode;
-      const home = useMyConstituencyStore.getState().home;
 
       const { error: insertErr } = await supabase
         .from('user_profiles')
@@ -197,7 +198,7 @@ async function ensureUserProfile(userId: string, email: string): Promise<void> {
           user_id: userId,
           display_name: displayName,
           state_code: stateCode || null,
-          constituency_id: home ? `${stateCode}-AC-${home.acNo}` : null,
+          constituency_id: null,
         }, { onConflict: 'user_id', ignoreDuplicates: true });
 
       if (insertErr) throw insertErr;
@@ -313,7 +314,7 @@ function startRealtimeSubscriptions(): void {
 
   const stateCode = useActiveStateStore.getState().stateCode;
   const myHome = useMyConstituencyStore.getState().home;
-  const constituencyId = myHome ? `${stateCode}-AC-${myHome.acNo}` : undefined;
+  const constituencyId = myHome?.stateCode === stateCode ? `${stateCode}-AC-${myHome.acNo}` : undefined;
   const civicScope = useCivicStore.getState().scopeFilter;
   const user = useAuthStore.getState().user;
 

@@ -1,3 +1,5 @@
+import { useAuthStore } from '../stores/auth';
+import { saveAccountHome } from '../lib/accountHome';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useState, useRef } from 'react';
 import {
@@ -14,7 +16,6 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useUserProfileStore } from '../stores/userProfile';
 import { useResponsive } from '../lib/responsive';
-import { useMyConstituencyStore } from '../stores/myConstituency';
 import { getUnifiedConstituenciesForState } from '../lib/stateDataAdapter';
 import { useActiveStateStore } from '../stores/activeState';
 import { ROLE_CONFIG, type UserRole } from '../lib/moderationTypes';
@@ -64,7 +65,6 @@ export default function OnboardingScreen() {
   const [helpVisible, setHelpVisible] = useState(false);
   const updateProfile = useUserProfileStore((s) => s.updateProfile);
   const setOnboarded = useUserProfileStore((s) => s.setOnboarded);
-  const setHome = useMyConstituencyStore((s) => s.setHome);
 
   const goNext = () => {
     if (currentIndex < STEPS.length - 1) {
@@ -85,22 +85,20 @@ export default function OnboardingScreen() {
   const stateCode = useActiveStateStore((s) => s.stateCode);
   const stateConstituencies = getUnifiedConstituenciesForState(stateCode);
 
-  const finish = () => {
+  const finish = async () => {
     const selected = selectedAcNo
       ? stateConstituencies.find((c) => c.acNo === selectedAcNo)
       : null;
 
     updateProfile({
-      id: `user-${Date.now()}`,
+      id: useAuthStore.getState().user?.id ?? `user-${Date.now()}`,
       displayName: displayName.trim() || 'Anonymous User',
       role,
       interests,
-      homeConstituencyAcNo: selectedAcNo,
-      homeConstituencyName: selected?.name ?? null,
     });
 
     if (selected) {
-      setHome({ stateCode, acNo: selected.acNo, name: selected.name, district: selected.district, party: selected.winnerParty });
+      if (!(await saveAccountHome({ stateCode, acNo: selected.acNo, name: selected.name, district: selected.district, party: selected.winnerParty }))) return;
     }
 
     setOnboarded(true);

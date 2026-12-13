@@ -1,3 +1,4 @@
+import { bindHomeAccount } from '../lib/accountHome';
 import { create } from 'zustand';
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
@@ -49,6 +50,7 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
         data: { session },
       } = await supabase.auth.getSession();
 
+      bindHomeAccount(session?.user.id ?? null);
       set({
         session,
         user: session?.user ?? null,
@@ -68,6 +70,7 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
 
       // Listen for auth state changes
       supabase.auth.onAuthStateChange((_event, session) => {
+        bindHomeAccount(session?.user.id ?? null);
         set({
           session,
           user: session?.user ?? null,
@@ -125,6 +128,7 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
     }
     teardownSupabase();
     await supabase.auth.signOut();
+    bindHomeAccount(null);
     set({ session: null, user: null, loading: false });
   },
 }));

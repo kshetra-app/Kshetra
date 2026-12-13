@@ -45,7 +45,7 @@ const INTEREST_CATEGORY_MAP: Record<string, string[]> = {
  * Score a post based on user profile relevance.
  * Higher = more relevant.
  */
-function scorePost(post: Post, interests: string[], homeAcNo: number | null, favoriteIds: number[]): number {
+function scorePost(post: Post, interests: string[], homeId: string | null, favoriteIds: number[]): number {
   let score = 0;
 
   // Recency boost (newer = higher)
@@ -75,11 +75,11 @@ function scorePost(post: Post, interests: string[], homeAcNo: number | null, fav
 /**
  * Score an issue based on relevance to user.
  */
-function scoreIssue(issue: CivicIssue, homeAcNo: number | null, favoriteIds: number[]): number {
+function scoreIssue(issue: CivicIssue, homeId: string | null, favoriteIds: number[]): number {
   let score = 0;
 
   // Home constituency boost
-  if (homeAcNo && issue.constituencyId === `TS-AC-${homeAcNo}`) {
+  if (homeId && issue.constituencyId === homeId) {
     score += 50;
   }
 
@@ -105,29 +105,29 @@ function scoreIssue(issue: CivicIssue, homeAcNo: number | null, favoriteIds: num
 
 export function usePersonalizedFeed(): PersonalizedContent {
   const profile = useUserProfileStore((s) => s.profile);
-  const homeAcNo = useMyConstituencyStore((s) => s.home?.acNo ?? null);
+  const homeId = useMyConstituencyStore((s) => s.home?.stateCode ? `${s.home.stateCode}-AC-${s.home.acNo}` : null);
   const favoriteIds = useFavoritesStore((s) => s.favoriteIds);
   const posts = useFeedStore((s) => s.posts);
   const issues = useCivicStore((s) => s.issues);
 
   const interests = profile?.interests ?? [];
-  const isPersonalized = interests.length > 0 || homeAcNo !== null || favoriteIds.length > 0;
+  const isPersonalized = interests.length > 0 || homeId !== null || favoriteIds.length > 0;
 
   const sortedPosts = useMemo(() => {
     if (!isPersonalized) return posts;
     return [...posts]
-      .map((p) => ({ post: p, score: scorePost(p, interests, homeAcNo, favoriteIds) }))
+      .map((p) => ({ post: p, score: scorePost(p, interests, homeId, favoriteIds) }))
       .sort((a, b) => b.score - a.score)
       .map((x) => x.post);
-  }, [posts, interests, homeAcNo, favoriteIds, isPersonalized]);
+  }, [posts, interests, homeId, favoriteIds, isPersonalized]);
 
   const sortedIssues = useMemo(() => {
     if (!isPersonalized) return issues;
     return [...issues]
-      .map((i) => ({ issue: i, score: scoreIssue(i, homeAcNo, favoriteIds) }))
+      .map((i) => ({ issue: i, score: scoreIssue(i, homeId, favoriteIds) }))
       .sort((a, b) => b.score - a.score)
       .map((x) => x.issue);
-  }, [issues, homeAcNo, favoriteIds, isPersonalized]);
+  }, [issues, homeId, favoriteIds, isPersonalized]);
 
   return {
     posts: sortedPosts,

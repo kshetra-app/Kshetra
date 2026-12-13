@@ -365,7 +365,7 @@ export async function userRoutes(app: FastifyInstance) {
       displayName?: string;
       avatarUrl?: string | null;
       bio?: string;
-      constituencyId?: string;
+      constituencyId?: string | null;
       preferredLanguage?: string;
       stateCode?: string;
       userId?: string;
@@ -380,7 +380,7 @@ export async function userRoutes(app: FastifyInstance) {
             displayName: { type: 'string', minLength: 1, maxLength: 100 },
             avatarUrl: { type: ['string', 'null'], maxLength: 2048 },
             bio: { type: 'string', maxLength: 500 },
-            constituencyId: { type: 'string' },
+            constituencyId: { type: ['string', 'null'] },
             preferredLanguage: { type: 'string' },
             stateCode: { type: 'string' },
             userId: { type: 'string' },
@@ -415,11 +415,29 @@ export async function userRoutes(app: FastifyInstance) {
       if (displayName !== undefined) updates.display_name = displayName;
       if (avatarUrl !== undefined) updates.avatar_url = avatarUrl;
       if (bio !== undefined) updates.bio = bio;
-      if (constituencyId !== undefined) updates.constituency_id = constituencyId;
+
       if (preferredLanguage !== undefined) updates.preferred_language = preferredLanguage;
       if (stateCode !== undefined) updates.state_code = stateCode;
 
       try {
+        if (constituencyId !== undefined) {
+          let homeState: string | null = null;
+          if (constituencyId !== null) {
+            const seat = await supabase
+              .from('constituencies')
+              .select('state_code')
+              .eq('id', constituencyId)
+              .eq('is_current', true)
+              .maybeSingle();
+            if (seat.error) throw seat.error;
+            if (!seat.data || (stateCode !== undefined && stateCode !== seat.data.state_code)) {
+              return sendApiError(reply, request, 400, 'Bad Request', 'Invalid home constituency');
+            }
+            homeState = seat.data.state_code;
+          }
+          updates.constituency_id = constituencyId;
+          updates.state_code = homeState;
+        }
         const { data, error } = await supabase
           .from('user_profiles')
           .update(updates)

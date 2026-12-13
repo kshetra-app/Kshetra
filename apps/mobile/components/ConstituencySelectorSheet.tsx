@@ -1,3 +1,4 @@
+import { saveAccountHome } from '../lib/accountHome';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useState, useMemo } from 'react';
 import {
@@ -51,7 +52,6 @@ export default function ConstituencySelectorSheet({
   const { colors } = useTheme();
   const [search, setSearch] = useState('');
   const home = useMyConstituencyStore((s) => s.home);
-  const setHome = useMyConstituencyStore((s) => s.setHome);
 
   const constituencies = useMemo(() => {
     return getConstituenciesForState(stateCode);
@@ -85,7 +85,7 @@ export default function ConstituencySelectorSheet({
 
   const handleSetHome = (item: ConstituencyBrief) => {
     Keyboard.dismiss();
-    setHome({
+    void saveAccountHome({
       stateCode,
       acNo: item.acNo,
       name: item.name,

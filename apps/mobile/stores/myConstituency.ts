@@ -1,7 +1,4 @@
 import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
-import { mmkvStorage } from '../lib/storage';
-
 export interface MyConstituencyInfo {
   stateCode?: string;
   acNo: number;
@@ -81,21 +78,11 @@ interface MyConstituencyState {
   isHome: (stateCode: string, acNo: number) => boolean;
 }
 
-export const useMyConstituencyStore = create<MyConstituencyState>()(
-  persist(
-    (set, get) => ({
-      home: null,
-
-      setHome: (info) => set({ home: info }),
-
-      clearHome: () => set({ home: null }),
-
-      isHome: (stateCode, acNo) =>
-        get().home?.stateCode === stateCode && get().home?.acNo === acNo,
-    }),
-    {
-      name: 'kshetra-my-constituency',
-      storage: createJSONStorage(() => mmkvStorage),
-    },
-  ),
-);
+// Account homes come exclusively from user_profiles. Never adopt the old,
+// unowned device value when a different person signs in.
+export const useMyConstituencyStore = create<MyConstituencyState>()((set, get) => ({
+  home: null,
+  setHome: home => set({ home }),
+  clearHome: () => set({ home: null }),
+  isHome: (stateCode, acNo) => get().home?.stateCode === stateCode && get().home?.acNo === acNo,
+}));

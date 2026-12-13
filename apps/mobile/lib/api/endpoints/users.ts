@@ -16,7 +16,8 @@ export interface UpdateProfileRequestDTO {
   displayName?: string;
   avatarUrl?: string | null;
   bio?: string;
-  constituencyId?: string;
+  userId?: string;
+  constituencyId?: string | null;
   preferredLanguage?: string;
   stateCode?: string;
 }
