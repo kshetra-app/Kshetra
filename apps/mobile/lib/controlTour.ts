@@ -65,3 +65,15 @@ export function scrollBox(
 export function tourOffset(platform: string, dialog: boolean, top: number) {
   return platform === 'android' && !dialog ? top : 0;
 }
+
+// Android window dimensions may already exclude both system bars.
+// Bound by the real display as well as the app window for multi-window use.
+export function guideHeight(
+  android: boolean,
+  windowHeight: number,
+  displayHeight: number,
+  top: number,
+  bottom: number,
+) {
+  return android ? Math.min(displayHeight, windowHeight + top + bottom) : windowHeight;
+}

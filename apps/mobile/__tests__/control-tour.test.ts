@@ -1,4 +1,4 @@
-import { tourOffset, scrollBox, visibleStops, type Stop } from '../lib/controlTour';
+import { guideHeight, tourOffset, scrollBox, visibleStops, type Stop } from '../lib/controlTour';
 import en from '../i18n/locales/en';
 import te from '../i18n/locales/te';
 import hi from '../i18n/locales/hi';
@@ -66,4 +66,18 @@ it.each([27, 31])('aligns the guide with native dialogs and screens at a %i poin
   expect(tourOffset('android', true, top)).toBe(0);
   expect(tourOffset('android', false, top)).toBe(top);
   expect(tourOffset('ios', false, top)).toBe(0);
+});
+
+it('includes all six bottom sheet options while keeping navigation-bar content out', () => {
+  const options = ['Budget', 'Bills', 'Schemes', 'Projects', 'RTI', 'Hearings', 'Outside'].map(
+    (name, i) => ({ ...point, name, y: 460 + 43 * i, height: 43 }),
+  );
+  for (const height of [691, 718, 760]) {
+    expect(
+      visibleStops(options, 360, guideHeight(true, height, 760, 27, 42), 27, 42, []).map(
+        (s) => s.name,
+      ),
+    ).toEqual(['Budget', 'Bills', 'Schemes', 'Projects', 'RTI', 'Hearings']);
+  }
+  expect(guideHeight(false, 680, 800, 20, 38)).toBe(680);
 });

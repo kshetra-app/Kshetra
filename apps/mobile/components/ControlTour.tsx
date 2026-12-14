@@ -9,6 +9,7 @@ import React, {
   useMemo,
 } from 'react';
 import {
+  Dimensions,
   AccessibilityInfo,
   AppState,
   Keyboard,
@@ -37,6 +38,7 @@ import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import GuideHand from './GuideHand';
 import {
+  guideHeight,
   tourOffset,
   scrollBox,
   visibleStops,
@@ -340,7 +342,14 @@ export function TourHost({
         t('common.back'),
         t('common.close'),
       ];
-      const available = visibleStops(measured, width, height, top, bottom, skip);
+      const frameHeight = guideHeight(
+        Platform.OS === 'android',
+        height,
+        Dimensions.get('screen').height,
+        top,
+        bottom,
+      );
+      const available = visibleStops(measured, width, frameHeight, top, bottom, skip);
       const scrolls = await Promise.all([...scope.scrollers].map((fn) => fn()));
       if (!alive) return;
       for (const s of scrolls) {
@@ -350,7 +359,7 @@ export function TourHost({
           y: s.y + tourOffset(Platform.OS, dialog, top),
           name: t('controlTour.scroll'),
         };
-        available.push(...visibleStops([projected], width, height, top, bottom, skip));
+        available.push(...visibleStops([projected], width, frameHeight, top, bottom, skip));
       }
       setSteps(available);
     }, 450);
