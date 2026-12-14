@@ -8,12 +8,14 @@ export default function GuideHand({
   gesture,
   reduced,
   mirrored = false,
+  from,
 }: {
   x: number;
   y: number;
   gesture: 'zoom' | 'drag' | 'tap';
   reduced: boolean;
   mirrored?: boolean;
+  from?: { x: number; y: number };
 }) {
   const progress = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -34,10 +36,10 @@ export default function GuideHand({
     progress.interpolate({ inputRange: [0, 0.2, 0.5, 0.62, 0.94, 1], outputRange: values });
   const dx =
     gesture === 'zoom'
-      ? tween([18, 18, 65, 65, 18, 18])
+      ? tween([26, 26, 70, 70, 26, 26])
       : gesture === 'drag'
         ? tween([-48, -48, 48, 48, -48, -48])
-        : tween([26, 0, 0, 0, 0, 0]);
+        : tween([from ? (from.x - x) * (mirrored ? -1 : 1) : 26, 0, 0, 0, 0, 0]);
   return (
     <Animated.View
       pointerEvents="none"
@@ -48,7 +50,7 @@ export default function GuideHand({
         top: y,
         transform: [
           { translateX: mirrored ? Animated.multiply(dx, -1) : dx },
-          { translateY: gesture === 'tap' ? tween([34, 0, 0, 0, 0, 0]) : 0 },
+          { translateY: gesture === 'tap' ? tween([from ? from.y - y : 34, 0, 0, 0, 0, 0]) : 0 },
         ],
       }}
     >
@@ -70,7 +72,7 @@ export default function GuideHand({
       <View
         style={{
           position: 'absolute',
-          left: -24,
+          left: mirrored ? -41 : -24,
           top: -6,
           transform: [{ scaleX: mirrored ? -1 : 1 }],
         }}

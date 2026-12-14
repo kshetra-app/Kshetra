@@ -3,6 +3,7 @@ import {
   AccessibilityInfo,
   AppState,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -73,10 +74,14 @@ export default function MapWalkthrough({
   const key = 'poligram:map-tour:1:' + (user ?? 'guest');
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
+  // Android measureInWindow excludes system bars. The transparent tour
+  // covers them, so add the current safe inset in that coordinate space.
+  const topOffset = Platform.OS === 'android' ? insets.top : 0;
   const [mode, setMode] = useState<'closed' | 'invite' | 'playing'>('closed');
   const [steps, setSteps] = useState<TourStep[]>([]);
   const [index, setIndex] = useState(0);
   const [iteration, setIteration] = useState(0);
+  const [origin, setOrigin] = useState<{ x: number; y: number }>();
   const [box, setBox] = useState<Box | null>(null);
   const [reduced, setReduced] = useState(true);
   const [foreground, setForeground] = useState(AppState.currentState !== 'background');
@@ -114,6 +119,7 @@ export default function MapWalkthrough({
     setExample(target);
     setSteps(tourSteps(national, (k) => !!anchors[k as keyof Anchors]?.current, !!target));
     setBox(null);
+    setOrigin(undefined);
     setIndex(0);
     setMode('playing');
   };
@@ -180,7 +186,19 @@ export default function MapWalkthrough({
       const anchor = anchors[step as keyof Anchors];
       if (anchor) {
         const rect = await measure(anchor.current);
-        if (!cancelled) setBox(rect);
+        if (cancelled) return;
+        setBox(rect && { ...rect, y: rect.y + topOffset });
+        if (step === 'tilt' && rect && !reduced) {
+          const view: ViewState = await map.current.getViewState();
+          if (cancelled) return;
+          snapshot.current = view;
+          later(
+            () =>
+              nativeCamera.setCamera({ pitch: view.pitch > 10 ? 0 : 48, animationDuration: 750 }),
+            640,
+          );
+          later(() => nativeCamera.setCamera({ pitch: view.pitch, animationDuration: 850 }), 2000);
+        }
         return;
       }
       const rect = await measure(frame.current);
@@ -205,7 +223,7 @@ export default function MapWalkthrough({
         });
       move(center, zoom, 0);
       const x = rect.x + rect.width / 2,
-        y = rect.y + rect.height / 2;
+        y = rect.y + topOffset + rect.height / 2;
       setBox({ x: x - 26, y: y - 26, width: 52, height: 52 });
       if (reduced || tapStep) return;
       const shifted: Point = [center[0] - (96 * 360) / (512 * 2 ** zoom), center[1]];
@@ -217,7 +235,7 @@ export default function MapWalkthrough({
     };
     later(() => {
       void prepare().catch(() => {
-        if (!cancelled) setBox(null);
+        if (!cancelled && !anchors[step as keyof Anchors]) setBox(null);
       });
     }, 140);
     return () => {
@@ -226,13 +244,30 @@ export default function MapWalkthrough({
       if (snapshot.current) restore(snapshot.current);
       snapshot.current = null;
     };
-  }, [mode, active, step, iteration, width, height, reduced, example, map, frame, camera, anchors]);
+  }, [
+    mode,
+    active,
+    step,
+    iteration,
+    width,
+    height,
+    topOffset,
+    reduced,
+    example,
+    map,
+    frame,
+    camera,
+    anchors,
+  ]);
 
   if (!active || mode === 'closed') return null;
   const intro = mode === 'invite';
   const last = index === steps.length - 1;
   const top = box && box.y + box.height / 2 > height * 0.58;
   const go = (n: number) => {
+    setOrigin(
+      box && n !== index ? { x: box.x + box.width / 2, y: box.y + box.height / 2 } : undefined,
+    );
     setBox(null);
     setIndex(n);
     setIteration((v) => v + 1);
@@ -297,8 +332,9 @@ export default function MapWalkthrough({
             )}
             <GuideHand
               key={step + iteration}
+              from={origin}
               x={box.x + box.width / 2}
-              y={box.y + box.height / 2}
+              y={box.y + box.height / 2 + (gesture === 'tap' && !tapStep ? box.height * 0.32 : 0)}
               gesture={gesture}
               reduced={reduced}
               mirrored={box.x > width * 0.68}
