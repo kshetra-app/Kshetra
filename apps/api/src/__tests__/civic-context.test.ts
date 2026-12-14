@@ -60,3 +60,28 @@ test('named seat beats selected seat and historical results never supply the inc
   ).toBeUndefined();
   expect((await civicContext('Who is the CM of Karnataka?', 'TS', 2))?.answer).toBeUndefined();
 });
+
+test('does not substitute a selected Assembly seat for a different request', async () => {
+  expect(
+    (await civicContext('Who represents Seat One in Parliament?', 'TS', 1))?.text,
+  ).not.toContain('Present Member');
+  expect((await civicContext('Who is the MLA of Nonexistent?', 'TS', 1))?.text).not.toContain(
+    'Present Member',
+  );
+});
+test('does not invent a minister when the two government sources disagree', async () => {
+  const old = global.fetch;
+  try {
+    global.fetch = jest
+      .fn()
+      .mockResolvedValueOnce(new Response(directory, { headers: { 'content-type': 'text/html' } }))
+      .mockResolvedValueOnce(
+        new Response('Different person', { headers: { 'content-type': 'text/html' } }),
+      );
+    const result = await civicContext('Who is the current CM of Telangana?', 'TS');
+    expect(result?.answer).toContain('could not check');
+    expect(result?.evidence).toBeUndefined();
+  } finally {
+    global.fetch = old;
+  }
+});
