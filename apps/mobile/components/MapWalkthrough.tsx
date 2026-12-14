@@ -339,16 +339,6 @@ export default function MapWalkthrough({
               reduced={reduced}
               mirrored={box.x > width * 0.68}
             />
-            {gesture === 'zoom' && (
-              <GuideHand
-                key={'left' + iteration}
-                x={box.x + box.width / 2}
-                y={box.y + box.height / 2}
-                gesture="zoom"
-                mirrored
-                reduced={reduced}
-              />
-            )}
             {tapStep && example && (
               <Pressable
                 accessible={false}
