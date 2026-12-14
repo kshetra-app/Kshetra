@@ -81,6 +81,7 @@ export default function MapWalkthrough({
   const [reduced, setReduced] = useState(true);
   const [foreground, setForeground] = useState(AppState.currentState !== 'background');
   const [example, setExample] = useState<Example | null>(null);
+  const active = focused && available && foreground && ready;
   const practice = useRef<Point | null>(null);
   useEffect(() => {
     if (mode !== 'closed' || !practice.current) return;
@@ -91,7 +92,6 @@ export default function MapWalkthrough({
   const snapshot = useRef<ViewState | null>(null);
   const shown = useRef('');
   const lastReplay = useRef(0);
-  const active = focused && available && foreground && ready;
   const step = steps[index];
   const national = stateCode === 'IN';
   const tapStep = step === 'national' || step === 'local';
