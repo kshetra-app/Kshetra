@@ -1,3 +1,4 @@
+import { civicContext } from './civicContext';
 /**
  * POLIGRAM / KSHETRA PLATFORM
  * Domain 8: Ask POLIGRAM Grounded Retrieval-Augmented Generation (JOB 070)
@@ -58,7 +59,41 @@ export class AskPoligramService {
     }
 
     // 2. Structured Grounded Context Retrieval
-    const { contextText, acFound } = this.retrieveContext(query, stateCode, req.acNo);
+    const live = await civicContext(query, req.stateCode, req.acNo);
+    if (live?.answer)
+      return {
+        answer: live.answer,
+        query,
+        groundedContextSummary: live.evidence
+          ? live.evidence.label + ' · ' + live.evidence.checkedAt
+          : 'Official lookup unavailable',
+        groundingStatus: 'reference_data_unverified',
+        citations: live.evidence
+          ? [
+              {
+                sourceTitle: live.evidence.label,
+                documentType: 'ELECTED_TENURE_REGISTER',
+                referenceId: live.evidence.url ?? live.evidence.label,
+                url: live.evidence.url,
+              },
+            ]
+          : [],
+        deflectedInjection: false,
+        provider: 'civic_records',
+        tokensUsed: 0,
+        promptTokens: 0,
+        completionTokens: 0,
+        latencyMs: Date.now() - startTime,
+        costUsd: 0,
+        costInr: 0,
+        costBasis: 'none',
+        costRateCardVersion: null,
+        costRateCardSource: null,
+        usageBasis: 'not_applicable',
+      };
+    const { contextText, acFound } = live
+      ? { contextText: live.text, acFound: null }
+      : this.retrieveContext(query, stateCode, req.acNo);
 
     // 3. Factuality prompt. The currently connected reference adapter has no
     // per-record source manifest, so its values must not be represented as verified.
@@ -91,9 +126,11 @@ ${contextText}`;
     return {
       answer: aiRes.content,
       query,
-      groundedContextSummary: acFound
-        ? `Bundled reference data used for AC #${acFound.acNo} ${acFound.name} (${stateCode}); per-record source and date verification is not attached.`
-        : `Bundled state reference data used for ${stateCode}; per-record source and date verification is not attached.`,
+      groundedContextSummary: live
+        ? 'Civic lookup. Source coverage varies by record.'
+        : acFound
+          ? `Bundled reference data used for AC #${acFound.acNo} ${acFound.name} (${stateCode}); per-record source and date verification is not attached.`
+          : `Bundled state reference data used for ${stateCode}; per-record source and date verification is not attached.`,
       groundingStatus: 'reference_data_unverified',
       citations: [],
       deflectedInjection: false,

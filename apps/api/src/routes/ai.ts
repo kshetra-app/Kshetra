@@ -473,7 +473,11 @@ export async function aiRoutes(app: FastifyInstance) {
     if (requiresActor && !actor) return reply;
 
     try {
+      let evidence: import('../services/civicContext').CivicContext['evidence'];
       const response = await chatWithAI({
+        onEvidence: (source) => {
+          evidence = source;
+        },
         // The validated conversation history cannot contain caller-supplied system prompts.
         messages: parsed.data.messages,
         constituencyAcNo: parsed.data.constituencyAcNo,
@@ -482,7 +486,11 @@ export async function aiRoutes(app: FastifyInstance) {
         userId: actor?.userId,
         operation: 'ai_chat',
       });
-      return { response, groundingStatus: 'reference_data_unverified' as const };
+      return {
+        response,
+        ...(evidence ? { evidence } : {}),
+        groundingStatus: 'reference_data_unverified' as const,
+      };
     } catch (err: unknown) {
       request.log.error({ err }, 'AI chat processing failed');
       return sendAIServiceError(reply, request, err, 'Failed to process AI chat request');

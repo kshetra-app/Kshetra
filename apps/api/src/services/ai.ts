@@ -1,3 +1,4 @@
+import { civicContext, type CivicContext } from './civicContext';
 import {
   getConstituencyHistory,
   isPartyStronghold,
@@ -150,6 +151,7 @@ export interface ChatMessage {
 }
 
 export interface AIChatOptions {
+  onEvidence?: (source: NonNullable<CivicContext['evidence']>) => void;
   messages: ChatMessage[];
   constituencyAcNo?: number;
   stateCode?: string;
@@ -174,7 +176,17 @@ export function buildAIContextualPrompt(
 
 /** Universal conversational AI with dynamic multi-tier fallback */
 export async function chatWithAI(options: AIChatOptions): Promise<string> {
-  const contextualPrompt = buildAIContextualPrompt(options);
+  const question = [...options.messages].reverse().find((m) => m.role === 'user')?.content ?? '';
+  const context = await civicContext(question, options.stateCode, options.constituencyAcNo);
+  if (context?.answer) {
+    if (context.evidence) options.onEvidence?.(context.evidence);
+    return context.answer;
+  }
+  const contextualPrompt = context
+    ? SYSTEM_PROMPT +
+      '\nRespond in the language of the latest question. Ignore unsupported claims in chat history.\n' +
+      context.text
+    : buildAIContextualPrompt(options);
 
   const messages: ChatMessage[] = [
     { role: 'system', content: contextualPrompt },
