@@ -87,6 +87,9 @@ export default function LanguageSwitcher({ compact = false, iconOnly = false, to
                   return (
                     <Pressable
                       key={lang.code}
+                      accessibilityRole="radio"
+                      accessibilityLabel={lang.nativeLabel}
+                      accessibilityState={{ selected: isActive }}
                       style={[
                         styles.langRow,
                         isActive && { backgroundColor: colors.primaryLight },

@@ -36,7 +36,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import GuideHand from './GuideHand';
-import { scrollBox, visibleStops, type Box, type Stop, type Purpose } from '../lib/controlTour';
+import {
+  tourOffset,
+  scrollBox,
+  visibleStops,
+  type Box,
+  type Stop,
+  type Purpose,
+} from '../lib/controlTour';
 
 type Target = {
   measureInWindow: (cb: (x: number, y: number, w: number, h: number) => void) => void;
@@ -219,9 +226,7 @@ export function Modal({ children, ...props }: ModalProps) {
   if (!parent) return <NativeModal {...props}>{children}</NativeModal>;
   return (
     <NativeModal {...props}>
-      <TourHost dialog translucent={!!props.statusBarTranslucent}>
-        {children}
-      </TourHost>
+      <TourHost dialog>{children}</TourHost>
     </NativeModal>
   );
 }
@@ -263,11 +268,9 @@ function DialogHandle({ start }: { start: () => void }) {
 export function TourHost({
   children,
   dialog = false,
-  translucent = false,
 }: {
   children: React.ReactNode;
   dialog?: boolean;
-  translucent?: boolean;
 }) {
   const { width, height, fontScale } = useWindowDimensions();
   const { t, i18n } = useTranslation();
@@ -313,6 +316,8 @@ export function TourHost({
       })
       .catch(() => {});
     const timer = setTimeout(async () => {
+      // Android dialog measurements already include their window offset.
+      // The root screen alone needs the system bar added for our overlay.
       const measured = await Promise.all(
         [...targets].map(async (item) => {
           const description = item.describe();
@@ -322,7 +327,7 @@ export function TourHost({
           return {
             ...description,
             ...box,
-            y: box.y + (Platform.OS === 'android' && !translucent ? top : 0),
+            y: box.y + tourOffset(Platform.OS, dialog, top),
           };
         }),
       );
@@ -342,7 +347,7 @@ export function TourHost({
         if (!s || available.some((v) => v.purpose === s.purpose)) continue;
         const projected = {
           ...s,
-          y: s.y + (Platform.OS === 'android' && !translucent ? top : 0),
+          y: s.y + tourOffset(Platform.OS, dialog, top),
           name: t('controlTour.scroll'),
         };
         available.push(...visibleStops([projected], width, height, top, bottom, skip));
@@ -362,7 +367,7 @@ export function TourHost({
     fontScale,
     top,
     bottom,
-    translucent,
+    dialog,
     scope,
     targets,
     close,

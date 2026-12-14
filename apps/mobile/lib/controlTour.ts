@@ -60,3 +60,8 @@ export function scrollBox(
     height,
   };
 }
+
+// Root and native dialogs use distinct Android coordinate origins.
+export function tourOffset(platform: string, dialog: boolean, top: number) {
+  return platform === 'android' && !dialog ? top : 0;
+}

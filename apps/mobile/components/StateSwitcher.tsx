@@ -144,6 +144,8 @@ export default function StateSwitcher({
                       isActive && { backgroundColor: colors.primaryLight },
                       !supported && styles.stateRowDisabled,
                     ]}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: isActive, disabled: !supported }}
                     onPress={() => supported && handleSelect(state.code)}
                     onPressIn={() => supported && handlePressIn(state.code)}
                     disabled={!supported}

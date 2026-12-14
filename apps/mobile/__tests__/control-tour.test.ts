@@ -1,4 +1,4 @@
-import { scrollBox, visibleStops, type Stop } from '../lib/controlTour';
+import { tourOffset, scrollBox, visibleStops, type Stop } from '../lib/controlTour';
 import en from '../i18n/locales/en';
 import te from '../i18n/locales/te';
 import hi from '../i18n/locales/hi';
@@ -60,4 +60,10 @@ it('demonstrates scrolling only if the contents extend beyond the viewport', () 
     width: 124,
   });
   expect(scrollBox(frame, { ...frame, height: 920 }, true)).toBeUndefined();
+});
+
+it.each([27, 31])('aligns the guide with native dialogs and screens at a %i point inset', (top) => {
+  expect(tourOffset('android', true, top)).toBe(0);
+  expect(tourOffset('android', false, top)).toBe(top);
+  expect(tourOffset('ios', false, top)).toBe(0);
 });
