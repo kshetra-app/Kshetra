@@ -4,12 +4,10 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
-  Modal,
   ScrollView,
-  TextInput,
   Alert,
 } from 'react-native';
+import { Pressable, TextInput, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '../stores/auth';
 import { useUserProfileStore } from '../stores/userProfile';

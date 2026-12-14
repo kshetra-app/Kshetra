@@ -2,14 +2,12 @@ import React, { useState } from 'react';
 import { useDraftDismissal } from '../../lib/draftNavigation';
 import {
   ActivityIndicator,
-  Modal,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
+import { Pressable, TextInput, Modal } from '../ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { AD_FORMAT_CONFIG } from '../../lib/campaignTypes';

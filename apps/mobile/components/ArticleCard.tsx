@@ -1,6 +1,7 @@
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
+import { View, Text, StyleSheet, Image } from 'react-native';
+import { Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import type { Article } from '../lib/journalistTypes';
 import { JOURNALIST_TIER_CONFIG, ARTICLE_TYPE_CONFIG, getArticleStatusColor, calculateReadTime } from '../lib/journalistTypes';

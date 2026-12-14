@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, } from 'react-native';
+import { Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import type { AdCreative } from '../lib/campaignTypes';
 import { AD_FORMAT_CONFIG, formatBudget } from '../lib/campaignTypes';

@@ -4,11 +4,9 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
-  Modal,
   ScrollView,
-  TextInput,
-} from 'react-native';
+  } from 'react-native';
+import { Pressable, TextInput, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { STATES } from '@kshetra/shared';
 import { useActiveStateStore } from '../stores/activeState';

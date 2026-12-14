@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View, Text, StyleSheet, ScrollView, Pressable, RefreshControl } from 'react-native';
+import { ActivityIndicator, View, Text, StyleSheet, ScrollView, RefreshControl } from 'react-native';
+import { Pressable } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { Redirect, Stack } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

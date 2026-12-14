@@ -2,15 +2,13 @@ import { useState, type ReactNode } from 'react';
 import {
   Keyboard,
   KeyboardAvoidingView,
-  Modal,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   useWindowDimensions,
   View,
 } from 'react-native';
+import { Pressable, TextInput, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';

@@ -15,6 +15,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
+import { useControlTour } from './ControlTour';
 import { useTheme } from '../lib/theme';
 import {
   DISCOVERY_GOALS,
@@ -49,6 +50,8 @@ export default function DiscoveryHubSheet({
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
+  const start = useControlTour();
+  const play = onWalkthrough ?? (start && (() => { onClose(); start(); }));
   const insets = useContext(SafeAreaInsetsContext) ?? { top: 0, bottom: 0 };
   const context = getDiscoveryGuide(sourceScreen);
   const [section, setSection] = useState<HubSection>(initialSection);
@@ -210,11 +213,11 @@ export default function DiscoveryHubSheet({
           >
             {section === 'guide' && guide && selectedTopic && (
               <>
-                {guide === context && onWalkthrough && (
-                  <Pressable accessibilityRole="button" onPress={onWalkthrough}
+                {guide === context && play && (
+                  <Pressable accessibilityRole="button" onPress={play}
                     style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#123E68', padding: 14, borderRadius: 14 }}>
                     <Ionicons name="play-circle" size={24} color="#67E8F9" />
-                    <Text style={{ color: 'white', flex: 1, fontWeight: '700' }}>{t('mapTour.title')}</Text>
+                    <Text style={{ color: 'white', flex: 1, fontWeight: '700' }}>{onWalkthrough ? t('mapTour.title') : t('controlTour.title')}</Text>
                   </Pressable>
                 )}
                 {guide === context && (

@@ -5,14 +5,12 @@ import {
   View,
   Text,
   StyleSheet,
-  Modal,
-  Pressable,
-  TextInput,
   FlatList,
   Platform,
   StatusBar,
   Keyboard,
 } from 'react-native';
+import { Pressable, TextInput, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../lib/theme';

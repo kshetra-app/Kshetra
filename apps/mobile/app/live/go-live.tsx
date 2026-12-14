@@ -1,7 +1,8 @@
 import { useReturnToOrigin } from '../../lib/navigation';
 import { useUnsavedScreenChanges } from '../../lib/draftNavigation';
 import { useCallback, useRef, useState } from 'react';
-import { AppState, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { AppState, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, TextInput } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { CONTENT_LIMITS, type LiveHostAccessResponse } from '@kshetra/shared';
 import { useFocusEffect, useRouter } from 'expo-router';

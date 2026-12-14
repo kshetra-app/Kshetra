@@ -4,10 +4,10 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
   FlatList,
   Animated,
 } from 'react-native';
+import { Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import type { PoliticalShort } from '../data/politicalShortsData';

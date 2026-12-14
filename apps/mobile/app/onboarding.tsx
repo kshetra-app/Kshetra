@@ -6,12 +6,11 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
   FlatList,
   Dimensions,
-  TextInput,
   Platform,
 } from 'react-native';
+import { Pressable, TextInput } from '../components/ControlTour';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useUserProfileStore } from '../stores/userProfile';

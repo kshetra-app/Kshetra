@@ -6,15 +6,13 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
-  TextInput,
-  Modal,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   Alert,
   ActivityIndicator,
 } from 'react-native';
+import { Pressable, TextInput, Modal } from './ControlTour';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';

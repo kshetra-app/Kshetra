@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, AppState, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, AppState, Linking, StyleSheet, Text, View } from 'react-native';
+import { Pressable } from '../ControlTour';
 import { useTranslation } from 'react-i18next';
 import { apiClient } from '../../lib/api';
 import { useTheme } from '../../lib/theme';

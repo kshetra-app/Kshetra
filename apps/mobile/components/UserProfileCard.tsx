@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, } from 'react-native';
+import { Pressable } from './ControlTour';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import VerificationBadge from './VerificationBadge';

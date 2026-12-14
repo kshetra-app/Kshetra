@@ -6,7 +6,8 @@
 import { useReturnToOrigin } from '../../lib/navigation';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable, Share, Linking, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Share, Linking, ActivityIndicator } from 'react-native';
+import { Pressable } from '../../components/ControlTour';
 import { useLocalSearchParams, Stack, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useResponsive } from '../../lib/responsive';

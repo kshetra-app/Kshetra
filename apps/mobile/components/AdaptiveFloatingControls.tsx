@@ -2,7 +2,6 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 import {
   View,
   Text,
-  Pressable,
   StyleSheet,
   useWindowDimensions,
   Animated,
@@ -10,6 +9,7 @@ import {
   ActivityIndicator,
   type LayoutChangeEvent,
 } from 'react-native';
+import { Pressable } from './ControlTour';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';

@@ -5,16 +5,15 @@
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { memo, useState, useEffect } from 'react';
 import {
-  Modal,
   View,
   Image,
   Text,
-  Pressable,
   StyleSheet,
   Dimensions,
   StatusBar,
   ActivityIndicator,
 } from 'react-native';
+import { Pressable, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { getPartyColor } from '../lib/constants';
 

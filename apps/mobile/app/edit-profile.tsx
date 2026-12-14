@@ -6,14 +6,13 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import {
   View,
   Text,
-  TextInput,
   StyleSheet,
   ScrollView,
-  Pressable,
   Platform,
   Alert,
   ActivityIndicator,
 } from 'react-native';
+import { Pressable, TextInput } from '../components/ControlTour';
 import { Stack, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { selectUserProfileForAccount, useUserProfileStore } from '../stores/userProfile';

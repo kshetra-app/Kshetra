@@ -15,11 +15,11 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  Pressable,
   Platform,
   ActivityIndicator,
   RefreshControl,
 } from 'react-native';
+import { Pressable } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { getCivicIssueScopeKey, useCivicStore } from '../../stores/civic';

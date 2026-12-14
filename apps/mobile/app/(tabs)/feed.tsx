@@ -10,11 +10,11 @@ import {
   Text,
   StyleSheet,
   FlatList,
-  Pressable,
   RefreshControl,
   Alert,
   TextInput,
 } from 'react-native';
+import { Pressable } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { tapLight } from '../../lib/haptics';

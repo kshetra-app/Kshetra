@@ -1,6 +1,7 @@
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Linking, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, Linking, StyleSheet, Text, View } from 'react-native';
+import { Pressable, TextInput } from '../../components/ControlTour';
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { STATES } from '@kshetra/shared';

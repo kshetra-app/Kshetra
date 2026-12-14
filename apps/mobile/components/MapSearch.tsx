@@ -2,12 +2,11 @@ import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import {
   View,
   Text,
-  TextInput,
   StyleSheet,
-  Pressable,
   FlatList,
   Keyboard,
 } from 'react-native';
+import { Pressable, TextInput } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { getPartyColor } from '../lib/constants';

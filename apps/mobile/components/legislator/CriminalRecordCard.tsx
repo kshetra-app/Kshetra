@@ -1,6 +1,7 @@
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, } from 'react-native';
+import { Pressable } from '../ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { moderateScale as ms } from '../../lib/responsive';
 import { useTheme } from '../../lib/theme';

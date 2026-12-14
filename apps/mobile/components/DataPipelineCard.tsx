@@ -1,5 +1,6 @@
 import { useTranslation as useScreenTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, } from 'react-native';
+import { Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import type { DataPipelineStatus } from '../lib/electionLiveTypes';
 import { getDataFreshnessColor, getDataFreshnessLabel } from '../lib/electionLiveTypes';

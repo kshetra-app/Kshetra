@@ -5,12 +5,10 @@ import {
   Text,
   StyleSheet,
   FlatList,
-  Pressable,
   RefreshControl,
-  Modal,
-  TextInput,
   ActivityIndicator,
 } from 'react-native';
+import { Pressable, TextInput, Modal } from '../../components/ControlTour';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';

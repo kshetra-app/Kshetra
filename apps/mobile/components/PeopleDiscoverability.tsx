@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { Switch, Pressable } from './ControlTour';
 import { useTranslation } from 'react-i18next';
 import { readPeopleDiscoverability, savePeopleDiscoverability } from '../lib/peopleDirectory';
 import { useTheme } from '../lib/theme';

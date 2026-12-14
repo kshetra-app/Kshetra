@@ -12,15 +12,13 @@ import {
   View,
   Text,
   StyleSheet,
-  Modal,
-  Pressable,
-  TextInput,
   ScrollView,
   KeyboardAvoidingView,
   Platform,
   Alert,
   ActivityIndicator,
 } from 'react-native';
+import { Pressable, TextInput, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAspirantStore } from '../stores/aspirant';

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, } from 'react-native';
+import { Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import type { JournalistProfile } from '../lib/journalistTypes';
 import { JOURNALIST_TIER_CONFIG, BEAT_CONFIG } from '../lib/journalistTypes';

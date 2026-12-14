@@ -3,15 +3,14 @@ import { useTranslation } from 'react-i18next';
 import {
   View,
   Text,
-  TextInput,
   StyleSheet,
-  Pressable,
   Platform,
   FlatList,
   KeyboardAvoidingView,
   ActivityIndicator,
   ScrollView,
 } from 'react-native';
+import { Pressable, TextInput } from '../components/ControlTour';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

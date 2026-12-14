@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Linking, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Linking, StyleSheet, Text, View } from 'react-native';
+import { Pressable, TextInput } from '../ControlTour';
 import { WritingKeyboardButton } from '../WritingTools';
 import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';

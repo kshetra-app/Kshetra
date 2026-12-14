@@ -7,9 +7,9 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
   ActivityIndicator,
 } from 'react-native';
+import { Pressable } from '../components/ControlTour';
 import { WebView } from 'react-native-webview';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';

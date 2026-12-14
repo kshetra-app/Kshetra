@@ -5,8 +5,8 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  Pressable,
-} from 'react-native';
+  } from 'react-native';
+import { Pressable } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

@@ -13,12 +13,10 @@ import {
   StyleSheet,
   ScrollView,
   FlatList,
-  Pressable,
-  TextInput,
-  Modal,
   Linking,
   Keyboard,
 } from 'react-native';
+import { Pressable, TextInput, Modal } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { getPartyColor } from '../../lib/constants';

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, TextInput, type TextInputProps } from 'react-native';
+import { StyleSheet, Text, type TextInputProps } from 'react-native';
+import { Pressable, TextInput } from './ControlTour';
 import { useTheme } from '../lib/theme';
 
 export function PartyAction({

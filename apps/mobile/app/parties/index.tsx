@@ -1,6 +1,7 @@
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import React, { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Pressable } from '../../components/ControlTour';
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import PartyDirectory from '../../components/PartyDirectory';

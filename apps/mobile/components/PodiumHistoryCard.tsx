@@ -1,6 +1,7 @@
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useMemo } from 'react';
-import { Alert, Linking, View, Text, StyleSheet, Pressable } from 'react-native';
+import { Alert, Linking, View, Text, StyleSheet, } from 'react-native';
+import { Pressable } from './ControlTour';
 import { useRouter } from 'expo-router';
 import { getLocalizedCandidateName, getLocalizedPartyName, requiresVerifiedCandidatePhoto } from '../lib/historicalPodiumStore';
 import { getLocalizedDetail } from '../lib/stateTranslations';

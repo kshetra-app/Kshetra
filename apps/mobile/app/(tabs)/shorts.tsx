@@ -7,11 +7,11 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
   FlatList,
   Alert,
   useWindowDimensions,
 } from 'react-native';
+import { Pressable } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';

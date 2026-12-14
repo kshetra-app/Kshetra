@@ -4,7 +4,8 @@
 import React from 'react';
 import CivicVerificationDate from './CivicVerificationDate';
 import { useTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, Pressable, Linking } from 'react-native';
+import { View, Text, StyleSheet, Linking } from 'react-native';
+import { Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { IS_LIVE_ENVIRONMENT } from '../lib/environment';
 import { validWebLink } from '../lib/feedAttachments';

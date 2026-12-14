@@ -4,13 +4,11 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
   ScrollView,
-  TextInput,
   FlatList,
-  Modal,
   ActivityIndicator,
 } from 'react-native';
+import { Pressable, TextInput, Modal } from './ControlTour';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { getPartyColor } from '../lib/constants';

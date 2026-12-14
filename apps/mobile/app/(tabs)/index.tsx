@@ -7,7 +7,6 @@ import React, { useCallback, useMemo, useRef, useState, useEffect } from 'react'
 import {
   View,
   Text,
-  Pressable,
   ActivityIndicator,
   ScrollView,
   Dimensions,
@@ -16,6 +15,7 @@ import {
   Linking,
   useWindowDimensions,
 } from 'react-native';
+import { Pressable } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';

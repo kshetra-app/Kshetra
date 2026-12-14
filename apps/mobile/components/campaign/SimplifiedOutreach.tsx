@@ -9,14 +9,13 @@ import {
   Image,
   Keyboard,
   Linking,
-  Pressable,
   ScrollView,
   Share,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
+import { Pressable, TextInput } from '../ControlTour';
 import { IS_LIVE_ENVIRONMENT } from '../../lib/environment';
 import { campaignMediaShare } from '../../lib/campaignMediaShare';
 import { useTheme } from '../../lib/theme';

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, View, Text, StyleSheet, Pressable, Platform, RefreshControl } from 'react-native';
+import { Alert, View, Text, StyleSheet, Platform, RefreshControl } from 'react-native';
+import { Pressable } from '../components/ControlTour';
 import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useRouter, type Href } from 'expo-router';

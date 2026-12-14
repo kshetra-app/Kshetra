@@ -5,10 +5,10 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  Pressable,
   Linking,
   RefreshControl,
 } from 'react-native';
+import { Pressable } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

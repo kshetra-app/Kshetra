@@ -1,6 +1,7 @@
 import { DiscoveryGuideHint } from './DiscoveryGuideButton';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Modal } from './ControlTour';
 import { useTranslation } from 'react-i18next';
 import type { CivicIssue } from '../lib/civicTypes';
 import { exportCivicData } from '../lib/exportCivicData';

@@ -16,20 +16,18 @@ import {
   View,
   Text,
   StyleSheet,
-  Modal,
-  Pressable,
   ScrollView,
   FlatList,
   StatusBar,
   Animated,
   Platform,
   ActivityIndicator,
-  TextInput,
   KeyboardAvoidingView,
   Alert,
   type LayoutChangeEvent,
   type ViewToken,
 } from 'react-native';
+import { Pressable, TextInput, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PoliticalShort } from '../data/politicalShortsData';

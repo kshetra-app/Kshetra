@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, Pressable, Animated, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, Animated, ScrollView } from 'react-native';
+import { Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import type { LiveElectionState, LivePartyTally } from '../lib/electionLiveTypes';
 import { ELECTION_PHASE_CONFIG } from '../lib/electionLiveTypes';

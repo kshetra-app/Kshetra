@@ -5,13 +5,12 @@ import { useTranslation } from 'react-i18next';
 import {
   View,
   Text,
-  TextInput,
   StyleSheet,
-  Pressable,
   StatusBar,
   Keyboard,
   ActivityIndicator,
 } from 'react-native';
+import { Pressable, TextInput } from '../components/ControlTour';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';

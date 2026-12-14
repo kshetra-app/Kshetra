@@ -12,15 +12,13 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
-  TextInput,
-  Modal,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   Alert,
   StatusBar,
 } from 'react-native';
+import { Pressable, TextInput, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';

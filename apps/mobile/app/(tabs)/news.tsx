@@ -5,14 +5,12 @@ import {
   ActivityIndicator,
   View,
   Text,
-  TextInput,
   StyleSheet,
   FlatList,
-  Pressable,
   ScrollView,
   RefreshControl,
-  Modal,
-} from 'react-native';
+  } from 'react-native';
+import { Pressable, TextInput, Modal } from '../../components/ControlTour';
 import { useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View, type AlertButton } from 'react-native';
+import { Alert, Linking, Platform, ScrollView, StyleSheet, Text, View, type AlertButton } from 'react-native';
+import { Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES, type LanguageCode } from '../i18n';

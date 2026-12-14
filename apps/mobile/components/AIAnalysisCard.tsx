@@ -5,9 +5,9 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
   ActivityIndicator,
 } from 'react-native';
+import { Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { getConstituencyAnalysis } from '../lib/aiService';
 import { useTheme } from '../lib/theme';

@@ -14,14 +14,13 @@ import {
   View,
   Text,
   StyleSheet,
-  Modal,
-  Pressable,
   ScrollView,
   Linking,
   ActivityIndicator,
   Platform,
   Alert,
 } from 'react-native';
+import { Pressable, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';

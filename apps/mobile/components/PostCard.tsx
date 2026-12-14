@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Pressable, type GestureResponderEvent } from 'react-native';
+import { View, Text, StyleSheet, type GestureResponderEvent } from 'react-native';
+import { Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { contributorRoute } from '../lib/contributorRoute';

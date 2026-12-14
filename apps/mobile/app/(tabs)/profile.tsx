@@ -6,11 +6,9 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  Pressable,
-  Switch,
-  TouchableOpacity,
   Alert,
 } from 'react-native';
+import { Switch, Pressable, TouchableOpacity } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { usePreferencesStore } from '../../stores/preferences';
@@ -196,6 +194,7 @@ export default function ProfileScreen() {
             </View>
             <Text style={styles.settingLabel}>{t('profile.pushNotifications')}</Text>
             <Switch
+              accessibilityLabel={t('profile.pushNotifications')}
               value={notifEnabled}
               onValueChange={toggleNotif}
               trackColor={{ false: '#374151', true: '#4F8EF760' }}
@@ -425,6 +424,7 @@ export default function ProfileScreen() {
             </View>
             <Text style={styles.settingLabel}>{t('profile.notifications')}</Text>
             <Switch
+              accessibilityLabel={t('profile.notifications')}
               value={prefs.notificationsEnabled}
               onValueChange={prefs.setNotificationsEnabled}
               trackColor={{ false: '#374151', true: '#4F8EF7' }}
@@ -437,6 +437,7 @@ export default function ProfileScreen() {
             </View>
             <Text style={styles.settingLabel}>{t('profileExtended.hapticFeedback')}</Text>
             <Switch
+              accessibilityLabel={t('profileExtended.hapticFeedback')}
               value={prefs.hapticFeedback}
               onValueChange={prefs.setHapticFeedback}
               trackColor={{ false: '#374151', true: '#4F8EF7' }}
@@ -454,6 +455,7 @@ export default function ProfileScreen() {
               </Text>
             </View>
             <Switch
+              accessibilityLabel={t('profileExtended.broadcastMode')}
               value={prefs.broadcastMode}
               onValueChange={prefs.setBroadcastMode}
               trackColor={{ false: '#374151', true: '#10B981' }}

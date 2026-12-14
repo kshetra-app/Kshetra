@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Alert, Linking, View, Text, StyleSheet, Pressable } from 'react-native';
+import { Alert, Linking, View, Text, StyleSheet, } from 'react-native';
+import { Pressable } from './ControlTour';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import type { GovernmentScheme } from '../lib/civicMetricsTypes';

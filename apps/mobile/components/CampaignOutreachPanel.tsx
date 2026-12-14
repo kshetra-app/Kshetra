@@ -5,11 +5,10 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
-  TextInput,
   Alert,
   ActivityIndicator,
 } from 'react-native';
+import { Pressable, TextInput } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useOutreachStore } from '../stores/outreach';
 import { IS_LIVE_ENVIRONMENT } from '../lib/environment';

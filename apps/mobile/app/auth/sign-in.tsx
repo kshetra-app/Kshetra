@@ -2,13 +2,12 @@ import { useState } from 'react';
 import {
   View,
   Text,
-  TextInput,
   StyleSheet,
-  Pressable,
   Platform,
   KeyboardAvoidingView,
   Alert,
 } from 'react-native';
+import { Pressable, TextInput } from '../../components/ControlTour';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

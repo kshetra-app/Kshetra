@@ -9,7 +9,8 @@
  *   <CandidateAvatar name="Narendra Modi" party="BJP" size={64} />
  */
 import React, { useState, useEffect, memo, useMemo } from 'react';
-import { View, Image, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Image, Text, StyleSheet } from 'react-native';
+import { Pressable } from './ControlTour';
 import { getPartyColor } from '../lib/constants';
 import { fetchWikipediaPhoto, getCachedPhoto, getStaticPhoto, hasKnownPhoto, getSmartInitials } from '../lib/candidatePhotos';
 

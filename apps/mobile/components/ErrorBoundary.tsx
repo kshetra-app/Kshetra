@@ -5,11 +5,11 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
   ScrollView,
   Share,
   Alert,
 } from 'react-native';
+import { Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import i18next from 'i18next';
 

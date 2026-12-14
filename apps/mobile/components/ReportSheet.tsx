@@ -6,13 +6,11 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
-  TextInput,
-  Modal,
   KeyboardAvoidingView,
   Platform,
   Alert,
 } from 'react-native';
+import { Pressable, TextInput, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import {
   REPORT_REASONS,

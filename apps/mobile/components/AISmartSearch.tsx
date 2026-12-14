@@ -4,11 +4,10 @@ import {
   View,
   Text,
   StyleSheet,
-  Pressable,
-  TextInput,
   ActivityIndicator,
   ScrollView,
 } from 'react-native';
+import { Pressable, TextInput } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { sendAIChat } from '../lib/aiService';
 import { getUnifiedConstituenciesForState, type UnifiedConstituency } from '../lib/stateDataAdapter';

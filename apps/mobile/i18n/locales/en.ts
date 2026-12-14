@@ -2,6 +2,16 @@
  * English (en) — Base translation
  */
 const en =  {
+  "controlTour": {
+    "title": "Show me the controls",
+    "tap": "Tap the highlighted button to use this action.",
+    "field": "Tap here to start typing.",
+    "toggle": "Tap to change this setting.",
+    "expand": "Tap to see or hide the options.",
+    "choose": "Tap to select this option.",
+    "link": "Tap to open the link.",
+    "empty": "No labelled controls are visible here. Scroll or open a menu and try again."
+  },
   "mapTour": {
     "title": "Show me the map",
     "intro": "Watch the hand to learn how to zoom, move and explore. You can replay this from the guide.",

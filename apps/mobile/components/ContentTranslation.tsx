@@ -1,6 +1,7 @@
 import { requireOptionalNativeModule } from 'expo';
 import { useRef, useState } from 'react';
-import { ActivityIndicator, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Linking, StyleSheet, Text, View } from 'react-native';
+import { Pressable } from './ControlTour';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../lib/theme';
 

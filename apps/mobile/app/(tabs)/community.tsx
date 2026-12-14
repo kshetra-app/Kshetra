@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { View, Text, StyleSheet, Pressable, TextInput } from 'react-native';
+import { View, Text, StyleSheet, } from 'react-native';
+import { Pressable, TextInput } from '../../components/ControlTour';
 import { useFeedStore } from '../../stores/feed';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';

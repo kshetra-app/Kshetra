@@ -5,13 +5,11 @@ import {
   View, 
   Text, 
   StyleSheet, 
-  Modal, 
-  Pressable, 
-  TextInput, 
   FlatList, 
   ActivityIndicator, 
   Alert 
 } from 'react-native';
+import { Pressable, TextInput, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import type { BroadcastQaThread } from '@kshetra/shared';
 

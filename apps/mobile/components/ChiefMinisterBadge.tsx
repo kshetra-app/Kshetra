@@ -9,7 +9,8 @@
  *   compact    — if true, renders a smaller inline strip (for map overlay)
  */
 import React, { memo, useState, useCallback, useEffect } from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, } from 'react-native';
+import { Pressable } from './ControlTour';
 import CandidateAvatar from './CandidateAvatar';
 import PhotoViewerModal from './PhotoViewerModal';
 import { getChiefMinister, getPrimeMinister } from '../lib/chiefMinisters';

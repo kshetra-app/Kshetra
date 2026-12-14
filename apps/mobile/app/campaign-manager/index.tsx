@@ -1,7 +1,8 @@
 import { ChoiceMenu, CompactToolbar, ToolbarButton } from '../../components/CompactToolbar';
 import React, { useCallback, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
+import { Pressable } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack } from 'expo-router';
 import { useResponsive } from '../../lib/responsive';

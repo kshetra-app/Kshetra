@@ -8,9 +8,6 @@ import {
   View,
   Text,
   StyleSheet,
-  Modal,
-  Pressable,
-  TextInput,
   FlatList,
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -19,6 +16,7 @@ import {
   StatusBar,
   Keyboard,
 } from 'react-native';
+import { Pressable, TextInput, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import FeedAttachment from './FeedAttachment';
