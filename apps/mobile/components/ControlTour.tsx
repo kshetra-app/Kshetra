@@ -458,6 +458,17 @@ export function TourHost({
                 />
                 <GuideHand
                   from={origin.current}
+                  fromAbove={
+                    y + (step.purpose === 'vertical' ? 164 : 110) >
+                    guideHeight(
+                      Platform.OS === 'android',
+                      height,
+                      Dimensions.get('screen').height,
+                      top,
+                      bottom,
+                    ) -
+                      bottom
+                  }
                   key={iteration + '-' + index}
                   x={x}
                   y={y}

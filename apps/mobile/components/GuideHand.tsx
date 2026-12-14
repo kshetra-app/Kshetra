@@ -87,6 +87,7 @@ export default function GuideHand({
   gesture,
   reduced,
   mirrored = false,
+  fromAbove = false,
   from,
 }: {
   x: number;
@@ -94,6 +95,7 @@ export default function GuideHand({
   gesture: 'zoom' | 'drag' | 'tap' | 'scroll';
   reduced: boolean;
   mirrored?: boolean;
+  fromAbove?: boolean;
   from?: { x: number; y: number };
 }) {
   const progress = useRef(new Animated.Value(0)).current;
@@ -195,6 +197,7 @@ export default function GuideHand({
             ),
           },
           { scaleX: mirrored ? -1 : 1 },
+          { scaleY: fromAbove ? -1 : 1 },
         ],
       }}
     >
