@@ -5,6 +5,7 @@ import {
   Text,
   StyleSheet,
   Platform,
+  Linking,
   FlatList,
   KeyboardAvoidingView,
   ActivityIndicator,
@@ -26,6 +27,7 @@ interface Message {
   content: string;
   timestamp: number;
   groundingStatus?: 'reference_data_unverified';
+  evidence?: import('../lib/api/endpoints/ai').CivicEvidence;
   isError?: boolean;
 }
 
@@ -94,6 +96,7 @@ export default function AIChatScreen() {
         content: response.response,
         timestamp: Date.now(),
         groundingStatus: response.groundingStatus,
+        evidence: response.evidence,
       };
 
       setMessages((prev) => [...prev, assistantMsg]);
@@ -147,7 +150,16 @@ export default function AIChatScreen() {
         >
           {item.content}
         </Text>
-        {item.groundingStatus === 'reference_data_unverified' && (
+        {item.evidence ? (
+          <Text
+            selectable
+            accessibilityRole={item.evidence.url ? 'link' : 'text'}
+            onPress={item.evidence.url ? () => Linking.openURL(item.evidence!.url!).catch(() => undefined) : undefined}
+            style={[styles.provenanceText, { color: colors.text, textDecorationLine: item.evidence.url ? 'underline' : 'none' }]}
+          >
+            {item.evidence.label} · {new Date(item.evidence.checkedAt).toLocaleString()}
+          </Text>
+        ) : item.groundingStatus === 'reference_data_unverified' && (
           <Text style={[styles.provenanceText, { color: colors.textMuted }]}>
             {t('ai.referenceDataNotVerified', {
               defaultValue: 'Reference data has not been verified against dated sources.',

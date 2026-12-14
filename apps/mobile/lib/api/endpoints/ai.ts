@@ -12,7 +12,14 @@ export interface AIChatRequestDTO {
   stateCode?: string;
 }
 
+export interface CivicEvidence {
+  label: string;
+  checkedAt: string;
+  url?: string;
+}
+
 export interface AIChatResponseDTO {
+  evidence?: CivicEvidence;
   response: string;
   groundingStatus: 'reference_data_unverified';
 }
@@ -35,7 +42,13 @@ function validateAIChatResponse(data: unknown): AIChatResponseDTO {
   if (payload.groundingStatus !== 'reference_data_unverified') {
     throw new ApiValidationError('Invalid AI response: missing reference-data provenance status');
   }
+  const source = payload.evidence as Partial<CivicEvidence> | undefined;
+  const evidence = source && typeof source.label === 'string' && source.label.trim() &&
+    typeof source.checkedAt === 'string' && Number.isFinite(Date.parse(source.checkedAt)) &&
+    (!source.url || source.url === 'https://www.telangana.gov.in/government/council-of-ministers/')
+    ? source as CivicEvidence : undefined;
   return {
+    ...(evidence ? { evidence } : {}),
     response: payload.response,
     groundingStatus: 'reference_data_unverified',
   };

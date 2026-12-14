@@ -602,32 +602,23 @@ function FullMapScreen() {
 
   const selectConstituency = useCallback(
     (acNo: number, acName: string, distName: string) => {
-      if (Number.isNaN(acNo) || acNo == null) return;
+      if (!Number.isInteger(acNo) || acNo < 1) return;
       tapLight();
       const obj = getSelectedConstituencyObject(acNo, acName, distName);
       setSelectedPodium(null);
       setPodiumLoadingForAcNo(acNo);
       setSelected(obj);
       setSheetTab('mla');
-      if (!broadcastMode) {
-        bottomSheetRef.current?.snapToIndex(0);
-        setTimeout(() => {
-          bottomSheetRef.current?.snapToIndex(0);
-        }, 50);
-      }
     },
-    [getSelectedConstituencyObject, broadcastMode],
+    [getSelectedConstituencyObject],
   );
 
-  // Guarantee BottomSheet snaps open reliably on first tap when a constituency is selected
+  // Mount the sheet only with its content. A delayed snap can reopen an
+  // empty native sheet after Reset, a state change, or a rapid dismissal.
+  const showSnapshot = Boolean(selected && stateCode !== 'IN' && !broadcastMode && !mapCompareActive);
   useEffect(() => {
-    if (selected && !broadcastMode) {
-      const timer = setTimeout(() => {
-        bottomSheetRef.current?.snapToIndex(0);
-      }, 50);
-      return () => clearTimeout(timer);
-    }
-  }, [selected?.acNo, broadcastMode]);
+    if (!showSnapshot) setBottomSheetIndex(-1);
+  }, [showSnapshot]);
 
   const BOOTH_ZOOM_THRESHOLD = 12.5;
 
@@ -2134,9 +2125,12 @@ function FullMapScreen() {
       />
 
       {/* Bottom Sheet */}
+      {showSnapshot && selected && (
       <BottomSheet
+        key={stateCode + selected.acNo}
         ref={bottomSheetRef}
-        index={-1}
+        index={0}
+        enableDynamicSizing={false}
         snapPoints={snapPoints}
         style={{ zIndex: 5000 }}
         enablePanDownToClose
@@ -2145,7 +2139,7 @@ function FullMapScreen() {
         onChange={setBottomSheetIndex}
         onClose={() => {
           setBottomSheetIndex(-1);
-          if (!mapCompareActiveRef.current) {
+          if (!mapCompareActiveRef.current && selectedRef.current === selected) {
             setSelected(null);
           }
         }}
@@ -2865,6 +2859,7 @@ function FullMapScreen() {
           );
         })()}
       </BottomSheet>
+      )}
 
       <MapWalkthrough
         map={mapHandle} frame={mapFrame} camera={cameraRef} anchors={tourAnchors}

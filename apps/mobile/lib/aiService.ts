@@ -8,6 +8,7 @@ export interface AIChatMessage {
 }
 
 export interface AIResponse {
+  evidence?: import('./api/endpoints/ai').CivicEvidence;
   response: string;
   groundingStatus: 'reference_data_unverified';
 }
@@ -24,6 +25,7 @@ export async function sendAIChat(
     stateCode: context?.stateCode,
   });
   return {
+    ...(data.evidence ? { evidence: data.evidence } : {}),
     response: data.response,
     groundingStatus: data.groundingStatus,
   };
@@ -39,7 +41,7 @@ export async function getConstituencyAnalysis(
   _margin?: number,
 ): Promise<string> {
   const result = await apiClient.ai.analyzeConstituency(acNo, stateCode);
-  return `Source note: This answer uses bundled reference data without per-record source and date verification.\n\n${result.analysis}`;
+  return `Source note: Check source and date verification before relying on this analysis.\n\n${result.analysis}`;
 }
 
 /** Summarize explicitly labelled app reference values without claiming verification. */
