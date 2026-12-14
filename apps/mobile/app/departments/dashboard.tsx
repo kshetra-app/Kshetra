@@ -8,7 +8,7 @@ import {
   StyleSheet,
   FlatList,
 } from 'react-native';
-import { ScrollView, Pressable } from '../../components/ControlTour';
+import { GuideNote, ScrollView, Pressable } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -129,9 +129,11 @@ export default function DepartmentDashboardScreen() {
         </View>
       )}
 
+      <GuideNote title={t('departments.title')} hint={inbox.length ? t('departments.pendingAlerts', { count: pending }) : t('departments.noAlerts')}>
       <View style={styles.summaryRow}>
         <Text style={styles.summaryText}>{translateScreenLabel("screenLabels.dashboard.value1AlertSValue2AwaitingAcknowledgment", { value1: inbox.length, value2: pending })}</Text>
       </View>
+      </GuideNote>
 
       <FlatList
         data={inbox}

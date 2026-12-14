@@ -50,7 +50,10 @@ import {
 type Target = {
   measureInWindow: (cb: (x: number, y: number, w: number, h: number) => void) => void;
 };
-type Item = { node: Target; describe: () => { name: string; purpose: Purpose } | undefined };
+type Item = {
+  node: Target;
+  describe: () => { name: string; purpose: Purpose; hint?: string } | undefined;
+};
 type Scope = {
   targets: Set<Item>;
   scrollers: Set<() => Promise<ReturnType<typeof scrollBox>>>;
@@ -138,6 +141,37 @@ function useTarget<T extends Target>(
     };
   }, [scope, nav, input, toggle]);
   return attach;
+}
+// An informational stop needs no fake button or action.
+export function GuideNote({
+  title,
+  hint,
+  children,
+}: {
+  title: string;
+  hint: string;
+  children: React.ReactNode;
+}) {
+  const node = useRef<View>(null);
+  const scope = useContext(Context);
+  const nav = useContext(NavigationContext);
+  useEffect(() => {
+    if (!scope || !node.current) return;
+    const item: Item = {
+      node: node.current,
+      describe: () =>
+        nav && !nav.isFocused() ? undefined : { name: title, hint, purpose: 'info' },
+    };
+    scope.targets.add(item);
+    return () => {
+      scope.targets.delete(item);
+    };
+  }, [scope, nav, title, hint]);
+  return (
+    <View ref={node} collapsable={false}>
+      {children}
+    </View>
+  );
 }
 export const Pressable = forwardRef<View, PressableProps>((p, r) => (
   <NativePressable {...p} ref={useTarget(r, p)} />

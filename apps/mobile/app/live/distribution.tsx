@@ -7,7 +7,7 @@ import {
   StyleSheet,
   Share,
 } from 'react-native';
-import { ScrollView, Pressable, TextInput } from '../../components/ControlTour';
+import { GuideNote, ScrollView, Pressable, TextInput } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -43,17 +43,17 @@ export default function DistributionScreen() {
 
   const selected = events.find((e) => e.id === selectedId);
 
-  const hlsUrl = selected?.mediaPlaybackHls ?? 'https://cdn.kshetra.in/live/STREAM/index.m3u8';
+  const hlsUrl = selected?.mediaPlaybackHls;
 
   const embedSnippet = useMemo(
-    () =>
+    () => !hlsUrl ? null :
       `<iframe\n  src="https://embed.kshetra.in/player?src=${encodeURIComponent(hlsUrl)}"\n  width="640" height="360"\n  frameborder="0"\n  allow="autoplay; fullscreen; picture-in-picture"\n  allowfullscreen>\n</iframe>`,
     [hlsUrl],
   );
 
   const srtEndpoint = selected
     ? `srt://ingest-ap-south-1.kshetra.in:8890?streamid=partner/${selected.streamId}`
-    : 'srt://ingest-ap-south-1.kshetra.in:8890?streamid=partner/<stream_id>';
+    : null;
 
   const copy = async (text: string) => {
     try {
@@ -86,7 +86,10 @@ export default function DistributionScreen() {
           <Ionicons name="chevron-back" size={26} color={colors.primary} />
         </Pressable>
         <Text style={styles.title}>{t('lmx.distribution.title')}</Text>
-        <View style={{ width: 26 }} />
+        <Pressable accessibilityRole="button" accessibilityLabel={t('discovery.screenHelp')}
+          onPress={() => setHelpVisible(true)} hitSlop={10}>
+          <Ionicons name="help-circle-outline" size={24} color={colors.primary} />
+        </Pressable>
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}>
@@ -105,6 +108,11 @@ export default function DistributionScreen() {
           ))}
         </ScrollView>
 
+        {!selected ? (
+          <GuideNote title={t('lmx.distribution.title')} hint={t(events.length ? 'lmx.distribution.selectStream' : 'lmx.distribution.noActiveStreams')}>
+            <Text style={{ margin: 20, color: colors.text }}>{t(events.length ? 'lmx.distribution.selectStream' : 'lmx.distribution.noActiveStreams')}</Text>
+          </GuideNote>
+        ) : <>
         {/* 1. YouTube / RTMP relay */}
         <Card icon="logo-youtube" color="#EF4444" title={t('lmx.distribution.youtubeRelay')}
           hint={t('lmx.distribution.youtubeRelayDesc')}>
@@ -116,14 +124,14 @@ export default function DistributionScreen() {
             onChangeText={(t) => { setRelayKey(t); setRelaySaved(false); }}
             autoCapitalize="none"
           />
-          <Pressable style={[styles.btn, relaySaved && styles.btnDone]} onPress={saveRelay}>
+          <Pressable disabled={!relayKey.trim()} style={[styles.btn, { backgroundColor: colors.primary, opacity: relayKey.trim() ? 1 : 0.5 }, relaySaved && styles.btnDone]} onPress={saveRelay}>
             <Ionicons name={relaySaved ? 'checkmark' : 'add-circle'} size={16} color="#FFFFFF" />
             <Text style={styles.btnText}>{relaySaved ? t('lmx.distribution.relayAdded') : t('lmx.distribution.addRelay')}</Text>
           </Pressable>
         </Card>
 
         {/* 2. Embeddable player */}
-        <Card icon="code-slash" color="#14B8A6" title={t('lmx.distribution.embeddablePlayer')}
+        {embedSnippet && <Card icon="code-slash" color="#14B8A6" title={t('lmx.distribution.embeddablePlayer')}
           hint={t('lmx.distribution.embeddablePlayerDesc')}>
           <View style={styles.codeBox}>
             <Text style={styles.code}>{embedSnippet}</Text>
@@ -132,10 +140,10 @@ export default function DistributionScreen() {
             <Ionicons name="copy" size={15} color="#14B8A6" />
             <Text style={styles.copyText}>{t('lmx.distribution.copySnippet')}</Text>
           </Pressable>
-        </Card>
+        </Card>}
 
         {/* 3. SRT endpoint */}
-        <Card icon="git-network" color="#4F8EF7" title={t('lmx.distribution.srtEndpoint')}
+        {srtEndpoint && <Card icon="git-network" color="#4F8EF7" title={t('lmx.distribution.srtEndpoint')}
           hint={t('lmx.distribution.srtEndpointDesc')}>
           <View style={styles.codeBox}>
             <Text style={styles.code}>{srtEndpoint}</Text>
@@ -144,7 +152,7 @@ export default function DistributionScreen() {
             <Ionicons name="copy" size={15} color="#4F8EF7" />
             <Text style={[styles.copyText, { color: '#4F8EF7' }]}>{t('lmx.distribution.copyEndpoint')}</Text>
           </Pressable>
-        </Card>
+        </Card>}
 
         {/* 4. Universal web receiver */}
         <Card icon="tv" color="#F59E0B" title={t('lmx.distribution.webReceiver')}
@@ -156,6 +164,7 @@ export default function DistributionScreen() {
             {translateScreenLabel("screenLabels.distribution.shipsAsASeparateLightweightBuildAppsWeb")}
           </Text>
         </Card>
+        </>}
       </ScrollView>
 
       {/* Contextual Guidance */}

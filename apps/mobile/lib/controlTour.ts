@@ -1,6 +1,6 @@
 export type Box = { x: number; y: number; width: number; height: number };
 export type Purpose =
-  'vertical' | 'horizontal' | 'tap' | 'toggle' | 'field' | 'expand' | 'choose' | 'link';
+  'info' | 'vertical' | 'horizontal' | 'tap' | 'toggle' | 'field' | 'expand' | 'choose' | 'link';
 export type Stop = Box & { name: string; purpose: Purpose; hint?: string };
 
 // Only measure the active viewport. Sorting by row makes the path predictable
