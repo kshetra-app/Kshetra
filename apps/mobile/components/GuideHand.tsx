@@ -91,7 +91,7 @@ export default function GuideHand({
 }: {
   x: number;
   y: number;
-  gesture: 'zoom' | 'drag' | 'tap';
+  gesture: 'zoom' | 'drag' | 'tap' | 'scroll';
   reduced: boolean;
   mirrored?: boolean;
   from?: { x: number; y: number };
@@ -113,7 +113,7 @@ export default function GuideHand({
   }, [progress, reduced]);
 
   const zoom = gesture === 'zoom',
-    drag = gesture === 'drag';
+    drag = gesture === 'drag' || gesture === 'scroll';
   const frames = [0, 0.2, 0.31, 0.5, 0.62, 0.78, 0.94, 1];
   const tween = (outputRange: number[]) =>
     progress.interpolate({ inputRange: frames, outputRange });
@@ -178,14 +178,20 @@ export default function GuideHand({
             translateX: tween(
               zoom
                 ? open(4, 4)
-                : drag
-                  ? [-48, -48, -13, 48, 48, 0, -48, -48]
-                  : [from ? from.x - x : 26, 0, 0, 0, 0, 0, 0, 0],
+                : gesture === 'scroll'
+                  ? open(0, 0)
+                  : drag
+                    ? [-48, -48, -13, 48, 48, 0, -48, -48]
+                    : [from ? from.x - x : 26, 0, 0, 0, 0, 0, 0, 0],
             ),
           },
           {
             translateY: tween(
-              zoom ? open(-12, -34) : [from && !drag ? from.y - y : 12, -2, -9, -2, -2, -9, -2, -2],
+              gesture === 'scroll'
+                ? [48, 48, 13, -48, -48, 0, 48, 48]
+                : zoom
+                  ? open(-12, -34)
+                  : [from && !drag ? from.y - y : 12, -2, -9, -2, -2, -9, -2, -2],
             ),
           },
           { scaleX: mirrored ? -1 : 1 },

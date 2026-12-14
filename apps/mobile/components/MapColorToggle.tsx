@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { Pressable } from './ControlTour';
+import { View, Text, StyleSheet, } from 'react-native';
+import { ScrollView, Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../lib/theme';

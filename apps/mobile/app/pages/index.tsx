@@ -4,13 +4,12 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   RefreshControl,
   Alert,
   Modal,
   ActivityIndicator,
 } from 'react-native';
-import { Switch, Pressable } from '../../components/ControlTour';
+import { ScrollView, Switch, Pressable } from '../../components/ControlTour';
 import { STATES } from '@kshetra/shared';
 import { useActiveStateStore } from '../../stores/activeState';
 import StateSwitcher from '../../components/StateSwitcher';

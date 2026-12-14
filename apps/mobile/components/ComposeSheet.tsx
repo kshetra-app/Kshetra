@@ -10,10 +10,9 @@ import {
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
-  ScrollView,
   Alert,
 } from 'react-native';
-import { Pressable, TextInput, Modal } from './ControlTour';
+import { ScrollView, Pressable, TextInput, Modal } from './ControlTour';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';

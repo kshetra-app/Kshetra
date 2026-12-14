@@ -8,9 +8,8 @@ import {
   Platform,
   Image,
   Keyboard,
-  ScrollView,
-} from 'react-native';
-import { Pressable, TextInput } from '../../components/ControlTour';
+  } from 'react-native';
+import { ScrollView, Pressable, TextInput } from '../../components/ControlTour';
 import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -475,7 +474,7 @@ export default function ExploreScreen() {
               ]}
               onPress={() => setShowFavoritesOnly((v) => !v)}
               accessibilityRole="button"
-              accessibilityLabel={t('explore.favoritesOnly', { defaultValue: 'Favorites' })}
+              accessibilityState={{ checked: showFavoritesOnly }} accessibilityHint={t('explore.noFavoritesSubtitle')} accessibilityLabel={t('explore.favoritesOnly', { defaultValue: 'Favorites' })}
             >
               <Ionicons
                 name={showFavoritesOnly ? 'heart' : 'heart-outline'}

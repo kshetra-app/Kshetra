@@ -7,12 +7,11 @@ import {
   Alert,
   AppState,
   FlatList,
-  ScrollView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
-import { Pressable, Modal } from '../../components/ControlTour';
+import { ScrollView, Pressable, Modal } from '../../components/ControlTour';
 import { Image } from 'expo-image';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';

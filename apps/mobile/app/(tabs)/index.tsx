@@ -8,14 +8,13 @@ import {
   View,
   Text,
   ActivityIndicator,
-  ScrollView,
   Dimensions,
   Image,
   Animated,
   Linking,
   useWindowDimensions,
 } from 'react-native';
-import { Pressable } from '../../components/ControlTour';
+import { ScrollView, Pressable } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';

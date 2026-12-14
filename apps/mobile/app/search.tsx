@@ -235,11 +235,19 @@ export default function GlobalSearchScreen() {
             blurOnSubmit={false}
           />
           {query.length > 0 && (
-            <Pressable onPress={() => setQuery('')}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('common.clear')} onPress={() => setQuery('')}>
               <Ionicons name="close-circle" size={18} color="#4B5563" />
             </Pressable>
           )}
         </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('discovery.tabs.guide')}
+          style={[styles.backBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
+          onPress={() => { Keyboard.dismiss(); setShowDiscoveryHub(true); }}
+        >
+          <Ionicons name="help-circle-outline" size={22} color={colors.primary} />
+        </Pressable>
       </View>
 
       <CompactToolbar>
@@ -320,28 +328,6 @@ export default function GlobalSearchScreen() {
                 </Pressable>
               ))}
             </View>
-          </View>
-
-          {/* Discovery & Guided Pathways */}
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{t('discovery.goalsHeading', { defaultValue: 'Explore by Goal' })}</Text>
-            <Pressable
-              style={[styles.tipCard, { borderColor: colors.goldBorder || colors.border, backgroundColor: colors.surface }]}
-              onPress={() => setShowDiscoveryHub(true)}
-            >
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                <Ionicons name="compass" size={20} color={colors.primary} />
-                <View style={{ flex: 1 }}>
-                  <Text style={[styles.tipText, { marginBottom: 2, color: colors.text }]}>
-                    {t('discovery.hubTitle', { defaultValue: 'POLIGRAM Discovery Hub' })}
-                  </Text>
-                  <Text style={{ fontSize: 11, color: colors.textMuted }}>
-                    {t('discovery.hubSubtitle', { defaultValue: 'Explore goals, all features, and page guidance' })}
-                  </Text>
-                </View>
-                <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
-              </View>
-            </Pressable>
           </View>
 
           {/* Search tips */}

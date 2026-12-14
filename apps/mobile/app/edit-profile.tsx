@@ -7,12 +7,11 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   Platform,
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import { Pressable, TextInput } from '../components/ControlTour';
+import { ScrollView, Pressable, TextInput } from '../components/ControlTour';
 import { Stack, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { selectUserProfileForAccount, useUserProfileStore } from '../stores/userProfile';

@@ -1,7 +1,7 @@
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Switch, Pressable, Modal } from '../../components/ControlTour';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, Switch, Pressable, Modal } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useShareCard } from '../../components/ShareCardPreview';

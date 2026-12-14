@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, ScrollView, Platform, } from 'react-native';
-import { Switch, Pressable } from '../components/ControlTour';
+import { View, Text, StyleSheet, Platform, } from 'react-native';
+import { ScrollView, Switch, Pressable } from '../components/ControlTour';
 import { Stack } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -171,6 +171,7 @@ export default function NotificationSettingsScreen() {
                   </Text>
                 </View>
                 <Switch
+                  accessibilityHint={t(`notificationSettings.types.${notif.category}.description`, { defaultValue: notif.description })}
                   accessibilityLabel={t(`notificationSettings.types.${notif.category}.label`, { defaultValue: notif.label })}
                   value={categories[notif.category] && enabled}
                   onValueChange={() => toggleCategory(notif.category)}

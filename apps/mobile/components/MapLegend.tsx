@@ -4,12 +4,11 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   Dimensions,
   Animated,
   PanResponder,
 } from 'react-native';
-import { Pressable } from './ControlTour';
+import { ScrollView, Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { getPartyColor } from '../lib/constants';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, } from 'react-native';
-import { Pressable } from '../../components/ControlTour';
+import { View, Text, StyleSheet, } from 'react-native';
+import { ScrollView, Pressable } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -55,7 +55,7 @@ export default function MoreScreen() {
             style={[styles.helpTrigger, { backgroundColor: colors.surface, borderColor: colors.border }]}
             onPress={() => router.push('/search')}
             accessibilityRole="button"
-            accessibilityLabel={t('search.title')}
+            accessibilityLabel={t('search.title')} accessibilityHint={t('discovery.features.search.desc')}
           >
             <Ionicons name="search" size={19} color={colors.primary} />
           </Pressable>
@@ -84,7 +84,7 @@ export default function MoreScreen() {
           <View style={styles.sectionWrap}>
             <Pressable accessibilityRole="button"
               style={[styles.groupTrigger, { backgroundColor: colors.surface, borderColor: colors.border }]}
-              onPress={() => go(featuredPagesAndLeaders)}>
+              accessibilityHint={t(featuredPagesAndLeaders.descKey)} onPress={() => go(featuredPagesAndLeaders)}>
               <Text style={[styles.rowTitle, styles.rowTextWrap, { color: colors.text }]}>{t(featuredPagesAndLeaders.titleKey)}</Text>
               <Ionicons name="chevron-forward" size={17} color={colors.textSecondary} />
             </Pressable>
@@ -160,7 +160,7 @@ function GroupedSection({
                 styles.rowItem,
                 !isLast && { borderBottomWidth: 1, borderBottomColor: colors.border + '60' },
               ]}
-              onPress={() => onPress(item)}
+              accessibilityHint={t(item.descKey)} onPress={() => onPress(item)}
             >
               <View style={[styles.rowIconWrap, { backgroundColor: item.color + '15' }]}>
                 <Ionicons

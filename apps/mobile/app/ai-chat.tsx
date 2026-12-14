@@ -8,9 +8,8 @@ import {
   FlatList,
   KeyboardAvoidingView,
   ActivityIndicator,
-  ScrollView,
-} from 'react-native';
-import { Pressable, TextInput } from '../components/ControlTour';
+  } from 'react-native';
+import { ScrollView, Pressable, TextInput } from '../components/ControlTour';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

@@ -4,12 +4,11 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   Linking,
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import { Pressable, TextInput, Modal } from '../ControlTour';
+import { ScrollView, Pressable, TextInput, Modal } from '../ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../lib/theme';

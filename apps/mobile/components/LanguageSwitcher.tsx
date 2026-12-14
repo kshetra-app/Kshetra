@@ -3,9 +3,8 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
-} from 'react-native';
-import { Pressable, Modal } from './ControlTour';
+  } from 'react-native';
+import { ScrollView, Pressable, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../lib/theme';

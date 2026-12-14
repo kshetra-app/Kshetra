@@ -5,7 +5,6 @@ import {
   Modal,
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -15,7 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import { useControlTour } from './ControlTour';
+import { ScrollView, useControlTour } from './ControlTour';
 import { useTheme } from '../lib/theme';
 import {
   DISCOVERY_GOALS,
@@ -214,7 +213,7 @@ export default function DiscoveryHubSheet({
             {section === 'guide' && guide && selectedTopic && (
               <>
                 {guide === context && play && (
-                  <Pressable accessibilityRole="button" onPress={play}
+                  <Pressable accessibilityRole="button" accessibilityLabel={onWalkthrough ? t('mapTour.title') : t('controlTour.title')} onPress={play}
                     style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#123E68', padding: 14, borderRadius: 14 }}>
                     <Ionicons name="play-circle" size={24} color="#67E8F9" />
                     <Text style={{ color: 'white', flex: 1, fontWeight: '700' }}>{onWalkthrough ? t('mapTour.title') : t('controlTour.title')}</Text>

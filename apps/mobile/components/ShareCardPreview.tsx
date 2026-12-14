@@ -1,8 +1,8 @@
 import { createContext, type ReactNode, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, Alert, Image, Platform, ScrollView, Share, StyleSheet, Text, View,
+  ActivityIndicator, Alert, Image, Platform, Share, StyleSheet, Text, View,
 } from 'react-native';
-import { Pressable, Modal } from './ControlTour';
+import { ScrollView, Pressable, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { Image as RemoteImage } from 'expo-image';
 import { File, Paths } from 'expo-file-system';

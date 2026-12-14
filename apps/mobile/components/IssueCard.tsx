@@ -1,6 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { Pressable } from './ControlTour';
+import { View, Text, StyleSheet, } from 'react-native';
+import { ScrollView, Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';

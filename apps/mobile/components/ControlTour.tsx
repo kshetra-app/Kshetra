@@ -21,7 +21,8 @@ import {
   TouchableOpacity as NativeOpacity,
   View,
   Text,
-  ScrollView,
+  ScrollView as NativeScroll,
+  type ScrollViewProps,
   StyleSheet,
   useWindowDimensions,
   PanResponder,
@@ -35,13 +36,17 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import GuideHand from './GuideHand';
-import { visibleStops, type Box, type Stop, type Purpose } from '../lib/controlTour';
+import { scrollBox, visibleStops, type Box, type Stop, type Purpose } from '../lib/controlTour';
 
 type Target = {
   measureInWindow: (cb: (x: number, y: number, w: number, h: number) => void) => void;
 };
 type Item = { node: Target; describe: () => { name: string; purpose: Purpose } | undefined };
-type Scope = { targets: Set<Item>; start: () => void };
+type Scope = {
+  targets: Set<Item>;
+  scrollers: Set<() => Promise<ReturnType<typeof scrollBox>>>;
+  start: () => void;
+};
 const Context = createContext<Scope | null>(null);
 export const useControlTour = () => useContext(Context)?.start;
 
@@ -141,6 +146,7 @@ export const Switch = forwardRef<React.ElementRef<typeof NativeSwitch>, SwitchPr
     r,
     {
       accessibilityLabel: p.accessibilityLabel,
+      accessibilityHint: p.accessibilityHint,
       accessibilityRole: 'switch',
       disabled: p.disabled || !(p.onValueChange || p.onChange),
     },
@@ -154,7 +160,46 @@ Pressable.displayName = 'GuidedPressable';
 TextInput.displayName = 'GuidedInput';
 TouchableOpacity.displayName = 'GuidedOpacity';
 
-function measure(item: Item): Promise<Box | undefined> {
+export type ScrollView = NativeScroll;
+export const ScrollView = forwardRef<NativeScroll, ScrollViewProps>((p, ref) => {
+  const scope = useContext(Context);
+  const nav = useContext(NavigationContext);
+  const inner = useRef<View>(null);
+  const outer = useRef<NativeScroll>(null);
+  const attach = useCallback(
+    (el: NativeScroll | null) => {
+      outer.current = el;
+      if (typeof ref === 'function') return ref(el);
+      if (ref) ref.current = el;
+    },
+    [ref],
+  );
+  useEffect(() => {
+    if (!scope || p.innerViewRef || p.scrollEnabled === false) return;
+    const item = async () => {
+      if (nav && !nav.isFocused()) return;
+      const node = outer.current?.getNativeScrollRef?.(),
+        content = inner.current;
+      if (!node || !content) return;
+      const [viewport, inside] = await Promise.all([measure({ node }), measure({ node: content })]);
+      if (!viewport || !inside || !inner.current) return;
+      return scrollBox(viewport, inside, !!p.horizontal);
+    };
+    scope.scrollers.add(item);
+    return () => {
+      scope.scrollers.delete(item);
+    };
+  }, [nav, scope, p.innerViewRef, p.scrollEnabled, p.horizontal]);
+  return (
+    <NativeScroll
+      {...p}
+      innerViewRef={p.innerViewRef ?? (inner as React.RefObject<View>)}
+      ref={attach}
+    />
+  );
+});
+ScrollView.displayName = 'GuidedScrollView';
+function measure(item: { node: Target }): Promise<Box | undefined> {
   return new Promise((resolve) => {
     const timer = setTimeout(() => resolve(undefined), 400);
     try {
@@ -169,6 +214,9 @@ function measure(item: Item): Promise<Box | undefined> {
   });
 }
 export function Modal({ children, ...props }: ModalProps) {
+  // Standalone dialogs outside the app's tour and inset providers remain native.
+  const parent = useContext(Context);
+  if (!parent) return <NativeModal {...props}>{children}</NativeModal>;
   return (
     <NativeModal {...props}>
       <TourHost dialog translucent={!!props.statusBarTranslucent}>
@@ -241,6 +289,7 @@ export function TourHost({
   const scope = useMemo(
     () => ({
       targets,
+      scrollers: new Set<() => Promise<ReturnType<typeof scrollBox>>>(),
       start: () => {
         Keyboard.dismiss();
         setRun((v) => v + 1);
@@ -274,7 +323,6 @@ export function TourHost({
             ...description,
             ...box,
             y: box.y + (Platform.OS === 'android' && !translucent ? top : 0),
-            item,
           };
         }),
       );
@@ -283,10 +331,23 @@ export function TourHost({
         t('discovery.hubTitle'),
         t('discovery.tabs.guide'),
         t('discovery.screenHelp'),
+        t('discovery.pageHelp.openHelp'),
         t('common.back'),
         t('common.close'),
       ];
-      setSteps(visibleStops(measured, width, height, top, bottom, skip));
+      const available = visibleStops(measured, width, height, top, bottom, skip);
+      const scrolls = await Promise.all([...scope.scrollers].map((fn) => fn()));
+      if (!alive) return;
+      for (const s of scrolls) {
+        if (!s || available.some((v) => v.purpose === s.purpose)) continue;
+        const projected = {
+          ...s,
+          y: s.y + (Platform.OS === 'android' && !translucent ? top : 0),
+          name: t('controlTour.scroll'),
+        };
+        available.push(...visibleStops([projected], width, height, top, bottom, skip));
+      }
+      setSteps(available);
     }, 450);
     return () => {
       alive = false;
@@ -294,10 +355,25 @@ export function TourHost({
       app.remove();
       motion.remove();
     };
-  }, [run, width, height, fontScale, top, bottom, translucent, targets, close, i18n?.language, t]);
+  }, [
+    run,
+    width,
+    height,
+    fontScale,
+    top,
+    bottom,
+    translucent,
+    scope,
+    targets,
+    close,
+    i18n?.language,
+    t,
+  ]);
   const step = steps?.[index];
   const last = index + 1 === (steps?.length ?? 0);
-  const y = step ? step.y + Math.min(step.height / 2, 38) : 0;
+  const y = step
+    ? step.y + (step.purpose === 'vertical' ? step.height / 2 : Math.min(step.height / 2, 38))
+    : 0;
   const x = step ? step.x + step.width / 2 : 0;
   const above = y > height * 0.54;
   const go = (delta: number) => {
@@ -308,7 +384,7 @@ export function TourHost({
   return (
     <Context.Provider value={scope}>
       {children}
-      {dialog && <DialogHandle start={scope.start} />}
+      {dialog && !run && <DialogHandle start={scope.start} />}
       {steps && (
         <NativeModal
           transparent
@@ -337,7 +413,13 @@ export function TourHost({
                   key={iteration + '-' + index}
                   x={x}
                   y={y}
-                  gesture="tap"
+                  gesture={
+                    step.purpose === 'vertical'
+                      ? 'scroll'
+                      : step.purpose === 'horizontal'
+                        ? 'drag'
+                        : 'tap'
+                  }
                   reduced={reduce}
                   mirrored={x > width * 0.65}
                 />
@@ -350,7 +432,7 @@ export function TourHost({
                 { maxHeight: height * 0.4 },
               ]}
             >
-              <ScrollView contentContainerStyle={{ gap: 8, padding: 14 }}>
+              <NativeScroll contentContainerStyle={{ gap: 8, padding: 14 }}>
                 <View style={styles.row}>
                   <Text accessibilityRole="header" style={styles.title}>
                     {step ? step.name : t('controlTour.title')}
@@ -402,7 +484,7 @@ export function TourHost({
                     </Text>
                   </NativePressable>
                 </View>
-              </ScrollView>
+              </NativeScroll>
             </View>
           </View>
         </NativeModal>

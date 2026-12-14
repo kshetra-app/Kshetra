@@ -1,8 +1,8 @@
 import { useShareCard } from '../components/ShareCardPreview';
 import { DiscoveryGuideButton } from '../components/DiscoveryGuideButton';
 import { useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Pressable } from '../components/ControlTour';
+import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, Pressable } from '../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack } from 'expo-router';
 import * as SMS from 'expo-sms';

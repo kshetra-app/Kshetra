@@ -1,5 +1,6 @@
 export type Box = { x: number; y: number; width: number; height: number };
-export type Purpose = 'tap' | 'toggle' | 'field' | 'expand' | 'choose' | 'link';
+export type Purpose =
+  'vertical' | 'horizontal' | 'tap' | 'toggle' | 'field' | 'expand' | 'choose' | 'link';
 export type Stop = Box & { name: string; purpose: Purpose; hint?: string };
 
 // Only measure the active viewport. Sorting by row makes the path predictable
@@ -35,4 +36,27 @@ export function visibleStops(
       seen.add(id);
       return true;
     });
+}
+
+// Only demonstrate overflow on an actual, measured scrolling surface.
+export function scrollBox(
+  view: Box,
+  content: Box,
+  horizontal: boolean,
+): (Box & { purpose: Purpose }) | undefined {
+  if (
+    horizontal
+      ? content.width <= view.width + 2 || view.width < 125
+      : content.height <= view.height + 2 || view.height < 125
+  )
+    return;
+  const width = horizontal ? 124 : 44,
+    height = horizontal ? Math.min(44, view.height) : 124;
+  return {
+    purpose: horizontal ? 'horizontal' : 'vertical',
+    x: view.x + (view.width - width) / 2,
+    y: view.y + (view.height - height) / 2,
+    width,
+    height,
+  };
 }

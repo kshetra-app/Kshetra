@@ -1,6 +1,6 @@
 import { DiscoveryGuideButton } from '../components/DiscoveryGuideButton';
-import { ScrollView, StyleSheet, Text } from 'react-native';
-import { Pressable } from '../components/ControlTour';
+import { StyleSheet, Text } from 'react-native';
+import { ScrollView, Pressable } from '../components/ControlTour';
 import { Stack, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';

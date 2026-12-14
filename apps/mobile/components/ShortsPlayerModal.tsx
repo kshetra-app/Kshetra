@@ -16,7 +16,6 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   FlatList,
   StatusBar,
   Animated,
@@ -27,7 +26,7 @@ import {
   type LayoutChangeEvent,
   type ViewToken,
 } from 'react-native';
-import { Pressable, TextInput, Modal } from './ControlTour';
+import { ScrollView, Pressable, TextInput, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PoliticalShort } from '../data/politicalShortsData';

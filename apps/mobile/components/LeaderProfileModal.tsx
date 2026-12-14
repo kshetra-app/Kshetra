@@ -7,10 +7,9 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   Alert,
 } from 'react-native';
-import { Pressable, Modal } from './ControlTour';
+import { ScrollView, Pressable, Modal } from './ControlTour';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';

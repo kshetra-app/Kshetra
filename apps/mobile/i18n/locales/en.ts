@@ -3,6 +3,9 @@
  */
 const en =  {
   "controlTour": {
+    "scroll": "Scroll",
+    "vertical": "Swipe up or down to see the rest of this section.",
+    "horizontal": "Swipe left or right to see more options.",
     "title": "Show me the controls",
     "tap": "Tap the highlighted button to use this action.",
     "field": "Tap here to start typing.",

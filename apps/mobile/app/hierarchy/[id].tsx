@@ -7,8 +7,8 @@
  */
 import { useEffect, useMemo, useState, type ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, ScrollView, ActivityIndicator, Linking } from 'react-native';
-import { Pressable, TextInput } from '../../components/ControlTour';
+import { View, Text, StyleSheet, ActivityIndicator, Linking } from 'react-native';
+import { ScrollView, Pressable, TextInput } from '../../components/ControlTour';
 import { useLocalSearchParams, Stack } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

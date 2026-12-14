@@ -1,7 +1,7 @@
 import { DiscoveryGuideButton } from './DiscoveryGuideButton';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, ScrollView, Platform } from 'react-native';
-import { Pressable } from './ControlTour';
+import { View, Text, StyleSheet, Platform } from 'react-native';
+import { ScrollView, Pressable } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { PARTY_COLORS, getPartyColor } from '../lib/constants';

@@ -5,10 +5,9 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   Alert,
 } from 'react-native';
-import { Switch, Pressable, TouchableOpacity } from '../../components/ControlTour';
+import { ScrollView, Switch, Pressable, TouchableOpacity } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { usePreferencesStore } from '../../stores/preferences';

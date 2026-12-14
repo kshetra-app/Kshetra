@@ -1,4 +1,4 @@
-import { visibleStops, type Stop } from '../lib/controlTour';
+import { scrollBox, visibleStops, type Stop } from '../lib/controlTour';
 import en from '../i18n/locales/en';
 import te from '../i18n/locales/te';
 import hi from '../i18n/locales/hi';
@@ -47,3 +47,17 @@ it.each(Object.entries({ en, te, hi, as, bn, gu, kn, ml, mr, ne, or, pa, ta }))(
     }
   },
 );
+
+it('demonstrates scrolling only if the contents extend beyond the viewport', () => {
+  const frame = { x: 16, y: 84, width: 312, height: 330 };
+  expect(scrollBox(frame, frame, false)).toBeUndefined();
+  expect(scrollBox(frame, { ...frame, height: 920 }, false)).toMatchObject({
+    purpose: 'vertical',
+    height: 124,
+  });
+  expect(scrollBox(frame, { ...frame, width: 480 }, true)).toMatchObject({
+    purpose: 'horizontal',
+    width: 124,
+  });
+  expect(scrollBox(frame, { ...frame, height: 920 }, true)).toBeUndefined();
+});

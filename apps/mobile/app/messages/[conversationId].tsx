@@ -10,9 +10,8 @@ import {
   Platform,
   Alert,
   Image,
-  ScrollView,
-} from 'react-native';
-import { Pressable, TextInput, Modal } from '../../components/ControlTour';
+  } from 'react-native';
+import { ScrollView, Pressable, TextInput, Modal } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

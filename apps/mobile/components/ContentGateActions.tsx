@@ -4,10 +4,9 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   Alert,
 } from 'react-native';
-import { Pressable, TextInput, Modal } from './ControlTour';
+import { ScrollView, Pressable, TextInput, Modal } from './ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '../stores/auth';
 import { useUserProfileStore } from '../stores/userProfile';

@@ -1,8 +1,8 @@
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, ActivityIndicator, Keyboard, BackHandler } from 'react-native';
-import { Pressable, TextInput } from '../../components/ControlTour';
+import { View, Text, StyleSheet, ActivityIndicator, Keyboard, BackHandler } from 'react-native';
+import { ScrollView, Pressable, TextInput } from '../../components/ControlTour';
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

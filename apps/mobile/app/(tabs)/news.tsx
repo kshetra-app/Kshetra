@@ -7,10 +7,9 @@ import {
   Text,
   StyleSheet,
   FlatList,
-  ScrollView,
   RefreshControl,
   } from 'react-native';
-import { Pressable, TextInput, Modal } from '../../components/ControlTour';
+import { ScrollView, Pressable, TextInput, Modal } from '../../components/ControlTour';
 import { useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';

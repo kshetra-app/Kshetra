@@ -5,9 +5,8 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   } from 'react-native';
-import { Pressable } from '../../components/ControlTour';
+import { ScrollView, Pressable } from '../../components/ControlTour';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import StateSwitcher from '../../components/StateSwitcher';

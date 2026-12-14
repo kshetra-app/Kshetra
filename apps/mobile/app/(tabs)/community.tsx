@@ -145,7 +145,7 @@ export default function CommunityScreen() {
           <Pressable
             style={[styles.headerIconButton, { backgroundColor: colors.background, borderColor: colors.border }]}
             onPress={() => router.push('/notifications')}
-            accessibilityLabel={t('more.tiles.notifications', { defaultValue: 'Notifications' })}
+            accessibilityHint={t('discovery.features.notifications.desc')} accessibilityLabel={t('more.tiles.notifications', { defaultValue: 'Notifications' })}
           >
             <Ionicons name="notifications-outline" size={19} color={colors.text} />
             {notificationUnreadCount > 0 && (
@@ -165,7 +165,7 @@ export default function CommunityScreen() {
               (searchOpen || universalSearchQuery.length > 0) && { borderColor: colors.primary, backgroundColor: colors.primary + '18' },
             ]}
             onPress={() => setSearchOpen((v) => !v)}
-              accessibilityLabel={t('common.search')}
+              accessibilityLabel={t('common.search')} accessibilityHint={searchPlaceholder}
           >
             <Ionicons
               name={searchOpen ? 'close' : 'search'}
@@ -178,7 +178,7 @@ export default function CommunityScreen() {
           <Pressable
             style={[styles.headerIconButton, { backgroundColor: colors.background, borderColor: colors.border }]}
             onPress={() => router.push('/messages' as any)}
-            accessibilityLabel={t('more.tiles.messages', { defaultValue: 'Direct Messages' })}
+            accessibilityHint={t('discovery.features.messages.desc')} accessibilityLabel={t('more.tiles.messages', { defaultValue: 'Direct Messages' })}
           >
             <Ionicons name="paper-plane-outline" size={19} color={colors.text} />
             {dmUnreadCount > 0 && (
@@ -247,6 +247,7 @@ export default function CommunityScreen() {
                   isActive && [styles.pillButtonActive, { backgroundColor: colors.primary }],
                 ]}
                 accessibilityRole="tab"
+                accessibilityHint={t(item.key === 'feed' ? 'discovery.features.communityFeed.desc' : item.key === 'shorts' ? 'discovery.features.shorts.desc' : 'discovery.features.poligramLive.desc')}
                 accessibilityState={{ selected: isActive }}
               >
                 <View style={styles.pillContent}>

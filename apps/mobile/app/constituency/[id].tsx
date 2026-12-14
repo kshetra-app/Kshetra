@@ -17,8 +17,8 @@ import {
 } from '../../lib/historicalPodiumStore';
 import { loadHistoricalResultsForState, getHistoricalResults } from '../../lib/seedDataLoader';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Platform, Image, Alert, Linking, ActivityIndicator } from 'react-native';
-import { Pressable } from '../../components/ControlTour';
+import { View, Text, StyleSheet, Platform, Image, Alert, Linking, ActivityIndicator } from 'react-native';
+import { ScrollView, Pressable } from '../../components/ControlTour';
 import { useLocalSearchParams, Stack, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
