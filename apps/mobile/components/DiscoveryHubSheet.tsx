@@ -34,6 +34,7 @@ export interface DiscoveryHubSheetProps {
   onClose: () => void;
   sourceScreen?: string;
   topic?: string;
+  onWalkthrough?: () => void;
   initialSection?: HubSection;
 }
 
@@ -42,6 +43,7 @@ export default function DiscoveryHubSheet({
   onClose,
   sourceScreen = 'map',
   topic,
+  onWalkthrough,
   initialSection = 'guide',
 }: DiscoveryHubSheetProps) {
   const { t, i18n } = useTranslation();
@@ -208,6 +210,13 @@ export default function DiscoveryHubSheet({
           >
             {section === 'guide' && guide && selectedTopic && (
               <>
+                {guide === context && onWalkthrough && (
+                  <Pressable accessibilityRole="button" onPress={onWalkthrough}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#123E68', padding: 14, borderRadius: 14 }}>
+                    <Ionicons name="play-circle" size={24} color="#67E8F9" />
+                    <Text style={{ color: 'white', flex: 1, fontWeight: '700' }}>{t('mapTour.title')}</Text>
+                  </Pressable>
+                )}
                 {guide === context && (
                   <Text style={[styles.description, { color: colors.textSecondary }]}>
                     {t('discovery.currentScreen', { defaultValue: 'Current Screen' })}

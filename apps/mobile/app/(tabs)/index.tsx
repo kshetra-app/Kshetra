@@ -1,3 +1,4 @@
+import MapWalkthrough, { createTourAnchors } from '../../components/MapWalkthrough';
 import { useShareCard } from '../../components/ShareCardPreview';
 import { constituencyShare } from '../../lib/shareContent';
 import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
@@ -204,6 +205,10 @@ function FullMapScreen() {
   const { colors } = useTheme();
   const { t, i18n } = useTranslation();
   const share = useShareCard();
+  const mapHandle = useRef<any>(null);
+  const mapFrame = useRef<View>(null);
+  const tourAnchors = useMemo(createTourAnchors, []);
+  const [replayTour, setReplayTour] = useState(0);
   const cameraRef = useRef<any>(null);
   const bottomSheetRef = useRef<BottomSheet>(null);
   const [bottomSheetIndex, setBottomSheetIndex] = useState(-1);
@@ -1221,8 +1226,9 @@ function FullMapScreen() {
   const compactMapHeader = mapWidth < 370 || fontScale > 1.25;
 
   return (
-    <View style={styles.container}>
+    <View ref={mapFrame} collapsable={false} style={styles.container}>
       <MapboxGL.MapView
+        mapHandle={mapHandle}
         style={styles.map}
         onTouchStart={handleTouchActivity}
         onTouchMove={handleTouchActivity}
@@ -1549,7 +1555,7 @@ function FullMapScreen() {
                 </Text>
               </Pressable>
               */}
-              <View style={styles.headerState}>
+              <View style={styles.headerState} collapsable={false} ref={tourAnchors.state}>
                 <StateSwitcher fitToolbar />
               </View>
               <LanguageSwitcher compact toolbar iconOnly={compactMapHeader} />
@@ -1650,6 +1656,7 @@ function FullMapScreen() {
       {/* Floating Draggable Map Legend (Moved downwards, fully movable anywhere on screen) */}
       {!broadcastMode && mapChromeVisible && !selectedBooth && (
         <MapLegend
+          guideRef={tourAnchors.legend}
           colorMode={colorMode}
           stateCode={stateCode}
           records={stateConstituencies}
@@ -1780,6 +1787,7 @@ function FullMapScreen() {
       {/* Adaptive Floating Action Controls (Consolidated Draggable Unit with Dynamic Orientation) */}
       {!broadcastMode && mapChromeVisible && (
         <AdaptiveFloatingControls
+          guideRefs={tourAnchors}
           initialX={Dimensions.get('window').width - 60}
           initialY={mapTopOffset + 126}
           stateCode={stateCode}
@@ -2859,7 +2867,17 @@ function FullMapScreen() {
         })()}
       </BottomSheet>
 
+      <MapWalkthrough
+        map={mapHandle} frame={mapFrame} camera={cameraRef} anchors={tourAnchors}
+        stateCode={stateCode} geography={activeGeoJSON} replay={replayTour}
+        available={!broadcastMode && !showSearch && !showCompare && !showDiscoveryHub && !photoViewer && !selectedBooth && !mapCompareActive && !selected && !isScreenImmersive}
+        onTryTap={(coordinate) => handleMapPress({ coordinates: coordinate })}
+      />
       <DiscoveryHubSheet
+        onWalkthrough={!selected && !mapCompareActive && !selectedBooth ? () => {
+          setShowDiscoveryHub(false);
+          setReplayTour(value => value + 1);
+        } : undefined}
         visible={showDiscoveryHub}
         onClose={() => setShowDiscoveryHub(false)}
         sourceScreen="map"

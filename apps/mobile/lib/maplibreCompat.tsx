@@ -85,6 +85,7 @@ try {
   // MapView compat — maps old @rnmapbox/maps prop names to v11 API
   const MapViewCompat = (props: any) => {
     const {
+      mapHandle,
       styleURL,
       logoEnabled,
       attributionEnabled,
@@ -135,6 +136,7 @@ try {
 
     return (
       <ML.Map
+        ref={mapHandle}
         mapStyle={styleURL}
         onPress={wrappedOnPress}
         onRegionDidChange={wrappedOnRegionDidChange}

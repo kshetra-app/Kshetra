@@ -22,6 +22,7 @@ import {
 export { computeControlOrientation, type ControlOrientation };
 
 export interface AdaptiveFloatingControlsProps {
+  guideRefs?: Partial<Record<'compare' | 'reset' | 'tilt', React.Ref<View>>>;
   initialX?: number;
   initialY?: number;
   stateCode: string;
@@ -41,6 +42,7 @@ export interface AdaptiveFloatingControlsProps {
 }
 
 export default function AdaptiveFloatingControls({
+  guideRefs,
   initialX,
   initialY,
   stateCode,
@@ -357,7 +359,7 @@ export default function AdaptiveFloatingControls({
         {/* Compare (State & AC View) */}
         {stateCode !== 'IN' && (
           <View style={styles.actionItem}>
-            <Pressable
+            <Pressable ref={guideRefs?.compare} collapsable={false}
               style={styles.actionItemPressable}
               onPress={() => {
                 tapLight();
@@ -379,7 +381,7 @@ export default function AdaptiveFloatingControls({
         {/* Reset (with Glowing Pulse & Blinking Halo) */}
         {isResetVisible && (
           <View style={styles.actionItem}>
-            <Pressable
+            <Pressable ref={guideRefs?.reset} collapsable={false}
               style={styles.actionItemPressable}
               onPress={handleResetPress}
               accessibilityRole="button"
@@ -426,7 +428,7 @@ export default function AdaptiveFloatingControls({
 
         {/* 3D Mode Toggle (Matching original 3D View button) */}
         <View style={styles.actionItem}>
-          <Pressable
+          <Pressable ref={guideRefs?.tilt} collapsable={false}
             style={styles.actionItemPressable}
             onPress={() => {
               tapLight();

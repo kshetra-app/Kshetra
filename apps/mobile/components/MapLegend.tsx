@@ -152,6 +152,7 @@ const SWING_LEGEND = [
 ];
 
 interface MapLegendProps {
+  guideRef?: React.Ref<View>;
   colorMode?: MapColorMode;
   stateCode?: string;
   records?: UnifiedConstituency[];
@@ -163,6 +164,7 @@ interface MapLegendProps {
 }
 
 export default function MapLegend({
+  guideRef,
   colorMode = 'party',
   stateCode = 'TS',
   records,
@@ -383,7 +385,7 @@ export default function MapLegend({
       ]}
       pointerEvents="box-none"
     >
-      <View style={styles.toggle} {...panResponder.panHandlers}>
+      <View ref={guideRef} collapsable={false} style={styles.toggle} {...panResponder.panHandlers}>
         <Ionicons name="reorder-two" size={14} color="#94A3B8" style={{ marginRight: 2 }} />
         <Ionicons
           name={expanded ? 'close' : 'information-circle'}

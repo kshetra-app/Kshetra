@@ -2,6 +2,21 @@
  * English (en) — Base translation
  */
 const en =  {
+  "mapTour": {
+    "title": "Show me the map",
+    "intro": "Watch the hand to learn how to zoom, move and explore. You can replay this from the guide.",
+    "state": "Tap here to choose India or a state.",
+    "zoom": "Spread two fingers to zoom in. Pinch them together to zoom out.",
+    "drag": "Slide one finger to move the map.",
+    "legend": "Open the legend to see what the colours mean.",
+    "compare": "Compare election results for two constituencies.",
+    "tilt": "Switch between a flat map and a tilted view.",
+    "reset": "Go back one level at a time.",
+    "national": "Tap a state to explore its constituencies.",
+    "local": "Tap a constituency to open its snapshot.",
+    "practice": "Try the tap",
+    "replay": "Replay"
+  },
   "shareCard": {
     "scan": "Scan to open",
     "preview": "Share preview",
