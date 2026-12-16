@@ -23,12 +23,45 @@ def lines_for(page):
         bucket.append(w)
     emit()
     return lines
+def rotated(doc):
+    out=[]
+    seat=None
+    for pg in doc:
+        text=pg.get_text()
+        if 'rptDetailedResults' not in text:continue
+        for part in re.split(r'(?m)(?=^Constituency\s*$|^TOTAL:|^\. )',text):
+            line=' '.join(part.split())
+            m=re.match(r'Constituency\s*\.\s*(\d+)\.\s+(.+)',line)
+            if m:
+                seat=dict(no=int(m[1]),name=re.sub(r' \((SC|ST)\)$','',m[2]),page=pg.number+1,rows=[])
+                continue
+            if not seat:continue
+            rows=seat['rows']
+            m=re.match(r'TOTAL:\s+(\d+) (\d+) (\d+)',line)
+            if m:
+                if (len(rows)>=2 and sorted(x['rank'] for x in rows)==list(range(1,len(rows)+1))
+                    and sum(x['votes'] for x in rows)==int(m[3])==int(m[1])+int(m[2])):
+                    rows.sort(key=lambda r:-r['votes'])
+                    if len(rows)<4 or rows[2]['votes']>rows[3]['votes']:
+                        out.append({**seat,'total':int(m[3]),'rows':rows[:3]})
+                seat=None
+                continue
+            m=re.match(r'\. (.+?) [MF] (\d+) (\d+) ([A-Za-z0-9() .+-]+?) (\d+) (GEN|SC|ST) (\d+) (\d+)\b',line)
+            if m and int(m[2])+int(m[3])==int(m[7]):
+                rows.append(dict(name=m[1],party=m[4].replace(' ',''),age=int(m[5]),votes=int(m[7]),rank=int(m[8])))
+    return out
+
 def parse(path):
     if hashlib.sha256(path.read_bytes()).hexdigest()!=json.loads(path.with_suffix('.json').read_text())['sha256']:
         raise ValueError('PDF digest mismatch')
     results=[]
     seat=None
     with pymupdf.open(path) as doc:
+        if path.stem in ('HR-2005','JH-2005'):
+            seats=rotated(doc)
+            expected=90 if path.stem=='HR-2005' else 81
+            if sorted(x['no'] for x in seats)!=list(range(1,expected+1)):raise ValueError(path)
+            return seats
         for page in doc:
             raw=page.get_text()
             if 'CANDIDATE' not in raw or 'PARTY' not in raw or not ('SEX' in raw or 'GENDER' in raw):continue
