@@ -95,11 +95,11 @@ describe('Constituencies Routes Unit Tests (Exhaustive Branch Coverage)', () => 
     const response = await app.inject('/states/WB/constituencies/210/podium');
     expect(response.statusCode).toBe(200);
     expect(response.json().filter((row: { year: number }) => row.year === 2026)).toEqual([
-      expect.objectContaining({ winner: expect.objectContaining({ name: 'Suvendu Adhikari' }) }),
       expect.objectContaining({
         electionType: 'BYPOLL',
         winner: expect.objectContaining({ name: 'Hasi Rani Rath', votes: 164427 }),
       }),
+      expect.objectContaining({ winner: expect.objectContaining({ name: 'Adhikari Suvendu' }) }),
     ]);
   });
 

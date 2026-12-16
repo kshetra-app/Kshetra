@@ -4,7 +4,7 @@ import pymupdf
 def lines_for(page):
     words=page.get_text('words')
     sex=next((w for w in words if w[4] in ('GENDER','SEX')),None)
-    if not sex or not any(w[4]=='MALE' for w in words):
+    if not sex or not any(w[4] in ('MALE','FEMALE') for w in words):
         return page.get_text(sort=True).splitlines()
     sx,sy=sex[:2]
     lines=[]
@@ -35,8 +35,10 @@ def parse(path):
             if 'POSTAL' not in raw and 'VOTES' not in raw:continue
             for line in lines_for(page):
                 line=' '.join(line.split())
-                if 'as per form 7' in raw.lower() or 'CAND SL.' in raw:
+                if re.search(r'as\s+per\s+form\s+7|CAND\s+SL\.',raw,re.I) or path.stem=='MH-2009':
                     line=re.sub(r'^\d+\s+(\d+)\s+(?=[A-Za-z])',r'\1 ',line)
+                if path.stem in ('GJ-2007','HP-2007') and re.match(r'^\d+\.\s+.*TOTAL ELECTORS',line):
+                    line='Constituency '+line
                 if 'DETAILED RESULTS' in raw and re.fullmatch(r'\d+\.\s+[A-Z][A-Z .()-]*',line):
                     line='Constituency '+line
                 match=re.match(r'Constituency\s*:?\s*(\d+)\s*[.-]\s*(.+)',line,re.I)
@@ -50,6 +52,7 @@ def parse(path):
                     rows=seat['rows']
                     if rows and int(total[1])==sum(r['votes'] for r in rows) and sorted(r['rank'] for r in rows)==list(range(1,len(rows)+1)):
                         seat['total']=int(total[1])
+                        seat['nota']=sum(r['votes'] for r in rows if r['party']=='NOTA')
                         seat['rows']=sorted([r for r in rows if r['party']!='NOTA'],key=lambda r:-r['votes'])
                         if len(seat['rows'])>=2 and (len(seat['rows'])<=3 or seat['rows'][2]['votes']>seat['rows'][3]['votes']):
                             seat['rows']=seat['rows'][:3]
@@ -59,7 +62,9 @@ def parse(path):
                 if path.stem in ('AP-2004','AP-2009') and seat['rows'] and re.fullmatch(r'[A-Z .()@/-]+',line) and not line.startswith(('DETAILED','VALID','CANDIDATE','NO.','GENERAL','SEX','PARTY')):
                     seat['rows'][-1]['name']+=' '+line
                     continue
-                m=re.fullmatch(r'(\d+)\s+\.?\s*(.+?)\s+(?:M|F|MALE|FEMALE|OTHERS|THIRD GENDER)(?!\s+[MF]\s+\d+\s+(?:GEN|SC|ST))\s+(?:(\d+)\s+(?:GEN|GENERAL|SC|ST|OBC)\s+)?(\S+)(?:\s+.*?)?\s+(\d+)\s+(\d+)\s+(\d+)(?:\s+\d+(?:\.\d+)?%?){0,2}',line,re.I)
+                m=re.fullmatch(r'(\d+)\s+\.?\s*(.+?)\s+(?:M|F|MALE|FEMALE|OTHERS|THIRD(?: GENDER)?)(?!\s+[MF]\s+\d+\s+(?:GEN|SC|ST))\s+(\d+)\s+(?:GEN|GENERAL|SC|ST|OBC)\s+(\S+)(?:\s+.*?)?\s+(\d+)\s+(\d+)\s+(\d+)(?:\s+\d+(?:\.\d+)?%?){0,2}',line,re.I)
+                if not m and int(path.stem[-4:])<2009:
+                    m=re.fullmatch(r'(\d+)\s+\.?\s*(.+?)\s+(?:M|F|MALE|FEMALE|OTHERS|THIRD(?: GENDER)?)(?!\s+[MF]\s+\d+\s+(?:GEN|SC|ST))\s+(?:(\d+)\s+(?:GEN|GENERAL|SC|ST|OBC)\s+)?(\S+)(?:\s+.*?)?\s+(\d+)\s+(\d+)\s+(\d+)(?:\s+\d+(?:\.\d+)?%?){0,2}',line,re.I)
                 if m and int(m[5])+int(m[6])==int(m[7]):
                     seat['rows'].append(dict(rank=int(m[1]),name=m[2],party=m[4],votes=int(m[7]),age=int(m[3]) if m[3] else None))
                     continue
@@ -72,7 +77,7 @@ def parse(path):
     return results
 if __name__=='__main__':
     for path in sorted(pathlib.Path(sys.argv[1]).glob('*.pdf')):
-        if path.stem.startswith('LS-'):continue
+        if not re.fullmatch(r'[A-Z]{2}-\d{4}',path.stem) or path.stem.startswith('LS-'):continue
         out=path.with_suffix('.rows')
 
         data=parse(path)

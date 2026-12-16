@@ -1020,6 +1020,18 @@ export async function constituencyRoutes(app: FastifyInstance) {
     return elections.length ? { recentElection: elections[0], elections } : null;
   }
 
+  function reviewedGeneral(state: string, seat: number) {
+    const year = ['AS', 'KL', 'PY', 'TN', 'WB'].includes(state)
+      ? 2026
+      : ['CG', 'MP', 'MZ', 'RJ'].includes(state)
+        ? 2023
+        : null;
+    if (!year) return undefined;
+    return getCitedArchiveElectionData(state, seat)?.elections.find(
+      (row) => row.electionType === 'GENERAL' && row.electionYear === year,
+    );
+  }
+
   function latestWithBypoll(
     state: string,
     seat: number,
@@ -1027,6 +1039,12 @@ export async function constituencyRoutes(app: FastifyInstance) {
     elections: ConstituencyElectionSummary[],
   ) {
     const first = elections[0];
+    if (
+      first?.electionType === 'GENERAL' &&
+      first.electionYear === reviewedGeneral(state, seat)?.electionYear &&
+      (first.electionYear ?? 0) >= (recent?.electionYear ?? 0)
+    )
+      return first;
     if (first?.electionType !== 'BYPOLL' || !first.electionYear) return recent;
     const archive = loadServerPodium(state)?.[seat];
     if (!Array.isArray(archive) || archive.some((row) => row.year > first.electionYear!)) {
@@ -1044,9 +1062,16 @@ export async function constituencyRoutes(app: FastifyInstance) {
     electionRows: ConstituencyElectionSummary[],
     recentElection: ConstituencyElectionSummary | null,
   ) {
-    const existing = electionRows.length ? electionRows : recentElection ? [recentElection] : [];
+    let existing = electionRows.length ? electionRows : recentElection ? [recentElection] : [];
     if (stateCode === 'KA') return existing;
 
+    const general = reviewedGeneral(stateCode, acNo);
+    if (general) {
+      existing = existing.filter(
+        (row) => row.electionYear !== general.electionYear || row.electionType === 'BYPOLL',
+      );
+      existing.push(general);
+    }
     const additions = (getCitedArchiveElectionData(stateCode, acNo, true)?.elections ?? []).filter(
       (contest) =>
         !existing.some(
@@ -1059,7 +1084,7 @@ export async function constituencyRoutes(app: FastifyInstance) {
                 row.winnerVotes === contest.winnerVotes)),
         ),
     );
-    if (!additions.length) return existing;
+    if (!general && !additions.length) return existing;
     const archive = loadServerPodium(stateCode)?.[acNo] ?? [];
     const sequence = (row: ConstituencyElectionSummary) => {
       if (row.electionType !== 'BYPOLL') return 0;

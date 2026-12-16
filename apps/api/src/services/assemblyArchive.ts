@@ -65,7 +65,7 @@ export function loadServerPodium(stateCode: string): any | null {
       }
     }
     // Preserve pre-delimitation contests without assigning them to unrelated modern seats.
-    if (code === 'AP') {
+    if (code === 'AP' || code === 'AS') {
       for (const key of Object.keys(data)) {
         if (key.startsWith('historical-')) delete data[key];
       }

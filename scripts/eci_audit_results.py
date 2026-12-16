@@ -86,8 +86,8 @@ def audit(folder, output):
                         continue
                     name = c.get('historicalConstituencyName') or c.get('constituencyName','')
                     row = (code if code!='LOK-SABHA' else 'QUARANTINED LS',key,y,name)
-                    if code == 'LOK-SABHA' and y!=2024:
-                        emit(*row,'Quarantined synthetic parliamentary result')
+                    if code == 'LOK-SABHA':
+                        emit(*row,'Quarantined synthetic parliamentary result' if y!=2024 else 'Quarantined parliamentary record')
                         continue
                     if c.get('electionType') == 'BYPOLL':
                         url=c.get('resultSourceUrl') or ''
@@ -119,8 +119,13 @@ def audit(folder, output):
                         diffs.append('historic number')
                     if c.get('totalValidVotes') != seat['total']:
                         diffs.append('total')
-                    for i,k in enumerate(slots):
-                        candidate = c.get(k)
+                    tied = len(seat['rows'])==4 and seat['rows'][2]['votes']==seat['rows'][3]['votes']
+                    people=[c.get(k) for k in slots]
+                    if tied:
+                        if people[2] or len(c.get('jointThird',[]))!=2:diffs.append('joint third')
+                        people=people[:2]+c.get('jointThird',[])
+                    for i,candidate in enumerate(people):
+                        k=slots[i] if i<3 else 'jointThird'
                         official = seat['rows'][i] if i<len(seat['rows']) else None
                         if not candidate or not official:
                             if candidate or official:
