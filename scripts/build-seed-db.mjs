@@ -564,9 +564,17 @@ function importHistoricalPodiumResults(db, manifest) {
   let totalContests = 0;
   const insertMany = db.transaction((contests, fallbackState) => {
     for (const c of contests) {
-      const w = c.winner || {};
-      const ru1 = c.firstRunnerUp || {};
-      const ru2 = c.secondRunnerUp || {};
+      const forContest = (person = {}) => {
+        const match = /^https?:\/\/(?:www\.)?myneta\.info\/[^/?#]*?((?:19|20)\d{2})[^/?#]*\//i.exec(person?.affidavitUrl);
+        if (!match || (person.affidavitElectionYear ?? Number(match[1])) === Number(c.electionYear ?? c.year)) {
+          return person || {};
+        }
+        const { name, party, votes, voteShare, localizedNames, localizedParties } = person;
+        return { name, party, votes, voteShare, localizedNames, localizedParties };
+      };
+      const w = forContest(c.winner);
+      const ru1 = forContest(c.firstRunnerUp);
+      const ru2 = forContest(c.secondRunnerUp);
 
       const locNames = JSON.stringify({
         winner: w.localizedNames || null,

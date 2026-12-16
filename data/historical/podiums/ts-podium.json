@@ -27247,7 +27247,7 @@
     {
       "year": 2021,
       "electionType": "BYPOLL",
-      "resultSourceUrl": "https://web.archive.org/web/20211102142106/https://results.eci.gov.in/ResultAcByeNov2021/ConstituencywiseS2931.htm",
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIps5d0LSgBbgj8cnlEOhz95SOxguKKp2ScsY8sHMA8HpLR2Ii0jnH760iu7Drt5VsVJkCgYyzn7nbC2S1HayUJxgteEJZpnNQHOyBfuzIscP#page=2",
       "delimitationId": "4",
       "totalValidVotes": 204929,
       "constituencyName": "Huzurabad",
@@ -35006,7 +35006,7 @@
     {
       "year": 2020,
       "electionType": "BYPOLL",
-      "resultSourceUrl": "https://web.archive.org/web/20201110153258/https://results.eci.gov.in/ACBYETRENDS2020/ConstituencywiseS2941.htm",
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIp2bm0UfRfwtsOImic2QPnsgTVUjwBEdwkYtSLPfvVkO5w5RwnaBHk47%2BvuYQfw4Jylan%2Fs7hBn8ZFcpomYJbUCpn%2BSv1wOYkyrG97yND7s5#page=2",
       "delimitationId": "4",
       "totalValidVotes": 164115,
       "constituencyName": "Dubbak",
@@ -49234,7 +49234,8 @@
         ],
         "selfMovableAssets": 3750507,
         "spouseMovableAssets": 9413071,
-        "affidavitDocumentUrl": "https://affidavit.eci.gov.in/affidavit-pdf-download/eyJpdiI6IndRWCtNSlYya28xL1c5SGt0d3F0OWc9PSIsInZhbHVlIjoiZldpeHdWNFhIWlVDLzg2UnVOZ1pscHJ4aksyRjc4ZG1WYWdabHBvaEpodG10UjUxNTlyMC9uSm1LbGcveVRmdGMwUUtrM3NNeTNvRXB2TENtV0hlYzNRYVFxaHo2MGM0dmpxb080SytUQUFNZGY4OTZPK0hIUXBTTjN2cVd1V3NnNFR0QUJnODRZczRIRlp1d2picXVmZ2EyOVZxWjVJZnE2dGRhODN6dGhBPSIsIm1hYyI6IjBjMGYzYzM1NWYxZWQxYTkyMTc1YmExYmEwM2VlNDZjOWI3MjQ4NzIxZjhkMzJmMGQyNzUzZjIyNGU5OGNjYzkiLCJ0YWciOiIifQ%3D%3D"
+        "affidavitDocumentUrl": "https://affidavit.eci.gov.in/affidavit-pdf-download/eyJpdiI6IndRWCtNSlYya28xL1c5SGt0d3F0OWc9PSIsInZhbHVlIjoiZldpeHdWNFhIWlVDLzg2UnVOZ1pscHJ4aksyRjc4ZG1WYWdabHBvaEpodG10UjUxNTlyMC9uSm1LbGcveVRmdGMwUUtrM3NNeTNvRXB2TENtV0hlYzNRYVFxaHo2MGM0dmpxb080SytUQUFNZGY4OTZPK0hIUXBTTjN2cVd1V3NnNFR0QUJnODRZczRIRlp1d2picXVmZ2EyOVZxWjVJZnE2dGRhODN6dGhBPSIsIm1hYyI6IjBjMGYzYzM1NWYxZWQxYTkyMTc1YmExYmEwM2VlNDZjOWI3MjQ4NzIxZjhkMzJmMGQyNzUzZjIyNGU5OGNjYzkiLCJ0YWciOiIifQ%3D%3D",
+        "affidavitElectionYear": 2025
       }
     },
     {
@@ -57174,7 +57175,8 @@
         "photoVerified": true,
         "profession": "Business",
         "selfImmovableAssets": 14700000,
-        "spouseImmovableAssets": 0
+        "spouseImmovableAssets": 0,
+        "affidavitElectionYear": 2024
       },
       "firstRunnerUp": {
         "name": "Dr. Vamsha Tilak T. N.",
@@ -57193,7 +57195,8 @@
         "totalAssets": 56654246,
         "totalLiabilities": 0,
         "selfImmovableAssets": 40000000,
-        "spouseImmovableAssets": 4000000
+        "spouseImmovableAssets": 4000000,
+        "affidavitElectionYear": 2024
       },
       "secondRunnerUp": {
         "name": "Niveditha Sayanna",
@@ -57213,7 +57216,8 @@
         "totalAssets": 8542500,
         "totalLiabilities": 8635454,
         "selfImmovableAssets": 0,
-        "spouseImmovableAssets": 0
+        "spouseImmovableAssets": 0,
+        "affidavitElectionYear": 2024
       }
     },
     {
@@ -70339,7 +70343,7 @@
     {
       "year": 2021,
       "electionType": "BYPOLL",
-      "resultSourceUrl": "https://web.archive.org/web/20210516192308/https://results.eci.gov.in/ACBYEResult2021/ConstituencywiseS2987.htm?ac=87",
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIqRU%2FrSAY7N%2BhJFSyua2AyFxU4%2BYwHLfJ84cGX73SDccEkdvZyuOG1wX8T7klwesG%2BFosyR8sb0GqZ09O%2BQ9rQkqPN9Qw6KGDh9sdHrTU%2B%2F0jYw6%2B2eX2Mtbsc9hqWU4Vg%3D%3D#page=2",
       "delimitationId": "4",
       "totalValidVotes": 190362,
       "constituencyName": "Nagarjuna Sagar",
@@ -72066,7 +72070,7 @@
     {
       "year": 2019,
       "electionType": "BYPOLL",
-      "resultSourceUrl": "https://web.archive.org/web/20191026080910/http://results.eci.gov.in/ACBYEOCT2019/ConstituencywiseS2989.htm",
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIlYjSwAOyysEnTtgZiiwAMbcQS73vtbsKj5PebP4UMlnMFA4c8%2BxlWlN%2F1cSKNUN8Jijos1PREbzmK4458acNZijruH1xXTfXliVvL%2Bc%2B9Lj#page=2",
       "delimitationId": "4",
       "totalValidVotes": 200248,
       "constituencyName": "Huzurnagar",
@@ -75270,7 +75274,7 @@
     {
       "year": 2022,
       "electionType": "BYPOLL",
-      "resultSourceUrl": "https://raw.githubusercontent.com/in-rolls/eci_results/main/data/raw/eci_reports/byelections/2022_07-12/Telangana_93-Munugode_AC_Index_Card_Report_Excel.xlsx",
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrKYmDkymls029Lm0PXkYmit2kyi67ldMJvTnDEQ9axaDWFWXDNOPsfAZfAyUuDV6TdydYsG3hXV4jW%2Bgydw3Pctz9zSCFO9feH8ClWE3RPsCQKw3%2BjVGk53hqTcsIMYPd59rqNIRoTdFyDzXZMpXGg%3D#page=2",
       "delimitationId": "4",
       "totalValidVotes": 225392,
       "constituencyName": "Munugode",

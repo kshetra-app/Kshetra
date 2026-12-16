@@ -7,13 +7,14 @@ url = 'https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-r
 def extract(doc):
     results=[]
     seat=None
+    state=None
     for pg in doc:
         words=pg.get_text('words')
         group=[]
         def process():
             if not group or not seat:
                 return
-            numbers=[w[4] for w in group if 332<w[0]<445 and w[4].isdigit()][-3:]
+            numbers=[w[4] for w in group if 280<w[0]<445 and w[4].isdigit()][-3:]
             if len(numbers)!=3 or int(numbers[0])+int(numbers[1])!=int(numbers[2]):
                 return
             votes=int(numbers[2])
@@ -27,7 +28,7 @@ def extract(doc):
                 results.append({**seat,'total':votes,'rows':candidates[:3]})
             else:
                 tokens=[w[4] for w in group]
-                if 'NOTA' in tokens:
+                if 'NOTA' in tokens or 'Nota' in tokens:
                     name=party='NOTA'
                     age=None
                 else:
@@ -47,8 +48,10 @@ def extract(doc):
                 group=[]
                 line=' '.join(a[4] for a in words if abs(a[1]-y)<2)
                 m=re.search(r'Constituency:\s*(\d+)\s*\.\s*(.*?)\s*\(\s*Total Electors',line)
-                seat=dict(no=int(m[1]),name=m[2],page=pg.number+1,rows=[]) if m else None
-            elif (x<60 and t.isdigit()) or (t=='TOTAL' and 200<x<230):
+                if m and int(m[1])==1:
+                    state=' '.join(a[4] for a in words if y-34<a[1]<y-5)
+                seat=dict(state=state,no=int(m[1]),name=m[2],page=pg.number+1,rows=[]) if m else None
+            elif (x<60 and t.isdigit()) or (t=='TOTAL' and 165<x<260):
                 process()
                 group=[w]
             elif group:

@@ -70,7 +70,10 @@ describe('Constituencies Routes Unit Tests (Exhaustive Branch Coverage)', () => 
       winner: { name: 'Saidi Reddy Shanampudi', votes: 113095, party: 'TRS' },
       firstRunnerUp: { votes: 69737 },
       marginWinnerToRunnerUp1: 43358,
-      resultSourceUrl: expect.stringContaining('results.eci.gov.in/ACBYEOCT2019'),
+      secondRunnerUp: { votes: 2697 },
+      resultSourceUrl: expect.stringMatching(
+        /^https:\/\/www\.eci\.gov\.in\/eci-backend\/public\/api\/download\?url=.+#page=2$/,
+      ),
     });
     expect(
       summary.json().data.find((seat: { acNo: number }) => seat.acNo === 89).history,

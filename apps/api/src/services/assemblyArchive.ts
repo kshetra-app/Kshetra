@@ -20,6 +20,34 @@ const telanganaResultSources = new Map([
 ]);
 const serverPodiumCache = new Map<string, any>();
 
+// Older imports matched on name alone. Never present a different election's
+// filing as evidence for this contest. Leave official result fields intact.
+export function guardFilingYear(candidate: Record<string, unknown>, year: number) {
+  if (typeof candidate?.affidavitUrl !== 'string') return;
+  const match = /^https?:\/\/(?:www\.)?myneta\.info\/[^/?#]*?((?:19|20)\d{2})[^/?#]*\//i.exec(
+    candidate.affidavitUrl,
+  );
+  // Some later by-elections are published inside the prior general election's directory.
+  if (!match || (candidate.affidavitElectionYear ?? Number(match[1])) === year) return;
+  for (const key of [
+    'affidavitUrl',
+    'education',
+    'profession',
+    'criminalCases',
+    'seriousCriminalCases',
+    'caseDetails',
+    'totalAssets',
+    'totalLiabilities',
+    'selfMovableAssets',
+    'selfImmovableAssets',
+    'spouseMovableAssets',
+    'spouseImmovableAssets',
+  ]) {
+    delete candidate[key];
+  }
+  if (!candidate.photoVerified) delete candidate.photoUrl;
+}
+
 export function loadServerPodium(stateCode: string): any | null {
   const code = stateCode.toUpperCase();
   if (!/^[A-Z]{2}$/.test(code)) return null;
@@ -28,6 +56,14 @@ export function loadServerPodium(stateCode: string): any | null {
   if (!fs.existsSync(file)) return null;
   try {
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const contests of Object.values(data)) {
+      if (!Array.isArray(contests)) continue;
+      for (const contest of contests) {
+        for (const slot of ['winner', 'firstRunnerUp', 'secondRunnerUp']) {
+          guardFilingYear(contest[slot], Number(contest.year));
+        }
+      }
+    }
     // Preserve pre-delimitation contests without assigning them to unrelated modern seats.
     if (code === 'AP') {
       for (const key of Object.keys(data)) {
