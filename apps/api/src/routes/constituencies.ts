@@ -590,7 +590,7 @@ export async function constituencyRoutes(app: FastifyInstance) {
 
             return {
               ...row,
-              recentElection: latestWithBypoll(recentElection, elections),
+              recentElection: latestWithBypoll(code, row.acNo, recentElection, elections),
               elections,
               election2023,
               ...statistics,
@@ -674,7 +674,7 @@ export async function constituencyRoutes(app: FastifyInstance) {
 
       return {
         ...brief,
-        recentElection: latestWithBypoll(recentElection, elections),
+        recentElection: latestWithBypoll(code, brief.acNo, recentElection, elections),
         elections,
         election2023,
       };
@@ -1021,13 +1021,21 @@ export async function constituencyRoutes(app: FastifyInstance) {
   }
 
   function latestWithBypoll(
+    state: string,
+    seat: number,
     recent: ConstituencyElectionSummary | null,
     elections: ConstituencyElectionSummary[],
   ) {
-    return elections.reduce((latest, row) => {
-      if (row.electionType !== 'BYPOLL' || !row.electionYear) return latest;
-      return row.electionYear >= (latest?.electionYear ?? 0) ? row : latest;
-    }, recent);
+    const first = elections[0];
+    if (first?.electionType !== 'BYPOLL' || !first.electionYear) return recent;
+    const archive = loadServerPodium(state)?.[seat];
+    if (!Array.isArray(archive) || archive.some((row) => row.year > first.electionYear!)) {
+      return recent;
+    }
+    if (archive.some((row) => row.year === first.electionYear && row.beforeSameYearGeneral)) {
+      return recent;
+    }
+    return first.electionYear >= (recent?.electionYear ?? 0) ? first : recent;
   }
 
   function withHistoricalByElections(
@@ -1052,10 +1060,15 @@ export async function constituencyRoutes(app: FastifyInstance) {
         ),
     );
     if (!additions.length) return existing;
+    const archive = loadServerPodium(stateCode)?.[acNo] ?? [];
+    const sequence = (row: ConstituencyElectionSummary) => {
+      if (row.electionType !== 'BYPOLL') return 0;
+      return archive.some((c: any) => c.year === row.electionYear && c.beforeSameYearGeneral)
+        ? -1
+        : 1;
+    };
     return [...existing, ...additions].sort(
-      (a, b) =>
-        (b.electionYear ?? 0) - (a.electionYear ?? 0) ||
-        Number(b.electionType === 'BYPOLL') - Number(a.electionType === 'BYPOLL'),
+      (a, b) => (b.electionYear ?? 0) - (a.electionYear ?? 0) || sequence(b) - sequence(a),
     );
   }
 
@@ -1166,7 +1179,8 @@ export async function constituencyRoutes(app: FastifyInstance) {
             .sort(
               (left: any, right: any) =>
                 right.year - left.year ||
-                Number(right.electionType === 'BYPOLL') - Number(left.electionType === 'BYPOLL'),
+                Number(right.electionType === 'BYPOLL' && !right.beforeSameYearGeneral) -
+                  Number(left.electionType === 'BYPOLL' && !left.beforeSameYearGeneral),
             );
           const latest = ordered[0];
           if (!latest) return [];

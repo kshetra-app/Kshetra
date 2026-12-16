@@ -29,7 +29,7 @@ def check_counting_page(url, contest):
     totals.sort(reverse=True)
     return totals[:3]==[(contest[k]['votes'],norm(contest[k]['name'])) for k in slots]
 
-def check_card(url):
+def check_card(url, contest):
     import io, urllib.request
     if not url.startswith('https://www.eci.gov.in/eci-backend/public/'):
         return []
@@ -48,6 +48,12 @@ def check_card(url):
         try:
             rows=[[x for x in row if x is not None] for row in book.active.values]
             candidates=[r for r in rows if len(r)==10 and str(r[2]).lower() in ('male','female','third')]
+            if contest.get('unopposed'):
+                if (len(candidates)==1 and int(candidates[0][9])==0
+                    and norm(candidates[0][1])==norm(contest['winner']['name'])
+                    and any(len(r)>2 and r[1]=='Contested' and int(r[-1])==1 for r in rows)):
+                    return [(None,int(candidates[0][3]))]
+                return []
             if any(int(r[7])+int(r[8])!=int(r[9]) for r in candidates):
                 return []
             return sorted([(int(r[9]),int(r[3])) for r in candidates],reverse=True)[:3]
@@ -90,9 +96,9 @@ def audit(folder, output):
                                 if check_counting_page(url,c):
                                     emit(*row,'By-election names and votes agree',url)
                                     continue
-                                card=check_card(url)
-                                if card and card==[(c[k]['votes'],c[k]['age']) for k in slots if c.get(k)]:
-                                    emit(*row,'By-election votes and ages agree',url)
+                                card=check_card(url,c)
+                                if card and card==[(c[k].get('votes'),c[k]['age']) for k in slots if c.get(k)]:
+                                    emit(*row,'Unopposed winner and age agree' if c.get('unopposed') else 'By-election votes and ages agree',url)
                                     continue
                             except Exception as error:
                                 print(code,key,y,str(error)[:100])

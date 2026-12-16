@@ -231,9 +231,7 @@ describe('Constituencies Routes Unit Tests (Exhaustive Branch Coverage)', () => 
         winnerName,
         winnerParty: 'INC',
         margin,
-        resultSourceUrl: expect.stringContaining(
-          `/Karnataka-${acNo}-`,
-        ),
+        resultSourceUrl: expect.stringContaining(`/Karnataka-${acNo}-`),
       });
       expect(seat.history[1]).toMatchObject({ year: 2023, electionType: 'GENERAL' });
       const contest = await app.inject(`/states/KA/constituencies/${acNo}/podium`);
@@ -272,6 +270,25 @@ describe('Constituencies Routes Unit Tests (Exhaustive Branch Coverage)', () => 
       totalValidVotes: 80332,
       notaVotes: 2247,
     });
+  });
+
+  it('keeps later general results first and avoids vote figures for unopposed winners', async () => {
+    for (const [state, acNo, votes] of [
+      ['HR', 21, 90006],
+      ['JH', 31, 119372],
+    ] as const) {
+      const summary = await app.inject(`/states/${state}/podium-summary`);
+      const seat = summary.json().data.find((s: { acNo: number }) => s.acNo === acNo);
+      expect(seat.history[0].electionType).not.toBe('BYPOLL');
+      expect(seat.history[1]).toMatchObject({ year: 2024, electionType: 'BYPOLL' });
+      const detail = await app.inject(`/states/${state}/constituencies/${acNo}/podium`);
+      expect(detail.json()[0].winner.votes).toBe(votes);
+    }
+    const sk = await app.inject('/states/SK/constituencies/7/podium');
+    const result = sk.json().find((row: { unopposed?: boolean }) => row.unopposed);
+    expect(result.winner.name).toBe('ADITYA GOLAY (TAMANG)');
+    expect(result.winner.votes).toBeUndefined();
+    expect(result.firstRunnerUp).toBeNull();
   });
 
   it('serves separate Karnataka portraits and filings for candidates with the same name', async () => {
