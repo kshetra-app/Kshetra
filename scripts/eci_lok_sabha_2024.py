@@ -52,7 +52,7 @@ def extract(doc,year=2024):
                 if m and int(m[1])==1:
                     state=' '.join(a[4] for a in words if y-34<a[1]<y-5)
                 seat=dict(state=state,no=int(m[1]),name=m[2],page=pg.number+1,rows=[]) if m else None
-            elif (x<60 and t.isdigit()) or (t=='TOTAL' and 165<x<260):
+            elif (x<60 and t.isdigit()) or (t=='TOTAL' and 165<x<275):
                 process()
                 group=[w]
             elif group:

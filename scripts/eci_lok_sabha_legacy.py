@@ -23,7 +23,7 @@ def extract(doc,summary):
     for pg in summary:
         text=' '.join(pg.get_text(sort=True).split())
         m=re.search(r'STATE/UT\s*:\s*(.+?) CODE\s*:\s*(\w+) CONSTITUENCY\s*:\s*(.+?) NO\s*:\s*(\d+)',text)
-        v=re.search(r'Winner.*?(\d+) Runner up.*?(\d+) MARGIN\s*:\s*(\d+)',text,re.I)
+        v=re.search(r'Winner.*?\b(\d{4,})\b.*?Runner up.*?\b(\d{4,})\b.*?MARGIN\s*:\s*(\d+)',text,re.I)
         if m and v and int(v[1])-int(v[2])==int(v[3]):
             key=(int(m[4]),int(v[1]),int(v[2]))
             if key in lookup:raise ValueError('Ambiguous constituency')
@@ -33,8 +33,14 @@ def extract(doc,summary):
     for pg in doc:
         raw=pg.get_text(sort=True)
         if 'rptDetailedResults' not in raw:continue
+        continuation=False
         for line in raw.splitlines():
             line=' '.join(line.split())
+            if not line:continue
+            if continuation and re.match(r'^[A-Z(]',line) and not line.startswith(('TOTAL:', 'ELECTORS', 'VALID VOTES','Constituency')):
+                rows[-1]['name']+=' '+line
+                continue
+            continuation=False
             m=re.fullmatch(r'Constituency\s*:?\s*(\d+)\s*\.?\s+(.+)',line)
             if m:
                 seat=dict(no=int(m[1]),name=m[2],page=pg.number+1,rows=[])
@@ -54,10 +60,11 @@ def extract(doc,summary):
                 continue
             m=re.fullmatch(r'(\d+)\s*\.\s+(.+)\s+[MF]\s+(\d+)\s+(?:SC|ST|GEN)\s+(\S+)\s+(\d+)\s+(\d+)\s+(\d+)',line)
             if m and int(m[5])+int(m[6])==int(m[7]):
+                continuation=True
                 rows.append(dict(rank=int(m[1]),name=m[2],age=int(m[3]),party=m[4],votes=int(m[7])))
                 continue
             m=re.fullmatch(r'(\d+)\s*\.\s+(.+)\s+[MF]\s+(\S+)\s+(\d+)\s+[\d.]+%',line)
-            if m:rows.append(dict(rank=int(m[1]),name=m[2],party=m[3],votes=int(m[4])))
+            if m:continuation=True;rows.append(dict(rank=int(m[1]),name=m[2],party=m[3],votes=int(m[4])))
     return out
 
 if __name__=='__main__':

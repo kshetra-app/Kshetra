@@ -18,6 +18,11 @@ def read_tables(doc,year):
                 no=next((int(a[4]) for a in line if 95<a[0]<117 and a[4].isdigit()),None)
                 if no==1:
                     state=' '.join(a[4] for a in words if y-30<a[1]<y-5 and a[0]<210)
+                    if state in ('','NAME') and pg.number:
+                        # State heading can be orphaned at the bottom of the preceding page.
+                        label=doc[pg.number-1].get_text(sort=True).strip().splitlines()[-1].strip()
+                        if label not in ('Kerala','Rajasthan','Haryana'):raise ValueError((year,pg.number,label))
+                        state=label
                 name=' '.join(a[4] for a in line if 119<=a[0]<225 and a[4]!='.')
                 seat=dict(state=state,no=no,name=name,page=pg.number+1,rows=[])
                 continue
@@ -28,9 +33,13 @@ def read_tables(doc,year):
                 seat=None
                 continue
             if w[4]=='TOTAL:':
-                if seat['state'] and seat['no'] and sum(r['votes'] for r in rows)==nums[2] and [r['rank'] for r in rows]==list(range(1,len(rows)+1)):
+                if seat['state'] and seat['no'] and sum(r['votes'] for r in rows)==nums[2] and (
+                    sorted(r['rank'] for r in rows)==list(range(1,len(rows)+1)) or
+                    (year==2014 and seat['name'] in ('Akola','Chennai South','Chennai central','Kheri','Dhaurahra')
+                     and len({r['rank'] for r in rows})==len(rows) and all(r['votes']>0 for r in rows))
+                ):
                     rows=sorted([r for r in rows if r['party']!='NOTA'],key=lambda r:-r['votes'])
-                    if len(rows)>=3 and (len(rows)==3 or rows[2]['votes']>rows[3]['votes']):
+                    if len(rows)>=2 and (len(rows)<=3 or rows[2]['votes']>rows[3]['votes']):
                         results.append({**seat,'total':nums[2],'rows':rows[:3]})
                 seat=None
                 continue
