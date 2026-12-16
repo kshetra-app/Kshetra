@@ -142,7 +142,7 @@ export default function AIChatScreen() {
             item.role === 'user' && styles.userText,
           ]}
         >
-          {item.content}
+          {item.role === 'assistant' ? item.content.replace(/^#{1,6} +/gm, '').replace(/^ *[*-] +/gm, '• ').replace(/\*\*([^*\n]+)\*\*/g, '$1') : item.content}
         </Text>
         {item.evidence ? (
           <Text

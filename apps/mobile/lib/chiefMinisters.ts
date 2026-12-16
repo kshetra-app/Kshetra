@@ -1,1 +1,1 @@
-export * from '@kshetra/shared/src/chiefMinisters';
+export * from '../../../packages/shared/src/chiefMinisters';

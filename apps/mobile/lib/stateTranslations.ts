@@ -1,4 +1,4 @@
-import { STATE_TRANSLATIONS } from '@kshetra/shared/src/stateNames';
+import { STATE_TRANSLATIONS } from '../../../packages/shared/src/stateNames';
 export { STATE_TRANSLATIONS };
 
 function containsNonAsciiCharacters(value: string): boolean {
