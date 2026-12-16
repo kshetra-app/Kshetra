@@ -90,6 +90,9 @@ test('does not invent a minister when the two government sources disagree', asyn
 test('India chat supports general political explanations, Parliament, and switches of state', async () => {
   const national = await civicContext('What is federalism?', 'IN');
   expect(indiaPrompt(national!)).toContain('background knowledge');
+  expect(indiaPrompt(national!)).toContain(
+    'Credit archive totals to the Poligram Assembly archive',
+  );
   expect((await civicContext('How does the Lok Sabha work?', 'TS', 1))?.text).toContain(
     'Parliament snapshot',
   );
