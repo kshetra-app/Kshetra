@@ -28,6 +28,12 @@ export function loadServerPodium(stateCode: string): any | null {
   if (!fs.existsSync(file)) return null;
   try {
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    // Preserve pre-delimitation contests without assigning them to unrelated modern seats.
+    if (code === 'AP') {
+      for (const key of Object.keys(data)) {
+        if (key.startsWith('historical-')) delete data[key];
+      }
+    }
     const boundary = assemblyArchiveBoundaryYears.get(code);
     if (code === 'TS' || boundary) {
       for (const contests of Object.values(data)) {
