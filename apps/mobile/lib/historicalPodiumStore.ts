@@ -119,7 +119,7 @@ export function sanitizeContestWithSeed(
   acNoOrName: number | string,
   contest: HistoricalPodiumContest,
 ): HistoricalPodiumContest {
-  if (!contest || IS_LIVE_ENVIRONMENT) return contest;
+  if (!contest || IS_LIVE_ENVIRONMENT || contest.electionType === 'BYPOLL') return contest;
   try {
     const { getUnifiedConstituenciesForState } = require('./stateDataAdapter');
     const consts = getUnifiedConstituenciesForState(stateCode);
@@ -561,7 +561,10 @@ export function getCandidatePodiumDetail(
   electionType?: HistoricalPodiumContest['electionType'],
 ): { candidate: CandidatePodiumDetail | null; contest: HistoricalPodiumContest | null } {
   const contests = getHistoricalPodiumForConstituency(stateCode, acNoOrName);
-  const match = contests.find(c => c.year === year && (!electionType || c.electionType === electionType)) || null;
+  const sameYear = contests.filter(c => c.year === year);
+  const match = electionType === 'BYPOLL'
+    ? sameYear.find(c => c.electionType === 'BYPOLL')
+    : sameYear.find(c => c.electionType !== 'BYPOLL') ?? (!electionType ? sameYear[0] : undefined);
   if (!match) return { candidate: null, contest: null };
 
   let candidate: CandidatePodiumDetail | null = null;

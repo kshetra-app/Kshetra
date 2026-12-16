@@ -20,12 +20,15 @@ def export(folder, output):
                     raise ValueError((year,identity))
                 seen.add(identity)
                 rows=seat['rows']
-                if sum(x['votes'] for x in rows)>seat['total'] or rows!=sorted(rows,key=lambda r:-r['votes']):
+                if seat.get('unopposed'):
+                    if len(rows)!=1 or rows[0]['votes'] is not None or hashlib.sha256((folder/'Surat-2024.pdf').read_bytes()).hexdigest()!=seat['sha256']:
+                        raise ValueError(identity)
+                elif sum(x['votes'] for x in rows)>seat['total'] or rows!=sorted(rows,key=lambda r:-r['votes']):
                     raise ValueError(identity)
                 for place,c in enumerate(rows,1):
                     if not c['party'] or not c['name'] or c['party'].upper()=='NOTA':
                         raise ValueError(identity)
-                    writer.writerow([year,*identity,seat['name'],place,c['name'],c['party'],c['votes'],c.get('age'),seat['total'],seat['page'],seat.get('summaryPage'),sources[0]['url']+'#page='+str(seat['page']),'For review'])
+                    writer.writerow([year,*identity,seat['name'],place,c['name'],c['party'],c['votes'],c.get('age'),seat['total'],seat['page'],seat.get('summaryPage'),seat.get('url',sources[0]['url'])+'#page='+str(seat['page']),'Unopposed' if seat.get('unopposed') else 'For review'])
             print(year,len(seen))
 
 if __name__=='__main__':

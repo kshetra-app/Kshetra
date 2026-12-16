@@ -590,7 +590,7 @@ export async function constituencyRoutes(app: FastifyInstance) {
 
             return {
               ...row,
-              recentElection,
+              recentElection: latestWithBypoll(recentElection, elections),
               elections,
               election2023,
               ...statistics,
@@ -674,7 +674,7 @@ export async function constituencyRoutes(app: FastifyInstance) {
 
       return {
         ...brief,
-        recentElection,
+        recentElection: latestWithBypoll(recentElection, elections),
         elections,
         election2023,
       };
@@ -1020,6 +1020,16 @@ export async function constituencyRoutes(app: FastifyInstance) {
     return elections.length ? { recentElection: elections[0], elections } : null;
   }
 
+  function latestWithBypoll(
+    recent: ConstituencyElectionSummary | null,
+    elections: ConstituencyElectionSummary[],
+  ) {
+    return elections.reduce((latest, row) => {
+      if (row.electionType !== 'BYPOLL' || !row.electionYear) return latest;
+      return row.electionYear >= (latest?.electionYear ?? 0) ? row : latest;
+    }, recent);
+  }
+
   function withHistoricalByElections(
     stateCode: string,
     acNo: number,
@@ -1043,7 +1053,9 @@ export async function constituencyRoutes(app: FastifyInstance) {
     );
     if (!additions.length) return existing;
     return [...existing, ...additions].sort(
-      (a, b) => (b.electionYear ?? 0) - (a.electionYear ?? 0),
+      (a, b) =>
+        (b.electionYear ?? 0) - (a.electionYear ?? 0) ||
+        Number(b.electionType === 'BYPOLL') - Number(a.electionType === 'BYPOLL'),
     );
   }
 
@@ -1151,7 +1163,11 @@ export async function constituencyRoutes(app: FastifyInstance) {
             .filter(
               (contest: any) => Number.isInteger(contest?.year) && contest?.winner?.party?.trim(),
             )
-            .sort((left: any, right: any) => right.year - left.year);
+            .sort(
+              (left: any, right: any) =>
+                right.year - left.year ||
+                Number(right.electionType === 'BYPOLL') - Number(left.electionType === 'BYPOLL'),
+            );
           const latest = ordered[0];
           if (!latest) return [];
 

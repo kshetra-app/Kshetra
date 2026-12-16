@@ -4,7 +4,7 @@ import pymupdf
 
 url = 'https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/33-Constituency-Wise-Detailed-Result.pdf'
 
-def extract(doc):
+def extract(doc,year=2024):
     results=[]
     seat=None
     state=None
@@ -14,7 +14,8 @@ def extract(doc):
         def process():
             if not group or not seat:
                 return
-            numbers=[w[4] for w in group if 280<w[0]<445 and w[4].isdigit()][-3:]
+            numbers=[w[4] for w in group if 280<w[0]<445 and w[4].isdigit()]
+            numbers=numbers[:3] if year==2019 else numbers[-3:]
             if len(numbers)!=3 or int(numbers[0])+int(numbers[1])!=int(numbers[2]):
                 return
             votes=int(numbers[2])
@@ -67,6 +68,18 @@ if __name__=='__main__':
             path.write_bytes(r.read())
     with pymupdf.open(path) as doc:
         rows=extract(doc)
+    surat=url.rsplit('/',1)[0]+'/2A-Constituency-Data-Summery-Report-For-pc-Surat.pdf'
+    with urllib.request.urlopen(urllib.request.Request(surat,headers={'User-Agent':'Mozilla/5.0'}),timeout=60) as response:
+        data=response.read()
+    with pymupdf.open(stream=data,filetype='pdf') as summary:
+        text=' '.join(summary[0].get_text(sort=True).split())
+        if not all(t in text for t in ['GUJARAT','SURAT','24','BHARATIYA JANATA MUKESHKUMAR WINNER (UNOPPOSED ELECTION) - PARTY CHANDRAKAANT DALAL']):
+            raise ValueError('Review Surat summary')
+    if len(rows)!=542 or any(r['state']=='Gujarat' and r['no']==24 for r in rows):
+        raise ValueError('Review national seat coverage')
+    (folder/'Surat-2024.pdf').write_bytes(data)
+    rows.append(dict(state='Gujarat',no=24,name='Surat',page=1,total=None,unopposed=True,url=surat,
+                     sha256=hashlib.sha256(data).hexdigest(),rows=[dict(name='Mukeshkumar Chandrakaant Dalal',party='BJP',votes=None)]))
     print(len(rows))
     path.with_suffix('.json').write_text(json.dumps(dict(url=url,sha256=hashlib.sha256(path.read_bytes()).hexdigest())))
     path.with_suffix('.rows').write_text(json.dumps(rows))

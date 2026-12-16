@@ -9,6 +9,52 @@ slots = ('winner', 'firstRunnerUp', 'secondRunnerUp')
 def norm(value):
     return re.sub(r'[\W_]', '', str(value).casefold())
 
+def check_counting_page(url, contest):
+    import html, urllib.request
+    if not re.fullmatch(r'(?:https://web\.archive\.org/web/\d+/)?https://results\.eci\.gov\.in/ResultAcBye[A-Za-z]+\d{4}/Constituencywise[A-Za-z0-9]+\.htm',url):
+        return False
+    if str(contest['year'])+'/Constituencywise' not in url:
+        return False
+    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=30) as response:
+        page=response.read().decode('utf8')
+    totals=[]
+    for row in re.findall('<tr[^>]*>(.*?)</tr>',page,re.S|re.I):
+        cells=[html.unescape(re.sub('<[^>]+>','',t)).strip() for t in re.findall('<td[^>]*>(.*?)</td>',row,re.S|re.I)]
+        if len(cells)!=7 or not cells[0].isdigit() or norm(cells[1]) in ('nota','noneoftheabove'):
+            continue
+        evm,postal,votes=map(int,cells[3:6])
+        if evm+postal!=votes:
+            return False
+        totals.append((votes,norm(cells[1])))
+    totals.sort(reverse=True)
+    return totals[:3]==[(contest[k]['votes'],norm(contest[k]['name'])) for k in slots]
+
+def check_card(url):
+    import io, urllib.request
+    if not url.startswith('https://www.eci.gov.in/eci-backend/public/'):
+        return []
+    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=30) as response:
+        raw=response.read()
+    if raw.startswith(b'%PDF'):
+        import pymupdf
+        with pymupdf.open(stream=raw,filetype='pdf') as doc:
+            text=' '.join(doc[1].get_text(sort=True).split()).split('Total EVM',1)[1]
+            ages=re.findall(r'(?:Male|Female) (\d+) ',text)
+            totals=[int(v) for g,b,v in re.findall(r'\b(\d+) (\d+) (\d+)\b',text) if int(g)+int(b)==int(v)]
+            return list(zip(totals,map(int,ages)))[:3]
+    if raw.startswith(b'PK'):
+        import openpyxl
+        book=openpyxl.load_workbook(io.BytesIO(raw),data_only=True,read_only=True)
+        try:
+            rows=[[x for x in row if x is not None] for row in book.active.values]
+            candidates=[r for r in rows if len(r)==10 and str(r[2]).lower() in ('male','female','third')]
+            if any(int(r[7])+int(r[8])!=int(r[9]) for r in candidates):
+                return []
+            return sorted([(int(r[9]),int(r[3])) for r in candidates],reverse=True)[:3]
+        finally:
+            book.close()
+    return []
+
 def audit(folder, output):
     index = defaultdict(list)
     for path in folder.glob('*.rows'):
@@ -38,6 +84,18 @@ def audit(folder, output):
                         emit(*row,'Quarantined synthetic parliamentary result')
                         continue
                     if c.get('electionType') == 'BYPOLL':
+                        url=c.get('resultSourceUrl') or ''
+                        if '--check-cards' in sys.argv:
+                            try:
+                                if check_counting_page(url,c):
+                                    emit(*row,'By-election names and votes agree',url)
+                                    continue
+                                card=check_card(url)
+                                if card and card==[(c[k]['votes'],c[k]['age']) for k in slots if c.get(k)]:
+                                    emit(*row,'By-election votes and ages agree',url)
+                                    continue
+                            except Exception as error:
+                                print(code,key,y,str(error)[:100])
                         emit(*row,'By-election evidence required')
                         continue
                     state = 'LS' if code=='LOK-SABHA' else 'AP' if code == 'TS' and y <= 2014 else code

@@ -27294,14 +27294,16 @@
         "name": "Eatala Rajender",
         "party": "BJP",
         "votes": 107022,
-        "voteShare": 51.96
+        "voteShare": 51.96,
+        "age": 57
       },
       "firstRunnerUp": {
         "name": "Gellu Srinivas Yadav",
         "party": "TRS",
         "votes": 83167,
         "voteShare": 40.38,
-        "marginToWinner": 23855
+        "marginToWinner": 23855,
+        "age": 38
       },
       "secondRunnerUp": {
         "name": "Balmoor Venkat Narsing Rao",
@@ -27309,7 +27311,8 @@
         "votes": 3014,
         "voteShare": 1.46,
         "marginToWinner": 104008,
-        "marginToFirstRunnerUp": 80153
+        "marginToFirstRunnerUp": 80153,
+        "age": 29
       }
     },
     {
@@ -35069,14 +35072,16 @@
         "name": "Madhavaneni Raghunandan Rao",
         "party": "BJP",
         "votes": 63352,
-        "voteShare": 38.47
+        "voteShare": 38.47,
+        "age": 55
       },
       "firstRunnerUp": {
         "name": "Solipeta Sujatha",
         "party": "TRS",
         "votes": 62273,
         "voteShare": 37.82,
-        "marginToWinner": 1079
+        "marginToWinner": 1079,
+        "age": 51
       },
       "secondRunnerUp": {
         "name": "Cheruku Srinivas Reddy",
@@ -35084,7 +35089,8 @@
         "votes": 22196,
         "voteShare": 13.48,
         "marginToWinner": 41156,
-        "marginToFirstRunnerUp": 40077
+        "marginToFirstRunnerUp": 40077,
+        "age": 49
       }
     },
     {
@@ -70455,14 +70461,16 @@
         "name": "Nomula Bhagath",
         "party": "TRS",
         "votes": 89804,
-        "voteShare": 47.05
+        "voteShare": 47.05,
+        "age": 36
       },
       "firstRunnerUp": {
         "name": "Kunduru Janareddy",
         "party": "INC",
         "votes": 70932,
         "voteShare": 37.16,
-        "marginToWinner": 18872
+        "marginToWinner": 18872,
+        "age": 74
       },
       "secondRunnerUp": {
         "name": "Dr. Panugothu Ravi",
@@ -70470,7 +70478,8 @@
         "votes": 7676,
         "voteShare": 4.02,
         "marginToWinner": 82128,
-        "marginToFirstRunnerUp": 63256
+        "marginToFirstRunnerUp": 63256,
+        "age": 36
       }
     },
     {
@@ -72185,14 +72194,16 @@
         "name": "Saidi Reddy Shanampudi",
         "party": "TRS",
         "votes": 113095,
-        "voteShare": 56.34
+        "voteShare": 56.34,
+        "age": 45
       },
       "firstRunnerUp": {
         "name": "Nalamada Padmavathi Reddy",
         "party": "INC",
         "votes": 69737,
         "voteShare": 34.74,
-        "marginToWinner": 43358
+        "marginToWinner": 43358,
+        "age": 51
       },
       "secondRunnerUp": {
         "name": "Sapavath Suman",
@@ -72200,7 +72211,8 @@
         "votes": 2697,
         "voteShare": 1.34,
         "marginToWinner": 110398,
-        "marginToFirstRunnerUp": 67040
+        "marginToFirstRunnerUp": 67040,
+        "age": 32
       }
     },
     {
@@ -75388,20 +75400,23 @@
       "winner": {
         "name": "Koosukuntla Prabhakar Reddy",
         "party": "TRS",
-        "votes": 97006
+        "votes": 97006,
+        "age": 62
       },
       "firstRunnerUp": {
         "name": "Komatireddy Rajgopal Reddy",
         "party": "BJP",
         "votes": 86697,
-        "marginToWinner": 10309
+        "marginToWinner": 10309,
+        "age": 55
       },
       "secondRunnerUp": {
         "name": "Palvai Sravanthi",
         "party": "INC",
         "votes": 23906,
         "marginToWinner": 73100,
-        "marginToFirstRunnerUp": 62791
+        "marginToFirstRunnerUp": 62791,
+        "age": 48
       }
     },
     {

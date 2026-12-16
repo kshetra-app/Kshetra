@@ -56,7 +56,7 @@ if __name__=='__main__':
         path=folder/f'LS-{year}.pdf'
         path.write_bytes(data)
         with pymupdf.open(path) as doc:
-            rows=extract(doc) if year==2019 else read_tables(doc,year)
+            rows=extract(doc,year) if year==2019 else read_tables(doc,year)
         path.with_suffix('.json').write_text(json.dumps(dict(url=url,sha256=hashlib.sha256(data).hexdigest())))
         path.with_suffix('.rows').write_text(json.dumps(rows))
         print(year,len(rows),flush=True)

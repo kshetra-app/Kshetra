@@ -208,7 +208,7 @@ describe('Constituencies Routes Unit Tests (Exhaustive Branch Coverage)', () => 
             year: 2024,
             electionType: 'BYPOLL',
             margin,
-            resultSourceUrl: expect.stringContaining('old.eci.gov.in'),
+            resultSourceUrl: expect.stringContaining(`/Karnataka-${acNo}-`),
           }),
           expect.objectContaining({ year: 2023, electionType: 'GENERAL' }),
         ]),
@@ -221,8 +221,8 @@ describe('Constituencies Routes Unit Tests (Exhaustive Branch Coverage)', () => 
     expect(response.statusCode).toBe(200);
     const seats = response.json().data;
     for (const [acNo, winnerName, margin, count, thirdPlaceVotes] of [
-      [24, 'Umesh Hullappa Meti', 22332, 178531, 521],
-      [107, 'Samarth Shamanur Mallikarjuna', 5708, 158318, 18975],
+      [24, 'Umesh Hullappa Meti', 22332, 177073, 521],
+      [107, 'Samarth Shamanur Mallikarjuna', 5708, 157807, 18975],
     ] as const) {
       const seat = seats.find((row: { acNo: number }) => row.acNo === acNo);
       expect(seat.history[0]).toMatchObject({
@@ -232,7 +232,7 @@ describe('Constituencies Routes Unit Tests (Exhaustive Branch Coverage)', () => 
         winnerParty: 'INC',
         margin,
         resultSourceUrl: expect.stringContaining(
-          `/https://results.eci.gov.in/ResultAcByeMay2026/ConstituencywiseS10${acNo}.htm`,
+          `/Karnataka-${acNo}-`,
         ),
       });
       expect(seat.history[1]).toMatchObject({ year: 2023, electionType: 'GENERAL' });
@@ -254,6 +254,23 @@ describe('Constituencies Routes Unit Tests (Exhaustive Branch Coverage)', () => 
         margin: 22332,
       },
       election2023: { winnerName: 'Meti. Hullappa. Yamanappa', winnerVotes: 79336 },
+    });
+  });
+
+  it('keeps same-year contests distinct and does not invent a third candidate', async () => {
+    const summary = await app.inject('/states/TN/podium-summary');
+    const seat = summary.json().data.find((s: { acNo: number }) => s.acNo === 35);
+    expect(seat.history[0]).toMatchObject({ year: 2026, electionType: 'BYPOLL' });
+    expect(seat.history[1].year).toBe(2026);
+    expect(seat.history[1].electionType).not.toBe('BYPOLL');
+    const result = await app.inject('/states/GJ/constituencies/145/podium');
+    expect(result.json()[0]).toMatchObject({
+      electionType: 'BYPOLL',
+      winner: { votes: 55481 },
+      firstRunnerUp: { votes: 24851 },
+      secondRunnerUp: null,
+      totalValidVotes: 80332,
+      notaVotes: 2247,
     });
   });
 
