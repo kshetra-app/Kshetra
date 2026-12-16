@@ -445,7 +445,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 66,
       "votes": 69032,
       "voteShare": 36.11
     },
@@ -484,7 +484,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 44,
       "votes": 58797,
       "voteShare": 30.75,
       "marginToWinner": 10235
@@ -524,7 +524,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": 57,
+      "age": 52,
       "votes": 55543,
       "voteShare": 29.05,
       "marginToWinner": 13489,
@@ -586,7 +586,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 56,
       "votes": 76935,
       "voteShare": 37.98
     },
@@ -625,7 +625,7 @@
         "ne": "CPM"
       },
       "sex": "M",
-      "age": null,
+      "age": 39,
       "votes": 43264,
       "voteShare": 21.36,
       "marginToWinner": 33671
@@ -665,7 +665,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": 56,
+      "age": 51,
       "votes": 38234,
       "voteShare": 18.87,
       "marginToWinner": 38701,
@@ -728,7 +728,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "F",
-      "age": null,
+      "age": 34,
       "votes": 79383,
       "voteShare": 43.3
     },
@@ -767,7 +767,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 54,
+      "age": 49,
       "votes": 58259,
       "voteShare": 31.78,
       "marginToWinner": 21124,
@@ -817,7 +817,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "F",
-      "age": null,
+      "age": 36,
       "votes": 21666,
       "voteShare": 11.82,
       "marginToWinner": 57717,
@@ -871,7 +871,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 56,
       "votes": 99064,
       "voteShare": 49.37
     },
@@ -910,7 +910,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "F",
-      "age": null,
+      "age": 45,
       "votes": 92526,
       "voteShare": 46.11,
       "marginToWinner": 6538
@@ -950,7 +950,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 60,
       "votes": 2863,
       "voteShare": 1.43,
       "marginToWinner": 96201,
@@ -1145,7 +1145,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 53,
       "votes": 106414,
       "voteShare": 47.04
     },
@@ -1184,7 +1184,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 42,
+      "age": 37,
       "votes": 106136,
       "voteShare": 46.92,
       "marginToWinner": 278,
@@ -1232,7 +1232,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 33,
       "votes": 3523,
       "voteShare": 1.56,
       "marginToWinner": 102891,
@@ -1286,7 +1286,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 39,
+      "age": 34,
       "votes": 93851,
       "voteShare": 46.05,
       "education": "Secondary Examination 10th Passed From Board of Secondary Education Rajasthan, Ajmer, Shri Nehru Baal Vatika Higher Secondary School Nohar in 1998",
@@ -1334,7 +1334,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 35,
       "votes": 80124,
       "voteShare": 39.31,
       "marginToWinner": 13727
@@ -1374,7 +1374,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 57,
       "votes": 13312,
       "voteShare": 6.53,
       "marginToWinner": 80539,
@@ -1428,7 +1428,7 @@
         "ne": "CPM"
       },
       "sex": "M",
-      "age": null,
+      "age": 41,
       "votes": 82204,
       "voteShare": 40.67
     },
@@ -1467,7 +1467,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 57,
+      "age": 52,
       "votes": 59051,
       "voteShare": 29.21,
       "marginToWinner": 23153,
@@ -1516,7 +1516,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 52,
       "votes": 37574,
       "voteShare": 18.59,
       "marginToWinner": 44630,
@@ -1703,7 +1703,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 69,
       "votes": 75128,
       "voteShare": 47.58
     },
@@ -1742,7 +1742,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 82,
       "votes": 68938,
       "voteShare": 43.66,
       "marginToWinner": 6190
@@ -1782,7 +1782,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 57,
       "votes": 6563,
       "voteShare": 4.16,
       "marginToWinner": 68565,
@@ -1836,7 +1836,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "F",
-      "age": null,
+      "age": 47,
       "votes": 73174,
       "voteShare": 47.7
     },
@@ -1875,7 +1875,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 68,
       "votes": 66113,
       "voteShare": 43.1,
       "marginToWinner": 7061
@@ -1915,7 +1915,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 57,
       "votes": 4969,
       "voteShare": 3.24,
       "marginToWinner": 68205,
@@ -2102,7 +2102,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 49,
+      "age": 44,
       "votes": 72822,
       "voteShare": 42.12,
       "education": "M.B.A. (Health Service Managment), Karnataka State Open University 2012, B.A. Usmaniya open University, Haidarabad 1995,",
@@ -2150,7 +2150,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 58,
       "votes": 61969,
       "voteShare": 35.84,
       "marginToWinner": 10853
@@ -2190,7 +2190,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 57,
       "votes": 23892,
       "voteShare": 13.82,
       "marginToWinner": 48930,
@@ -2244,7 +2244,7 @@
         "ne": "CPM"
       },
       "sex": "M",
-      "age": null,
+      "age": 60,
       "votes": 72376,
       "voteShare": 40.5
     },
@@ -2283,7 +2283,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 68,
       "votes": 48480,
       "voteShare": 27.13,
       "marginToWinner": 23896
@@ -2323,7 +2323,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 69,
+      "age": 64,
       "votes": 42973,
       "voteShare": 24.04,
       "marginToWinner": 29403,
@@ -2386,7 +2386,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 43,
       "votes": 86917,
       "voteShare": 45.3
     },
@@ -2425,7 +2425,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 55,
       "votes": 78254,
       "voteShare": 40.79,
       "marginToWinner": 8663
@@ -2465,7 +2465,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 26,
       "votes": 8305,
       "voteShare": 4.33,
       "marginToWinner": 78612,
@@ -2519,7 +2519,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "F",
-      "age": null,
+      "age": 41,
       "votes": 70020,
       "voteShare": 39.45
     },
@@ -2558,7 +2558,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 46,
       "votes": 51936,
       "voteShare": 29.26,
       "marginToWinner": 18084
@@ -2598,7 +2598,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 73,
       "votes": 50492,
       "voteShare": 28.45,
       "marginToWinner": 19528,
@@ -3059,7 +3059,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 56,
       "votes": 71201,
       "voteShare": 38.56
     },
@@ -3098,7 +3098,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": 65,
+      "age": 61,
       "votes": 59320,
       "voteShare": 32.13,
       "marginToWinner": 11881,
@@ -3147,7 +3147,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 53,
       "votes": 22791,
       "voteShare": 12.34,
       "marginToWinner": 48410,
@@ -3743,7 +3743,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 58,
       "votes": 80599,
       "voteShare": 48.72
     },
@@ -3782,7 +3782,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "F",
-      "age": null,
+      "age": 46,
       "votes": 78253,
       "voteShare": 47.3,
       "marginToWinner": 2346
@@ -3822,7 +3822,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 51,
       "votes": 3228,
       "voteShare": 1.95,
       "marginToWinner": 77371,
@@ -3876,7 +3876,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 45,
       "votes": 79570,
       "voteShare": 42.69
     },
@@ -3915,7 +3915,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 34,
       "votes": 43070,
       "voteShare": 23.11,
       "marginToWinner": 36500
@@ -3955,7 +3955,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": 48,
+      "age": 43,
       "votes": 39259,
       "voteShare": 21.06,
       "marginToWinner": 40311,
@@ -4150,7 +4150,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 67,
+      "age": 72,
       "votes": 57153,
       "voteShare": 37.32,
       "education": "Post Graduate",
@@ -4198,7 +4198,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 56,
+      "age": 51,
       "votes": 56196,
       "voteShare": 36.7,
       "marginToWinner": 957,
@@ -4246,7 +4246,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 45,
       "votes": 35166,
       "voteShare": 22.96,
       "marginToWinner": 21987,
@@ -4300,7 +4300,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 57,
+      "age": 51,
       "votes": 80354,
       "voteShare": 47.09,
       "education": "12th Passed from Rastriya Mukt School Shiksha Sansthan, Year-2020",
@@ -4348,7 +4348,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "F",
-      "age": null,
+      "age": 27,
       "votes": 79494,
       "voteShare": 46.59,
       "marginToWinner": 860
@@ -4388,7 +4388,7 @@
         "ne": "CPM"
       },
       "sex": "M",
-      "age": null,
+      "age": 37,
       "votes": 3931,
       "voteShare": 2.3,
       "marginToWinner": 76423,
@@ -4442,7 +4442,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 54,
       "votes": 98227,
       "voteShare": 51.78
     },
@@ -4481,7 +4481,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 55,
       "votes": 76175,
       "voteShare": 40.15,
       "marginToWinner": 22052
@@ -4521,7 +4521,7 @@
         "ne": "CPM"
       },
       "sex": "M",
-      "age": null,
+      "age": 75,
       "votes": 8617,
       "voteShare": 4.54,
       "marginToWinner": 89610,
@@ -4575,7 +4575,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 68,
       "votes": 75142,
       "voteShare": 39.5
     },
@@ -4614,7 +4614,7 @@
         "ne": "CPM"
       },
       "sex": "M",
-      "age": null,
+      "age": 61,
       "votes": 61089,
       "voteShare": 32.11,
       "marginToWinner": 14053
@@ -4654,7 +4654,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 50,
+      "age": 45,
       "votes": 46667,
       "voteShare": 24.53,
       "marginToWinner": 28475,
@@ -4859,7 +4859,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 55,
+      "age": 54,
       "votes": 64931,
       "voteShare": 34.41,
       "education": "Graduation  From Shri Kalyan Rajkiya Mahavidyalaya Sikar Year 1987",
@@ -4907,7 +4907,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 74,
       "votes": 64011,
       "voteShare": 33.92,
       "marginToWinner": 920
@@ -4947,7 +4947,7 @@
         "ne": "CPM"
       },
       "sex": "M",
-      "age": 68,
+      "age": 63,
       "votes": 45186,
       "voteShare": 23.95,
       "marginToWinner": 19745,
@@ -5010,7 +5010,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 75,
       "votes": 53864,
       "voteShare": 31.21
     },
@@ -5049,7 +5049,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 64,
       "votes": 49516,
       "voteShare": 28.69,
       "marginToWinner": 4348
@@ -5089,7 +5089,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 45,
+      "age": 40,
       "votes": 44772,
       "voteShare": 25.94,
       "marginToWinner": 9092,
@@ -5292,7 +5292,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 67,
       "votes": 90941,
       "voteShare": 48.97
     },
@@ -5331,7 +5331,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 67,
+      "age": 62,
       "votes": 79131,
       "voteShare": 42.61,
       "marginToWinner": 11810,
@@ -5379,7 +5379,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 42,
       "votes": 6285,
       "voteShare": 3.38,
       "marginToWinner": 84656,
@@ -5566,7 +5566,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 35,
       "votes": 59427,
       "voteShare": 38.43
     },
@@ -5605,7 +5605,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 48,
       "votes": 40060,
       "voteShare": 25.91,
       "marginToWinner": 19367
@@ -5645,7 +5645,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 67,
       "votes": 23058,
       "voteShare": 14.91,
       "marginToWinner": 36369,
@@ -5699,7 +5699,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 57,
       "votes": 66538,
       "voteShare": 38.24
     },
@@ -5738,7 +5738,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 35,
+      "age": 30,
       "votes": 62683,
       "voteShare": 36.02,
       "marginToWinner": 3855,
@@ -5786,7 +5786,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 60,
       "votes": 40215,
       "voteShare": 23.11,
       "marginToWinner": 26323,
@@ -6122,7 +6122,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 58,
       "votes": 68769,
       "voteShare": 38.75
     },
@@ -6161,7 +6161,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 54,
+      "age": 49,
       "votes": 53990,
       "voteShare": 30.42,
       "marginToWinner": 14779,
@@ -6210,7 +6210,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 47,
       "votes": 28798,
       "voteShare": 16.23,
       "marginToWinner": 39971,
@@ -6397,7 +6397,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 53,
       "votes": 93132,
       "voteShare": 46.69
     },
@@ -6436,7 +6436,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 59,
+      "age": 54,
       "votes": 79856,
       "voteShare": 40.03,
       "marginToWinner": 13276,
@@ -6484,7 +6484,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 51,
       "votes": 15994,
       "voteShare": 8.02,
       "marginToWinner": 77138,
@@ -7780,7 +7780,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 67,
       "votes": 79878,
       "voteShare": 47.33
     },
@@ -7819,7 +7819,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 54,
+      "age": 65,
       "votes": 37114,
       "voteShare": 21.99,
       "marginToWinner": 42764,
@@ -7868,7 +7868,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "F",
-      "age": null,
+      "age": 42,
       "votes": 25207,
       "voteShare": 14.94,
       "marginToWinner": 54671,
@@ -8188,7 +8188,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 77,
       "votes": 73799,
       "voteShare": 41.12
     },
@@ -8227,7 +8227,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 58,
       "votes": 63883,
       "voteShare": 35.59,
       "marginToWinner": 9916
@@ -8267,7 +8267,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 73,
       "votes": 39033,
       "voteShare": 21.75,
       "marginToWinner": 34766,
@@ -8462,7 +8462,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 44,
       "votes": 55160,
       "voteShare": 34.27
     },
@@ -8501,7 +8501,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 72,
+      "age": 64,
       "votes": 51324,
       "voteShare": 31.89,
       "marginToWinner": 3836,
@@ -8550,7 +8550,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 37,
       "votes": 37755,
       "voteShare": 23.46,
       "marginToWinner": 17405,
@@ -8604,7 +8604,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "F",
-      "age": null,
+      "age": 52,
       "votes": 65656,
       "voteShare": 38.98
     },
@@ -8643,7 +8643,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": 57,
+      "age": 51,
       "votes": 47736,
       "voteShare": 28.34,
       "marginToWinner": 17920,
@@ -8692,7 +8692,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 49,
       "votes": 44226,
       "voteShare": 26.25,
       "marginToWinner": 21430,
@@ -8746,7 +8746,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 58,
       "votes": 64079,
       "voteShare": 41.09
     },
@@ -8785,7 +8785,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 52,
       "votes": 34729,
       "voteShare": 22.27,
       "marginToWinner": 29350
@@ -8825,7 +8825,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 74,
       "votes": 22735,
       "voteShare": 14.58,
       "marginToWinner": 41344,
@@ -8879,7 +8879,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 43,
+      "age": 38,
       "votes": 85752,
       "voteShare": 49.14,
       "education": "LL.B. From Rajasthan  University Jaipur Year 2015, B.A (Art) From Maharshi Dayanand University Rohtak,  Year 2010",
@@ -8927,7 +8927,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 54,
       "votes": 59275,
       "voteShare": 33.97,
       "marginToWinner": 26477
@@ -8967,7 +8967,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "F",
-      "age": null,
+      "age": 27,
       "votes": 25379,
       "voteShare": 14.54,
       "marginToWinner": 60373,
@@ -9021,7 +9021,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 54,
+      "age": 49,
       "votes": 85041,
       "voteShare": 50.91,
       "education": "B.A. - Rajasthan University Year 1994",
@@ -9069,7 +9069,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "F",
-      "age": null,
+      "age": 37,
       "votes": 63033,
       "voteShare": 37.73,
       "marginToWinner": 22008
@@ -9109,7 +9109,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 64,
       "votes": 6370,
       "voteShare": 3.81,
       "marginToWinner": 78671,
@@ -9163,7 +9163,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 77,
       "votes": 82876,
       "voteShare": 48.57
     },
@@ -9202,7 +9202,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 44,
       "votes": 52578,
       "voteShare": 30.81,
       "marginToWinner": 30298
@@ -9242,7 +9242,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 39,
       "votes": 28199,
       "voteShare": 16.52,
       "marginToWinner": 54677,
@@ -9296,7 +9296,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 69,
       "votes": 54110,
       "voteShare": 37.16
     },
@@ -9335,7 +9335,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 61,
       "votes": 39942,
       "voteShare": 27.43,
       "marginToWinner": 14168
@@ -9375,7 +9375,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": 65,
+      "age": 60,
       "votes": 32916,
       "voteShare": 22.6,
       "marginToWinner": 21194,
@@ -9571,7 +9571,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 36,
       "votes": 62644,
       "voteShare": 36.6
     },
@@ -9610,7 +9610,7 @@
         "ne": "समाजवादी पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 52,
       "votes": 37177,
       "voteShare": 21.72,
       "marginToWinner": 25467
@@ -9650,7 +9650,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "F",
-      "age": null,
+      "age": 47,
       "votes": 34946,
       "voteShare": 20.42,
       "marginToWinner": 27698,
@@ -10121,7 +10121,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 55,
+      "age": 50,
       "votes": 78716,
       "voteShare": 47.08,
       "education": "10th Pass",
@@ -10170,7 +10170,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 54,
       "votes": 63433,
       "voteShare": 37.94,
       "marginToWinner": 15283
@@ -10210,7 +10210,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 52,
       "votes": 21985,
       "voteShare": 13.15,
       "marginToWinner": 56731,
@@ -10264,7 +10264,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 70,
+      "age": 50,
       "votes": 86962,
       "voteShare": 50.3,
       "education": "Post Graduate",
@@ -10312,7 +10312,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "F",
-      "age": 39,
+      "age": 34,
       "votes": 80267,
       "voteShare": 46.43,
       "marginToWinner": 6695,
@@ -10361,7 +10361,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": 60,
+      "age": 33,
       "votes": 3054,
       "voteShare": 1.77,
       "marginToWinner": 83908,
@@ -10424,7 +10424,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 54,
       "votes": 54297,
       "voteShare": 45.04
     },
@@ -10463,7 +10463,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 67,
       "votes": 36741,
       "voteShare": 30.48,
       "marginToWinner": 17556
@@ -10503,7 +10503,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 45,
       "votes": 18593,
       "voteShare": 15.42,
       "marginToWinner": 35704,
@@ -10557,7 +10557,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 43,
       "votes": 79712,
       "voteShare": 43.88
     },
@@ -10596,7 +10596,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 63,
       "votes": 60029,
       "voteShare": 33.04,
       "marginToWinner": 19683
@@ -10636,7 +10636,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 37,
       "votes": 36798,
       "voteShare": 20.25,
       "marginToWinner": 42914,
@@ -10974,7 +10974,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 60,
       "votes": 107691,
       "voteShare": 65.51
     },
@@ -11013,7 +11013,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 57,
       "votes": 34385,
       "voteShare": 20.92,
       "marginToWinner": 73306
@@ -11053,7 +11053,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 60,
       "votes": 14857,
       "voteShare": 9.04,
       "marginToWinner": 92834,
@@ -11382,7 +11382,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 55,
       "votes": 76399,
       "voteShare": 44.74
     },
@@ -11421,7 +11421,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "F",
-      "age": null,
+      "age": 69,
       "votes": 62295,
       "voteShare": 36.48,
       "marginToWinner": 14104
@@ -11461,7 +11461,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": 39,
+      "age": 34,
       "votes": 22831,
       "voteShare": 13.37,
       "marginToWinner": 53568,
@@ -11524,7 +11524,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 62,
       "votes": 56433,
       "voteShare": 35.36
     },
@@ -11563,7 +11563,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 64,
       "votes": 51669,
       "voteShare": 32.37,
       "marginToWinner": 4764
@@ -11603,7 +11603,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 39,
       "votes": 44992,
       "voteShare": 28.19,
       "marginToWinner": 11441,
@@ -11657,7 +11657,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 46,
       "votes": 51310,
       "voteShare": 34.84
     },
@@ -11696,7 +11696,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 49,
+      "age": 44,
       "votes": 41325,
       "voteShare": 28.06,
       "marginToWinner": 9985,
@@ -11745,7 +11745,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 56,
       "votes": 19624,
       "voteShare": 13.33,
       "marginToWinner": 31686,
@@ -11799,7 +11799,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "F",
-      "age": null,
+      "age": 45,
       "votes": 96454,
       "voteShare": 57.04
     },
@@ -11838,7 +11838,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 44,
+      "age": 38,
       "votes": 62671,
       "voteShare": 37.06,
       "marginToWinner": 33783,
@@ -11887,7 +11887,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 64,
       "votes": 5670,
       "voteShare": 3.35,
       "marginToWinner": 90784,
@@ -11941,7 +11941,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 60,
       "votes": 99004,
       "voteShare": 57.48
     },
@@ -11980,7 +11980,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 63,
       "votes": 48056,
       "voteShare": 27.9,
       "marginToWinner": 50948
@@ -12020,7 +12020,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 59,
       "votes": 18847,
       "voteShare": 10.94,
       "marginToWinner": 80157,
@@ -12216,7 +12216,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 63,
       "votes": 58744,
       "voteShare": 36.88
     },
@@ -12255,7 +12255,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 53,
       "votes": 48678,
       "voteShare": 30.56,
       "marginToWinner": 10066
@@ -12295,7 +12295,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 53,
       "votes": 39861,
       "voteShare": 25.02,
       "marginToWinner": 18883,
@@ -12349,7 +12349,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "F",
-      "age": 36,
+      "age": 31,
       "votes": 73656,
       "voteShare": 52.12,
       "education": "M.A From IGNOU University New Delhi in 2017",
@@ -12397,7 +12397,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 54,
       "votes": 35143,
       "voteShare": 24.87,
       "marginToWinner": 38513
@@ -12437,7 +12437,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 49,
+      "age": 51,
       "votes": 25076,
       "voteShare": 17.75,
       "marginToWinner": 48580,
@@ -12500,7 +12500,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 34,
       "votes": 85655,
       "voteShare": 52.36
     },
@@ -12539,7 +12539,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "F",
-      "age": null,
+      "age": 40,
       "votes": 60456,
       "voteShare": 36.96,
       "marginToWinner": 25199
@@ -12579,7 +12579,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 46,
       "votes": 5941,
       "voteShare": 3.63,
       "marginToWinner": 79714,
@@ -12775,7 +12775,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 49,
       "votes": 93237,
       "voteShare": 52.1
     },
@@ -12814,7 +12814,7 @@
         "ne": "RLD"
       },
       "sex": "M",
-      "age": null,
+      "age": 57,
       "votes": 63451,
       "voteShare": 35.45,
       "marginToWinner": 29786
@@ -12854,7 +12854,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 35,
       "votes": 9836,
       "voteShare": 5.5,
       "marginToWinner": 83401,
@@ -13041,7 +13041,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 46,
+      "age": 41,
       "votes": 109040,
       "voteShare": 63.56,
       "education": "MBA, From Wharton Business School ,Univeristy of Pennsylvania,  USA 2001 , Diploma in Marketing Management from Institute of Management & Technology Ghaziabad UP in Year 1998",
@@ -13088,7 +13088,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 59,
+      "age": 54,
       "votes": 54861,
       "voteShare": 31.98,
       "marginToWinner": 54179,
@@ -13137,7 +13137,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 63,
       "votes": 1785,
       "voteShare": 1.04,
       "marginToWinner": 107255,
@@ -13339,7 +13339,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 56,
       "votes": 82678,
       "voteShare": 42.16
     },
@@ -13378,7 +13378,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 36,
+      "age": 31,
       "votes": 65226,
       "voteShare": 33.26,
       "marginToWinner": 17452,
@@ -13427,7 +13427,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 71,
       "votes": 22851,
       "voteShare": 11.65,
       "marginToWinner": 59827,
@@ -15271,7 +15271,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 35,
       "votes": 75362,
       "voteShare": 43.52
     },
@@ -15310,7 +15310,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 60,
       "votes": 53824,
       "voteShare": 31.09,
       "marginToWinner": 21538
@@ -15350,7 +15350,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 62,
       "votes": 17173,
       "voteShare": 9.92,
       "marginToWinner": 58189,
@@ -15404,7 +15404,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 64,
       "votes": 87201,
       "voteShare": 46.9
     },
@@ -15443,7 +15443,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 53,
+      "age": 48,
       "votes": 85713,
       "voteShare": 46.1,
       "marginToWinner": 1488,
@@ -15492,7 +15492,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 44,
       "votes": 2588,
       "voteShare": 1.39,
       "marginToWinner": 84613,
@@ -15546,7 +15546,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 32,
+      "age": 27,
       "votes": 76373,
       "voteShare": 44.76,
       "education": "MA Rajasthan University 2014",
@@ -15594,7 +15594,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 58,
       "votes": 61888,
       "voteShare": 36.27,
       "marginToWinner": 14485
@@ -15634,7 +15634,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 58,
       "votes": 26006,
       "voteShare": 15.24,
       "marginToWinner": 50367,
@@ -15688,7 +15688,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 47,
       "votes": 72168,
       "voteShare": 41.06
     },
@@ -15727,7 +15727,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 67,
+      "age": 49,
       "votes": 69912,
       "voteShare": 39.77,
       "marginToWinner": 2256,
@@ -15777,7 +15777,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 43,
       "votes": 12218,
       "voteShare": 6.95,
       "marginToWinner": 59950,
@@ -15831,7 +15831,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 37,
       "votes": 65607,
       "voteShare": 33.6
     },
@@ -15870,7 +15870,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 56,
       "votes": 53419,
       "voteShare": 27.36,
       "marginToWinner": 12188
@@ -15910,7 +15910,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 31,
       "votes": 19112,
       "voteShare": 9.79,
       "marginToWinner": 46495,
@@ -16530,7 +16530,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 59,
+      "age": 54,
       "votes": 96617,
       "voteShare": 55.57,
       "education": "7th pass from Mahatama Gandhi State School Sanderao in 1977",
@@ -16578,7 +16578,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "F",
-      "age": null,
+      "age": 36,
       "votes": 63685,
       "voteShare": 36.63,
       "marginToWinner": 32932
@@ -16618,7 +16618,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 46,
       "votes": 2766,
       "voteShare": 1.59,
       "marginToWinner": 93851,
@@ -16672,7 +16672,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 67,
       "votes": 60735,
       "voteShare": 34.69
     },
@@ -16711,7 +16711,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 44,
+      "age": 41,
       "votes": 51998,
       "voteShare": 29.7,
       "marginToWinner": 8737,
@@ -16758,7 +16758,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 56,
       "votes": 48306,
       "voteShare": 27.59,
       "marginToWinner": 12429,
@@ -17086,7 +17086,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "F",
-      "age": null,
+      "age": 34,
       "votes": 83629,
       "voteShare": 45.29
     },
@@ -17125,7 +17125,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 47,
       "votes": 56039,
       "voteShare": 30.35,
       "marginToWinner": 27590
@@ -17165,7 +17165,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 54,
       "votes": 37746,
       "voteShare": 20.44,
       "marginToWinner": 45883,
@@ -17352,7 +17352,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 72,
+      "age": 67,
       "votes": 97081,
       "voteShare": 63.31,
       "education": "M.A. (Economics) in 1973, Bachelors of Law in 1976, Bachelor of Science in 1971 from Jodhpur University",
@@ -17399,7 +17399,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 68,
       "votes": 51484,
       "voteShare": 33.57,
       "marginToWinner": 45597
@@ -17439,7 +17439,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 41,
       "votes": 927,
       "voteShare": 0.6,
       "marginToWinner": 96154,
@@ -18185,7 +18185,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 41,
       "votes": 82964,
       "voteShare": 48.22
     },
@@ -18224,7 +18224,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 53,
+      "age": 51,
       "votes": 82092,
       "voteShare": 47.71,
       "marginToWinner": 872,
@@ -18272,7 +18272,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 31,
       "votes": 2748,
       "voteShare": 1.6,
       "marginToWinner": 80216,
@@ -18858,7 +18858,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 60,
       "votes": 50657,
       "voteShare": 31.73
     },
@@ -18897,7 +18897,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 66,
       "votes": 49700,
       "voteShare": 31.13,
       "marginToWinner": 957
@@ -18937,7 +18937,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 40,
       "votes": 20145,
       "voteShare": 12.62,
       "marginToWinner": 30512,
@@ -19276,7 +19276,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 41,
       "votes": 74928,
       "voteShare": 49.25
     },
@@ -19315,7 +19315,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 53,
       "votes": 43880,
       "voteShare": 28.84,
       "marginToWinner": 31048
@@ -19355,7 +19355,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 39,
       "votes": 22808,
       "voteShare": 14.99,
       "marginToWinner": 52120,
@@ -19551,7 +19551,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 63,
       "votes": 78893,
       "voteShare": 43.14
     },
@@ -19590,7 +19590,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 56,
+      "age": 51,
       "votes": 69247,
       "voteShare": 37.86,
       "marginToWinner": 9646,
@@ -19639,7 +19639,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": 31,
+      "age": 53,
       "votes": 13564,
       "voteShare": 7.42,
       "marginToWinner": 65329,
@@ -19702,7 +19702,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 65,
       "votes": 84689,
       "voteShare": 37.19
     },
@@ -19741,7 +19741,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 43,
       "votes": 58771,
       "voteShare": 25.81,
       "marginToWinner": 25918
@@ -19781,7 +19781,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": 62,
+      "age": 57,
       "votes": 49693,
       "voteShare": 21.82,
       "marginToWinner": 34996,
@@ -19977,7 +19977,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 53,
       "votes": 81272,
       "voteShare": 45.53
     },
@@ -20016,7 +20016,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 53,
       "votes": 71019,
       "voteShare": 39.79,
       "marginToWinner": 10253
@@ -20056,7 +20056,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 46,
       "votes": 14656,
       "voteShare": 8.21,
       "marginToWinner": 66616,
@@ -20509,7 +20509,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 56,
       "votes": 87527,
       "voteShare": 44.52
     },
@@ -20548,7 +20548,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 43,
       "votes": 74580,
       "voteShare": 37.93,
       "marginToWinner": 12947
@@ -20588,7 +20588,7 @@
         "ne": "CPM"
       },
       "sex": "M",
-      "age": null,
+      "age": 40,
       "votes": 10498,
       "voteShare": 5.34,
       "marginToWinner": 77029,
@@ -20642,7 +20642,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 78,
+      "age": 73,
       "votes": 93155,
       "voteShare": 48.45,
       "education": "Ph.D. From Mohanlal Sukhadia University, Udaypur Year 2008, M.A. (Philosophy) Udaypur University Year 1970-72",
@@ -20690,7 +20690,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 60,
       "votes": 68164,
       "voteShare": 35.45,
       "marginToWinner": 24991
@@ -20730,7 +20730,7 @@
         "ne": "BTP"
       },
       "sex": "M",
-      "age": null,
+      "age": 29,
       "votes": 20383,
       "voteShare": 10.6,
       "marginToWinner": 72772,
@@ -21343,7 +21343,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 63,
+      "age": 59,
       "votes": 87472,
       "voteShare": 47.48,
       "education": "Post Graduate From Pol.Science Maharishi Dayanand University 2000",
@@ -21391,7 +21391,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 59,
       "votes": 65554,
       "voteShare": 35.58,
       "marginToWinner": 21918
@@ -21431,7 +21431,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "F",
-      "age": null,
+      "age": 48,
       "votes": 14329,
       "voteShare": 7.78,
       "marginToWinner": 73143,
@@ -21618,7 +21618,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 44,
+      "age": 35,
       "votes": 75482,
       "voteShare": 46.34,
       "education": "B.A., M.A., M.Phil, LLB",
@@ -21665,7 +21665,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 46,
       "votes": 47584,
       "voteShare": 29.21,
       "marginToWinner": 27898
@@ -21705,7 +21705,7 @@
         "ne": "BTP"
       },
       "sex": "M",
-      "age": null,
+      "age": 67,
       "votes": 13004,
       "voteShare": 7.98,
       "marginToWinner": 62478,
@@ -21759,7 +21759,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 56,
       "votes": 57062,
       "voteShare": 35.12
     },
@@ -21798,7 +21798,7 @@
         "ne": "BTP"
       },
       "sex": "M",
-      "age": null,
+      "age": 25,
       "votes": 51732,
       "voteShare": 31.84,
       "marginToWinner": 5330
@@ -21838,7 +21838,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 71,
       "votes": 42185,
       "voteShare": 25.97,
       "marginToWinner": 14877,
@@ -21892,7 +21892,7 @@
         "ne": "BTP"
       },
       "sex": "M",
-      "age": null,
+      "age": 64,
       "votes": 58406,
       "voteShare": 33.59
     },
@@ -21931,7 +21931,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 54,
       "votes": 53824,
       "voteShare": 30.95,
       "marginToWinner": 4582
@@ -21971,7 +21971,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 66,
       "votes": 41852,
       "voteShare": 24.07,
       "marginToWinner": 16554,
@@ -22025,7 +22025,7 @@
         "ne": "BTP"
       },
       "sex": "M",
-      "age": 31,
+      "age": 26,
       "votes": 64119,
       "voteShare": 38.22,
       "education": "Graduate Professional",
@@ -22074,7 +22074,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 42,
       "votes": 51185,
       "voteShare": 30.51,
       "marginToWinner": 12934
@@ -22114,7 +22114,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "F",
-      "age": null,
+      "age": 45,
       "votes": 35915,
       "voteShare": 21.41,
       "marginToWinner": 28204,
@@ -22309,7 +22309,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 58,
+      "age": 53,
       "votes": 99350,
       "voteShare": 48.28,
       "education": "B.A. Studying in 2023 from Suresh Gyan Vihar University, Jaipur",
@@ -22357,7 +22357,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "F",
-      "age": null,
+      "age": 47,
       "votes": 74949,
       "voteShare": 36.42,
       "marginToWinner": 24401
@@ -22397,7 +22397,7 @@
         "ne": "BTP"
       },
       "sex": "M",
-      "age": null,
+      "age": 40,
       "votes": 23093,
       "voteShare": 11.22,
       "marginToWinner": 76257,
@@ -22451,7 +22451,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 55,
       "votes": 88447,
       "voteShare": 43.38
     },
@@ -22490,7 +22490,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 45,
       "votes": 70081,
       "voteShare": 34.37,
       "marginToWinner": 18366
@@ -23018,7 +23018,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 56,
       "votes": 99259,
       "voteShare": 45.75
     },
@@ -23057,7 +23057,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 40,
       "votes": 97598,
       "voteShare": 44.99,
       "marginToWinner": 1661
@@ -23097,7 +23097,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 27,
       "votes": 10919,
       "voteShare": 5.03,
       "marginToWinner": 88340,
@@ -25047,7 +25047,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 63,
+      "age": 58,
       "votes": 68481,
       "voteShare": 37.03,
       "education": "B.A. Graduate passed, Rajasthan University, Jaipur",
@@ -25095,7 +25095,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 41,
       "votes": 58148,
       "voteShare": 31.44,
       "marginToWinner": 10333
@@ -25135,7 +25135,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 48,
       "votes": 42163,
       "voteShare": 22.8,
       "marginToWinner": 26318,
@@ -25473,7 +25473,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 64,
       "votes": 97370,
       "voteShare": 44.7
     },
@@ -25512,7 +25512,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 83,
+      "age": 78,
       "votes": 96657,
       "voteShare": 44.38,
       "marginToWinner": 713,
@@ -25561,7 +25561,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "F",
-      "age": null,
+      "age": 49,
       "votes": 3556,
       "voteShare": 1.63,
       "marginToWinner": 93814,
@@ -25615,7 +25615,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 76,
       "votes": 72690,
       "voteShare": 50.33
     },
@@ -25654,7 +25654,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "F",
-      "age": null,
+      "age": 62,
       "votes": 57785,
       "voteShare": 40.01,
       "marginToWinner": 14905
@@ -25694,7 +25694,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": 49,
+      "age": 45,
       "votes": 5076,
       "voteShare": 3.51,
       "marginToWinner": 67614,
@@ -26032,7 +26032,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 55,
+      "age": 50,
       "votes": 82739,
       "voteShare": 48.57,
       "education": "BA From Kakatiya University in year 1989",
@@ -26080,7 +26080,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "F",
-      "age": null,
+      "age": 35,
       "votes": 75205,
       "voteShare": 44.15,
       "marginToWinner": 7534
@@ -26120,7 +26120,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 62,
       "votes": 2180,
       "voteShare": 1.28,
       "marginToWinner": 80559,
@@ -26307,7 +26307,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": 64,
+      "age": 59,
       "votes": 90817,
       "voteShare": 51.45,
       "education": "Diploma in Mechanical Engineer From Board of Technical Education Rajasthan Jodhpur 1983",
@@ -26355,7 +26355,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 53,
       "votes": 77938,
       "voteShare": 44.15,
       "marginToWinner": 12879
@@ -26395,7 +26395,7 @@
         "ne": "बहुजन समाज पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 55,
       "votes": 2521,
       "voteShare": 1.43,
       "marginToWinner": 88296,
@@ -26724,7 +26724,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 44,
       "votes": 86986,
       "voteShare": 50.51
     },
@@ -26763,7 +26763,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 63,
       "votes": 74738,
       "voteShare": 43.4,
       "marginToWinner": 12248
@@ -26803,7 +26803,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 35,
       "votes": 3778,
       "voteShare": 2.19,
       "marginToWinner": 83208,
@@ -26857,7 +26857,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 61,
       "votes": 79707,
       "voteShare": 44.16
     },
@@ -26896,7 +26896,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 58,
       "votes": 75963,
       "voteShare": 42.09,
       "marginToWinner": 3744
@@ -26936,7 +26936,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 47,
       "votes": 14252,
       "voteShare": 7.9,
       "marginToWinner": 65455,
@@ -27132,7 +27132,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "F",
-      "age": 70,
+      "age": 65,
       "votes": 116484,
       "voteShare": 54.14,
       "education": "B A  Hon. (Economics and Political Sciences) In 1973 from  Sofia College, Mumbai University, Mumbai (Maharashtra)",
@@ -27179,7 +27179,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": 67,
+      "age": 55,
       "votes": 81504,
       "voteShare": 37.88,
       "marginToWinner": 34980,
@@ -27229,7 +27229,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 60,
       "votes": 7490,
       "voteShare": 3.48,
       "marginToWinner": 108994,
@@ -27283,7 +27283,7 @@
         "ne": "भारतीय जनता पार्टी"
       },
       "sex": "M",
-      "age": null,
+      "age": 48,
       "votes": 85984,
       "voteShare": 46.92
     },
@@ -27322,7 +27322,7 @@
         "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
       },
       "sex": "M",
-      "age": null,
+      "age": 47,
       "votes": 83719,
       "voteShare": 45.68,
       "marginToWinner": 2265
@@ -27362,7 +27362,7 @@
         "ne": "स्वतन्त्र"
       },
       "sex": "M",
-      "age": null,
+      "age": 41,
       "votes": 5534,
       "voteShare": 3.02,
       "marginToWinner": 80450,

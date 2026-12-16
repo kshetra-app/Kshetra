@@ -628,7 +628,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 54
       },
       "secondRunnerUp": {
         "name": "Ganapuram Muralidher",
@@ -666,7 +667,8 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
+        },
+        "age": 44
       }
     },
     {
@@ -1907,7 +1909,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 43
       },
       "firstRunnerUp": {
         "name": "Gunda Mallesh",
@@ -1944,7 +1947,8 @@
           "or": "ଭାରତୀୟ କମ୍ୟୁନିଷ୍ଟ ପାର୍ଟି",
           "as": "ভাৰতীয় কমিউনিষ্ট পাৰ্টী",
           "ne": "भारतीय कम्युनिष्ट पार्टी"
-        }
+        },
+        "age": 67
       },
       "secondRunnerUp": {
         "name": "Pati Subhadra",
@@ -1982,7 +1986,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 59
       }
     },
     {
@@ -3429,7 +3434,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/Telangana2018/candidate.php?candidate_id=4600",
         "criminalCases": 45,
-        "age": 45,
+        "age": 46,
         "education": "10th Pass",
         "profession": "Social Worker",
         "totalAssets": 2760000,
@@ -3481,7 +3486,7 @@
         "totalAssets": 12463000,
         "totalLiabilities": 250000,
         "criminalCases": 0,
-        "age": 48,
+        "age": 49,
         "education": "Illiterate",
         "profession": "House Wife",
         "selfImmovableAssets": 200000,
@@ -3628,7 +3633,7 @@
         "totalAssets": 2328936,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 41,
+        "age": 42,
         "education": "10th Pass",
         "profession": "Political Leader",
         "selfImmovableAssets": 0,
@@ -3673,7 +3678,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/telangana2014/candidate.php?candidate_id=1034",
         "criminalCases": 0,
-        "age": 40,
+        "age": 42,
         "education": "Graduate",
         "profession": "Political Leader",
         "selfImmovableAssets": 0,
@@ -4873,7 +4878,8 @@
         "photoUrl": "https://prsindia.org/files/mlatrack/telangana/2/mla_images/Ajmera%20Rekha.jpg",
         "photoVerified": true,
         "photoSourceUrl": "https://prsindia.org/mlatrack/ajmera-rekha",
-        "photoSourceAssemblyTerm": 2
+        "photoSourceAssemblyTerm": 2,
+        "age": 44
       },
       "firstRunnerUp": {
         "name": "Ramesh Rathod",
@@ -4910,7 +4916,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 53
       },
       "secondRunnerUp": {
         "name": "Ashok Satla",
@@ -5006,7 +5013,8 @@
         "affidavitUrl": "https://www.myneta.info/telangana2014/candidate.php?candidate_id=19",
         "totalAssets": 26350242,
         "totalLiabilities": 1775806,
-        "criminalCases": 0
+        "criminalCases": 0,
+        "age": 39
       },
       "firstRunnerUp": {
         "name": "Rathod Ritesh",
@@ -5046,7 +5054,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/telangana2014/candidate.php?candidate_id=15",
         "criminalCases": 0,
-        "age": 30,
+        "age": 29,
         "education": "Graduate Professional",
         "profession": "Industrialist",
         "selfImmovableAssets": 6885000,
@@ -5095,7 +5103,7 @@
         "totalAssets": 15414000,
         "totalLiabilities": 2400000,
         "criminalCases": 2,
-        "age": 49,
+        "age": 45,
         "education": "Graduate",
         "profession": "Agriculture",
         "selfImmovableAssets": 0,
@@ -5838,7 +5846,8 @@
         "affidavitUrl": "https://www.myneta.info/telangana2018/candidate.php?candidate_id=4706",
         "totalAssets": 43374112,
         "totalLiabilities": 18351656,
-        "criminalCases": 6
+        "criminalCases": 6,
+        "age": 47
       },
       "secondRunnerUp": {
         "name": "Gandrath Sujatha",
@@ -5984,7 +5993,8 @@
         "affidavitUrl": "https://www.myneta.info/telangana2014/candidate.php?candidate_id=22",
         "totalAssets": 20875649,
         "totalLiabilities": 4717099,
-        "criminalCases": 1
+        "criminalCases": 1,
+        "age": 42
       },
       "secondRunnerUp": {
         "name": "Bhargav Deshpande",
@@ -6027,7 +6037,7 @@
         "totalAssets": 2049013,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 26,
+        "age": 27,
         "education": "Graduate Professional",
         "profession": "Student and Agriculturist",
         "selfImmovableAssets": 0,
@@ -8425,7 +8435,7 @@
         "totalAssets": 5370000,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 49,
+        "age": 48,
         "education": "Graduate Professional"
       }
     },
@@ -9055,7 +9065,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 54
       }
     },
     {
@@ -10634,7 +10645,8 @@
         "affidavitUrl": "https://www.myneta.info/ap09/candidate.php?candidate_id=859",
         "totalAssets": 106125960,
         "totalLiabilities": 59421535,
-        "criminalCases": 0
+        "criminalCases": 0,
+        "age": 55
       },
       "firstRunnerUp": {
         "name": "Shakeel.M.D.",
@@ -10676,7 +10688,7 @@
         "totalAssets": 7628571,
         "totalLiabilities": 2300000,
         "criminalCases": 1,
-        "age": 33,
+        "age": 32,
         "education": "Others"
       },
       "secondRunnerUp": {
@@ -10720,7 +10732,7 @@
         "totalAssets": 90362000,
         "totalLiabilities": 14350000,
         "criminalCases": 0,
-        "age": 42,
+        "age": 43,
         "education": "Post Graduate"
       }
     },
@@ -11291,7 +11303,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/telangana2014/candidate.php?candidate_id=1157",
         "criminalCases": 1,
-        "age": 46,
+        "age": 40,
         "education": "Graduate Professional",
         "profession": "Social Service & Political Leader",
         "selfImmovableAssets": 0,
@@ -12089,7 +12101,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/telangana2014/candidate.php?candidate_id=39",
         "criminalCases": 1,
-        "age": 65,
+        "age": 62,
         "education": "12th Pass",
         "profession": "Agriculturist",
         "selfImmovableAssets": 2292728,
@@ -12179,7 +12191,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 43
       }
     },
     {
@@ -13014,7 +13027,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 44
       },
       "firstRunnerUp": {
         "name": "Janardhan Goud Bogudameedhi",
@@ -13051,7 +13065,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 53
       },
       "secondRunnerUp": {
         "name": "Jamuna",
@@ -14818,7 +14833,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 45
       },
       "firstRunnerUp": {
         "name": "Ali Mahammad Shabbir",
@@ -14855,7 +14871,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 51
       },
       "secondRunnerUp": {
         "name": "Dhatrika Vittal",
@@ -14893,7 +14910,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 48
       }
     },
     {
@@ -15653,7 +15671,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 43
       }
     },
     {
@@ -17107,7 +17126,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 36
       },
       "firstRunnerUp": {
         "name": "Srinivas Reddy Shanigaram",
@@ -17144,7 +17164,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 39
       },
       "secondRunnerUp": {
         "name": "Surender Reddy Vemula",
@@ -17182,7 +17203,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 63
       }
     }
   ],
@@ -17784,7 +17806,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 56
       },
       "firstRunnerUp": {
         "name": "Juvvadi Rathnakar Rao",
@@ -17821,7 +17844,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 81
       },
       "secondRunnerUp": {
         "name": "Jangili Sunitha Venkat",
@@ -17859,7 +17883,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 29
       }
     },
     {
@@ -19237,7 +19262,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/Telangana2018/candidate.php?candidate_id=4809",
         "criminalCases": 0,
-        "age": 42,
+        "age": 41,
         "education": "10th Pass",
         "profession": "Agriculture",
         "totalAssets": 1190000,
@@ -19385,7 +19410,8 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
+        },
+        "age": 40
       }
     },
     {
@@ -20187,7 +20213,8 @@
           "or": "ସ୍ୱାଧୀନ",
           "as": "নিৰ্দলীয়",
           "ne": "स्वतन्त्र"
-        }
+        },
+        "age": 60
       },
       "firstRunnerUp": {
         "name": "Kausika Harinath",
@@ -20224,7 +20251,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 44
       },
       "secondRunnerUp": {
         "name": "Babar Saleem Pasha",
@@ -20842,7 +20870,7 @@
         "totalAssets": 7180792,
         "totalLiabilities": 2959573,
         "criminalCases": 6,
-        "age": 41,
+        "age": 42,
         "education": "10th Pass",
         "profession": "Business",
         "selfImmovableAssets": 1300000,
@@ -20888,7 +20916,7 @@
         "totalAssets": 27490671,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 44,
+        "age": 45,
         "education": "Post Graduate",
         "profession": "Agriculture",
         "selfImmovableAssets": 4257200,
@@ -21071,7 +21099,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 44
       }
     },
     {
@@ -21936,7 +21965,7 @@
         "totalAssets": 21065695,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 65,
+        "age": 64,
         "education": "Graduate"
       },
       "secondRunnerUp": {
@@ -23632,7 +23661,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 41
       },
       "firstRunnerUp": {
         "name": "Chalimeda Lakshmi Narasimha Rao",
@@ -23669,7 +23699,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 49
       },
       "secondRunnerUp": {
         "name": "Devender Rao Katari",
@@ -23707,7 +23738,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 63
       }
     },
     {
@@ -24510,7 +24542,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/telangana2014/candidate.php?candidate_id=1227",
         "criminalCases": 1,
-        "age": 33,
+        "age": 34,
         "education": "Doctorate",
         "profession": "Farmer And Research Scholer And Social Activist",
         "selfImmovableAssets": 0,
@@ -25100,7 +25132,8 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
+        },
+        "age": 56
       }
     },
     {
@@ -25335,7 +25368,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 43
       },
       "secondRunnerUp": {
         "name": "Chennamaneni Vidyasagar Rao",
@@ -25876,7 +25910,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 38
       },
       "firstRunnerUp": {
         "name": "Konduru Ravinder Rao",
@@ -26057,7 +26092,8 @@
           "or": "ସ୍ୱାଧୀନ",
           "as": "নিৰ্দলীয়",
           "ne": "स्वतन्त्र"
-        }
+        },
+        "age": 48
       },
       "secondRunnerUp": {
         "name": "Gajula Balaiah",
@@ -26100,7 +26136,7 @@
         "totalAssets": 3164000,
         "totalLiabilities": 246971,
         "criminalCases": 0,
-        "age": 55,
+        "age": 54,
         "education": "5th Pass"
       }
     },
@@ -27694,7 +27730,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 50
       }
     },
     {
@@ -28406,7 +28443,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 50
       },
       "firstRunnerUp": {
         "name": "Capt. V. Laxmikantha Rao",
@@ -28487,7 +28525,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 52
       }
     },
     {
@@ -29012,7 +29051,8 @@
           "or": "ଟଜସ",
           "as": "টজস",
           "ne": "टजस"
-        }
+        },
+        "age": 40
       },
       "secondRunnerUp": {
         "name": "Naini Narotham Reddy",
@@ -29050,7 +29090,8 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
+        },
+        "age": 44
       }
     },
     {
@@ -29242,7 +29283,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 37
       },
       "firstRunnerUp": {
         "name": "Anjaiah Byri",
@@ -29279,7 +29321,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 57
       },
       "secondRunnerUp": {
         "name": "Dr. Narasimha Chari. Veggalam",
@@ -29317,7 +29360,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 55
       }
     }
   ],
@@ -29788,7 +29832,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 40
       },
       "firstRunnerUp": {
         "name": "P. Shashidhar Reddy",
@@ -29872,7 +29917,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/ap09/candidate.php?candidate_id=1701",
         "criminalCases": 0,
-        "age": 41,
+        "age": 40,
         "education": "Graduate Professional",
         "totalAssets": 7411000,
         "totalLiabilities": 0
@@ -32078,7 +32123,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 41
       },
       "firstRunnerUp": {
         "name": "Chilmula Krishna Reddy",
@@ -32115,7 +32161,8 @@
           "or": "ଭାରତୀୟ କମ୍ୟୁନିଷ୍ଟ ପାର୍ଟି",
           "as": "ভাৰতীয় কমিউনিষ্ট পাৰ্টী",
           "ne": "भारतीय कम्युनिष्ट पार्टी"
-        }
+        },
+        "age": 54
       },
       "secondRunnerUp": {
         "name": "Kailasa Ramchander",
@@ -32638,7 +32685,7 @@
         "totalAssets": 83983123,
         "totalLiabilities": 0,
         "criminalCases": 1,
-        "age": 49,
+        "age": 48,
         "education": "Post Graduate",
         "profession": "Business",
         "selfImmovableAssets": 47501000,
@@ -32733,7 +32780,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 61
       },
       "secondRunnerUp": {
         "name": "Y.Narotham",
@@ -32771,7 +32819,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 49
       }
     },
     {
@@ -34475,7 +34524,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 47
       },
       "firstRunnerUp": {
         "name": "M Sapanadev",
@@ -34515,7 +34565,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/telangana2014/candidate.php?candidate_id=165",
         "criminalCases": 0,
-        "age": 56,
+        "age": 40,
         "education": "12th Pass",
         "selfImmovableAssets": 1410000,
         "spouseImmovableAssets": 0,
@@ -34612,7 +34662,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 47
       },
       "firstRunnerUp": {
         "name": "M. Sapanadev",
@@ -34649,7 +34700,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 51
       },
       "secondRunnerUp": {
         "name": "J. Ramulu",
@@ -35361,7 +35413,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 64
       },
       "firstRunnerUp": {
         "name": "Solipeta Rama Linga Reddy",
@@ -35398,7 +35451,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 48
       },
       "secondRunnerUp": {
         "name": "Maddula Nageshwar Reddy",
@@ -35436,7 +35490,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 47
       }
     },
     {
@@ -36229,7 +36284,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 46
       },
       "firstRunnerUp": {
         "name": "Lasmannagari Prathap Reddy",
@@ -37079,7 +37135,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 53
       },
       "firstRunnerUp": {
         "name": "Nakka Prabhakar Goud",
@@ -37745,7 +37802,8 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
+        },
+        "age": 54
       },
       "secondRunnerUp": {
         "name": "Nandhikanti Sridhar",
@@ -37837,7 +37895,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 49
       },
       "firstRunnerUp": {
         "name": "C.Kanaka Reddy",
@@ -37923,7 +37982,7 @@
         "totalAssets": 86631423,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 47,
+        "age": 48,
         "education": "10th Pass"
       }
     }
@@ -38419,7 +38478,7 @@
         "totalAssets": 43457185,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 43,
+        "age": 45,
         "education": "10th Pass"
       },
       "firstRunnerUp": {
@@ -38501,7 +38560,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 51
       }
     }
   ],
@@ -38959,7 +39019,8 @@
           "or": "ଲସପ",
           "as": "লসপ",
           "ne": "लसप"
-        }
+        },
+        "age": 53
       },
       "firstRunnerUp": {
         "name": "Vaddepalli Narsing Rao",
@@ -39001,7 +39062,7 @@
         "totalAssets": 64584373,
         "totalLiabilities": 6895069,
         "criminalCases": 4,
-        "age": 59,
+        "age": 54,
         "education": "10th Pass"
       },
       "secondRunnerUp": {
@@ -39040,7 +39101,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 48
       }
     }
   ],
@@ -39527,7 +39589,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 52
       },
       "secondRunnerUp": {
         "name": "Amirishetty Narender",
@@ -39570,7 +39633,7 @@
         "totalAssets": 7865090,
         "totalLiabilities": 3604000,
         "criminalCases": 0,
-        "age": 49,
+        "age": 48,
         "education": "Graduate"
       }
     }
@@ -40160,7 +40223,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 56
       },
       "firstRunnerUp": {
         "name": "Malreddy Ranga Reddy",
@@ -40241,7 +40305,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 56
       }
     },
     {
@@ -41663,7 +41728,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 66
       },
       "firstRunnerUp": {
         "name": "Malreddy Ranga Reddy",
@@ -41700,7 +41766,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 57
       },
       "secondRunnerUp": {
         "name": "Kotha Manohar Reddy",
@@ -41738,7 +41805,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 39
       }
     },
     {
@@ -41831,7 +41899,7 @@
         "totalAssets": 5600856,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 61,
+        "age": 60,
         "education": "Graduate"
       },
       "secondRunnerUp": {
@@ -41870,7 +41938,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 54
       }
     }
   ],
@@ -42102,7 +42171,8 @@
         "photoUrl": "https://prsindia.org/files/mlatrack/telangana/2/mla_images/Tolkanti%20Prakash%20Goud.jpg",
         "photoVerified": true,
         "photoSourceUrl": "https://prsindia.org/mlatrack/tolkanti-prakash-goud",
-        "photoSourceAssemblyTerm": 2
+        "photoSourceAssemblyTerm": 2,
+        "age": 58
       },
       "firstRunnerUp": {
         "name": "Ganesh Renukuntla",
@@ -42144,7 +42214,7 @@
         "totalAssets": 17377674,
         "totalLiabilities": 5113696,
         "criminalCases": 1,
-        "age": 47,
+        "age": 46,
         "education": "10th Pass",
         "profession": "Business",
         "selfImmovableAssets": 4445760,
@@ -42240,7 +42310,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 55
       },
       "firstRunnerUp": {
         "name": "Gnaneshwar",
@@ -42324,7 +42395,8 @@
           "or": "ଅଲ୍ ଇଣ୍ଡିଆ ମଜଲିସ୍-ଏ-ଇତ୍ତେହାଦୁଲ୍ ମୁସଲିମିନ୍",
           "as": "অল ইণ্ডিয়া মজলিচ-ই-ইত্তেহাদুল মুছলিমিন",
           "ne": "अल इन्डिया मज्लिस-ए-इत्तेहादुल मुस्लिमीन"
-        }
+        },
+        "age": 42
       }
     },
     {
@@ -42412,7 +42484,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 50
       },
       "secondRunnerUp": {
         "name": "Yenugu Muralidhar Reddy",
@@ -43366,7 +43439,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 60
       },
       "secondRunnerUp": {
         "name": "Kanjarla Prakash",
@@ -43461,7 +43535,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/telangana2014/candidate.php?candidate_id=1317",
         "criminalCases": 0,
-        "age": 53,
+        "age": 52,
         "education": "12th Pass",
         "profession": "Agriculture",
         "selfImmovableAssets": 532000,
@@ -43513,7 +43587,7 @@
         "totalAssets": 123480000,
         "totalLiabilities": 3300000,
         "criminalCases": 0,
-        "age": 0,
+        "age": 56,
         "education": "Illiterate",
         "profession": "Agriculture",
         "selfImmovableAssets": 0,
@@ -44322,7 +44396,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 62
       },
       "firstRunnerUp": {
         "name": "T.Ram Mohan Reddy",
@@ -44364,7 +44439,7 @@
         "totalAssets": 21598694,
         "totalLiabilities": 5569791,
         "criminalCases": 0,
-        "age": 44,
+        "age": 42,
         "education": "Not Given"
       },
       "secondRunnerUp": {
@@ -45850,7 +45925,8 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
+        },
+        "age": 45
       }
     },
     {
@@ -46461,7 +46537,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 57
       }
     },
     {
@@ -47306,7 +47383,8 @@
           "or": "ଅଲ୍ ଇଣ୍ଡିଆ ମଜଲିସ୍-ଏ-ଇତ୍ତେହାଦୁଲ୍ ମୁସଲିମିନ୍",
           "as": "অল ইণ্ডিয়া মজলিচ-ই-ইত্তেহাদুল মুছলিমিন",
           "ne": "अल इन्डिया मज्लिस-ए-इत्तेहादुल मुस्लिमीन"
-        }
+        },
+        "age": 41
       },
       "firstRunnerUp": {
         "name": "Md. Muzaffar Ali Khan",
@@ -47818,7 +47896,8 @@
         "photoUrl": "https://prsindia.org/files/mlatrack/telangana/2/mla_images/Kaleru%20Venkatesh.jpg",
         "photoVerified": true,
         "photoSourceUrl": "https://prsindia.org/mlatrack/kaleru-venkatesh",
-        "photoSourceAssemblyTerm": 2
+        "photoSourceAssemblyTerm": 2,
+        "age": 58
       },
       "firstRunnerUp": {
         "name": "G.Kishan Reddy",
@@ -47855,7 +47934,8 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
+        },
+        "age": 58
       },
       "secondRunnerUp": {
         "name": "Nijjana Ramesh",
@@ -47893,7 +47973,8 @@
           "or": "ଟଜସ",
           "as": "টজস",
           "ne": "टजस"
-        }
+        },
+        "age": 33
       }
     },
     {
@@ -48912,7 +48993,8 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
+        },
+        "age": 54
       }
     },
     {
@@ -49683,7 +49765,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 29
       },
       "firstRunnerUp": {
         "name": "Mohammed Saleem",
@@ -49720,7 +49803,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 40
       },
       "secondRunnerUp": {
         "name": "Humayun Syeed",
@@ -49758,7 +49842,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 53
       }
     },
     {
@@ -50409,7 +50494,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 59
       },
       "firstRunnerUp": {
         "name": "T.Padma Rao",
@@ -51918,7 +52004,8 @@
           "or": "ଅଲ୍ ଇଣ୍ଡିଆ ମଜଲିସ୍-ଏ-ଇତ୍ତେହାଦୁଲ୍ ମୁସଲିମିନ୍",
           "as": "অল ইণ্ডিয়া মজলিচ-ই-ইত্তেহাদুল মুছলিমিন",
           "ne": "अल इन्डिया मज्लिस-ए-इत्तेहादुल मुस्लिमीन"
-        }
+        },
+        "age": 52
       },
       "firstRunnerUp": {
         "name": "Devara Karunakar",
@@ -53493,7 +53580,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 50
       },
       "firstRunnerUp": {
         "name": "Prem Singh Rathore",
@@ -53901,7 +53989,8 @@
         "totalLiabilities": 341637,
         "affidavitUrl": "https://www.myneta.info/Telangana2023/candidate.php?candidate_id=53",
         "criminalCases": 5,
-        "education": "Graduate Professional"
+        "education": "Graduate Professional",
+        "age": 55
       }
     },
     {
@@ -54959,7 +55048,8 @@
           "or": "ମବଟ",
           "as": "মবট",
           "ne": "मबट"
-        }
+        },
+        "age": 52
       },
       "secondRunnerUp": {
         "name": "M. Prakash Mudiraj",
@@ -54997,7 +55087,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 53
       }
     },
     {
@@ -55047,7 +55138,7 @@
         "totalAssets": 79147524,
         "totalLiabilities": 17867290,
         "criminalCases": 4,
-        "age": 37,
+        "age": 36,
         "education": "12th Pass",
         "photoUrl": "https://www.myneta.info/images_candidate/Telangana2023/e3ab3d12f94ae67c9dc7b4765e0e00cfe928c251.jpg",
         "photoVerified": true,
@@ -55094,7 +55185,7 @@
         "totalAssets": 30000,
         "totalLiabilities": 0,
         "criminalCases": 2,
-        "age": 48,
+        "age": 47,
         "education": "Doctorate"
       },
       "secondRunnerUp": {
@@ -55798,7 +55889,8 @@
           "or": "ଅଲ୍ ଇଣ୍ଡିଆ ମଜଲିସ୍-ଏ-ଇତ୍ତେହାଦୁଲ୍ ମୁସଲିମିନ୍",
           "as": "অল ইণ্ডিয়া মজলিচ-ই-ইত্তেহাদুল মুছলিমিন",
           "ne": "अल इन्डिया मज्लिस-ए-इत्तेहादुल मुस्लिमीन"
-        }
+        },
+        "age": 59
       },
       "firstRunnerUp": {
         "name": "Hamza Bin Omer Al Jabri Bin Ateef",
@@ -56339,7 +56431,7 @@
         "totalAssets": 3450000,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 59,
+        "age": 58,
         "education": "12th Pass",
         "profession": "Petty Businees",
         "selfImmovableAssets": 0,
@@ -56977,7 +57069,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 54
       },
       "secondRunnerUp": {
         "name": "Jayasudha Kapoor",
@@ -60043,7 +60136,8 @@
         "photoUrl": "https://prsindia.org/files/mlatrack/telangana/2/mla_images/V.%20Srinivas%20Goud.jpg",
         "photoVerified": true,
         "photoSourceUrl": "https://prsindia.org/mlatrack/v-srinivas-goud",
-        "photoSourceAssemblyTerm": 2
+        "photoSourceAssemblyTerm": 2,
+        "age": 49
       },
       "firstRunnerUp": {
         "name": "M. Chandra Shekar",
@@ -60186,7 +60280,7 @@
         "totalAssets": 39362400,
         "totalLiabilities": 300000,
         "criminalCases": 2,
-        "age": 46,
+        "age": 45,
         "education": "Post Graduate",
         "profession": "Ex.Deputy Commissioner,GHMC,Hyderabad",
         "selfImmovableAssets": 11843500,
@@ -61132,7 +61226,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 58
       },
       "secondRunnerUp": {
         "name": "Dr.V.Ram Reddy",
@@ -62058,7 +62153,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/ap09/candidate.php?candidate_id=311",
         "criminalCases": 0,
-        "age": 67,
+        "age": 64,
         "education": "Doctorate",
         "totalAssets": 13362000,
         "totalLiabilities": 514954
@@ -64369,7 +64464,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/ap09/candidate.php?candidate_id=337",
         "criminalCases": 0,
-        "age": 49,
+        "age": 48,
         "education": "12th Pass",
         "totalAssets": 117986549,
         "totalLiabilities": 24503890
@@ -65093,7 +65188,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 35
       }
     },
     {
@@ -65882,7 +65978,7 @@
         "totalAssets": 27472405,
         "totalLiabilities": 1618500,
         "criminalCases": 4,
-        "age": 61,
+        "age": 60,
         "education": "Graduate Professional"
       },
       "firstRunnerUp": {
@@ -65920,7 +66016,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 61
       },
       "secondRunnerUp": {
         "name": "Jakka Raghunandhan Reddy",
@@ -65958,7 +66055,8 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
+        },
+        "age": 42
       }
     },
     {
@@ -67443,7 +67541,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 53
       },
       "firstRunnerUp": {
         "name": "Yadma Kista Reddy",
@@ -68207,7 +68306,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 52
       },
       "firstRunnerUp": {
         "name": "Anjaiah Yelganamoni",
@@ -68288,7 +68388,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 36
       }
     },
     {
@@ -69117,7 +69218,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/ap09/candidate.php?candidate_id=406",
         "criminalCases": 1,
-        "age": 57,
+        "age": 56,
         "education": "Graduate",
         "totalAssets": 129726159,
         "totalLiabilities": 15027386
@@ -69163,7 +69264,7 @@
         "totalAssets": 7924000,
         "totalLiabilities": 3256100,
         "criminalCases": 0,
-        "age": 48,
+        "age": 50,
         "education": "Graduate"
       }
     },
@@ -70602,7 +70703,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 54
       },
       "secondRunnerUp": {
         "name": "Kadari Anjaiah Yadav",
@@ -70640,7 +70742,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 44
       }
     },
     {
@@ -70772,7 +70875,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 42
       }
     },
     {
@@ -72486,7 +72590,7 @@
         "totalAssets": 1239500,
         "totalLiabilities": 0,
         "criminalCases": 1,
-        "age": 44,
+        "age": 43,
         "education": "Graduate Professional"
       },
       "secondRunnerUp": {
@@ -73106,7 +73210,7 @@
         "totalAssets": 4910000,
         "totalLiabilities": 1820365,
         "criminalCases": 0,
-        "age": 44,
+        "age": 43,
         "education": "Not Given"
       },
       "secondRunnerUp": {
@@ -73945,7 +74049,7 @@
         "totalAssets": 92011212,
         "totalLiabilities": 150000,
         "criminalCases": 0,
-        "age": 48,
+        "age": 62,
         "education": "Post Graduate"
       },
       "secondRunnerUp": {
@@ -74780,7 +74884,7 @@
         "totalAssets": 88136399,
         "totalLiabilities": 8854342,
         "criminalCases": 0,
-        "age": 46,
+        "age": 45,
         "education": "Graduate Professional",
         "photoUrl": "https://www.myneta.info/images_candidate/Telangana2023/bc4fde92989d1f56d14701821203a245f62025f3.jpg",
         "photoVerified": true,
@@ -74869,7 +74973,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/ap09/candidate.php?candidate_id=495",
         "criminalCases": 4,
-        "age": 37,
+        "age": 40,
         "education": "12th Pass",
         "totalAssets": 1740000,
         "totalLiabilities": 800000
@@ -75652,7 +75756,7 @@
         "totalAssets": 30718531,
         "totalLiabilities": 1206319,
         "criminalCases": 0,
-        "age": 72,
+        "age": 45,
         "education": "Graduate"
       },
       "secondRunnerUp": {
@@ -76363,7 +76467,7 @@
         "totalAssets": 0,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 50,
+        "age": 53,
         "education": "Not Given"
       },
       "firstRunnerUp": {
@@ -77108,7 +77212,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 42
       },
       "secondRunnerUp": {
         "name": "Cheruku Laxmi",
@@ -78669,7 +78774,8 @@
           "or": "ଅଣc",
           "as": "অণc",
           "ne": "अणc"
-        }
+        },
+        "age": 36
       }
     },
     {
@@ -78714,7 +78820,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 38
       },
       "firstRunnerUp": {
         "name": "Kallem Yadagiri Reddy",
@@ -78751,7 +78858,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 66
       },
       "secondRunnerUp": {
         "name": "Bandru Shobha Rani",
@@ -78789,7 +78897,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 36
       }
     },
     {
@@ -80827,7 +80936,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 53
       },
       "firstRunnerUp": {
         "name": "Dugyala Shrinivas Rao",
@@ -80864,7 +80974,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 51
       },
       "secondRunnerUp": {
         "name": "Dr.N.Sudhakar Rao",
@@ -81043,7 +81154,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 51
       }
     },
     {
@@ -82247,7 +82359,8 @@
         "photoUrl": "https://prsindia.org/files/mlatrack/telangana/2/mla_images/Banoth%20Shankar%20Naik.jpg",
         "photoVerified": true,
         "photoSourceUrl": "https://prsindia.org/mlatrack/banoth-shankar-naik",
-        "photoSourceAssemblyTerm": 2
+        "photoSourceAssemblyTerm": 2,
+        "age": 52
       },
       "firstRunnerUp": {
         "name": "Balaram Naik Porika",
@@ -82284,7 +82397,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 54
       },
       "secondRunnerUp": {
         "name": "Jatothu Hussain",
@@ -82322,7 +82436,8 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
+        },
+        "age": 36
       }
     },
     {
@@ -82370,7 +82485,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/telangana2014/candidate.php?candidate_id=648",
         "criminalCases": 0,
-        "age": 48,
+        "age": 49,
         "education": "Post Graduate",
         "totalAssets": 40261002,
         "totalLiabilities": 8301399
@@ -82410,7 +82525,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 34
       },
       "secondRunnerUp": {
         "name": "Balu Chowan Moodu",
@@ -83330,7 +83446,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 43
       }
     },
     {
@@ -84032,7 +84149,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 52
       },
       "secondRunnerUp": {
         "name": "Ailaiah Manda",
@@ -84070,7 +84188,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 57
       }
     },
     {
@@ -85007,7 +85126,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 43
       },
       "firstRunnerUp": {
         "name": "Kondapalli Dayasagar Rao",
@@ -85044,7 +85164,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 55
       },
       "secondRunnerUp": {
         "name": "Madadi Ravinder Reddy",
@@ -85082,7 +85203,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 46
       }
     },
     {
@@ -88012,7 +88134,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 63
       },
       "firstRunnerUp": {
         "name": "Podem Veeraiah",
@@ -88049,7 +88172,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 48
       },
       "secondRunnerUp": {
         "name": "Anasuya Dansari",
@@ -88087,7 +88211,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 43
       }
     },
     {
@@ -88392,7 +88517,7 @@
         "totalAssets": 4459269,
         "totalLiabilities": 3286401,
         "criminalCases": 2,
-        "age": 41,
+        "age": 42,
         "education": "Graduate",
         "profession": "Ex MLA, Public Servant",
         "selfImmovableAssets": 1010000,
@@ -88542,7 +88667,8 @@
           "or": "ୱାଇଏସଆର କଂଗ୍ରେସ ପାର୍ଟି",
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
-        }
+        },
+        "age": 40
       },
       "firstRunnerUp": {
         "name": "Dr.Shankar. N",
@@ -88579,7 +88705,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 36
       },
       "secondRunnerUp": {
         "name": "Chanda Lingaiah Dora.",
@@ -88617,7 +88744,8 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
+        },
+        "age": 63
       }
     },
     {
@@ -88924,7 +89052,8 @@
         "photoUrl": "https://prsindia.org/files/mlatrack/telangana/2/mla_images/Haripriya%20Banoth.jpg",
         "photoVerified": true,
         "photoSourceUrl": "https://prsindia.org/mlatrack/haripriya-banoth",
-        "photoSourceAssemblyTerm": 2
+        "photoSourceAssemblyTerm": 2,
+        "age": 33
       },
       "firstRunnerUp": {
         "name": "Kanakaiah Koram",
@@ -89008,7 +89137,8 @@
           "or": "ସ୍ୱାଧୀନ",
           "as": "নিৰ্দলীয়",
           "ne": "स्वतन्त्र"
-        }
+        },
+        "age": 62
       }
     },
     {
@@ -89096,7 +89226,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 29
       },
       "secondRunnerUp": {
         "name": "Abbaiah Vooke",
@@ -89134,7 +89265,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 58
       }
     },
     {
@@ -89707,7 +89839,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/ap09/candidate.php?candidate_id=114",
         "criminalCases": 1,
-        "age": 56,
+        "age": 55,
         "education": "Graduate",
         "totalAssets": 12730324,
         "totalLiabilities": 0
@@ -91678,7 +91810,8 @@
           "or": "ସ୍ୱାଧୀନ",
           "as": "নিৰ্দলীয়",
           "ne": "स्वतन्त्र"
-        }
+        },
+        "age": 63
       },
       "firstRunnerUp": {
         "name": "Banoth Madan Lal",
@@ -91820,7 +91953,8 @@
           "or": "ୱାଇଏସଆର କଂଗ୍ରେସ ପାର୍ଟି",
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
-        }
+        },
+        "age": 50
       },
       "firstRunnerUp": {
         "name": "Banoth Balaji",
@@ -94055,7 +94189,8 @@
           "or": "ୱାଇଏସଆର କଂଗ୍ରେସ ପାର୍ଟି",
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
-        }
+        },
+        "age": 51
       },
       "firstRunnerUp": {
         "name": "Mecha Nageswara Rao",
@@ -94092,7 +94227,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 49
       },
       "secondRunnerUp": {
         "name": "Mitrasena Vageela",
@@ -94761,7 +94897,8 @@
           "or": "ଭାରତୀୟ କମ୍ୟୁନିଷ୍ଟ ପାର୍ଟି (ମାର୍କ୍ସବାଦୀ)",
           "as": "ভাৰতীয় কমিউনিষ্ট পাৰ্টী (মাৰ্ক্সবাদী)",
           "ne": "भारतीय कम्युनिष्ट पार्टी (मार्क्सवादी)"
-        }
+        },
+        "age": 67
       }
     },
     {
