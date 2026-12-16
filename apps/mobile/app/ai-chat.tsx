@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   View,
@@ -7,6 +7,7 @@ import {
   Platform,
   Linking,
   FlatList,
+  Keyboard,
   KeyboardAvoidingView,
   ActivityIndicator,
   } from 'react-native';
@@ -38,6 +39,32 @@ const MAX_AI_HISTORY_MESSAGES = 50;
 export default function AIChatScreen() {
   const { t, i18n } = useTranslation();
   const headerHeight = useHeaderHeight();
+  const frame = useRef<View>(null);
+  const [overlap, setOverlap] = useState(0);
+  const keyboardTop = useRef<number | null>(null);
+
+  // Android may already resize the window. In edge-to-edge mode only
+  // compensate for the portion of the screen still under the keyboard.
+  const measureOverlap = useCallback(() => {
+    if (Platform.OS !== 'android' || keyboardTop.current == null) return;
+    frame.current?.measureInWindow((_left, top, _width, height) => {
+      if (keyboardTop.current != null && height > 0) {
+        setOverlap(Math.max(0, top + height - keyboardTop.current));
+      }
+    });
+  }, []);
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    const show = Keyboard.addListener('keyboardDidShow', event => {
+      keyboardTop.current = event.endCoordinates.screenY;
+      measureOverlap();
+    });
+    const hide = Keyboard.addListener('keyboardDidHide', () => {
+      keyboardTop.current = null;
+      setOverlap(0);
+    });
+    return () => { show.remove(); hide.remove(); };
+  }, [measureOverlap]);
   const { colors } = useTheme();
   const params = useLocalSearchParams<{ acNo?: string }>();
   const initialAcNo = params.acNo ? parseInt(params.acNo, 10) : undefined;
@@ -165,7 +192,7 @@ export default function AIChatScreen() {
   );
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <View ref={frame} collapsable={false} onLayout={measureOverlap} style={[styles.container, { backgroundColor: colors.background }]}>
       <Stack.Screen
         options={{
           title: t('ai.chatTitle'),
@@ -185,8 +212,9 @@ export default function AIChatScreen() {
       />
 
       <KeyboardAvoidingView
-        style={styles.inner}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={[styles.inner, { marginBottom: overlap }]}
+        enabled={Platform.OS === 'ios'}
+        behavior="padding"
         keyboardVerticalOffset={headerHeight}
       >
         {messages.length === 0 ? (
