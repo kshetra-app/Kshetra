@@ -1569,7 +1569,7 @@ const en =  {
     "qDefections": "Has {{name}} seen any defections?",
     "qKeyTakeaways": "What were the key takeaways from the last election?",
     "qConsistentParty": "Which party has been most consistent across elections?",
-    "qStronghold": "Explain the AIMIM stronghold in Hyderabad",
+    "qStronghold": "How do the Lok Sabha and Rajya Sabha differ?",
     "qTurnoutAcross": "Compare turnout across past elections"
   },
   "stateSwitcher": {

@@ -262,8 +262,6 @@ export default function ExploreScreen() {
   const { insets, contentPaddingBottom } = useResponsive();
 
   const renderListHeader = useCallback(() => {
-    if (stateCode === 'IN') return null;
-
     if (query.trim()) {
       return (
         <View style={styles.searchNoticeRow}>
@@ -274,7 +272,7 @@ export default function ExploreScreen() {
 
     return (
       <View>
-        <ChiefMinisterBadge key={stateCode} stateCode={stateCode} />
+        {stateCode !== 'IN' && <ChiefMinisterBadge key={stateCode} stateCode={stateCode} />}
 
         {/* Quick Nav — Parliament, AI Chat, Delimitation */}
         <ScrollView
@@ -584,11 +582,12 @@ export default function ExploreScreen() {
         extraData={{ stateCode, favoriteIds, showAISearch, query, sortKey, partyFilter, districtFilter, typeFilter }}
         renderItem={renderItem}
         keyExtractor={(item) => `${stateCode}-${item.acNo}`}
-        ListHeaderComponent={renderListHeader}
+        ListHeaderComponent={renderListHeader()}
         ListEmptyComponent={renderEmptyComponent}
         refreshing={IS_LIVE_ENVIRONMENT && directoryStatus === 'LOADING'}
         onRefresh={IS_LIVE_ENVIRONMENT && stateCode !== 'IN' ? refreshDirectory : undefined}
         keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
         keyboardDismissMode="on-drag"
         contentContainerStyle={[
           styles.listContent,

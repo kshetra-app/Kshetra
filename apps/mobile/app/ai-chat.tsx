@@ -11,6 +11,8 @@ import {
   ActivityIndicator,
   } from 'react-native';
 import { ScrollView, Pressable, TextInput } from '../components/ControlTour';
+import { useHeaderHeight } from '@react-navigation/elements';
+import { getLocalizedStateName } from '../lib/stateTranslations';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -31,19 +33,11 @@ interface Message {
   isError?: boolean;
 }
 
-const GENERAL_QUESTIONS = [
-  'What were the key takeaways from Telangana 2023?',
-  'Which party has been most consistent across elections?',
-  'Explain the AIMIM stronghold in Hyderabad',
-  'What caused BRS to lose in 2023?',
-  'Compare turnout across 2014, 2018, and 2023',
-  'Which constituencies saw the biggest defections?',
-  'Analyze the BRS→INC mass defection of 2024',
-];
 const MAX_AI_HISTORY_MESSAGES = 50;
 
 export default function AIChatScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const headerHeight = useHeaderHeight();
   const { colors } = useTheme();
   const params = useLocalSearchParams<{ acNo?: string }>();
   const initialAcNo = params.acNo ? parseInt(params.acNo, 10) : undefined;
@@ -193,10 +187,12 @@ export default function AIChatScreen() {
       <KeyboardAvoidingView
         style={styles.inner}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={90}
+        keyboardVerticalOffset={headerHeight}
       >
         {messages.length === 0 ? (
           <ScrollView
+            keyboardShouldPersistTaps="handled"
+            style={styles.inner}
             contentContainerStyle={styles.emptyState}
             showsVerticalScrollIndicator={false}
           >
@@ -207,7 +203,7 @@ export default function AIChatScreen() {
             <Text style={[styles.emptySubtitle, { color: colors.textMuted }]}>
               {constituency
                 ? t('ai.askAboutConstituency', { name: constituency.name })
-                : t('ai.askAboutState', { state: stateCode })}
+                : t('ai.askAboutState', { state: stateCode === 'IN' ? t('stateSwitcherExtended.india') : getLocalizedStateName(stateCode, i18n.language) || stateCode })}
             </Text>
 
             {constituency && (
@@ -226,7 +222,6 @@ export default function AIChatScreen() {
               <Text style={[styles.suggestionsTitle, { color: colors.textMuted }]}>{t('ai.suggestedQuestions')}</Text>
               {(constituency
                 ? [
-                    t('ai.qWinner2023', { name: constituency.name, defaultValue: `Who won ${constituency.name} in 2023?` }),
                     t('ai.qMarginTrend', { name: constituency.name, defaultValue: `What is the margin trend in ${constituency.name}?` }),
                     t('ai.qTellAboutMLA', { name: constituency.name, defaultValue: `Tell me about the MLA of ${constituency.name}` }),
                     t('ai.qDefections', { name: constituency.name, defaultValue: `Has ${constituency.name} seen any defections?` }),
@@ -234,7 +229,7 @@ export default function AIChatScreen() {
                 : [
                     t('ai.qKeyTakeaways', { defaultValue: 'What were the key takeaways from the last election?' }),
                     t('ai.qConsistentParty', { defaultValue: 'Which party has been most consistent across elections?' }),
-                    t('ai.qStronghold', { defaultValue: 'Explain the AIMIM stronghold in Hyderabad' }),
+                    t('ai.qStronghold'),
                     t('ai.qTurnoutAcross', { defaultValue: 'Compare turnout across past elections' }),
                   ]
               ).map((q) => (
@@ -251,6 +246,8 @@ export default function AIChatScreen() {
           </ScrollView>
         ) : (
           <FlatList
+            style={styles.inner}
+            keyboardShouldPersistTaps="handled"
             ref={flatListRef}
             data={messages}
             keyExtractor={(item) => item.id}
@@ -277,6 +274,8 @@ export default function AIChatScreen() {
             value={input}
             onChangeText={setInput}
             multiline
+            scrollEnabled
+            cursorColor={colors.primary}
             maxLength={500}
             returnKeyType="send"
             onSubmitEditing={() => handleSend()}
@@ -450,7 +449,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     fontSize: 14,
-    maxHeight: 100,
+    minHeight: 48,
+    maxHeight: 124,
+    textAlignVertical: 'top',
+    includeFontPadding: true,
   },
   sendButton: {
     width: 40,
