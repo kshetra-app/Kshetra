@@ -528,7 +528,7 @@ function importHistoricalPodiumResults(db, manifest) {
     return { total: 0 };
   }
 
-  const files = fs.readdirSync(historicalDir).filter((f) => f.endsWith('-podium-results.json'));
+  const files = fs.readdirSync(historicalDir).filter((f) => /^[a-z]{2}-podium-results\.json$/i.test(f));
   if (files.length === 0) return { total: 0 };
 
   const insertStmt = db.prepare(`

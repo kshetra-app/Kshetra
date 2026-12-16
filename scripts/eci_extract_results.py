@@ -72,6 +72,7 @@ def parse(path):
     return results
 if __name__=='__main__':
     for path in sorted(pathlib.Path(sys.argv[1]).glob('*.pdf')):
+        if path.stem.startswith('LS-'):continue
         out=path.with_suffix('.rows')
 
         data=parse(path)

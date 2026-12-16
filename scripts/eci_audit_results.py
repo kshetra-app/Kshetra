@@ -23,7 +23,9 @@ def audit(folder, output):
         def emit(code,key,y,name,status,report='',page='',fields=''):
             counts[status] += 1
             writer.writerow([code,key,y,name,status,report,page,fields])
-        for path in sorted(pathlib.Path('data/historical/podiums').glob('*-podium.json')):
+        paths = list(pathlib.Path('data/historical/podiums').glob('*-podium.json'))
+        paths.append(pathlib.Path('archive/quarantine/lok-sabha-podium.json'))
+        for path in sorted(paths):
             code = path.stem.removesuffix('-podium').upper()
             for key, contests in json.loads(path.read_text(encoding='utf8')).items():
                 for c in contests:
@@ -31,14 +33,14 @@ def audit(folder, output):
                     if not 1999 <= y <= 2026:
                         continue
                     name = c.get('historicalConstituencyName') or c.get('constituencyName','')
-                    row = (code,key,y,name)
-                    if code == 'LOK-SABHA':
-                        emit(*row,'Parliament evidence required')
+                    row = (code if code!='LOK-SABHA' else 'QUARANTINED LS',key,y,name)
+                    if code == 'LOK-SABHA' and y!=2024:
+                        emit(*row,'Quarantined synthetic parliamentary result')
                         continue
                     if c.get('electionType') == 'BYPOLL':
                         emit(*row,'By-election evidence required')
                         continue
-                    state = 'AP' if code == 'TS' and y <= 2014 else code
+                    state = 'LS' if code=='LOK-SABHA' else 'AP' if code == 'TS' and y <= 2014 else code
                     report = f'{state}-{y}'
                     choices = index.get((state,y,norm(name)),[])
                     if len(choices)>1 and c.get('historicalConstituencyNumber'):

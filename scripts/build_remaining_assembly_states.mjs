@@ -414,30 +414,7 @@ for (const [k, v] of mh2024) mhMap.set(k, v);
 const mhRes = finalizeAndSaveContests(mhMap, 'MH', 'Maharashtra', 'mh-podium-results.json');
 results.push(mhRes);
 
-// 5. ANDHRA PRADESH (AP): 1999, 2004, 2009 (Unified AP), 2014, 2019, 2024
-console.log('[PROCESSING] Andhra Pradesh (AP)...');
-const apMap = parseTcpdCsv('scripts/Andhra_Pradesh_AE.csv.gz', [1999, 2004, 2009, 2014, 2019], 'AP', 'Andhra Pradesh');
-const ap2024 = parseSeedConstituencies('data/seed/andhra-pradesh-constituencies.ts', 'AP', 'Andhra Pradesh', 2024);
-for (const [k, v] of ap2024) apMap.set(k, v);
-const apRes = finalizeAndSaveContests(apMap, 'AP', 'Andhra Pradesh', 'ap-podium-results.json');
-results.push(apRes);
-
-// 6. TELANGANA (TS): 1999, 2004, 2009 (Unified AP Telangana region ACs 1-119), 2014, 2018, 2023
-console.log('[PROCESSING] Telangana (TS)...');
-const tsHistoricMap = parseTcpdCsv(
-  'scripts/Andhra_Pradesh_AE.csv.gz',
-  [1999, 2004, 2009],
-  'TS',
-  'Telangana',
-  (acNo) => acNo <= 119
-);
-const tsMap = parseTcpdCsv('scripts/Telangana_AE.csv.gz', [2014, 2018], 'TS', 'Telangana');
-for (const [k, v] of tsHistoricMap) tsMap.set(k, v);
-const ts2023 = parseSeedConstituencies('data/seed/telangana-constituencies.ts', 'TS', 'Telangana', 2023);
-for (const [k, v] of ts2023) tsMap.set(k, v);
-const tsRes = finalizeAndSaveContests(tsMap, 'TS', 'Telangana', 'ts-podium-results.json');
-results.push(tsRes);
-
+// AP and TS span boundary changes. Do not overwrite the reviewed archive by seat number.
 console.log('\n═════════════════════════════════════════════════════════════════════════════════');
 console.log('                    REMAINING ASSEMBLY STATES INGESTION COMPLETE                 ');
 console.log('═════════════════════════════════════════════════════════════════════════════════');
