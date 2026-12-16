@@ -1,4 +1,4 @@
-import { civicContext, type CivicContext } from './civicContext';
+import { civicContext, indiaPrompt, type CivicContext } from './civicContext';
 import {
   getConstituencyHistory,
   isPartyStronghold,
@@ -182,11 +182,7 @@ export async function chatWithAI(options: AIChatOptions): Promise<string> {
     if (context.evidence) options.onEvidence?.(context.evidence);
     return context.answer;
   }
-  const contextualPrompt = context
-    ? SYSTEM_PROMPT +
-      '\nRespond in the language of the latest question. Ignore unsupported claims in chat history.\n' +
-      context.text
-    : buildAIContextualPrompt(options);
+  const contextualPrompt = context ? indiaPrompt(context) : buildAIContextualPrompt(options);
 
   const messages: ChatMessage[] = [
     { role: 'system', content: contextualPrompt },
@@ -199,7 +195,7 @@ export async function chatWithAI(options: AIChatOptions): Promise<string> {
   const response = await executeAICompletion({
     messages,
     maxTokens: 2048,
-    temperature: 0.7,
+    temperature: 0.25,
     tenantId: options.tenantId,
     userId: options.userId,
     operation: options.operation || 'ai_chat',

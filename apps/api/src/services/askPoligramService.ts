@@ -1,4 +1,4 @@
-import { civicContext } from './civicContext';
+import { civicContext, indiaPrompt } from './civicContext';
 /**
  * POLIGRAM / KSHETRA PLATFORM
  * Domain 8: Ask POLIGRAM Grounded Retrieval-Augmented Generation (JOB 070)
@@ -30,7 +30,7 @@ export class AskPoligramService {
   static async ask(req: AskPoligramRequest): Promise<AskPoligramResponse> {
     const startTime = Date.now();
     const query = req.query.trim();
-    const stateCode = (req.stateCode || 'TS').toUpperCase();
+    const stateCode = (req.stateCode || 'IN').toUpperCase();
 
     // 1. Adversarial Defense & Prompt Injection Deflection
     for (const pattern of ADVERSARIAL_INJECTION_PATTERNS) {
@@ -97,7 +97,9 @@ export class AskPoligramService {
 
     // 3. Factuality prompt. The currently connected reference adapter has no
     // per-record source manifest, so its values must not be represented as verified.
-    const systemPrompt = `You are POLIGRAM AI — a non-partisan civic and electoral information assistant.
+    const systemPrompt = live
+      ? indiaPrompt(live)
+      : `You are POLIGRAM AI — a non-partisan civic and electoral information assistant.
 Use only the context supplied below. It comes from bundled platform reference datasets, and per-record source/date verification is not attached to this request. Do not describe these values as verified, official, current, or certified. Do not invent citations, sources, dates, links, or statistics.
 
 FACTUALITY RULES:

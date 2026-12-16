@@ -1,6 +1,7 @@
-import { readCabinet, officeAnswer, civicContext } from '../services/civicContext';
+import { indiaPrompt, readCabinet, officeAnswer, civicContext } from '../services/civicContext';
 jest.mock('../lib/runtimeEnvironment', () => ({ isProductionLikeRuntime: () => true }));
 jest.mock('../services/stateData', () => ({
+  getConstituencies: (code: string) => (code === 'KA' ? [{ name: 'Seat One' }] : []),
   getAllStatesInfo: () => [
     { code: 'TS', name: 'Telangana' },
     { code: 'KA', name: 'Karnataka' },
@@ -84,4 +85,26 @@ test('does not invent a minister when the two government sources disagree', asyn
   } finally {
     global.fetch = old;
   }
+});
+
+test('India chat supports general political explanations, Parliament, and switches of state', async () => {
+  const national = await civicContext('What is federalism?', 'IN');
+  expect(indiaPrompt(national!)).toContain('background knowledge');
+  expect((await civicContext('How does the Lok Sabha work?', 'TS', 1))?.text).toContain(
+    'Parliament snapshot',
+  );
+  expect((await civicContext('Who is the CM of Karnataka?', 'TS'))?.text).toContain(
+    'Chief Minister of Karnataka',
+  );
+  expect((await civicContext('కర్ణాటక ముఖ్యమంత్రి ఎవరు?', 'TS'))?.text).toContain(
+    'Chief Minister of Karnataka',
+  );
+  expect((await civicContext('Who is the MLA of Seat One?', 'IN'))?.answer).toContain('(KA)');
+  expect((await civicContext('Who is the prime minister of India?', 'TS'))?.text).toContain(
+    'Prime Minister of India',
+  );
+  expect((await civicContext('Who is the CM of Ladakh?', 'TS'))?.text).not.toContain('Telangana');
+  expect((await civicContext('Compare Karnataka and Telangana', 'IN'))?.text).toContain(
+    'Karnataka',
+  );
 });
