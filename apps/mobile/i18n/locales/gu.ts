@@ -1540,14 +1540,13 @@ const gu = {
   "ai": {
     "referenceDataNotVerified": "આ જવાબ માટેના સ્ત્રોતો અને તારીખો ચકાસી શકાયા નથી.",
     "chatLoadError": "જવાબ ન મળી શક્યો. કૃપા કરીને ફરી પ્રયાસ કરો.",
-    "chatSignInRequired": "Civic AI નો ઉપયોગ કરવા માટે સાઇન ઇન કરો.",
-    "chatLimitReached": "Civic AI તેની ઉપયોગ મર્યાદા સુધી પહોંચી ગયું છે. પછીથી ફરી પ્રયાસ કરો.",
+    "chatSignInRequired": "AI સહાયક નો ઉપયોગ કરવા માટે સાઇન ઇન કરો.",
+    "chatLimitReached": "AI સહાયક તેની ઉપયોગ મર્યાદા સુધી પહોંચી ગયું છે. પછીથી ફરી પ્રયાસ કરો.",
     "chatServiceUnavailable": "સિવિક AI અસ્થાયી રૂપે અનુપલબ્ધ છે.",
-    "title": "પોલિગ્રામ AI સહાયક",
-    "askAboutConstituency": "{{name}} ચુનાવ, ઉમ્મીદવારોં ઔર જનસાંખ્યિકી કે બારે મેં કુછ ભી પૂછેં",
-    "askAboutState": "{{state}} મેં ચુનાવ, પાર્ટિયોં ઔર રાજનીતિ કે બારે મેં કુછ ભી પૂછેં",
+    "title": "પોલિગ્રામને પૂછો",
+    "askIndia": "ભારતના કોઈ પણ વિસ્તારની ચૂંટણીઓ, રાજકીય પક્ષો અને શાસન વિશે પૂછો.",
     "suggestedQuestions": "સુઝાએ ગએ પ્રશ્ન",
-    "askPlaceholder": "ચુનાવ, વિધાયક, દલોં કે બારે મેં પૂછેં…",
+    "askPlaceholder": "ભારતીય રાજકારણ વિશે પૂછો…",
     "chatTitle": "AI સહાયક",
     "placeholder": "કોઈપણ મતવિસ્તાર વિશે પૂછો…",
     "thinking": "વિચારી રહ્યું છે…",
@@ -1562,7 +1561,7 @@ const gu = {
     "regenerate": "પુનઃ ઉત્પન્ન કરેં",
     "analyzing": "વિશ્લેષણ હો રહા હૈ",
     "generate": "AI વિશ્લેષણ ઉત્પન્ન કરેં",
-    "disclaimer": "AI-જનિત • ઉપલબ્ધ ચુનાવ ઔર જનસાંખ્યિકીય ડેટા પર આધારિત",
+    "disclaimer": "પોલિગ્રામ AI દ્વારા સંચાલિત",
     "errorText": "વિશ્લેષણ ઉત્પન્ન કરને મેં અસમર્થ। અપના કનેક્શન જાંચેં।",
     "issueSummary": "મુદ્દા સારાંશ",
     "trendAnalysis": "ચુનાવ રુઝાન વિશ્લેષણ",
@@ -1570,19 +1569,18 @@ const gu = {
     "issuesLabel": "મુદ્દે",
     "analyzeTrends": "રુઝાન વિશ્લેષણ કરેં",
     "searchFailed": "એઆઈ ખોજ વિફલ રહી। કૃપયા પુનઃ પ્રયાસ કરેં।",
-    "searchPlaceholder": "એઆઈ સ્માર્ટ ખોજ…",
+    "searchPlaceholder": "ભારતીય રાજકારણ વિશે પૂછો…",
     "tryAsking": "યહ પૂછકર દેખેં:",
     "thinkingSearch": "ડેટા કા વિશ્લેષણ કિયા જા રહા હૈ…",
     "noResponse": "કોઈ પ્રતિક્રિયા ઉપલબ્ધ નહીં",
     "poweredBy": "પોલિગ્રામ AI દ્વારા સંચાલિત",
-    "qWinner2023": "2023 મેં {{name}} કિસને જીતા?",
     "qMarginTrend": "{{name}} મેં અંતર કા રુઝાન ક્યા હૈ?",
     "qTellAboutMLA": "{{name}} કે વિધાયક કે બારે મેં બતાએં",
     "qDefections": "ક્યા {{name}} મેં કોઈ દલબદલ હુઆ હૈ?",
-    "qKeyTakeaways": "પિછલે ચુનાવ કે મુખ્ય નિષ્કર્ષ ક્યા થે?",
-    "qConsistentParty": "ચુનાવોં મેં સબસે નિરંતર પ્રદર્શન કરને વાલી પાર્ટી કૌન સી હૈ?",
-    "qStronghold": "લોકસભા અને રાજ્યસભામાં શું તફાવત છે?",
-    "qTurnoutAcross": "પિછલે ચુનાવોં મેં મતદાન પ્રતિશત કી તુલના કરેં"
+    "qMpMla": "સાંસદ અને ધારાસભ્ય વચ્ચે શું તફાવત છે?",
+    "qCoalition": "ગઠબંધન સરકાર કેવી રીતે બને છે?",
+    "qHouses": "લોકસભા અને રાજ્યસભામાં શું તફાવત છે?",
+    "qByElection": "પેટાચૂંટણી ક્યારે યોજાય છે?"
   },
   "stateSwitcher": {
     "selectState": "રાજ્ય પસંદ કરો",
@@ -3269,7 +3267,7 @@ const gu = {
     "elections": "ચુનાવ",
     "exploreFeatures": "સુવિધાઓ જુઓ",
     "parliamentMPs": "સંસદ — સાંસદ ઔર પાર્ટી બલ",
-    "aiChatAsk": "AI ચૈટ — કુછ ભી પૂછેં",
+    "aiChatAsk": "AI સહાયક",
     "delimitationTracker": "પરિસીમન ટ્રૈકર",
     "whatChangesForYou": "આપકે લિએ ક્યા બદલેગા",
     "leadershipAcademy": "નેતૃત્વ અકાદમી",
@@ -3444,9 +3442,9 @@ const gu = {
     "scopeNational": "રાષ્ટ્રીય"
   },
   "exploreExtended": {
-    "aiChatAndSearch": "AI ચેટ અને AI શોધ",
+    "aiChatAndSearch": "AI સહાયક",
     "mpsParliament": "સંસદ અને સાંસદો",
-    "aiChat": "AI ચેટ",
+    "aiChat": "AI સહાયક",
     "delimitation": "સીમાંકન",
     "localBodies": "સ્થાનિક સંસ્થાઓ",
     "selectAState": "રાજ્ય પસંદ કરો",
@@ -4119,7 +4117,7 @@ const gu = {
       "profile": "પ્રોફાઇલ",
       "notifications": "સૂચનાઓ",
       "settings": "સેટિંગ્સ",
-      "aiAssistant": "એઆઈ સહાયક"
+      "aiAssistant": "AI સહાયક"
     }
   },
   "departments": {
@@ -4374,7 +4372,7 @@ const gu = {
         "desc": "મતવિસ્તારો, પ્રતિનિધિઓ અને પોસ્ટની વૈશ્વિક શોધ"
       },
       "aiAssistant": {
-        "desc": "મતવિસ્તાર ડેટા માટે જવાબદાર AI સહાયક"
+        "desc": "ભારતના કોઈ પણ વિસ્તારની ચૂંટણીઓ, રાજકીય પક્ષો અને શાસન વિશે પૂછો."
       },
       "profile": {
         "desc": "વ્યક્તિગત સેટિંગ્સ અને ઇતિહાસ"

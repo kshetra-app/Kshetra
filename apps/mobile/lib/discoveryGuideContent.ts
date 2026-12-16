@@ -167,7 +167,7 @@ export const SCREEN_GUIDES: Record<string, ScreenGuideEntry> = {
       {
         id: 'tools',
         title: 'Tools & Account',
-        body: 'Open Profile, Messages, Invite friends, Notifications, Civic AI or Moderation as available. Use Search for people and records, or Discovery Search for help topics.',
+        body: 'Open Profile, Messages, Invite friends, Notifications, AI Assistant or Moderation as available. Use Search for people and records, or Discovery Search for help topics.',
       },
     ],
   },
@@ -1222,9 +1222,9 @@ export const SCREEN_GUIDES: Record<string, ScreenGuideEntry> = {
   ai_chat: {
     screenKey: 'ai_chat',
     titleKey: 'discovery.guides.aiChat.title',
-    title: 'Civic AI',
+    title: 'AI Assistant',
     purpose:
-      'Ask civic questions in Poligram and read any linked records before relying on an answer.',
+      'Ask about Indian politics, elections and government. You can ask about any state without changing the map.',
     verifiedRoute: '/ai-chat',
     category: 'workflow',
     topics: [

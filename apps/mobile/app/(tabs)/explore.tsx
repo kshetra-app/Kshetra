@@ -296,7 +296,7 @@ export default function ExploreScreen() {
           >
             <Ionicons name="sparkles" size={20} color={colors.gold} />
             <Text style={[styles.quickNavText, { color: colors.text }]} numberOfLines={1}>
-              {t('exploreExtended.aiChatAndSearch', { defaultValue: 'AI Chat & AI Search' })}
+              {t('ai.chatTitle')}
             </Text>
           </Pressable>
           <Pressable

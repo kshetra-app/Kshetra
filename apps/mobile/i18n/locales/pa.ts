@@ -1540,14 +1540,13 @@ const pa = {
   "ai": {
     "referenceDataNotVerified": "ਇਸ ਜਵਾਬ ਲਈ ਸਰੋਤਾਂ ਅਤੇ ਤਾਰੀਖਾਂ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।",
     "chatLoadError": "ਜਵਾਬ ਨਹੀਂ ਮਿਲ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    "chatSignInRequired": "Civic AI ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ।",
-    "chatLimitReached": "Civic AI ਆਪਣੀ ਵਰਤੋਂ ਸੀਮਾ 'ਤੇ ਪਹੁੰਚ ਗਿਆ ਹੈ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    "chatServiceUnavailable": "Civic AI ਅਸਥਾਈ ਤੌਰ 'ਤੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
-    "title": "ਪੋਲੀਗ੍ਰਾਮ AI ਸਹਾਇਕ",
-    "askAboutConstituency": "{{name}} ਦੀਆਂ ਚੋਣਾਂ, ਉਮੀਦਵਾਰਾਂ ਅਤੇ ਆਬਾਦੀ ਬਾਰੇ ਪੁੱਛੋ।",
-    "askAboutState": "{{state}} ਦੀਆਂ ਚੋਣਾਂ, ਪਾਰਟੀਆਂ ਅਤੇ ਸਿਆਸਤ ਬਾਰੇ ਪੁੱਛੋ।",
+    "chatSignInRequired": "AI ਸਹਾਇਕ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ।",
+    "chatLimitReached": "AI ਸਹਾਇਕ ਆਪਣੀ ਵਰਤੋਂ ਸੀਮਾ 'ਤੇ ਪਹੁੰਚ ਗਿਆ ਹੈ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "chatServiceUnavailable": "AI ਸਹਾਇਕ ਅਸਥਾਈ ਤੌਰ 'ਤੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
+    "title": "ਪੋਲੀਗ੍ਰਾਮ ਨੂੰ ਪੁੱਛੋ",
+    "askIndia": "ਭਾਰਤ ਦੇ ਕਿਸੇ ਵੀ ਇਲਾਕੇ ਦੀਆਂ ਚੋਣਾਂ, ਸਿਆਸੀ ਪਾਰਟੀਆਂ ਅਤੇ ਸ਼ਾਸਨ ਬਾਰੇ ਪੁੱਛੋ।",
     "suggestedQuestions": "ਸੁਝਾਏ ਗਏ ਪ੍ਰਸ਼੍ਨ",
-    "askPlaceholder": "ਚੁਨਾਵ, ਵਿਧਾਯਕ, ਦਲੋਂ ਕੇ ਬਾਰੇ ਮੇਂ ਪੂਛੇਂ…",
+    "askPlaceholder": "ਭਾਰਤੀ ਸਿਆਸਤ ਬਾਰੇ ਪੁੱਛੋ…",
     "chatTitle": "AI ਸਹਾਇਕ",
     "placeholder": "ਕਿਸੇ ਵੀ ਹਲਕੇ ਬਾਰੇ ਪੁੱਛੋ…",
     "thinking": "ਸੋਚ ਰਿਹਾ ਹੈ…",
@@ -1562,7 +1561,7 @@ const pa = {
     "regenerate": "ਪੁਨਃ ਉਤ੍ਪਨ੍ਨ ਕਰੇਂ",
     "analyzing": "ਵਿਸ਼੍ਲੇਸ਼ਣ ਹੋ ਰਹਾ ਹੈ",
     "generate": "AI ਵਿਸ਼੍ਲੇਸ਼ਣ ਉਤ੍ਪਨ੍ਨ ਕਰੇਂ",
-    "disclaimer": "AI-ਜਨਿਤ • ਉਪਲਬ੍ਧ ਚੁਨਾਵ ਔਰ ਜਨਸਾਂਖ੍ਯਿਕੀਯ ਡੇਟਾ ਪਰ ਆਧਾਰਿਤ",
+    "disclaimer": "ਪੋਲੀਗ੍ਰਾਮ AI ਦੁਆਰਾ ਸੰਚਾਲਿਤ",
     "errorText": "ਵਿਸ਼੍ਲੇਸ਼ਣ ਉਤ੍ਪਨ੍ਨ ਕਰਨੇ ਮੇਂ ਅਸਮਰ੍ਥ। ਅਪਨਾ ਕਨੇਕ੍ਸ਼ਨ ਜਾਂਚੇਂ।",
     "issueSummary": "ਮੁਦ੍ਦਾ ਸਾਰਾਂਸ਼",
     "trendAnalysis": "ਚੁਨਾਵ ਰੁਝਾਨ ਵਿਸ਼੍ਲੇਸ਼ਣ",
@@ -1570,19 +1569,18 @@ const pa = {
     "issuesLabel": "ਮੁਦ੍ਦੇ",
     "analyzeTrends": "ਰੁਝਾਨ ਵਿਸ਼੍ਲੇਸ਼ਣ ਕਰੇਂ",
     "searchFailed": "ਏਆਈ ਖੋਜ ਵਿਫਲ ਰਹੀ। ਕ੍ਰਿਪਯਾ ਪੁਨਃ ਪ੍ਰਯਾਸ ਕਰੇਂ।",
-    "searchPlaceholder": "ਏਆਈ ਸ੍ਮਾਰ੍ਟ ਖੋਜ…",
+    "searchPlaceholder": "ਭਾਰਤੀ ਸਿਆਸਤ ਬਾਰੇ ਪੁੱਛੋ…",
     "tryAsking": "ਯਹ ਪੂਛਕਰ ਦੇਖੇਂ:",
     "thinkingSearch": "ਡੇਟਾ ਕਾ ਵਿਸ਼੍ਲੇਸ਼ਣ ਕਿਯਾ ਜਾ ਰਹਾ ਹੈ…",
     "noResponse": "ਕੋਈ ਪ੍ਰਤਿਕ੍ਰਿਯਾ ਉਪਲਬ੍ਧ ਨਹੀਂ",
     "poweredBy": "ਪੋਲੀਗ੍ਰਾਮ AI ਦੁਆਰਾ ਸੰਚਾਲਿਤ",
-    "qWinner2023": "2023 ਮੇਂ {{name}} ਕਿਸਨੇ ਜੀਤਾ?",
     "qMarginTrend": "{{name}} ਮੇਂ ਅਂਤਰ ਕਾ ਰੁਝਾਨ ਕ੍ਯਾ ਹੈ?",
     "qTellAboutMLA": "{{name}} ਕੇ ਵਿਧਾਯਕ ਕੇ ਬਾਰੇ ਮੇਂ ਬਤਾਏਂ",
     "qDefections": "ਕ੍ਯਾ {{name}} ਮੇਂ ਕੋਈ ਦਲਬਦਲ ਹੁਆ ਹੈ?",
-    "qKeyTakeaways": "ਪਿਛਲੇ ਚੁਨਾਵ ਕੇ ਮੁਖ੍ਯ ਨਿਸ਼੍ਕਰ੍ਸ਼ ਕ੍ਯਾ ਥੇ?",
-    "qConsistentParty": "ਚੁਨਾਵੋਂ ਮੇਂ ਸਬਸੇ ਨਿਰਂਤਰ ਪ੍ਰਦਰ੍ਸ਼ਨ ਕਰਨੇ ਵਾਲੀ ਪਾਰ੍ਟੀ ਕੌਨ ਸੀ ਹੈ?",
-    "qStronghold": "ਲੋਕ ਸਭਾ ਅਤੇ ਰਾਜ ਸਭਾ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ?",
-    "qTurnoutAcross": "ਪਿਛਲੇ ਚੁਨਾਵੋਂ ਮੇਂ ਮਤਦਾਨ ਪ੍ਰਤਿਸ਼ਤ ਕੀ ਤੁਲਨਾ ਕਰੇਂ"
+    "qMpMla": "ਸੰਸਦ ਮੈਂਬਰ ਅਤੇ ਵਿਧਾਇਕ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ?",
+    "qCoalition": "ਗੱਠਜੋੜ ਦੀ ਸਰਕਾਰ ਕਿਵੇਂ ਬਣਦੀ ਹੈ?",
+    "qHouses": "ਲੋਕ ਸਭਾ ਅਤੇ ਰਾਜ ਸਭਾ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ?",
+    "qByElection": "ਜ਼ਿਮਨੀ ਚੋਣ ਕਦੋਂ ਹੁੰਦੀ ਹੈ?"
   },
   "stateSwitcher": {
     "selectState": "ਰਾਜ ਚੁਣੋ",
@@ -3269,7 +3267,7 @@ const pa = {
     "elections": "ਚੁਨਾਵ",
     "exploreFeatures": "ਸਹੂਲਤਾਂ ਦੇਖੋ",
     "parliamentMPs": "ਸਂਸਦ — ਸਾਂਸਦ ਔਰ ਪਾਰ੍ਟੀ ਬਲ",
-    "aiChatAsk": "AI ਚੈਟ — ਕੁਛ ਭੀ ਪੂਛੇਂ",
+    "aiChatAsk": "AI ਸਹਾਇਕ",
     "delimitationTracker": "ਪਰਿਸੀਮਨ ਟ੍ਰੈਕਰ",
     "whatChangesForYou": "ਆਪਕੇ ਲਿਏ ਕ੍ਯਾ ਬਦਲੇਗਾ",
     "leadershipAcademy": "ਨੇਤ੍ਰਿਤ੍ਵ ਅਕਾਦਮੀ",
@@ -3444,9 +3442,9 @@ const pa = {
     "scopeNational": "ਰਾਸ਼੍ਟ੍ਰੀਯ"
   },
   "exploreExtended": {
-    "aiChatAndSearch": "ਏਆਈ ਚੈਟ ਅਤੇ ਏਆਈ ਖੋਜ",
+    "aiChatAndSearch": "AI ਸਹਾਇਕ",
     "mpsParliament": "ਸੰਸਦ ਅਤੇ ਸਾਂਸਦ",
-    "aiChat": "AI ਚੈਟ",
+    "aiChat": "AI ਸਹਾਇਕ",
     "delimitation": "ਹਲਕਾਬੰਦੀ",
     "localBodies": "ਸਥਾਨਕ ਸੰਸਥਾਵਾਂ",
     "selectAState": "ਰਾਜ ਚੁਣੋ",
@@ -4119,7 +4117,7 @@ const pa = {
       "profile": "ਪ੍ਰੋਫਾਈਲ",
       "notifications": "ਸੂਚਨਾਵਾਂ",
       "settings": "ਸੈਟਿੰਗਾਂ",
-      "aiAssistant": "ਏਆਈ ਸਹਾਇਕ"
+      "aiAssistant": "AI ਸਹਾਇਕ"
     }
   },
   "departments": {
@@ -4374,7 +4372,7 @@ const pa = {
         "desc": "ਹਲਕਿਆਂ, ਨੁਮਾਇੰਦਿਆਂ ਅਤੇ ਪੋਸਟਾਂ ਦੀ ਖੋਜ"
       },
       "aiAssistant": {
-        "desc": "ਹਲਕੇ ਦੇ ਡੇਟਾ ਲਈ ਜ਼ਿੰਮੇਵਾਰ AI ਸਹਾਇਕ"
+        "desc": "ਭਾਰਤ ਦੇ ਕਿਸੇ ਵੀ ਇਲਾਕੇ ਦੀਆਂ ਚੋਣਾਂ, ਸਿਆਸੀ ਪਾਰਟੀਆਂ ਅਤੇ ਸ਼ਾਸਨ ਬਾਰੇ ਪੁੱਛੋ।"
       },
       "profile": {
         "desc": "ਨਿੱਜੀ ਸੈਟਿੰਗਾਂ ਅਤੇ ਇਤਿਹਾਸ"

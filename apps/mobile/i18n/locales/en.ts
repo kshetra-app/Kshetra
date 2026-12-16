@@ -1528,14 +1528,13 @@ const en =  {
   "ai": {
     "referenceDataNotVerified": "The sources and dates for this answer could not be verified.",
     "chatLoadError": "Could not get an answer. Please try again.",
-    "chatSignInRequired": "Sign in to use Civic AI.",
-    "chatLimitReached": "Civic AI has reached its usage limit. Try again later.",
-    "chatServiceUnavailable": "Civic AI is temporarily unavailable.",
-    "title": "Poligram AI Assistant",
-    "askAboutConstituency": "Ask anything about {{name}} elections, candidates, and demographics",
-    "askAboutState": "Ask anything about elections, parties, and politics in {{state}}",
+    "chatSignInRequired": "Sign in to use AI Assistant.",
+    "chatLimitReached": "AI Assistant has reached its usage limit. Try again later.",
+    "chatServiceUnavailable": "AI Assistant is temporarily unavailable.",
+    "title": "Ask Poligram",
+    "askIndia": "Ask about elections, parties and government anywhere in India.",
     "suggestedQuestions": "Suggested Questions",
-    "askPlaceholder": "Ask a question about politics, candidates, or constituencies…",
+    "askPlaceholder": "Ask about Indian politics…",
     "chatTitle": "AI Assistant",
     "placeholder": "Ask about any constituency…",
     "thinking": "Thinking…",
@@ -1550,7 +1549,7 @@ const en =  {
     "regenerate": "Regenerate",
     "analyzing": "Analyzing",
     "generate": "Generate AI analysis for",
-    "disclaimer": "AI-generated • Based on available election and demographic data",
+    "disclaimer": "AI-generated • Check important claims against authoritative sources",
     "errorText": "Unable to generate analysis. Check your connection and API server.",
     "issueSummary": "Issue Summary",
     "trendAnalysis": "Election Trend Analysis",
@@ -1558,19 +1557,18 @@ const en =  {
     "issuesLabel": "issues",
     "analyzeTrends": "Analyze Trends",
     "searchFailed": "Search failed. Check your connection.",
-    "searchPlaceholder": "Ask anything about politics...",
+    "searchPlaceholder": "Ask about Indian politics…",
     "tryAsking": "Try asking",
     "thinkingSearch": "POLIGRAM AI is thinking...",
     "noResponse": "No response received. Try a different query.",
     "poweredBy": "AI-generated • Check important claims against authoritative sources",
-    "qWinner2023": "Who won {{name}} in 2023?",
     "qMarginTrend": "What is the margin trend in {{name}}?",
     "qTellAboutMLA": "Tell me about the MLA of {{name}}",
     "qDefections": "Has {{name}} seen any defections?",
-    "qKeyTakeaways": "What were the key takeaways from the last election?",
-    "qConsistentParty": "Which party has been most consistent across elections?",
-    "qStronghold": "How do the Lok Sabha and Rajya Sabha differ?",
-    "qTurnoutAcross": "Compare turnout across past elections"
+    "qMpMla": "What’s the difference between an MP and an MLA?",
+    "qCoalition": "How is a coalition government formed?",
+    "qHouses": "How do the Lok Sabha and Rajya Sabha differ?",
+    "qByElection": "When is a by-election held?"
   },
   "stateSwitcher": {
     "selectState": "Select State",
@@ -3269,7 +3267,7 @@ const en =  {
     "elections": "Elections",
     "exploreFeatures": "Explore Features",
     "parliamentMPs": "Parliament — MPs & Party Strength",
-    "aiChatAsk": "AI Chat — Ask Anything",
+    "aiChatAsk": "AI Assistant",
     "delimitationTracker": "Delimitation Tracker",
     "whatChangesForYou": "What Changes For You",
     "leadershipAcademy": "Leadership Academy",
@@ -3444,9 +3442,9 @@ const en =  {
     "scopeNational": "National"
   },
   "exploreExtended": {
-    "aiChatAndSearch": "AI Chat & AI Search",
+    "aiChatAndSearch": "AI Assistant",
     "mpsParliament": "Parliament & MPs",
-    "aiChat": "AI Chat",
+    "aiChat": "AI Assistant",
     "delimitation": "Delimitation",
     "localBodies": "Local Bodies",
     "selectAState": "Select a State",
@@ -4374,7 +4372,7 @@ const en =  {
         "desc": "Global search across constituencies, representatives, issues, and posts"
       },
       "aiAssistant": {
-        "desc": "Responsible AI assistant for constituency data and parliamentary questions"
+        "desc": "Ask about elections, parties and government anywhere in India."
       },
       "profile": {
         "desc": "Personalized settings, verified credentials, and activity ledger"

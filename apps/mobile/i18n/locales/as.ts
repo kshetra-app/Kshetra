@@ -1543,11 +1543,10 @@ const as = {
     "chatSignInRequired": "চিভিক এআই ব্যৱহাৰ কৰিবলৈ চাইন ইন কৰক।",
     "chatLimitReached": "চিভিক এআইয়ে ব্যৱহাৰৰ সীমাত উপনীত হৈছে। পিছত আকৌ চেষ্টা কৰক।",
     "chatServiceUnavailable": "সাময়িকভাৱে চিভিক এআই উপলব্ধ নহয়।",
-    "title": "পলিগ্ৰাম AI সহায়ক",
-    "askAboutConstituency": "{{name}} চুনাব, উম্মীদবারোং ঔর জনসাংখ্যিকী কে বারে মেং কুছ ভী পূছেং",
-    "askAboutState": "{{state}} মেং চুনাব, পার্টিযোং ঔর রাজনীতি কে বারে মেং কুছ ভী পূছেং",
+    "title": "পলিগ্ৰামক সোধক",
+    "askIndia": "ভাৰতৰ যিকোনো অঞ্চলৰ নিৰ্বাচন, ৰাজনৈতিক দল আৰু শাসন ব্যৱস্থাৰ বিষয়ে সোধক।",
     "suggestedQuestions": "সুঝাএ গএ প্ৰশ্ন",
-    "askPlaceholder": "চুনাৱ, ৱিধাযক, দলোং কে ৱাৰে মেং পূছেং…",
+    "askPlaceholder": "ভাৰতীয় ৰাজনীতিৰ বিষয়ে সোধক…",
     "chatTitle": "এআই (AI) সহায়ক",
     "placeholder": "যিকোনো সমষ্টিৰ বিষয়ে সোধক…",
     "thinking": "ভাবি থকা হৈছে…",
@@ -1562,7 +1561,7 @@ const as = {
     "regenerate": "পুনঃ উত্পন্ন কৰেং",
     "analyzing": "ৱিশ্লেষণ হো ৰহা হৈ",
     "generate": "AI ৱিশ্লেষণ উত্পন্ন কৰেং",
-    "disclaimer": "AI-জনিত • উপলৱ্ধ চুনাৱ ঔৰ জনসাংখ্যিকীয ডেটা পৰ আধাৰিত",
+    "disclaimer": "পলিগ্ৰাম AI দ্বাৰা পৰিচালিত",
     "errorText": "ৱিশ্লেষণ উত্পন্ন কৰনে মেং অসমৰ্থ। অপনা কনেক্শন জাংচেং।",
     "issueSummary": "মুদ্দা সাৰাংশ",
     "trendAnalysis": "চুনাৱ ৰুঝান ৱিশ্লেষণ",
@@ -1570,19 +1569,18 @@ const as = {
     "issuesLabel": "মুদ্দে",
     "analyzeTrends": "ৰুঝান ৱিশ্লেষণ কৰেং",
     "searchFailed": "এআঈ খোজ ৱিফল ৰহী। কৃপযা পুনঃ প্ৰযাস কৰেং।",
-    "searchPlaceholder": "এআঈ স্মাৰ্ট খোজ…",
+    "searchPlaceholder": "ভাৰতীয় ৰাজনীতিৰ বিষয়ে সোধক…",
     "tryAsking": "যহ পূছকৰ দেখেং:",
     "thinkingSearch": "ডেটা কা ৱিশ্লেষণ কিযা জা ৰহা হৈ…",
     "noResponse": "কোঈ প্ৰতিক্ৰিযা উপলৱ্ধ নহীং",
     "poweredBy": "পলিগ্ৰাম AI দ্বাৰা পৰিচালিত",
-    "qWinner2023": "2023 মেং {{name}} কিসনে জীতা?",
     "qMarginTrend": "{{name}} মেং অংতর কা রুঝান ক্যা হৈ?",
     "qTellAboutMLA": "{{name}} কে বিধাযক কে বারে মেং বতাএং",
     "qDefections": "ক্যা {{name}} মেং কোঈ দলবদল হুআ হৈ?",
-    "qKeyTakeaways": "পিছলে চুনাৱ কে মুখ্য নিষ্কৰ্ষ ক্যা থে?",
-    "qConsistentParty": "চুনাৱোং মেং সৱসে নিৰংতৰ প্ৰদৰ্শন কৰনে ৱালী পাৰ্টী কৌন সী হৈ?",
-    "qStronghold": "লোকসভা আৰু ৰাজ্যসভাৰ মাজত কি পাৰ্থক্য আছে?",
-    "qTurnoutAcross": "পিছলে চুনাৱোং মেং মতদান প্ৰতিশত কী তুলনা কৰেং"
+    "qMpMla": "সাংসদ আৰু বিধায়কৰ মাজত কি পাৰ্থক্য আছে?",
+    "qCoalition": "মিত্ৰজোঁটৰ চৰকাৰ কেনেকৈ গঠন হয়?",
+    "qHouses": "লোকসভা আৰু ৰাজ্যসভাৰ মাজত কি পাৰ্থক্য আছে?",
+    "qByElection": "উপনিৰ্বাচন কেতিয়া হয়?"
   },
   "stateSwitcher": {
     "selectState": "ৰাজ্য বাছনি কৰক",
@@ -3269,7 +3267,7 @@ const as = {
     "elections": "চুনাৱ",
     "exploreFeatures": "সুবিধাবোৰ চাওক",
     "parliamentMPs": "সংসদ — সাংসদ ঔৰ পাৰ্টী ৱল",
-    "aiChatAsk": "AI চৈট — কুছ ভী পূছেং",
+    "aiChatAsk": "এআই (AI) সহায়ক",
     "delimitationTracker": "পৰিসীমন ট্ৰৈকৰ",
     "whatChangesForYou": "আপকে লিএ ক্যা ৱদলেগা",
     "leadershipAcademy": "নেতৃত্ৱ অকাদমী",
@@ -3444,9 +3442,9 @@ const as = {
     "scopeNational": "ৰাষ্ট্ৰীয"
   },
   "exploreExtended": {
-    "aiChatAndSearch": "AI Chat & AI সন্ধান",
+    "aiChatAndSearch": "এআই (AI) সহায়ক",
     "mpsParliament": "সংসদ আৰু সাংসদ",
-    "aiChat": "AI চ্যাট",
+    "aiChat": "এআই (AI) সহায়ক",
     "delimitation": "পুনৰ্নিৰ্ধাৰণ",
     "localBodies": "স্থানীয় নিকায়",
     "selectAState": "ৰাজ্য বাছক",
@@ -4119,7 +4117,7 @@ const as = {
       "profile": "প্ৰফাইল",
       "notifications": "জাননী",
       "settings": "ছেটিংছ",
-      "aiAssistant": "এআই সহায়ক"
+      "aiAssistant": "এআই (AI) সহায়ক"
     }
   },
   "departments": {
@@ -4374,7 +4372,7 @@ const as = {
         "desc": "সমষ্টি, প্ৰতিনিধি আৰু পোষ্টৰ বিশ্বব্যাপী সন্ধান"
       },
       "aiAssistant": {
-        "desc": "তথ্যৰ বাবে দায়িত্বশীল এআই সহায়ক"
+        "desc": "ভাৰতৰ যিকোনো অঞ্চলৰ নিৰ্বাচন, ৰাজনৈতিক দল আৰু শাসন ব্যৱস্থাৰ বিষয়ে সোধক।"
       },
       "profile": {
         "desc": "ব্যক্তিগত ছেটিংছ আৰু ইতিহাস"

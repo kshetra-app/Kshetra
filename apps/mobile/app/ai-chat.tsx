@@ -13,7 +13,6 @@ import {
   } from 'react-native';
 import { ScrollView, Pressable, TextInput } from '../components/ControlTour';
 import { useHeaderHeight } from '@react-navigation/elements';
-import { getLocalizedStateName } from '../lib/stateTranslations';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -37,7 +36,7 @@ interface Message {
 const MAX_AI_HISTORY_MESSAGES = 50;
 
 export default function AIChatScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const headerHeight = useHeaderHeight();
   const frame = useRef<View>(null);
   const [overlap, setOverlap] = useState(0);
@@ -124,11 +123,11 @@ export default function AIChatScreen() {
     } catch (error) {
       let message = t('ai.chatLoadError', { defaultValue: 'Could not get an answer. Please try again.' });
       if (error instanceof ApiAuthError) {
-        message = t('ai.chatSignInRequired', { defaultValue: 'Sign in to use Civic AI.' });
+        message = t('ai.chatSignInRequired', { defaultValue: 'Sign in to use AI Assistant.' });
       } else if (error instanceof ApiError && error.statusCode === 429) {
-        message = t('ai.chatLimitReached', { defaultValue: 'Civic AI has reached its usage limit. Try again later.' });
+        message = t('ai.chatLimitReached', { defaultValue: 'AI Assistant has reached its usage limit. Try again later.' });
       } else if (error instanceof ApiError && error.statusCode === 503) {
-        message = t('ai.chatServiceUnavailable', { defaultValue: 'Civic AI is temporarily unavailable.' });
+        message = t('ai.chatServiceUnavailable', { defaultValue: 'AI Assistant is temporarily unavailable.' });
       }
       setMessages((prev) => [...prev, {
         id: `assistant-error-${Date.now()}`,
@@ -229,9 +228,7 @@ export default function AIChatScreen() {
             </View>
             <Text style={[styles.emptyTitle, { color: colors.text }]}>{t('ai.title')}</Text>
             <Text style={[styles.emptySubtitle, { color: colors.textMuted }]}>
-              {constituency
-                ? t('ai.askAboutConstituency', { name: constituency.name })
-                : t('ai.askAboutState', { state: stateCode === 'IN' ? t('stateSwitcherExtended.india') : getLocalizedStateName(stateCode, i18n.language) || stateCode })}
+              {t('ai.askIndia')}
             </Text>
 
             {constituency && (
@@ -252,13 +249,13 @@ export default function AIChatScreen() {
                 ? [
                     t('ai.qMarginTrend', { name: constituency.name, defaultValue: `What is the margin trend in ${constituency.name}?` }),
                     t('ai.qTellAboutMLA', { name: constituency.name, defaultValue: `Tell me about the MLA of ${constituency.name}` }),
-                    t('ai.qDefections', { name: constituency.name, defaultValue: `Has ${constituency.name} seen any defections?` }),
+                    t('ai.qHouses'),
                   ]
                 : [
-                    t('ai.qKeyTakeaways', { defaultValue: 'What were the key takeaways from the last election?' }),
-                    t('ai.qConsistentParty', { defaultValue: 'Which party has been most consistent across elections?' }),
-                    t('ai.qStronghold'),
-                    t('ai.qTurnoutAcross', { defaultValue: 'Compare turnout across past elections' }),
+                    t('ai.qMpMla'),
+                    t('ai.qHouses'),
+                    t('ai.qCoalition'),
+                    t('ai.qByElection'),
                   ]
               ).map((q) => (
                 <Pressable
@@ -341,7 +338,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 32,
+    paddingHorizontal: 22,
     paddingBottom: 40,
   },
   aiLogo: {
@@ -367,7 +364,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   suggestions: {
-    marginTop: 32,
+    marginTop: 22,
     width: '100%',
   },
   suggestionsTitle: {

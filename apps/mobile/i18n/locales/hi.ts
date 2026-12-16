@@ -1543,11 +1543,10 @@ const hi = {
     "chatSignInRequired": "सिविक एआई का उपयोग करने के लिए साइन इन करें।",
     "chatLimitReached": "सिविक एआई अपनी उपयोग सीमा तक पहुंच गया है। बाद में पुन: प्रयास।",
     "chatServiceUnavailable": "सिविक एआई अस्थायी रूप से अनुपलब्ध है।",
-    "title": "पॉलीग्राम AI सहायक",
-    "askAboutConstituency": "{{name}} निर्वाचन क्षेत्र के बारे में कुछ भी पूछें",
-    "askAboutState": "{{state}} की राजनीति के बारे में कुछ भी पूछें",
+    "title": "पोलिग्राम से पूछें",
+    "askIndia": "भारत के किसी भी हिस्से के चुनावों, राजनीतिक दलों और शासन के बारे में पूछें।",
     "suggestedQuestions": "सुझाए गए प्रश्न",
-    "askPlaceholder": "चुनाव, विधायक, दलों के बारे में पूछें…",
+    "askPlaceholder": "भारतीय राजनीति के बारे में पूछें…",
     "chatTitle": "AI सहायक",
     "placeholder": "किसी भी निर्वाचन क्षेत्र के बारे में पूछें…",
     "thinking": "सोच रहा है…",
@@ -1562,7 +1561,7 @@ const hi = {
     "regenerate": "पुनः उत्पन्न करें",
     "analyzing": "विश्लेषण हो रहा है",
     "generate": "AI विश्लेषण उत्पन्न करें",
-    "disclaimer": "AI-जनित • उपलब्ध चुनाव और जनसांख्यिकीय डेटा पर आधारित",
+    "disclaimer": "पॉलीग्राम AI द्वारा संचालित",
     "errorText": "विश्लेषण उत्पन्न करने में असमर्थ। अपना कनेक्शन जांचें।",
     "issueSummary": "मुद्दा सारांश",
     "trendAnalysis": "चुनाव रुझान विश्लेषण",
@@ -1570,19 +1569,18 @@ const hi = {
     "issuesLabel": "मुद्दे",
     "analyzeTrends": "रुझान विश्लेषण करें",
     "searchFailed": "एआई खोज विफल रही। कृपया पुनः प्रयास करें।",
-    "searchPlaceholder": "एआई स्मार्ट खोज…",
+    "searchPlaceholder": "भारतीय राजनीति के बारे में पूछें…",
     "tryAsking": "यह पूछकर देखें:",
     "thinkingSearch": "डेटा का विश्लेषण किया जा रहा है…",
     "noResponse": "कोई प्रतिक्रिया उपलब्ध नहीं",
     "poweredBy": "पॉलीग्राम AI द्वारा संचालित",
-    "qWinner2023": "2023 में {{name}} से कौन जीता?",
     "qMarginTrend": "{{name}} में जीत के अंतर का रुझान क्या है?",
     "qTellAboutMLA": "{{name}} के विधायक के बारे में बताएं",
     "qDefections": "क्या {{name}} में कोई दलबदल हुआ है?",
-    "qKeyTakeaways": "पिछले चुनाव के मुख्य निष्कर्ष क्या थे?",
-    "qConsistentParty": "चुनावों में सबसे निरंतर प्रदर्शन करने वाली पार्टी कौन सी है?",
-    "qStronghold": "लोकसभा और राज्यसभा में क्या अंतर है?",
-    "qTurnoutAcross": "पिछले चुनावों में मतदान प्रतिशत की तुलना करें"
+    "qMpMla": "सांसद और विधायक में क्या अंतर है?",
+    "qCoalition": "गठबंधन सरकार कैसे बनती है?",
+    "qHouses": "लोकसभा और राज्यसभा में क्या अंतर है?",
+    "qByElection": "उपचुनाव कब होता है?"
   },
   "stateSwitcher": {
     "selectState": "राज्य चुनें",
@@ -3269,7 +3267,7 @@ const hi = {
     "elections": "चुनाव",
     "exploreFeatures": "फ़ीचर देखें",
     "parliamentMPs": "संसद — सांसद और पार्टी बल",
-    "aiChatAsk": "AI चैट — कुछ भी पूछें",
+    "aiChatAsk": "AI सहायक",
     "delimitationTracker": "परिसीमन ट्रैकर",
     "whatChangesForYou": "आपके लिए क्या बदलेगा",
     "leadershipAcademy": "नेतृत्व अकादमी",
@@ -3444,9 +3442,9 @@ const hi = {
     "scopeNational": "राष्ट्रीय"
   },
   "exploreExtended": {
-    "aiChatAndSearch": "एआई चैट और एआई खोज",
+    "aiChatAndSearch": "AI सहायक",
     "mpsParliament": "सांसद और संसद",
-    "aiChat": "AI चैट",
+    "aiChat": "AI सहायक",
     "delimitation": "परिसीमन",
     "localBodies": "स्थानीय निकाय",
     "selectAState": "राज्य चुनें",
@@ -4119,7 +4117,7 @@ const hi = {
       "profile": "प्रोफ़ाइल",
       "notifications": "सूचनाएं",
       "settings": "सेटिंग्स",
-      "aiAssistant": "एआई सहायक"
+      "aiAssistant": "AI सहायक"
     }
   },
   "departments": {
@@ -4374,7 +4372,7 @@ const hi = {
         "desc": "क्षेत्रों, प्रतिनिधियों और मुद्दों के लिए वैश्विक खोज"
       },
       "aiAssistant": {
-        "desc": "निर्वाचन क्षेत्र डेटा के लिए ज़िम्मेदार एआई सहायक"
+        "desc": "भारत के किसी भी हिस्से के चुनावों, राजनीतिक दलों और शासन के बारे में पूछें।"
       },
       "profile": {
         "desc": "व्यक्तिगत सेटिंग्स और सत्यापन स्थिति"

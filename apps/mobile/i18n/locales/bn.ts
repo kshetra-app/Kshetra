@@ -1540,14 +1540,13 @@ const bn = {
   "ai": {
     "referenceDataNotVerified": "এই উত্তরের উত্স এবং তারিখগুলি যাচাই করা যায়নি।",
     "chatLoadError": "উত্তর পাওয়া গেল না। আবার চেষ্টা করুন.",
-    "chatSignInRequired": "Civic AI ব্যবহার করতে সাইন ইন করুন।",
-    "chatLimitReached": "Civic AI এর ব্যবহারের সীমায় পৌঁছেছে। পরে আবার চেষ্টা করুন.",
-    "chatServiceUnavailable": "Civic AI সাময়িকভাবে অনুপলব্ধ।",
-    "title": "পলিগ্রাম AI সহকারী",
-    "askAboutConstituency": "{{name}} চুনাব, উম্মীদবারোং ঔর জনসাংখ্যিকী কে বারে মেং কুছ ভী পূছেং",
-    "askAboutState": "{{state}} মেং চুনাব, পার্টিযোং ঔর রাজনীতি কে বারে মেং কুছ ভী পূছেং",
+    "chatSignInRequired": "এআই (AI) সহকারী ব্যবহার করতে সাইন ইন করুন।",
+    "chatLimitReached": "এআই (AI) সহকারী এর ব্যবহারের সীমায় পৌঁছেছে। পরে আবার চেষ্টা করুন.",
+    "chatServiceUnavailable": "এআই (AI) সহকারী সাময়িকভাবে অনুপলব্ধ।",
+    "title": "পোলিগ্রামকে জিজ্ঞাসা করুন",
+    "askIndia": "ভারতের যে কোনও অঞ্চলের নির্বাচন, রাজনৈতিক দল ও শাসনব্যবস্থা সম্পর্কে প্রশ্ন করুন।",
     "suggestedQuestions": "সুঝাএ গএ প্রশ্ন",
-    "askPlaceholder": "চুনাব, বিধাযক, দলোং কে বারে মেং পূছেং…",
+    "askPlaceholder": "ভারতীয় রাজনীতি নিয়ে প্রশ্ন করুন…",
     "chatTitle": "এআই (AI) সহকারী",
     "placeholder": "যেকোনো নির্বাচনী এলাকা সম্পর্কে জিজ্ঞাসা করুন…",
     "thinking": "ভাবছে…",
@@ -1562,7 +1561,7 @@ const bn = {
     "regenerate": "পুনঃ উত্পন্ন করেং",
     "analyzing": "বিশ্লেষণ হো রহা হৈ",
     "generate": "AI বিশ্লেষণ উত্পন্ন করেং",
-    "disclaimer": "AI-জনিত • উপলব্ধ চুনাব ঔর জনসাংখ্যিকীয ডেটা পর আধারিত",
+    "disclaimer": "পলিগ্রাম AI দ্বারা চালিত",
     "errorText": "বিশ্লেষণ উত্পন্ন করনে মেং অসমর্থ। অপনা কনেক্শন জাংচেং।",
     "issueSummary": "মুদ্দা সারাংশ",
     "trendAnalysis": "চুনাব রুঝান বিশ্লেষণ",
@@ -1570,19 +1569,18 @@ const bn = {
     "issuesLabel": "মুদ্দে",
     "analyzeTrends": "রুঝান বিশ্লেষণ করেং",
     "searchFailed": "এআঈ খোজ বিফল রহী। কৃপযা পুনঃ প্রযাস করেং।",
-    "searchPlaceholder": "এআঈ স্মার্ট খোজ…",
+    "searchPlaceholder": "ভারতীয় রাজনীতি নিয়ে প্রশ্ন করুন…",
     "tryAsking": "যহ পূছকর দেখেং:",
     "thinkingSearch": "ডেটা কা বিশ্লেষণ কিযা জা রহা হৈ…",
     "noResponse": "কোঈ প্রতিক্রিযা উপলব্ধ নহীং",
     "poweredBy": "পলিগ্রাম AI দ্বারা চালিত",
-    "qWinner2023": "2023 মেং {{name}} কিসনে জীতা?",
     "qMarginTrend": "{{name}} মেং অংতর কা রুঝান ক্যা হৈ?",
     "qTellAboutMLA": "{{name}} কে বিধাযক কে বারে মেং বতাএং",
     "qDefections": "ক্যা {{name}} মেং কোঈ দলবদল হুআ হৈ?",
-    "qKeyTakeaways": "পিছলে চুনাব কে মুখ্য নিষ্কর্ষ ক্যা থে?",
-    "qConsistentParty": "চুনাবোং মেং সবসে নিরংতর প্রদর্শন করনে বালী পার্টী কৌন সী হৈ?",
-    "qStronghold": "লোকসভা ও রাজ্যসভার মধ্যে পার্থক্য কী?",
-    "qTurnoutAcross": "পিছলে চুনাবোং মেং মতদান প্রতিশত কী তুলনা করেং"
+    "qMpMla": "সাংসদ ও বিধায়কের মধ্যে পার্থক্য কী?",
+    "qCoalition": "জোট সরকার কীভাবে গঠিত হয়?",
+    "qHouses": "লোকসভা ও রাজ্যসভার মধ্যে পার্থক্য কী?",
+    "qByElection": "উপনির্বাচন কখন হয়?"
   },
   "stateSwitcher": {
     "selectState": "রাজ্য নির্বাচন করুন",
@@ -3269,7 +3267,7 @@ const bn = {
     "elections": "চুনাব",
     "exploreFeatures": "সুবিধাগুলি দেখুন",
     "parliamentMPs": "সংসদ — সাংসদ ঔর পার্টী বল",
-    "aiChatAsk": "AI চৈট — কুছ ভী পূছেং",
+    "aiChatAsk": "এআই (AI) সহকারী",
     "delimitationTracker": "পরিসীমন ট্রৈকর",
     "whatChangesForYou": "আপকে লিএ ক্যা বদলেগা",
     "leadershipAcademy": "নেতৃত্ব অকাদমী",
@@ -3444,9 +3442,9 @@ const bn = {
     "scopeNational": "রাষ্ট্রীয"
   },
   "exploreExtended": {
-    "aiChatAndSearch": "এআই চ্যাট এবং এআই অনুসন্ধান",
+    "aiChatAndSearch": "এআই (AI) সহকারী",
     "mpsParliament": "সংসদ ও সাংসদগণ",
-    "aiChat": "এআই চ্যাট",
+    "aiChat": "এআই (AI) সহকারী",
     "delimitation": "সীমানা পুনর্নির্ধারণ",
     "localBodies": "স্থানীয় সরকার",
     "selectAState": "রাজ্য নির্বাচন করুন",
@@ -4119,7 +4117,7 @@ const bn = {
       "profile": "প্রোফাইল",
       "notifications": "বিজ্ঞপ্তি",
       "settings": "সেটিংস",
-      "aiAssistant": "এআই সহকারী"
+      "aiAssistant": "এআই (AI) সহকারী"
     }
   },
   "departments": {
@@ -4374,7 +4372,7 @@ const bn = {
         "desc": "নির্বাচনী এলাকা, প্রতিনিধি ও পোস্টের বৈশ্বিক অনুসন্ধান"
       },
       "aiAssistant": {
-        "desc": "নির্বাচনী ডেটার জন্য দায়িত্বশীল এআই সহকারী"
+        "desc": "ভারতের যে কোনও অঞ্চলের নির্বাচন, রাজনৈতিক দল ও শাসনব্যবস্থা সম্পর্কে প্রশ্ন করুন।"
       },
       "profile": {
         "desc": "ব্যক্তিগতকৃত সেটিংস ও যাচাইকৃত প্রমাণপত্র"

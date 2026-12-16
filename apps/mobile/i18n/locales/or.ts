@@ -1543,11 +1543,10 @@ const or = {
     "chatSignInRequired": "ସିଭିକ୍ AI ବ୍ୟବହାର କରିବାକୁ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ |",
     "chatLimitReached": "ସିଭିକ୍ AI ଏହାର ବ୍ୟବହାର ସୀମାରେ ପହଞ୍ଚିଛି | ପରେ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |",
     "chatServiceUnavailable": "ସିଭିକ୍ AI ଅସ୍ଥାୟୀ ଭାବରେ ଉପଲବ୍ଧ ନାହିଁ |",
-    "title": "ପୋଲିଗ୍ରାମ୍ AI ସହାୟକ",
-    "askAboutConstituency": "{{name}} ଚୁନାୱ, ଉମ୍ମୀଦୱାରୋଂ ଔର ଜନସାଂଖ୍ଯିକୀ କେ ବାରେ ମେଂ କୁଛ ଭୀ ପୂଛେଂ",
-    "askAboutState": "{{state}} ମେଂ ଚୁନାୱ, ପାର୍ଟିଯୋଂ ଔର ରାଜନୀତି କେ ବାରେ ମେଂ କୁଛ ଭୀ ପୂଛେଂ",
+    "title": "ପୋଲିଗ୍ରାମକୁ ପଚାରନ୍ତୁ",
+    "askIndia": "ଭାରତର ଯେକୌଣସି ଅଞ୍ଚଳର ନିର୍ବାଚନ, ରାଜନୈତିକ ଦଳ ଓ ଶାସନ ବିଷୟରେ ପଚାରନ୍ତୁ।",
     "suggestedQuestions": "ସୁଝାଏ ଗଏ ପ୍ରଶ୍ନ",
-    "askPlaceholder": "ଚୁନାୱ, ୱିଧାଯକ, ଦଲୋଂ କେ ବାରେ ମେଂ ପୂଛେଂ…",
+    "askPlaceholder": "ଭାରତୀୟ ରାଜନୀତି ବିଷୟରେ ପଚାରନ୍ତୁ…",
     "chatTitle": "AI ସହାୟକ",
     "placeholder": "ଯେକୌଣସି ନିର୍ବାଚନ ମଣ୍ଡଳୀ ବିଷୟରେ ପଚାରନ୍ତୁ...",
     "thinking": "ଚିନ୍ତା କରୁଛି...",
@@ -1562,7 +1561,7 @@ const or = {
     "regenerate": "ପୁନଃ ଉତ୍ପନ୍ନ କରେଂ",
     "analyzing": "ୱିଶ୍ଲେଷଣ ହୋ ରହା ହୈ",
     "generate": "AI ୱିଶ୍ଲେଷଣ ଉତ୍ପନ୍ନ କରେଂ",
-    "disclaimer": "AI-ଜନିତ • ଉପଲବ୍ଧ ଚୁନାୱ ଔର ଜନସାଂଖ୍ଯିକୀଯ ଡେଟା ପର ଆଧାରିତ",
+    "disclaimer": "ପୋଲିଗ୍ରାମ୍ AI ଦ୍ୱାରା ପରିଚାଳିତ",
     "errorText": "ୱିଶ୍ଲେଷଣ ଉତ୍ପନ୍ନ କରନେ ମେଂ ଅସମର୍ଥ। ଅପନା କନେକ୍ଶନ ଜାଂଚେଂ।",
     "issueSummary": "ମୁଦ୍ଦା ସାରାଂଶ",
     "trendAnalysis": "ଚୁନାୱ ରୁଝାନ ୱିଶ୍ଲେଷଣ",
@@ -1570,19 +1569,18 @@ const or = {
     "issuesLabel": "ମୁଦ୍ଦେ",
     "analyzeTrends": "ରୁଝାନ ୱିଶ୍ଲେଷଣ କରେଂ",
     "searchFailed": "ଏଆଈ ଖୋଜ ୱିଫଲ ରହୀ। କୃପଯା ପୁନଃ ପ୍ରଯାସ କରେଂ।",
-    "searchPlaceholder": "ଏଆଈ ସ୍ମାର୍ଟ ଖୋଜ…",
+    "searchPlaceholder": "ଭାରତୀୟ ରାଜନୀତି ବିଷୟରେ ପଚାରନ୍ତୁ…",
     "tryAsking": "ଯହ ପୂଛକର ଦେଖେଂ:",
     "thinkingSearch": "ଡେଟା କା ୱିଶ୍ଲେଷଣ କିଯା ଜା ରହା ହୈ…",
     "noResponse": "କୋଈ ପ୍ରତିକ୍ରିଯା ଉପଲବ୍ଧ ନହୀଂ",
     "poweredBy": "ପୋଲିଗ୍ରାମ୍ AI ଦ୍ୱାରା ପରିଚାଳିତ",
-    "qWinner2023": "2023 ମେଂ {{name}} କିସନେ ଜୀତା?",
     "qMarginTrend": "{{name}} ମେଂ ଅଂତର କା ରୁଝାନ କ୍ଯା ହୈ?",
     "qTellAboutMLA": "{{name}} କେ ୱିଧାଯକ କେ ବାରେ ମେଂ ବତାଏଂ",
     "qDefections": "କ୍ଯା {{name}} ମେଂ କୋଈ ଦଲବଦଲ ହୁଆ ହୈ?",
-    "qKeyTakeaways": "ପିଛଲେ ଚୁନାୱ କେ ମୁଖ୍ଯ ନିଷ୍କର୍ଷ କ୍ଯା ଥେ?",
-    "qConsistentParty": "ଚୁନାୱୋଂ ମେଂ ସବସେ ନିରଂତର ପ୍ରଦର୍ଶନ କରନେ ୱାଲୀ ପାର୍ଟୀ କୌନ ସୀ ହୈ?",
-    "qStronghold": "ଲୋକସଭା ଓ ରାଜ୍ୟସଭା ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ କ’ଣ?",
-    "qTurnoutAcross": "ପିଛଲେ ଚୁନାୱୋଂ ମେଂ ମତଦାନ ପ୍ରତିଶତ କୀ ତୁଲନା କରେଂ"
+    "qMpMla": "ସାଂସଦ ଓ ବିଧାୟକଙ୍କ ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ କ’ଣ?",
+    "qCoalition": "ମେଣ୍ଟ ସରକାର କିପରି ଗଠିତ ହୁଏ?",
+    "qHouses": "ଲୋକସଭା ଓ ରାଜ୍ୟସଭା ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ କ’ଣ?",
+    "qByElection": "ଉପନିର୍ବାଚନ କେବେ ହୁଏ?"
   },
   "stateSwitcher": {
     "selectState": "ରାଜ୍ୟ ଚୟନ କରନ୍ତୁ",
@@ -3269,7 +3267,7 @@ const or = {
     "elections": "ଚୁନାୱ",
     "exploreFeatures": "ସୁବିଧାଗୁଡ଼ିକ ଦେଖନ୍ତୁ",
     "parliamentMPs": "ସଂସଦ — ସାଂସଦ ଔର ପାର୍ଟୀ ବଲ",
-    "aiChatAsk": "AI ଚୈଟ — କୁଛ ଭୀ ପୂଛେଂ",
+    "aiChatAsk": "AI ସହାୟକ",
     "delimitationTracker": "ପରିସୀମନ ଟ୍ରୈକର",
     "whatChangesForYou": "ଆପକେ ଲିଏ କ୍ଯା ବଦଲେଗା",
     "leadershipAcademy": "ନେତୃତ୍ୱ ଅକାଦମୀ",
@@ -3444,9 +3442,9 @@ const or = {
     "scopeNational": "ରାଷ୍ଟ୍ରୀଯ"
   },
   "exploreExtended": {
-    "aiChatAndSearch": "AI ଚାଟ୍ ଏବଂ AI ସନ୍ଧାନ |",
+    "aiChatAndSearch": "AI ସହାୟକ",
     "mpsParliament": "ସଂସଦ ଏବଂ ସାଂସଦ",
-    "aiChat": "AI ଚାଟ୍",
+    "aiChat": "AI ସହାୟକ",
     "delimitation": "ସୀମା ପୁନଃନିର୍ଦ୍ଧାରଣ",
     "localBodies": "ସ୍ଥାନୀୟ ସଂସ୍ଥା",
     "selectAState": "ରାଜ୍ୟ ଚୟନ କରନ୍ତୁ",
@@ -4119,7 +4117,7 @@ const or = {
       "profile": "ପ୍ରୋଫାଇଲ୍",
       "notifications": "ବିଜ୍ଞପ୍ତି",
       "settings": "ସେଟିଙ୍ଗ୍ସ",
-      "aiAssistant": "ଏଆଇ ସହାୟକ"
+      "aiAssistant": "AI ସହାୟକ"
     }
   },
   "departments": {
@@ -4374,7 +4372,7 @@ const or = {
         "desc": "ନିର୍ବାଚନ ମଣ୍ଡଳୀ, ପ୍ରତିନିଧି ଏବଂ ପୋଷ୍ଟ ଖୋଜନ୍ତୁ"
       },
       "aiAssistant": {
-        "desc": "ତଥ୍ୟ ପାଇଁ ଦାୟିତ୍ୱବାନ AI ସହାୟକ"
+        "desc": "ଭାରତର ଯେକୌଣସି ଅଞ୍ଚଳର ନିର୍ବାଚନ, ରାଜନୈତିକ ଦଳ ଓ ଶାସନ ବିଷୟରେ ପଚାରନ୍ତୁ।"
       },
       "profile": {
         "desc": "ବ୍ୟକ୍ତିଗତ ସେଟିଙ୍ଗ୍ ଏବଂ ଇତିହାସ"

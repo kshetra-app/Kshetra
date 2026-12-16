@@ -1540,14 +1540,13 @@ const ne = {
   "ai": {
     "referenceDataNotVerified": "यस जवाफको स्रोत र मितिहरू प्रमाणित गर्न सकिएन।",
     "chatLoadError": "जवाफ पाउन सकिएन। कृपया पुन: प्रयास गर्नुहोस्।",
-    "chatSignInRequired": "Civic AI प्रयोग गर्न साइन इन गर्नुहोस्।",
-    "chatLimitReached": "Civic AI यसको उपयोग सीमामा पुगेको छ। पछि फेरि प्रयास गर्नुहोस्।",
-    "chatServiceUnavailable": "Civic AI अस्थायी रूपमा अनुपलब्ध छ।",
-    "title": "पोलिग्राम AI सहायक",
-    "askAboutConstituency": "{{name}} चुनाव, उम्मीदवारों और जनसांख्यिकी के बारे में कुछ भी पूछें",
-    "askAboutState": "{{state}} में चुनाव, पार्टियों और राजनीति के बारे में कुछ भी पूछें",
+    "chatSignInRequired": "एआई (AI) सहायक प्रयोग गर्न साइन इन गर्नुहोस्।",
+    "chatLimitReached": "एआई (AI) सहायक यसको उपयोग सीमामा पुगेको छ। पछि फेरि प्रयास गर्नुहोस्।",
+    "chatServiceUnavailable": "एआई (AI) सहायक अस्थायी रूपमा अनुपलब्ध छ।",
+    "title": "पोलिग्रामलाई सोध्नुहोस्",
+    "askIndia": "भारतको जुनसुकै क्षेत्रका चुनाव, राजनीतिक दल र शासनबारे सोध्नुहोस्।",
     "suggestedQuestions": "सुझाए गए प्रश्न",
-    "askPlaceholder": "चुनाव, विधायक, दलों का बारे में पूछें…",
+    "askPlaceholder": "भारतीय राजनीतिबारे सोध्नुहोस्…",
     "chatTitle": "एआई (AI) सहायक",
     "placeholder": "कुनै पनि निर्वाचन क्षेत्रको बारेमा सोध्नुहोस्…",
     "thinking": "सोच्दैछ…",
@@ -1562,7 +1561,7 @@ const ne = {
     "regenerate": "पुनः उत्पन्न गर्नुहोस्",
     "analyzing": "विश्लेषण हो रहा छ",
     "generate": "AI विश्लेषण उत्पन्न गर्नुहोस्",
-    "disclaimer": "AI-जनित • उपलब्ध चुनाव और जनसांख्यिकोय डेटा पर आधारित",
+    "disclaimer": "पोलिग्राम AI द्वारा सञ्चालित",
     "errorText": "विश्लेषण उत्पन्न करने में असमर्थ। अपना कनेक्शन जांचें।",
     "issueSummary": "मुद्दा सारांश",
     "trendAnalysis": "चुनाव रुझान विश्लेषण",
@@ -1570,19 +1569,18 @@ const ne = {
     "issuesLabel": "मुद्दे",
     "analyzeTrends": "रुझान विश्लेषण गर्नुहोस्",
     "searchFailed": "एआई खोज विफल रही। कृपया पुनः प्रयास गर्नुहोस्।",
-    "searchPlaceholder": "एआई स्मार्ट खोज…",
+    "searchPlaceholder": "भारतीय राजनीतिबारे सोध्नुहोस्…",
     "tryAsking": "यह पूछकर देखें:",
     "thinkingSearch": "डेटा को विश्लेषण किया जा रहा छ…",
     "noResponse": "कोई प्रतिक्रिया उपलब्ध नहीं",
     "poweredBy": "पोलिग्राम AI द्वारा सञ्चालित",
-    "qWinner2023": "2023 में {{name}} किसने जीता?",
     "qMarginTrend": "{{name}} में अंतर का रुझान क्या है?",
     "qTellAboutMLA": "{{name}} के विधायक के बारे में बताएं",
     "qDefections": "क्या {{name}} में कोई दलबदल हुआ है?",
-    "qKeyTakeaways": "पिछले चुनाव का मुख्य निष्कर्ष क्या थे?",
-    "qConsistentParty": "चुनावों में सबसे निरंतर प्रदर्शन करने वाली पार्टी कौन सी छ?",
-    "qStronghold": "लोकसभा र राज्यसभामा के फरक छ?",
-    "qTurnoutAcross": "पिछले चुनावों में मतदान प्रतिशत को तुलना गर्नुहोस्"
+    "qMpMla": "सांसद र विधायकबीच के फरक छ?",
+    "qCoalition": "गठबन्धन सरकार कसरी बन्छ?",
+    "qHouses": "लोकसभा र राज्यसभामा के फरक छ?",
+    "qByElection": "उपनिर्वाचन कहिले हुन्छ?"
   },
   "stateSwitcher": {
     "selectState": "राज्य चयन गर्नुहोस्",
@@ -3269,7 +3267,7 @@ const ne = {
     "elections": "चुनाव",
     "exploreFeatures": "फ़ीचर देखें",
     "parliamentMPs": "संसद — सांसद और पार्टी बल",
-    "aiChatAsk": "AI चैट — कुछ भी पूछें",
+    "aiChatAsk": "एआई (AI) सहायक",
     "delimitationTracker": "परिसीमन ट्रैकर",
     "whatChangesForYou": "आपका लिए क्या बदलेगा",
     "leadershipAcademy": "नेतृत्व अकोदमी",
@@ -3444,9 +3442,9 @@ const ne = {
     "scopeNational": "राष्ट्रीय"
   },
   "exploreExtended": {
-    "aiChatAndSearch": "एआई च्याट र एआई खोज",
+    "aiChatAndSearch": "एआई (AI) सहायक",
     "mpsParliament": "संसद र सांसदहरू",
-    "aiChat": "AI च्याट",
+    "aiChat": "एआई (AI) सहायक",
     "delimitation": "पुनर्गठन",
     "localBodies": "स्थानीय निकायहरू",
     "selectAState": "राज्य चयन गर्नुहोस्",
@@ -4119,7 +4117,7 @@ const ne = {
       "profile": "प्रोफाइल",
       "notifications": "सूचनाहरू",
       "settings": "सेटिङहरू",
-      "aiAssistant": "एआई सहायक"
+      "aiAssistant": "एआई (AI) सहायक"
     }
   },
   "departments": {
@@ -4374,7 +4372,7 @@ const ne = {
         "desc": "क्षेत्र, प्रतिनिधि र पोष्टहरूको विश्वव्यापी खोज"
       },
       "aiAssistant": {
-        "desc": "तथ्याङ्कका लागि जिम्मेवार AI सहायक"
+        "desc": "भारतको जुनसुकै क्षेत्रका चुनाव, राजनीतिक दल र शासनबारे सोध्नुहोस्।"
       },
       "profile": {
         "desc": "व्यक्तिगत सेटिङहरू र इतिहास"
