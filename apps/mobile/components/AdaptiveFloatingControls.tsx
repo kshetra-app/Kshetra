@@ -6,6 +6,7 @@ import {
   useWindowDimensions,
   Animated,
   PanResponder,
+  ScrollView,
   ActivityIndicator,
   type LayoutChangeEvent,
 } from 'react-native';
@@ -23,6 +24,7 @@ export { computeControlOrientation, type ControlOrientation };
 
 export interface AdaptiveFloatingControlsProps {
   guideRefs?: Partial<Record<'compare' | 'reset' | 'tilt', React.Ref<View>>>;
+  frameSize?: { width: number; height: number };
   initialX?: number;
   initialY?: number;
   stateCode: string;
@@ -43,6 +45,7 @@ export interface AdaptiveFloatingControlsProps {
 
 export default function AdaptiveFloatingControls({
   guideRefs,
+  frameSize,
   initialX,
   initialY,
   stateCode,
@@ -64,17 +67,43 @@ export default function AdaptiveFloatingControls({
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const insets = useSafeAreaInsets();
 
-  // Sensible dynamic default positions flush to right side below header
-  const defaultX = initialX ?? Math.max(0, windowWidth - 58);
-  const defaultY = initialY ?? (insets.top > 0 ? insets.top + 75 : 85);
-
-  // Floating coordinates and orientation
+  const width = Math.min(frameSize?.width ?? windowWidth, windowWidth);
+  const height = Math.min(frameSize?.height ?? windowHeight, windowHeight);
+  const top = Math.max(24, insets.top);
+  const bottom = height - Math.max(8, height - windowHeight + insets.bottom);
+  const right = width - insets.right - 10;
+  const left = insets.left + 10;
+  const defaultX = initialX ?? right - 62;
+  const defaultY = initialY ?? top + 75;
   const pan = useRef(new Animated.ValueXY({ x: defaultX, y: defaultY })).current;
+  const preferred = useRef<{ x: number; y: number } | null>(null);
   const currentPos = useRef({ x: defaultX, y: defaultY });
-
-  // Measured layout dimensions of the control cluster
-  const [layoutDimensions, setLayoutDimensions] = useState({ width: 48, height: 120 });
-  const layoutDimRef = useRef({ width: 48, height: 120 });
+  const layout = useRef({ width: 62, height: 120 });
+  const place = useCallback((x: number, y: number) => {
+    const safe = {
+      x: Math.max(left, Math.min(x, right - layout.current.width)),
+      y: Math.max(top, Math.min(y, bottom - layout.current.height)),
+    };
+    currentPos.current = safe;
+    pan.setValue(safe);
+  }, [left, right, top, bottom, pan]);
+  const reposition = useCallback(() => {
+    place(preferred.current?.x ?? initialX ?? right - layout.current.width,
+      preferred.current?.y ?? defaultY);
+  }, [place, initialX, right, defaultY]);
+  React.useLayoutEffect(reposition, [reposition]);
+  const handleLayout = useCallback((event: LayoutChangeEvent) => {
+    const { width, height } = event.nativeEvent.layout;
+    if (width && height) {
+      layout.current = { width, height };
+      reposition();
+    }
+  }, [reposition]);
+  const [contentHeight, setContentHeight] = useState(0);
+  const availableHeight = Math.max(48, bottom - top - 24);
+  const scrollNeeded = contentHeight > availableHeight;
+  const latest = useRef({ place, scrollNeeded });
+  latest.current = { place, scrollNeeded };
 
   // Minimized / collapsed state to provide 100% unobstructed view when desired
   const [isMinimized, setIsMinimized] = useState(false);
@@ -87,42 +116,6 @@ export default function AdaptiveFloatingControls({
       setIsMinimized(false);
     }
   }, [selectedConstituency != null]);
-
-  // Sync position if initial props explicitly change
-  useEffect(() => {
-    if (initialX != null || initialY != null) {
-      const nextX = initialX ?? currentPos.current.x;
-      const nextY = initialY ?? currentPos.current.y;
-      currentPos.current = { x: nextX, y: nextY };
-      pan.setValue({ x: nextX, y: nextY });
-    }
-  }, [initialX, initialY, pan]);
-
-  // Keep within screen bounds when window resizes or device rotates
-  useEffect(() => {
-    const curW = layoutDimRef.current.width;
-    const curH = layoutDimRef.current.height;
-    const minX = 0;
-    const maxX = Math.max(0, windowWidth - curW);
-    const minY = insets.top > 0 ? insets.top : 24;
-    const maxY = Math.max(minY, windowHeight - curH - (insets.bottom > 0 ? insets.bottom : 8));
-
-    const safeX = Math.max(minX, Math.min(maxX, currentPos.current.x));
-    const safeY = Math.max(minY, Math.min(maxY, currentPos.current.y));
-
-    if (safeX !== currentPos.current.x || safeY !== currentPos.current.y) {
-      currentPos.current = { x: safeX, y: safeY };
-      pan.setValue({ x: safeX, y: safeY });
-    }
-  }, [windowWidth, windowHeight, insets, pan]);
-
-  const handleLayout = useCallback((e: LayoutChangeEvent) => {
-    const { width, height } = e.nativeEvent.layout;
-    if (width > 0 && height > 0) {
-      layoutDimRef.current = { width, height };
-      setLayoutDimensions({ width, height });
-    }
-  }, []);
 
   const isResetVisible =
     isImmersive ||
@@ -219,7 +212,7 @@ export default function AdaptiveFloatingControls({
     PanResponder.create({
       onStartShouldSetPanResponder: () => false,
       onMoveShouldSetPanResponder: (_, gestureState) => {
-        return Math.abs(gestureState.dx) > 4 || Math.abs(gestureState.dy) > 4;
+        return Math.abs(gestureState.dx) > 4 || (!latest.current.scrollNeeded && Math.abs(gestureState.dy) > 4);
       },
       onPanResponderGrant: () => {
         pan.setOffset({
@@ -236,25 +229,12 @@ export default function AdaptiveFloatingControls({
         const rawX = currentPos.current.x + gestureState.dx;
         const rawY = currentPos.current.y + gestureState.dy;
 
-        const curW = layoutDimRef.current.width;
-        const curH = layoutDimRef.current.height;
-
-        // True screen edge bounds:
-        // Left: 0 (flush against left bezel)
-        // Right: windowWidth - curW (flush against right bezel)
-        // Top: insets.top (flush below status bar)
-        // Bottom: windowHeight - curH - insets.bottom - 48 (flush above bottom tab bar)
-        const minX = 0;
-        const maxX = Math.max(0, windowWidth - curW);
-        const minY = insets.top > 0 ? insets.top : 24;
-        const maxY = Math.max(minY, windowHeight - curH - (insets.bottom > 0 ? insets.bottom : 8));
-
-        const clampedX = Math.max(minX, Math.min(maxX, rawX));
-        const clampedY = Math.max(minY, Math.min(maxY, rawY));
-
-        // STAY PUT: Keep directly at user release coordinate, zero spring, zero bounce-back!
-        pan.setValue({ x: clampedX, y: clampedY });
-        currentPos.current = { x: clampedX, y: clampedY };
+        latest.current.place(rawX, rawY);
+        preferred.current = currentPos.current;
+      },
+      onPanResponderTerminate: () => {
+        pan.flattenOffset();
+        latest.current.place(currentPos.current.x, currentPos.current.y);
       },
     })
   ).current;
@@ -317,6 +297,7 @@ export default function AdaptiveFloatingControls({
           transform: [{ translateX: pan.x }, { translateY: pan.y }],
         },
       ]}
+      testID="map-floating-controls"
       onLayout={handleLayout}
       {...panResponder.panHandlers}
     >
@@ -333,7 +314,12 @@ export default function AdaptiveFloatingControls({
       </View>
 
       {/* Floating Action Cluster - Transparent and Unobtrusive */}
-      <View style={styles.actionsWrapper}>
+      <ScrollView
+        style={{ maxHeight: availableHeight, borderRadius: 28 }}
+        onContentSizeChange={(_, nextHeight) => setContentHeight(nextHeight)}
+        scrollEnabled={scrollNeeded}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.actionsWrapper}>
         {/* Search (State & AC View) */}
         {stateCode !== 'IN' && (
           <View style={styles.actionItem}>
@@ -544,7 +530,7 @@ export default function AdaptiveFloatingControls({
             </Text>
           </Pressable>
         </View>
-      </View>
+      </ScrollView>
     </Animated.View>
   );
 }

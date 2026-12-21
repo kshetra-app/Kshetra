@@ -1,4 +1,5 @@
 import React from 'react';
+import { Animated } from 'react-native';
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import AdaptiveFloatingControls from '../components/AdaptiveFloatingControls';
 import mockTelugu from '../i18n/locales/te';
@@ -29,7 +30,7 @@ jest.mock('react-native-safe-area-context', () => ({
 }));
 
 describe('<AdaptiveFloatingControls /> Component Behavioral Specs', () => {
-  afterEach(() => { mockLanguage = 'en'; });
+  afterEach(() => { mockLanguage = 'en'; jest.restoreAllMocks(); });
 
   const defaultProps = {
     stateCode: 'IN',
@@ -47,6 +48,18 @@ describe('<AdaptiveFloatingControls /> Component Behavioral Specs', () => {
     onOpenDelimitation: jest.fn(),
     onLocateMe: jest.fn(),
   };
+
+  it('keeps the full state toolbar inside the measured map when the tab bar returns', () => {
+    const move = jest.spyOn(Animated.ValueXY.prototype, 'setValue');
+    const props = { ...defaultProps, initialY: 170, frameSize: { width: 320, height: 560 } };
+    const { rerender } = render(<AdaptiveFloatingControls {...props} />);
+    rerender(<AdaptiveFloatingControls {...props} stateCode="TS" />);
+    const rail = () => screen.getByTestId('map-floating-controls');
+    rail().props.onLayout( { nativeEvent: { layout: { width: 66, height: 410 } } });
+    expect(move).toHaveBeenCalledWith({ x: 244, y: 142 });
+    rerender(<AdaptiveFloatingControls {...props} stateCode="TS" frameSize={{ width: 300, height: 500 }} />);
+    expect(move).toHaveBeenCalledWith({ x: 224, y: 82 });
+  });
 
   it('renders only 3D View and Locate on National Overview (IN) to prevent map obstruction', () => {
     render(<AdaptiveFloatingControls {...defaultProps} stateCode="IN" />);

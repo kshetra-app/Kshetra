@@ -294,6 +294,14 @@ function FullMapScreen() {
   const immersiveAnim = useRef(new Animated.Value(1)).current;
   const inactivityTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // A state selection finishes the gesture. Do not wait for the pan idle timer.
+  React.useLayoutEffect(() => {
+    if (inactivityTimerRef.current) clearTimeout(inactivityTimerRef.current);
+    immersiveAnim.stopAnimation();
+    immersiveAnim.setValue(1);
+    setIsScreenImmersive(false);
+  }, [stateCode, immersiveAnim, setIsScreenImmersive]);
+
   const startInactivityTimer = useCallback(() => {
     if (inactivityTimerRef.current) {
       clearTimeout(inactivityTimerRef.current);
@@ -1224,10 +1232,14 @@ function FullMapScreen() {
   const { insets } = useResponsive();
   const mapTopOffset = Math.max(insets.top, 24);
   const { width: mapWidth, fontScale } = useWindowDimensions();
+  const [frameSize, setFrameSize] = useState<{ width: number; height: number }>();
   const compactMapHeader = mapWidth < 370 || fontScale > 1.25;
 
   return (
-    <View ref={mapFrame} collapsable={false} style={styles.container}>
+    <View ref={mapFrame} collapsable={false} style={styles.container}
+      onLayout={({ nativeEvent: { layout: { width, height } } }) => {
+        if (width && height) setFrameSize(old => old?.width === width && old.height === height ? old : { width, height });
+      }}>
       <MapboxGL.MapView
         mapHandle={mapHandle}
         style={styles.map}
@@ -1789,7 +1801,7 @@ function FullMapScreen() {
       {!broadcastMode && mapChromeVisible && (
         <AdaptiveFloatingControls
           guideRefs={tourAnchors}
-          initialX={Dimensions.get('window').width - 60}
+          frameSize={frameSize}
           initialY={mapTopOffset + 126}
           stateCode={stateCode}
           selectedConstituency={selected}
