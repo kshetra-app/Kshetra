@@ -731,6 +731,8 @@ const hi = {
     "reportIssue": "किसी समस्या की रिपोर्ट करें"
   },
   "electionArchive": {
+    "unopposed": "निर्विरोध निर्वाचित",
+    "report": "निर्वाचन आयोग की रिपोर्ट · पृष्ठ",
     "byElection": "उपचुनाव",
     "officialDocument": "आधिकारिक परिणाम दस्तावेज़",
     "officialResults": "चुनाव आयोग के नतीजे और मतगणना अपडेट",

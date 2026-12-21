@@ -833,6 +833,8 @@ const pa = {
     "noClaims": "ਕੋਈ ਵੀ ਪਾਰਟੀ ਪੰਨਾ ਸਮੀਖਿਆ ਕਰਨ ਦਾ ਦਾਅਵਾ ਨਹੀਂ ਕਰਦਾ।"
   },
   "electionArchive": {
+    "unopposed": "ਬਿਨਾਂ ਮੁਕਾਬਲੇ ਚੁਣੇ ਗਏ",
+    "report": "ਚੋਣ ਕਮਿਸ਼ਨ ਦੀ ਰਿਪੋਰਟ · ਸਫ਼ਾ",
     "byElection": "ਉਪ ਚੋਣ",
     "officialDocument": "ਸਰਕਾਰੀ ਨਤੀਜਾ ਦਸਤਾਵੇਜ਼",
     "officialResults": "ਚੋਣ ਕਮਿਸ਼ਨ ਦੇ ਨਤੀਜੇ ਅਤੇ ਗਿਣਤੀ ਅੱਪਡੇਟ",

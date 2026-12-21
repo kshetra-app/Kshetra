@@ -63,6 +63,39 @@ describe('Election Routes Unit Tests (Direct Route Injection)', () => {
     jest.restoreAllMocks();
   });
 
+  it.each([1999, 2004, 2009, 2014, 2019, 2024])(
+    'serves distinct ECI seats for %i',
+    async (year) => {
+      const response = await app.inject('/api/v1/elections/lok-sabha/' + year + '/results');
+      expect(response.statusCode).toBe(200);
+      const data = response.json();
+      expect(data.year).toBe(year);
+      expect(data.seats).toHaveLength(543);
+      const identities = new Set<string>();
+      for (const seat of data.seats) {
+        identities.add(JSON.stringify([seat.state, seat.number]));
+        expect(data.sources[seat.source]).toMatch(/^https:\/\/www\.eci\.gov\.in\//);
+        expect(seat.page).toBeGreaterThan(0);
+        if (seat.unopposed) {
+          expect([year, seat.name, seat.candidates.length, seat.candidates[0].votes]).toEqual([
+            2024,
+            'Surat',
+            1,
+            null,
+          ]);
+        } else {
+          expect(seat.candidates.length).toBeGreaterThanOrEqual(2);
+          expect(seat.candidates[0].votes).toBeGreaterThanOrEqual(seat.candidates[1].votes);
+        }
+      }
+      expect(identities.size).toBe(543);
+    },
+  );
+
+  it('does not replace an absent election with the current one', async () => {
+    expect((await app.inject('/api/v1/elections/lok-sabha/2026/results')).statusCode).toBe(404);
+  });
+
   // 1. GET /api/v1/elections
   it('GET /api/v1/elections returns 200 with list and default metadata', async () => {
     jest.spyOn(electionService, 'listElectionEvents').mockResolvedValue({

@@ -260,6 +260,12 @@ export default function ParliamentScreen() {
           />
         )}
       </CompactToolbar>
+      {tab === 'lok_sabha' && (
+        <Pressable accessibilityRole="link" style={{paddingHorizontal:16,minHeight:44,justifyContent:'center'}}
+          onPress={() => router.push({pathname:'/live-election',params:{house:'lok-sabha'}})}>
+          <Text style={{color:colors.primary,fontWeight:'700'}}>{t('parliament.lokSabha')} · {t('more.tiles.electionResults')} →</Text>
+        </Pressable>
+      )}
 
       {/* Search Bar for Lok Sabha & Rajya Sabha */}
       {tab !== 'overview' && (

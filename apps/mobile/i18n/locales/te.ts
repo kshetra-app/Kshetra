@@ -731,6 +731,8 @@ const te = {
     "reportIssue": "సమస్యను నివేదించండి"
   },
   "electionArchive": {
+    "unopposed": "ఏకగ్రీవంగా ఎన్నికయ్యారు",
+    "report": "ఎన్నికల సంఘం నివేదిక · పేజీ",
     "byElection": "ఉప ఎన్నిక",
     "officialDocument": "అధికారిక ఫలితాల పత్రం",
     "officialResults": "ఎన్నికల సంఘం ఫలితాలు మరియు కౌంటింగ్ అప్‌డేట్‌లు",

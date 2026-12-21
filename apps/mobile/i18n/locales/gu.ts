@@ -833,6 +833,8 @@ const gu = {
     "noClaims": "કોઈ પક્ષ પેજ સમીક્ષા કરવાનો દાવો કરતું નથી."
   },
   "electionArchive": {
+    "unopposed": "બિનહરીફ ચૂંટાયા",
+    "report": "ચૂંટણી પંચનો અહેવાલ · પાનું",
     "byElection": "પેટાચૂંટણી",
     "officialDocument": "સત્તાવાર પરિણામ દસ્તાવેજ",
     "officialResults": "ચૂંટણી પંચના પરિણામો અને ગણતરી અપડેટ્સ",

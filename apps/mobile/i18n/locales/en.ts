@@ -3171,6 +3171,8 @@ const en =  {
     }
   },
   "electionArchive": {
+    "unopposed": "Elected unopposed",
+    "report": "ECI report · page",
     "byElection": "By-election",
     "officialDocument": "Official result document",
     "officialResults": "Election Commission results and counting updates",

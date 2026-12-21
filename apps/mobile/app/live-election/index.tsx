@@ -2,7 +2,8 @@ import { DiscoveryGuideButton } from '../../components/DiscoveryGuideButton';
 import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Linking, StyleSheet, Text, View } from 'react-native';
 import { Pressable, TextInput } from '../../components/ControlTour';
-import { Stack, useFocusEffect, useRouter } from 'expo-router';
+import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { LokSabhaResults } from '../../components/LokSabhaResults';
 import { useTranslation } from 'react-i18next';
 import { STATES } from '@kshetra/shared';
 import { useActiveStateStore } from '../../stores/activeState';
@@ -13,6 +14,8 @@ import { useTheme } from '../../lib/theme';
 export default function ElectionResultsScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
+  const params = useLocalSearchParams<{ house?: string }>();
+  const [national, setNational] = useState(params.house === 'lok-sabha');
   const { colors } = useTheme();
   const activeState = useActiveStateStore((s) => s.stateCode);
   const [stateCode, setStateCode] = useState(activeState === 'IN' ? '' : activeState);
@@ -25,7 +28,7 @@ export default function ElectionResultsScreen() {
   const stateName = (code: string) => getLocalizedStateName(code, i18n.language) || STATES[code]?.name || code;
 
   useFocusEffect(useCallback(() => {
-    if (!stateCode) return;
+    if (national || !stateCode) return;
     let current = true;
     setFailed(false);
     fetchStatePodiumSummary(stateCode, { strict: true }).then(
@@ -33,7 +36,7 @@ export default function ElectionResultsScreen() {
       () => { if (current) setFailed(true); },
     );
     return () => { current = false; };
-  }, [stateCode, retry]));
+  }, [stateCode, retry, national]));
 
   const currentRecords = result?.state === stateCode ? result.records : null;
   const years = useMemo(() => [...new Set((currentRecords ?? []).flatMap((record) => record.history.map((entry) => entry.year)))].sort((a, b) => b - a), [currentRecords]);
@@ -50,6 +53,18 @@ export default function ElectionResultsScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <Stack.Screen options={{ headerShown: true, title, headerRight: () => <DiscoveryGuideButton sourceScreen="live_election" /> }} />
+      <View style={{ flexDirection: 'row', padding: 12, gap: 8 }}>
+        {[false, true].map((isHouse) => (
+          <Pressable key={String(isHouse)} accessibilityRole="tab" accessibilityState={{selected: national === isHouse}}
+            style={[styles.year, {flex:1, minHeight:44, alignItems:'center', justifyContent:'center', borderColor:national === isHouse ? colors.primary : colors.border}]}
+            onPress={() => setNational(isHouse)}>
+            <Text style={{color:national === isHouse ? colors.primary : colors.text, fontWeight:'700'}}>
+              {isHouse ? t('parliament.lokSabha') : t('delimitationProposal.assembly')}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+      {national ? <LokSabhaResults /> : <>
       <View style={styles.controls}>
         <Pressable accessibilityRole="link" onPress={() => {
           void Linking.openURL('https://results.eci.gov.in/').catch(() => Alert.alert(t('common.error')));
@@ -106,6 +121,7 @@ export default function ElectionResultsScreen() {
             </Pressable>
           )} />
       )}
+      </>}
     </View>
   );
 }

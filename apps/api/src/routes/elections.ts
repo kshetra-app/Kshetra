@@ -17,6 +17,11 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { electionService } from '../services/electionService';
 import { sendApiError } from '../lib/replyHelper';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+type HouseArchive = Record<string, { sources: string[]; seats: unknown[] }>;
+let houseArchive: HouseArchive | undefined;
 
 interface ListElectionsQuery {
   state?: string;
@@ -80,6 +85,29 @@ const personParamsSchema = {
 };
 
 export async function electionRoutes(app: FastifyInstance): Promise<void> {
+  // The original state and PC number are only unique within this election.
+  // Do not attach a modern MP's identity or filing to an earlier contest.
+  app.get<{ Params: { year: string } }>(
+    '/api/v1/elections/lok-sabha/:year/results',
+    async ({ params }, reply) => {
+      if (!/^\d{4}$/.test(params.year)) return reply.code(400).send({ error: 'Invalid year' });
+      houseArchive ??= JSON.parse(
+        readFileSync(
+          resolve(__dirname, '../../../../data/historical/lok-sabha-results.json'),
+          'utf8',
+        ),
+      ) as HouseArchive;
+      const election = houseArchive[params.year];
+      if (!election) return reply.code(404).send({ error: 'Election unavailable' });
+      return reply.header('Cache-Control', 'public, max-age=300').send({
+        year: Number(params.year),
+        years: Object.keys(houseArchive)
+          .map(Number)
+          .sort((a, b) => b - a),
+        ...election,
+      });
+    },
+  );
   /**
    * GET /api/v1/elections
    * List macro election events
