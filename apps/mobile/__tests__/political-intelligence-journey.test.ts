@@ -171,7 +171,7 @@ describe('CTO Directive 083 — Political Intelligence Vertical Slice', () => {
       expect(breakdown.hasCompleteBreakdown).toBe(false);
       expect(breakdown.hasAnyDisclosedComponent).toBe(false);
       expect(breakdown.isZeroTotal).toBe(false);
-      expect(breakdown.statusNotice).toBe('Component breakdown not itemized in filing');
+      expect(breakdown.statusNotice).toBe('Itemized amounts are unavailable here. See the original filing for details.');
       expect(breakdown.percentages).toBeNull();
       expect(formatINR(record.totalAssets)).toBe('₹30.0 Cr');
       expect(formatINR(record.totalLiabilities)).toBe('₹1.9 Cr');

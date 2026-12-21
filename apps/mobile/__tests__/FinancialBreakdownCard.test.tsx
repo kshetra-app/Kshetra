@@ -29,6 +29,12 @@ jest.mock('@expo/vector-icons', () => ({
 }));
 
 const translations = createInstance();
+test('profile amounts retain crore precision without inventing missing values', () => {
+  expect(formatINR(11642600)).toBe('₹1.16 Cr');
+  expect(formatINR(-11642600)).toBe('₹-1.16 Cr');
+  expect(formatINR(0)).toBe('₹0');
+  expect(formatINR(null, 'Unavailable')).toBe('Unavailable');
+});
 beforeAll(async () => {
   await translations.init({ lng: 'en', resources: { en: { translation: en } } });
 });
@@ -157,12 +163,12 @@ describe('<FinancialBreakdownCard /> & resolveBreakdownState (Directive 067 §4.
       expect(state.hasCompleteBreakdown).toBe(false);
       expect(state.hasAnyDisclosedComponent).toBe(false);
       expect(state.allComponentsUndisclosed).toBe(true);
-      expect(state.statusNotice).toBe('Component breakdown not itemized in filing');
+      expect(state.statusNotice).toBe('Itemized amounts are unavailable here. See the original filing for details.');
     });
 
     it('renders unitemized notice without zero inference', () => {
       render(<FinancialBreakdownCard records={[record]} />);
-      expect(screen.getByText('Component breakdown not itemized in filing')).toBeOnTheScreen();
+      expect(screen.getByText('Itemized amounts are unavailable here. See the original filing for details.')).toBeOnTheScreen();
       expect(screen.queryByText('Complete itemization')).toBeNull();
     });
   });

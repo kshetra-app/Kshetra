@@ -1,3 +1,4 @@
+import { formatINR } from './FinancialBreakdownCard';
 import { useTranslation as useScreenTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
 import { View, Text, StyleSheet, Image } from 'react-native';
@@ -115,13 +116,7 @@ export default function ProfileHeroCard({
   }, [party, partyFull, localizedParty]);
 
   // Format Net Worth & Margin for Computed Metrics Pills
-  const netWorthStr = useMemo(() => {
-    if (netWorth == null) return 'Not available';
-    const abs = Math.abs(netWorth);
-    if (abs >= 10000000) return `₹${(netWorth / 10000000).toFixed(2)} Cr`;
-    if (abs >= 100000) return `₹${(netWorth / 100000).toFixed(1)} L`;
-    return `₹${netWorth.toLocaleString()}`;
-  }, [netWorth]);
+  const netWorthStr = formatINR(netWorth, translateScreenLabel('financialDisclosure.notDisclosed'));
 
   const marginStr = useMemo(() => {
     if (margin == null) return '—';

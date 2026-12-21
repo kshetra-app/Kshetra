@@ -151,7 +151,7 @@ const en =  {
     partialItemization: 'Partial itemization — complete component breakdown not disclosed in filing',
     missingTotal: 'Total assets not disclosed in filing — partial itemization shown as filed',
     noAssetsDisclosure: 'Assets not disclosed in filing',
-    noItemization: 'Component breakdown not itemized in filing',
+    noItemization: 'Itemized amounts are unavailable here. See the original filing for details.',
     notDisclosed: 'Not Disclosed',
   },
   "screenLabels": {

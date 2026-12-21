@@ -28,8 +28,8 @@ interface Props {
 
 export function formatINR(val: number | undefined | null, notDisclosed = en.financialDisclosure.notDisclosed): string {
   if (val === undefined || val === null || isNaN(val) || typeof val !== 'number') return notDisclosed;
-  if (val >= 1_00_00_000) return `₹${(val / 1_00_00_000).toFixed(1)} Cr`;
-  if (val >= 1_00_000) return `₹${(val / 1_00_000).toFixed(1)} L`;
+  if (Math.abs(val) >= 1_00_00_000) return `₹${(val / 1_00_00_000).toFixed(2).replace(/(\.\d)0$/, '$1')} Cr`;
+  if (Math.abs(val) >= 1_00_000) return `₹${(val / 1_00_000).toFixed(1)} L`;
   if (val >= 1000) return `₹${(val / 1000).toFixed(0)}K`;
   return `₹${val.toLocaleString('en-IN')}`;
 }
