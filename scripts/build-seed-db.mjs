@@ -594,7 +594,7 @@ function importHistoricalPodiumResults(db, manifest) {
       const yr = c.electionYear ?? c.year ?? 2023;
       const acNum = c.acNo ?? c.pcNo ?? 0;
       const cId = c.id || `${stCode}-AC-${acNum}-${yr}`;
-      const vVotes = c.validVotes ?? c.totalValidVotes ?? 0;
+      const vVotes = c.validVotes ?? c.totalValidVotes ?? null;
 
       insertStmt.run(
         cId,
@@ -608,8 +608,8 @@ function importHistoricalPodiumResults(db, manifest) {
         w.party || '',
         w.name || '',
         w.party || '',
-        w.votes || 0,
-        w.voteShare || 0,
+        w.votes ?? null,
+        w.voteShare ?? null,
         w.education || null,
         w.profession || null,
         w.criminalCases ?? null,
@@ -617,8 +617,8 @@ function importHistoricalPodiumResults(db, manifest) {
         w.totalLiabilities ?? null,
         ru1.name || null,
         ru1.party || null,
-        ru1.votes || 0,
-        ru1.voteShare || 0,
+        ru1.votes ?? null,
+        ru1.voteShare ?? null,
         c.marginWinnerToRunnerUp1 ?? null,
         ru1.education || null,
         ru1.profession || null,
@@ -627,8 +627,8 @@ function importHistoricalPodiumResults(db, manifest) {
         ru1.totalLiabilities ?? null,
         ru2.name || null,
         ru2.party || null,
-        ru2.votes || 0,
-        ru2.voteShare || 0,
+        ru2.votes ?? null,
+        ru2.voteShare ?? null,
         c.marginWinnerToRunnerUp2 ?? null,
         c.marginRunnerUp1ToRunnerUp2 ?? null,
         ru2.education || null,

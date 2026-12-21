@@ -1,6 +1,63 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
+
+function archived(state, number, year) {
+  const rows = JSON.parse(readFileSync(new URL(`../data/historical/podiums/${state}-podium.json`, import.meta.url),'utf8'))[number]
+    .filter(row => row.year === year);
+  assert.equal(rows.length, 1);
+  return rows[0];
+}
+
+test('Dimapur-I has only two candidates and a separate NOTA total', () => {
+  const row = archived('nl', 1, 2023);
+  assert.equal(row.secondRunnerUp, null);
+  assert.equal(row.notaVotes, 195);
+  assert.equal(row.totalValidVotes, row.winner.votes + row.firstRunnerUp.votes + row.notaVotes);
+});
+
+test('Kalavad ranks the actual third candidate below the NOTA count', () => {
+  const row = archived('gj', 76, 2017);
+  assert.equal(row.secondRunnerUp.name, 'SONDARVA DAMJIBHAI NAJABHAI');
+  assert.equal(row.secondRunnerUp.votes, 2185);
+  assert.equal(row.notaVotes, 2736);
+});
+
+test('Chincholi and Dhari each have a single cited by-election', () => {
+  for (const [row, date, margin] of [
+    [archived('ka',42,2019), '2019-05-23', 8030],
+    [archived('gj',94,2020), '2020-11-10', 17209],
+  ]) {
+    assert.equal(row.electionType, 'BYPOLL');
+    assert.equal(row.resultDate, date);
+    assert.equal(row.marginWinnerToRunnerUp1, margin);
+    assert.equal(new URL(row.resultSourceUrl).hostname, 'www.eci.gov.in');
+  }
+});
+
+test('NOTA is never counted as a candidate in any Assembly archive', () => {
+  const root = new URL('../data/historical/podiums/', import.meta.url);
+  const files = readdirSync(root).filter(file => /^[a-z]{2}-podium\.json$/.test(file));
+  assert.equal(files.length, 31);
+  for (const file of files) {
+    const seats = JSON.parse(readFileSync(new URL(file, root), 'utf8'));
+    for (const [seat, contests] of Object.entries(seats)) {
+      for (const row of contests) {
+        const where = [file, seat, row.year].join('/');
+        for (const person of [row.winner, row.firstRunnerUp, row.secondRunnerUp, ...(row.jointThird ?? [])]) {
+          if (!person) continue;
+          for (const value of [person.name, person.party]) {
+            assert.doesNotMatch(String(value).replace(/[^a-z]/gi, ''), /^(nota|noneoftheabove)$/i, where);
+          }
+        }
+        if (!row.secondRunnerUp && row.notaVotes > 0 && !row.jointThird?.length) {
+          assert.equal(row.marginWinnerToRunnerUp2 ?? null, null, where);
+          assert.equal(row.marginRunnerUp1ToRunnerUp2 ?? null, null, where);
+        }
+      }
+    }
+  }
+});
 
 test('Thalassery 2021 retains NOTA but ranks only candidates',()=>{
  const seats=JSON.parse(readFileSync(new URL('../data/historical/podiums/kl-podium.json',import.meta.url),'utf8'));

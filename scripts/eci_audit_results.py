@@ -29,15 +29,32 @@ def check_counting_page(url, contest):
     totals.sort(reverse=True)
     return totals[:3]==[(contest[k]['votes'],norm(contest[k]['name'])) for k in slots]
 
-def check_card(url, contest):
+def check_card(url, contest, cached=None):
     import io, urllib.request
     if not url.startswith('https://www.eci.gov.in/eci-backend/public/'):
         return []
-    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=30) as response:
-        raw=response.read()
+    if cached:
+        raw=cached.read_bytes()
+    else:
+        with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=30) as response:
+            raw=response.read()
     if raw.startswith(b'%PDF'):
         import pymupdf
+        from eci_index_card import read_card
         with pymupdf.open(stream=raw,filetype='pdf') as doc:
+            card=read_card(doc)
+            if card:
+                if card['year']!=contest['year'] or (contest.get('resultDate') and card['date']!=contest['resultDate']):
+                    return []
+                if contest.get('historicalConstituencyNumber') not in (None,card['number']):
+                    return []
+                if [norm(p['name']) for p in card['people']] != [norm(contest[k]['name']) for k in slots if contest.get(k)]:
+                    return []
+                if cached and (card['total']!=contest.get('totalValidVotes') or card['nota']!=contest.get('notaVotes')):
+                    return []
+                return [(p['votes'],p['age']) for p in card['people']]
+            if cached:
+                return []
             text=' '.join(doc[1].get_text(sort=True).split()).split('Total EVM',1)[1]
             ages=re.findall(r'(?:Male|Female) (\d+) ',text)
             totals=[int(v) for g,b,v in re.findall(r'\b(\d+) (\d+) (\d+)\b',text) if int(g)+int(b)==int(v)]
@@ -62,6 +79,13 @@ def check_card(url, contest):
     return []
 
 def audit(folder, output):
+    cards={}
+    if '--cached-index-cards' in sys.argv:
+        for manifest in (folder/'cards19').glob('*.json'):
+            for i,item in enumerate(json.loads(manifest.read_bytes())):
+                pdf=manifest.with_name(f'{manifest.stem}-{i}.pdf')
+                if pdf.exists():
+                    cards[item['record_location']]=pdf
     index = defaultdict(list)
     for path in folder.glob('*.rows'):
         if path.stem=='BR-2005':continue
@@ -91,12 +115,12 @@ def audit(folder, output):
                         continue
                     if c.get('electionType') == 'BYPOLL':
                         url=c.get('resultSourceUrl') or ''
-                        if '--check-cards' in sys.argv:
+                        if '--check-cards' in sys.argv or url in cards:
                             try:
                                 if check_counting_page(url,c):
                                     emit(*row,'By-election names and votes agree',url)
                                     continue
-                                card=check_card(url,c)
+                                card=check_card(url,c,cards.get(url))
                                 if card and card==[(c[k].get('votes'),c[k]['age']) for k in slots if c.get(k)]:
                                     emit(*row,'Unopposed winner and age agree' if c.get('unopposed') else 'By-election votes and ages agree',url)
                                     continue

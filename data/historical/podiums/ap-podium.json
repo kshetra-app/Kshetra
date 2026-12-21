@@ -15817,8 +15817,6 @@
       "totalValidVotes": 154609,
       "constituencyName": "Madugula",
       "marginWinnerToRunnerUp1": 16392,
-      "marginWinnerToRunnerUp2": 74158,
-      "marginRunnerUp1ToRunnerUp2": 57766,
       "winner": {
         "name": "Budi Mutyala Naidu",
         "party": "YSRCP",
@@ -15895,44 +15893,20 @@
         "age": 48
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 4672,
-        "voteShare": 3.02,
-        "marginToWinner": 74158,
-        "marginToFirstRunnerUp": 57766,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "SANYASINAIDU GAVIREDDY",
+        "votes": 3745,
+        "age": 50,
+        "party": "JnP",
+        "voteShare": 2.42,
+        "marginToWinner": 75085,
+        "marginToFirstRunnerUp": 58693
+      },
+      "notaVotes": 4672,
+      "marginWinnerToRunnerUp2": 75085,
+      "marginRunnerUp1ToRunnerUp2": 58693,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=8",
+      "historicalConstituencyNumber": 27,
+      "historicalConstituencyName": "V.Madugula"
     },
     {
       "year": 2014,
@@ -78901,6 +78875,44 @@
         "marginToFirstRunnerUp": 64477,
         "age": 58
       }
+    },
+    {
+      "year": 2021,
+      "delimitationId": "4",
+      "constituencyName": "Badvel",
+      "historicalConstituencyNumber": 124,
+      "electionType": "BYPOLL",
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIhDvNt5wrycg1JzOlj9RUjgFN5gMamz3tmUMQ7wwVIVRBojHXLXR0iU1cPj0u2F3V7RxdVn3o9fFW8qkVDUqZZrT%2FoZHKAoGM%2FnrxPKklGBzUzdZSXqJSGOROgsBuWfNPQ%3D%3D",
+      "resultDate": "2021-11-02",
+      "totalValidVotes": 147163,
+      "notaVotes": 3650,
+      "secondRunnerUp": {
+        "name": "KAMALAMMA. P.M.",
+        "age": 65,
+        "votes": 6235,
+        "voteShare": 4.24,
+        "party": "INC",
+        "marginToWinner": 105976,
+        "marginToFirstRunnerUp": 15443
+      },
+      "winner": {
+        "name": "DASARI SUDHA",
+        "age": 49,
+        "votes": 112211,
+        "voteShare": 76.25,
+        "party": "YSRCP"
+      },
+      "firstRunnerUp": {
+        "name": "PANATHALA SURESH",
+        "age": 38,
+        "votes": 21678,
+        "voteShare": 14.73,
+        "party": "BJP",
+        "marginToWinner": 90533
+      },
+      "marginWinnerToRunnerUp1": 90533,
+      "marginWinnerToRunnerUp2": 105976,
+      "marginRunnerUp1ToRunnerUp2": 15443
     },
     {
       "year": 2019,
