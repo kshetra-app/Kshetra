@@ -112,7 +112,28 @@ def verify_2018(folder, code, key, contest):
     finally:
         book.close()
 
+AR_SUMMARY_URL = 'https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AR/8-Constituency-Data-Summery-Report.pdf'
+AR_SUMMARY_SHA256 = '5cc3c8d7cabca189da068b5bc9f28f3f3687d38655f2b1269f0fd5926df99995'
+
+def unopposed_arunachal(folder):
+    """Report 10 excludes uncontested seats. Read report 8 independently."""
+    import hashlib, pymupdf
+    path = folder/'AR-2024-summary.pdf'
+    if not path.exists():
+        return {}
+    if hashlib.sha256(path.read_bytes()).hexdigest() != AR_SUMMARY_SHA256:
+        raise ValueError('Unreviewed Arunachal constituency summary revision')
+    result = {}
+    with pymupdf.open(path) as doc:
+        for page in doc:
+            text = ' '.join(page.get_text().split())
+            match = re.search(r'WINNER BHARATIYA JANATA PARTY (.*?) - RUNNER-UP MARGIN - .*?AC- (\d+): (.*?) \(ST\) WAS UNCONTESTED', text)
+            if match and int(match[2]) == page.number+1:
+                result[match[2]] = (norm(match[1]),norm(match[3]))
+    return result
+
 def audit(folder, output):
+    uncontested = unopposed_arunachal(folder)
     cards={}
     if '--cached-index-cards' in sys.argv:
         for manifest in (folder/'cards19').glob('*.json'):
@@ -170,6 +191,17 @@ def audit(folder, output):
                                 print(code,key,y,str(error)[:100])
                         emit(*row,'By-election evidence required')
                         continue
+                    if code=='AR' and y==2024 and key in uncontested:
+                        winner=c.get('winner') or {}
+                        source=AR_SUMMARY_URL+'#page='+key
+                        if (c.get('unopposed') and c.get('resultSourceUrl')==source
+                                and uncontested[key]==(norm(winner.get('name')),norm(name))
+                                and winner.get('party')=='BJP' and winner.get('votes') is None
+                                and winner.get('voteShare') is None and c.get('totalValidVotes') is None
+                                and not any(c.get(k) for k in slots[1:])
+                                and not any(k.startswith('margin') for k in c)):
+                            emit(*row,'Unopposed winner agrees',source,key)
+                            continue
                     state = 'LS' if code=='LOK-SABHA' else 'AP' if code == 'TS' and y <= 2014 else code
                     report = f'{state}-{y}'
                     if report=='BR-2005':

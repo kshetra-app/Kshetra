@@ -76,7 +76,7 @@ def parse(path):
                     line='Constituency '+line
                 match=re.match(r'Constituency\s*:?\s*(\d+)\s*[.-]\s*(.+)',line,re.I)
                 if match:
-                    name=re.split(r'\s*\(?\s*TOTAL ELECTORS|\s+\((?:SC|ST|GEN)\)',match[2],flags=re.I)[0].strip()
+                    name=re.split(r'\s*\(?\s*TOTAL ELECTORS|\s+\((?:SC|ST|GEN|BL)\)',match[2],flags=re.I)[0].strip()
                     seat=dict(no=int(match[1]),name=name,page=page.number+1,rows=[])
                     continue
                 if not seat or not line:continue
@@ -95,9 +95,9 @@ def parse(path):
                 if path.stem in ('AP-2004','AP-2009') and seat['rows'] and re.fullmatch(r'[A-Z .()@/-]+',line) and not line.startswith(('DETAILED','VALID','CANDIDATE','NO.','GENERAL','SEX','PARTY')):
                     seat['rows'][-1]['name']+=' '+line
                     continue
-                m=re.fullmatch(r'(\d+)\s+\.?\s*(.+?)\s+(?:M|F|MALE|FEMALE|OTHERS|THIRD(?: GENDER)?)(?!\s+[MF]\s+\d+\s+(?:GEN|SC|ST))\s+(\d+)\s+(?:GEN|GENERAL|SC|ST|OBC)\s+(\S+)(?:\s+.*?)?\s+(\d+)\s+(\d+)\s+(\d+)(?:\s+\d+(?:\.\d+)?%?){0,2}',line,re.I)
+                m=re.fullmatch(r'(\d+)\s+\.?\s*(.+?)\s+(?:M|F|MALE|FEMALE|OTHERS|THIRD(?: GENDER)?)(?!\s+[MF]\s+\d+\s+(?:GEN|SC|ST))\s+(\d+)\s+(?:GEN|GENERAL|SC|ST|OBC|BL)\s+(\S+)(?:\s+.*?)?\s+(\d+)\s+(\d+)\s+(\d+)(?:\s+\d+(?:\.\d+)?%?){0,2}',line,re.I)
                 if not m and int(path.stem[-4:])<2009:
-                    m=re.fullmatch(r'(\d+)\s+\.?\s*(.+?)\s+(?:M|F|MALE|FEMALE|OTHERS|THIRD(?: GENDER)?)(?!\s+[MF]\s+\d+\s+(?:GEN|SC|ST))\s+(?:(\d+)\s+(?:GEN|GENERAL|SC|ST|OBC)\s+)?(\S+)(?:\s+.*?)?\s+(\d+)\s+(\d+)\s+(\d+)(?:\s+\d+(?:\.\d+)?%?){0,2}',line,re.I)
+                    m=re.fullmatch(r'(\d+)\s+\.?\s*(.+?)\s+(?:M|F|MALE|FEMALE|OTHERS|THIRD(?: GENDER)?)(?!\s+[MF]\s+\d+\s+(?:GEN|SC|ST))\s+(?:(\d+)\s+(?:GEN|GENERAL|SC|ST|OBC|BL)\s+)?(\S+)(?:\s+.*?)?\s+(\d+)\s+(\d+)\s+(\d+)(?:\s+\d+(?:\.\d+)?%?){0,2}',line,re.I)
                 if m and int(m[5])+int(m[6])==int(m[7]):
                     seat['rows'].append(dict(rank=int(m[1]),name=m[2],party=m[4],votes=int(m[7]),age=int(m[3]) if m[3] else None))
                     continue

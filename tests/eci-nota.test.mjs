@@ -9,6 +9,42 @@ function archived(state, number, year) {
   return rows[0];
 }
 
+test('Tripura uses the historical constituency instead of reusing a modern seat number', () => {
+  for (const year of [2003, 2008]) {
+    const charilam = archived('tr', 19, year);
+    const boxanagar = archived('tr', 20, year);
+    assert.equal(charilam.historicalConstituencyNumber, 18);
+    assert.equal(charilam.constituencyName, 'CHARILAM');
+    assert.equal(boxanagar.historicalConstituencyNumber, 19);
+    assert.equal(boxanagar.constituencyName, 'BOXANAGAR');
+    assert.equal(archived('tr', 'historical-3-54', year).constituencyName, 'KURTI');
+  }
+  assert.equal(archived('tr', 20, 2008).winner.votes, 13791);
+});
+
+test('Arunachal 2024 keeps uncontested seats separate from two-candidate polls', () => {
+  const mukto = archived('ar', 3, 2024);
+  assert.equal(mukto.unopposed, true);
+  assert.equal(mukto.winner.name, 'Pema Khandu');
+  assert.equal(mukto.winner.votes, undefined);
+  assert.equal(mukto.totalValidVotes, undefined);
+  assert.match(mukto.resultSourceUrl, /8-Constituency-Data-Summery-Report.pdf#page=3$/);
+  const lumla = archived('ar', 1, 2024);
+  assert.equal(lumla.secondRunnerUp, null);
+  assert.equal(lumla.notaVotes, 65);
+  assert.equal(lumla.totalValidVotes, 5040 + 3509 + 65);
+});
+
+test('Sikkim BL category never shifts age into the party column', () => {
+  const seat = archived('sk', 1, 2024);
+  assert.equal(seat.winner.age, 59);
+  assert.equal(seat.winner.party, 'SKM');
+  assert.equal(seat.winner.votes, 8271);
+  const two = archived('sk', 31, 2024);
+  assert.equal(two.notaVotes, 89);
+  assert.equal(two.secondRunnerUp, null);
+});
+
 test('Jind keeps the January by-election separate from the later 2019 general election', () => {
   const rows = JSON.parse(readFileSync(new URL('../data/historical/podiums/hr-podium.json', import.meta.url), 'utf8'))['36']
     .filter(row => row.year === 2019);

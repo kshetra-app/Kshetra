@@ -51,6 +51,14 @@ def download(item):
     except Exception as e:print(key,str(e)[:90],flush=True)
     time.sleep(.35)
 if __name__=='__main__':
+    # The detailed results omit ten uncontested Arunachal seats.
+    from eci_audit_results import AR_SUMMARY_URL, AR_SUMMARY_SHA256
+    summary = folder/'AR-2024-summary.pdf'
+    if not summary.exists():
+        body = get(AR_SUMMARY_URL)
+        if hashlib.sha256(body).hexdigest() != AR_SUMMARY_SHA256:
+            raise ValueError('Arunachal report 8 changed. Review it before importing.')
+        summary.write_bytes(body)
     html=json.loads(get(base+'/api/get-election-data?page_seo_name=statistical-reports'))['cmsPagesData']['page_content']
     names=dict(zip(['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu &amp; Kashmir','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Puducherry','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'],codes,strict=True))
     items={}
