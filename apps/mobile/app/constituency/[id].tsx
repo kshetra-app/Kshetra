@@ -20,6 +20,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Platform, Image, Alert, Linking, ActivityIndicator } from 'react-native';
 import { ScrollView, Pressable } from '../../components/ControlTour';
 import { useLocalSearchParams, Stack, useRouter } from 'expo-router';
+import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -89,6 +90,7 @@ export default function ConstituencyDetailScreen() {
     id: string; view?: string; year?: string; recordedName?: string; contestType?: string;
   }>();
   const viewingArchive = view === 'archived-election';
+  const focused = useIsFocused();
   const stateCodeStore = useActiveStateStore((s) => s.stateCode);
   const setStateCode = useActiveStateStore((s) => s.setStateCode);
 
@@ -109,10 +111,11 @@ export default function ConstituencyDetailScreen() {
   const hasFull = hasFullDataForState(stateCode);
 
   useEffect(() => {
-    if (parsedStateCode && parsedStateCode !== 'IN' && parsedStateCode !== stateCodeStore) {
+    // A previous constituency stays mounted when another state opens above it.
+    if (focused && parsedStateCode && parsedStateCode !== 'IN' && parsedStateCode !== stateCodeStore) {
       setStateCode(parsedStateCode);
     }
-  }, [parsedStateCode, stateCodeStore, setStateCode]);
+  }, [focused, parsedStateCode, stateCodeStore, setStateCode]);
 
   // ─── Phase 4: Loading states for seed data ───
   const { loading: seedDataLoading } = useSeedDataWithLoading(stateCode);

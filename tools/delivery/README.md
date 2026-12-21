@@ -12,13 +12,13 @@ node --test tools/delivery/review.test.mjs
 node tools/delivery/review.mjs verify
 ```
 
-Open **.delivery/dashboard.html**. Search by journey, file or outcome. Expand a row to see how to test it. The dashboard links to files on the generating machine. Use **.delivery/handover.md** for the next session and **.delivery/snapshot.json** for machine processing. Each run replaces the snapshot. Save immutable evidence separately for a release. Do not publish local paths, customer data, logs or secrets.
+Open **.delivery/dashboard.html**. Search by journey, file or outcome. Expand a row to see how to test it. Local dashboards link to local files. GitHub Actions dashboards link to the tested revision. Use **.delivery/handover.md** for the next session and **.delivery/snapshot.json** for machine processing. Each run replaces the snapshot. Save immutable evidence separately for a release. Do not publish local paths, customer data, logs or secrets.
 
 - **validate** checks ownership, source references, route coverage and file existence without running product code.
 - **impact** lists direct matches for local changes. Add a base commit or branch to include changes since that revision. Unmapped paths need manual review. This is not a dependency graph.
 - **report** creates an inventory without testing and clears old pass indicators.
 - **verify** runs the mapped test files once each. Only run reviewed code from a trusted checkout with isolated test credentials. Jest workspaces use the repository's existing Jest installation. Node test files must declare named tests. Failed, missing, skipped and empty suites require investigation.
-- **release .delivery/evidence.json** reruns verify and checks the evidence index. A nonzero exit blocks the recommendation. A zero exit means the index passes structural checks. It never deploys, authorizes a release, signs evidence or verifies the truth of a reviewer's statement.
+- **release .delivery/evidence.json** reruns verify and checks the evidence index. A nonzero exit blocks the recommendation. A zero exit means the index and registered signatures passed verification. It never deploys, authorizes a release, signs evidence or verifies the truth of a reviewer's statement.
 
 ## Adopt in another product
 
