@@ -1,0 +1,23 @@
+import {useLiveExchangeStore} from '../stores/liveExchange';
+import {fetchDepartmentAlerts} from '../lib/supabaseDataService';
+jest.mock('../lib/environment',()=>({IS_LIVE_ENVIRONMENT:true}));
+jest.mock('../lib/supabase',()=>({isSupabaseConfigured:true}));
+jest.mock('../lib/supabaseDataService',()=>({fetchDepartmentAlerts:jest.fn()}));
+jest.mock('../lib/deviceFingerprint',()=>({}));
+jest.mock('../lib/mediaPipeline',()=>({}));
+jest.mock('../stores/auth',()=>({}));
+jest.mock('@react-native-async-storage/async-storage',()=>require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
+test('live inbox requests the selected department and refreshes acknowledgments without duplicates',async()=>{
+ const get=useLiveExchangeStore.getState;
+ expect(get().departments).toEqual([]);
+ expect(get().alerts).toEqual([]);
+ const fetch=fetchDepartmentAlerts as jest.Mock;
+ const row={id:'one',department_id:'water',live_event_id:'report'};
+ fetch.mockResolvedValueOnce([row]).mockResolvedValueOnce([{...row,acknowledged_by:'reviewer'}]);
+ await get().hydrateAlerts('water');
+ expect(fetch).toHaveBeenCalledWith('water');
+ expect(get().alerts[0]).toMatchObject({id:'one',departmentId:'water',acknowledgedBy:null});
+ await get().hydrateAlerts('water');
+ expect(get().alerts).toHaveLength(1);
+ expect(get().alerts[0].acknowledgedBy).toBe('reviewer');
+});

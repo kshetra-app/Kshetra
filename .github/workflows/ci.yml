@@ -70,6 +70,25 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check delivery framework and screen ownership
+        run: |
+          node tools/delivery/review.mjs validate
+          node --test tools/delivery/review.test.mjs
+
+      - name: Refresh delivery dashboard
+        run: node tools/delivery/review.mjs verify
+
+      - name: Preserve delivery dashboard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: delivery-${{ github.run_attempt }}
+          path: |
+            .delivery/dashboard.html
+            .delivery/control-review.json
+          include-hidden-files: true
+          retention-days: 14
+
       - name: Verify Governance Consistency
         run: node tests/governance-consistency.test.mjs
 

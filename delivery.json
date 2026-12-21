@@ -1,0 +1,375 @@
+{
+  "project": "Poligram",
+  "android": {
+    "packageId": "in.kshetra.app",
+    "minimum": 2,
+    "probes": [
+      {"journey":"HISTORY","url":"poligram://constituency/AR-AC-1?view=archived-election&year=2024&contestType=general","expect":["Lumla · 2024",{"source":"data/historical/podiums/ar-podium.json","fields":["1",0,"winner","name"]},{"source":"data/historical/podiums/ar-podium.json","fields":["1",0,"firstRunnerUp","name"]}]},
+      {"journey":"HISTORY","url":"poligram://constituency/SK-AC-31?view=archived-election&year=2024&contestType=general","expect":["Lachen Mangan · 2024",{"source":"data/historical/podiums/sk-podium.json","fields":["31",0,"winner","name"]}]}
+    ]
+  },
+  "controls": "apps/mobile",
+  "authorities": "governance/authorities/trusted_authorities.json",
+  "goal": "Enable people in India to explore sourced political records, participate in civic discussions and manage authorized campaigns.",
+  "inventory": "apps/mobile/app",
+  "records": {
+    "instructions": "AGENT_EXECUTION_PROTOCOL.md",
+    "state": "EXECUTION_STATE.md",
+    "acceptance": "ACCEPTANCE_REGISTER.md",
+    "defects": "DEFECT_REGISTER.md",
+    "decisions": "DECISION_LOG.md",
+    "releases": "RELEASE_REGISTER.md",
+    "operations": "docs/PRODUCTION_SYNCHRONIZATION_GUIDE.md",
+    "architecture": "docs/architecture/ADR-002-monorepo-turborepo.md",
+    "privacy": "docs/GRIEVANCE_AND_CONTENT_POLICY.md",
+    "pipeline": ".github/workflows/ci.yml"
+  },
+  "sources": {
+    "Election history": "data/historical/podiums",
+    "Member identity": "apps/api/src/routes/users.ts",
+    "Geography": "apps/api/src/services/canonicalGeographyService.ts",
+    "Contributor review": "apps/api/src/routes/contributor.ts",
+    "Party directory": "apps/api/src/routes/parties.ts",
+    "Messaging": "apps/api/src/routes/dm.ts"
+  },
+  "jest": ["apps/mobile", "apps/api"],
+  "checks": ["tests/eci-nota.test.mjs", "tests/mobile-screen-localization.test.mjs"],
+  "journeys": [
+    {
+      "id": "MAP",
+      "title": "Map and hierarchy",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/(tabs)/index.tsx", "apps/mobile/app/hierarchy/[id].tsx"],
+      "entry": "apps/api/src/routes/geo.ts",
+      "accept": "Select two states in succession. The tapped seat opens fully and hierarchy follows the second state. Back restores zoom.",
+      "tests": [
+        "apps/mobile/__tests__/map-touch-precision.test.ts",
+        "apps/mobile/__tests__/map-camera-fit.test.ts"
+      ]
+    },
+    {
+      "id": "HISTORY",
+      "title": "Election results",
+      "owner": "Product engineering",
+      "screens": [
+        "apps/mobile/app/candidate-xray/[id].tsx",
+        "apps/mobile/app/constituency/[id].tsx",
+        "apps/mobile/app/live-election/index.tsx"
+      ],
+      "entry": "apps/api/src/routes/constituencies.ts",
+      "accept": "Open general and by-election results for the same seat. Check the year, candidate identities, filing links, margins and NOTA against the cited report.",
+      "tests": [
+        "apps/mobile/__tests__/snapshot-vote-shares.test.ts",
+        "apps/mobile/__tests__/candidate-name-localization.test.ts"
+      ]
+    },
+    {
+      "id": "DISCOVER",
+      "title": "Explore and search",
+      "owner": "Product engineering",
+      "screens": [
+        "apps/mobile/app/(tabs)/explore.tsx",
+        "apps/mobile/app/(tabs)/intelligence.tsx",
+        "apps/mobile/app/search.tsx"
+      ],
+      "entry": "apps/api/src/routes/states.ts",
+      "accept": "Search in Telugu, open a result and return to the same query. Hidden profiles stay absent.",
+      "tests": [
+        "apps/mobile/__tests__/people-search.test.tsx",
+        "apps/mobile/__tests__/search-keyboard-persistence.test.ts"
+      ]
+    },
+    {
+      "id": "NAV",
+      "title": "More and navigation",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/(tabs)/more.tsx"],
+      "entry": "apps/api/src/routes/config.ts",
+      "accept": "Open a nested guide and dismiss it. Back restores the original menu and scroll position.",
+      "tests": [
+        "apps/mobile/__tests__/discovery-navigation.test.ts",
+        "apps/mobile/__tests__/map-tour.test.ts"
+      ]
+    },
+    {
+      "id": "ACCOUNT",
+      "title": "Sign-in and onboarding",
+      "owner": "Product engineering",
+      "screens": [
+        "apps/mobile/app/auth/sign-in.tsx",
+        "apps/mobile/app/onboarding.tsx",
+        "apps/mobile/app/welcome.tsx"
+      ],
+      "entry": "apps/api/src/routes/users.ts",
+      "accept": "Sign out and switch accounts. Previous private information is absent and the original account restores its own settings.",
+      "tests": ["apps/mobile/__tests__/user-profile-account-isolation.test.ts"]
+    },
+    {
+      "id": "PROFILE",
+      "title": "Personal identity and media",
+      "owner": "Product engineering",
+      "screens": [
+        "apps/mobile/app/(tabs)/profile.tsx",
+        "apps/mobile/app/edit-profile.tsx",
+        "apps/mobile/app/personal-media.tsx",
+        "apps/mobile/app/user/[userId].tsx"
+      ],
+      "entry": "apps/api/src/routes/personalMedia.ts",
+      "accept": "Capture a private status and profile video. Reopen on a second account and verify both audience restrictions.",
+      "tests": [
+        "apps/mobile/__tests__/personal-media-camera.test.tsx",
+        "apps/mobile/__tests__/user-profile-data-truth.test.ts"
+      ]
+    },
+    {
+      "id": "FEED",
+      "title": "Community and posts",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/(tabs)/community.tsx", "apps/mobile/app/(tabs)/feed.tsx"],
+      "entry": "apps/api/src/routes/feed.ts",
+      "accept": "Publish an approved local post. Find it nationally and locally from another account. Remove it and check again after refresh.",
+      "tests": [
+        "apps/mobile/__tests__/feed-write-hardening.test.ts",
+        "apps/mobile/__tests__/feed-read-scope.test.ts",
+        "apps/mobile/__tests__/feed-attachments.test.ts"
+      ]
+    },
+    {
+      "id": "SHORTS",
+      "title": "Short videos",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/(tabs)/shorts.tsx"],
+      "entry": "apps/api/src/routes/shorts.ts",
+      "accept": "Upload a device video. Verify pending visibility, approval, playback and comment removal across two accounts without restarting.",
+      "tests": [
+        "apps/mobile/__tests__/shorts-upload-api.test.ts",
+        "apps/mobile/__tests__/shorts-refresh-ui.test.tsx",
+        "apps/mobile/__tests__/shorts-comments-api.test.ts"
+      ]
+    },
+    {
+      "id": "LIVE",
+      "title": "Broadcast and replay",
+      "owner": "Product engineering",
+      "screens": [
+        "apps/mobile/app/(tabs)/live.tsx",
+        "apps/mobile/app/live/[id].tsx",
+        "apps/mobile/app/live/distribution.tsx",
+        "apps/mobile/app/live/go-live.tsx"
+      ],
+      "entry": "apps/api/src/routes/broadcast.ts",
+      "accept": "Block an incomplete form. An eligible host starts and stops a broadcast. Another account can play the permitted replay.",
+      "tests": ["apps/api/src/__tests__/lmx-live-gating.test.ts"]
+    },
+    {
+      "id": "NEWS",
+      "title": "News and reader",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/(tabs)/news.tsx", "apps/mobile/app/reader.tsx"],
+      "entry": "apps/api/src/routes/news.ts",
+      "accept": "Change state, language and category while refreshing. Open the exact article. A delayed response cannot replace newer results.",
+      "tests": [
+        "apps/mobile/__tests__/news-refresh-order.test.ts",
+        "apps/mobile/__tests__/news-geographic-scope.test.ts",
+        "apps/mobile/__tests__/constituency-news.test.ts"
+      ]
+    },
+    {
+      "id": "CIVIC",
+      "title": "Issues and promises",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/(tabs)/dashboard.tsx", "apps/mobile/app/issue/[id].tsx"],
+      "entry": "apps/api/src/routes/civic.ts",
+      "accept": "Submit a report and edit a comment. Verify authorship, scope and saved follows after signing in again.",
+      "tests": [
+        "apps/mobile/__tests__/civic-issues-api.test.ts",
+        "apps/mobile/__tests__/civic-promise-scope.test.ts",
+        "apps/mobile/__tests__/civic-scope-refresh-truth.test.ts"
+      ]
+    },
+    {
+      "id": "METRICS",
+      "title": "Civic records",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/civic-metrics/index.tsx"],
+      "entry": "apps/mobile/stores/civicMetrics.ts",
+      "accept": "Switch state and year. Each visible amount or bill has matching scope and evidence. Missing values stay unknown.",
+      "tests": [
+        "apps/mobile/__tests__/civic-metrics-bills-truth.test.ts",
+        "apps/mobile/__tests__/civic-metrics-budget-truth.test.ts"
+      ]
+    },
+    {
+      "id": "BOUNDARY",
+      "title": "Delimitation",
+      "owner": "Product engineering",
+      "screens": [
+        "apps/mobile/app/delimitation/index.tsx",
+        "apps/mobile/app/delimitation/my-impact.tsx",
+        "apps/mobile/app/delimitation/simulator.tsx",
+        "apps/mobile/app/delimitation/state/[code].tsx"
+      ],
+      "entry": "apps/api/src/routes/delimitation.ts",
+      "accept": "Check a state against its dated source. Shares distinguish proposals and projections from notified boundaries.",
+      "tests": [
+        "apps/mobile/__tests__/delimitation-engine.test.ts",
+        "apps/mobile/__tests__/delimitation-official-data.test.ts"
+      ]
+    },
+    {
+      "id": "CHAT",
+      "title": "Direct messages",
+      "owner": "Product engineering",
+      "screens": [
+        "apps/mobile/app/messages/[conversationId].tsx",
+        "apps/mobile/app/messages/index.tsx"
+      ],
+      "entry": "apps/api/src/routes/dm.ts",
+      "accept": "Send a message between accounts. Check unread count, tray destination and read state on reopening. A third account cannot read it.",
+      "tests": [
+        "apps/api/src/__tests__/dm-routes-unit.test.ts",
+        "apps/api/src/__tests__/dm-unread-count.test.ts"
+      ]
+    },
+    {
+      "id": "ALERTS",
+      "title": "Notifications",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/notification-settings.tsx", "apps/mobile/app/notifications.tsx"],
+      "entry": "apps/api/src/routes/notifications.ts",
+      "accept": "Mark all read, clear, then sign in again. Cleared notifications stay cleared and a fresh alert opens its own destination.",
+      "tests": [
+        "apps/mobile/__tests__/notification-inbox-ownership.test.ts",
+        "apps/mobile/__tests__/push-notifications-routing.test.ts"
+      ]
+    },
+    {
+      "id": "PAGES",
+      "title": "People and pages",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/pages/[id].tsx", "apps/mobile/app/pages/index.tsx"],
+      "entry": "apps/api/src/routes/pages.ts",
+      "accept": "Open the same author from search and a post. Confirm matching identity, visibility and ownership controls.",
+      "tests": [
+        "apps/mobile/__tests__/personal-page-ui.test.tsx",
+        "apps/mobile/__tests__/leader-profile-production-truth.test.ts"
+      ]
+    },
+    {
+      "id": "PARTIES",
+      "title": "Party directory and review",
+      "owner": "Trust and operations",
+      "screens": [
+        "apps/mobile/app/parties/[id].tsx",
+        "apps/mobile/app/parties/index.tsx",
+        "apps/mobile/app/parties/review.tsx"
+      ],
+      "entry": "apps/api/src/routes/parties.ts",
+      "accept": "Look up an alias and its full name. Verify the same party opens. Only authorized reviewers can handle ownership requests.",
+      "tests": ["apps/api/src/__tests__/party-profile.test.ts"]
+    },
+    {
+      "id": "LOCAL",
+      "title": "Local bodies",
+      "owner": "Product engineering",
+      "screens": [
+        "apps/mobile/app/local-bodies/index.tsx",
+        "apps/mobile/app/representative/[id].tsx",
+        "apps/mobile/app/representative/edit/[id].tsx"
+      ],
+      "entry": "apps/api/src/routes/localBodies.ts",
+      "accept": "Select district and village. Confirm identity, year and office. A correction is successful only after queue receipt.",
+      "tests": ["apps/api/src/__tests__/local-bodies.test.ts"]
+    },
+    {
+      "id": "HOUSE",
+      "title": "Parliament and legislators",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/legislator/[id].tsx", "apps/mobile/app/parliament/index.tsx"],
+      "entry": "apps/api/src/routes/elections.ts",
+      "accept": "Switch houses and state. Open a member and verify office, term and election-year disclosures remain distinct.",
+      "tests": ["apps/mobile/__tests__/parliament-snapshot-truth.test.ts"]
+    },
+    {
+      "id": "CAMPAIGN",
+      "title": "Campaign workspace",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/campaign-manager/index.tsx"],
+      "entry": "apps/api/src/routes/campaign.ts",
+      "accept": "Save a dated campaign. Verify workspace ownership after login and require a provider receipt before reporting publication.",
+      "tests": [
+        "apps/mobile/__tests__/create-campaign-calendar.test.tsx",
+        "apps/mobile/__tests__/campaign-production-safety.test.ts"
+      ]
+    },
+    {
+      "id": "AI",
+      "title": "Civic assistant",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/ai-chat.tsx"],
+      "entry": "apps/api/src/routes/ai.ts",
+      "accept": "Ask about two states. Check seat and date of cited evidence. Without a provider the app must not invent an answer.",
+      "tests": ["apps/mobile/__tests__/aiServiceGrounding.test.ts"]
+    },
+    {
+      "id": "INVITE",
+      "title": "Invitations",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/invite.tsx"],
+      "entry": "apps/api/src/routes/users.ts",
+      "accept": "Cancel sharing without sending anything. Open a test invitation as a recipient and verify the configured destination.",
+      "tests": ["apps/mobile/__tests__/invite.test.tsx"]
+    },
+    {
+      "id": "REVIEW",
+      "title": "Moderation and contributor access",
+      "owner": "Trust and operations",
+      "screens": [
+        "apps/mobile/app/live/moderation-queue.tsx",
+        "apps/mobile/app/moderation/index.tsx"
+      ],
+      "entry": "apps/api/src/routes/moderation.ts",
+      "accept": "Reject a self-approval attempt. An authorized reviewer can act and the decision remains attributable on reopening.",
+      "tests": [
+        "apps/api/src/__tests__/moderation-audit-log-persistence.test.ts",
+        "apps/mobile/__tests__/contributor-kyc-account-isolation.test.ts"
+      ]
+    },
+    {
+      "id": "LEARN",
+      "title": "Leadership academy",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/leadership-academy.tsx"],
+      "entry": "apps/api/src/routes/aspirant.ts",
+      "accept": "Open each available lesson, save progress and return after sign-in. Locked material remains protected.",
+      "tests": ["apps/api/src/__tests__/aspirant-academy-production.test.ts"]
+    },
+    {
+      "id": "PRESS",
+      "title": "Journalist workspace",
+      "owner": "Trust and operations",
+      "screens": ["apps/mobile/app/journalist/index.tsx"],
+      "entry": "apps/mobile/stores/journalist.ts",
+      "accept": "Check role enforcement and submission history using eligible and ordinary accounts.",
+      "tests": ["apps/mobile/__tests__/journalist-visibility.test.ts"]
+    },
+    {
+      "id": "STAFF",
+      "title": "Department workspace",
+      "owner": "Trust and operations",
+      "screens": ["apps/mobile/app/departments/dashboard.tsx"],
+      "entry": "apps/mobile/stores/liveExchange.ts",
+      "accept": "Verify staff scope on a new session. Another department cannot change the record.",
+      "tests": ["apps/mobile/__tests__/department-inbox.test.ts"]
+    },
+    {
+      "id": "PORTAL",
+      "title": "Retired politician portal",
+      "owner": "Product engineering",
+      "screens": ["apps/mobile/app/politician-portal/index.tsx"],
+      "entry": "apps/mobile/lib/discoveryCatalog.ts",
+      "accept": "Confirm retirement in menus and deep links. Retaining a file must not silently restore access.",
+      "tests": ["apps/mobile/__tests__/discoveryCatalog.test.ts"]
+    }
+  ]
+}
