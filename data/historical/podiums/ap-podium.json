@@ -727,7 +727,7 @@
         "totalAssets": 435091395
       },
       "firstRunnerUp": {
-        "name": "Seediri Appalaraju",
+        "name": "Appalaraju Seediri",
         "party": "YSRCP",
         "votes": 61210,
         "voteShare": 36.43,
@@ -747,7 +747,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 43
       },
       "secondRunnerUp": {
         "name": "Trinath Babu Majji",
@@ -757,7 +757,8 @@
         "marginToWinner": 100496,
         "marginToFirstRunnerUp": 60146,
         "age": 63
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=1"
     },
     {
       "year": 2019,
@@ -1143,12 +1144,12 @@
       "marginWinnerToRunnerUp2": 105239,
       "marginRunnerUp1ToRunnerUp2": 70804,
       "winner": {
-        "name": "Kinjarapu Atchannaidu",
+        "name": "Atchannaidu Kinjarapu",
         "party": "TDP",
         "votes": 107923,
         "voteShare": 56.79,
         "localizedNames": {
-          "en": "Kinjarapu Atchannaidu",
+          "en": "Atchannaidu Kinjarapu",
           "hi": "किणजरपु अटचंनिडु",
           "mr": "किणजरपु अटचंनिडु",
           "ne": "किणजरपु अटचंनिडु",
@@ -1177,7 +1178,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 55
       },
       "firstRunnerUp": {
         "name": "Duvvada Srinivas",
@@ -1210,7 +1211,8 @@
         "marginToWinner": 105239,
         "marginToFirstRunnerUp": 70804,
         "age": 60
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=2"
     },
     {
       "year": 2019,
@@ -6439,8 +6441,10 @@
         "votes": 3923,
         "voteShare": 2.53,
         "marginToWinner": 79432,
-        "marginToFirstRunnerUp": 55932
-      }
+        "marginToFirstRunnerUp": 55932,
+        "age": 51
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=9"
     },
     {
       "year": 2019,
@@ -7591,7 +7595,7 @@
         "totalLiabilities": 1856890
       },
       "firstRunnerUp": {
-        "name": "Peedika Rajanna Dora",
+        "name": "Rajanna Dora Peedika",
         "party": "YSRCP",
         "votes": 66478,
         "voteShare": 41.98,
@@ -7611,7 +7615,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 59
       },
       "secondRunnerUp": {
         "name": "Muvvala Puspharao",
@@ -7621,7 +7625,8 @@
         "marginToWinner": 77972,
         "marginToFirstRunnerUp": 64239,
         "age": 25
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=10"
     },
     {
       "year": 2019,
@@ -9637,7 +9642,7 @@
         "photoSourceYear": 2024
       },
       "firstRunnerUp": {
-        "name": "Botcha Appalanarasayya",
+        "name": "Appalanarasayya Botcha",
         "party": "YSRCP",
         "votes": 72750,
         "voteShare": 40.8,
@@ -9657,7 +9662,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 59
       },
       "secondRunnerUp": {
         "name": "Dola Srinivas",
@@ -9667,7 +9672,8 @@
         "marginToWinner": 96736,
         "marginToFirstRunnerUp": 71435,
         "age": 54
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=12"
     },
     {
       "year": 2019,
@@ -12788,12 +12794,12 @@
       "marginWinnerToRunnerUp2": 128539,
       "marginRunnerUp1ToRunnerUp2": 57662,
       "winner": {
-        "name": "Velagapudi Ramakrishna Babu",
+        "name": "Ramakrishna Babu Velagapudi",
         "party": "TDP",
         "votes": 132047,
         "voteShare": 64.89,
         "localizedNames": {
-          "en": "Velagapudi Ramakrishna Babu",
+          "en": "Ramakrishna Babu Velagapudi",
           "hi": "वेलगपुडि रमकरिशन बबु",
           "mr": "वेलगपुडि रमकरिशन बबु",
           "ne": "वेलगपुडि रमकरिशन बबु",
@@ -12823,7 +12829,7 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=114",
-        "age": null,
+        "age": 64,
         "education": "B.Sc. (Ag) Degree from Gorakhpur University - 1981",
         "profession": "Public Service",
         "criminalCases": 0,
@@ -12860,7 +12866,8 @@
         "marginToWinner": 128539,
         "marginToFirstRunnerUp": 57662,
         "age": 37
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=18"
     },
     {
       "year": 2019,
@@ -13252,7 +13259,7 @@
         "voteShare": 70.24
       },
       "firstRunnerUp": {
-        "name": "Vasupalli Ganesh Kumar",
+        "name": "Ganesh Kumar Vasupalli",
         "party": "YSRCP",
         "votes": 33274,
         "voteShare": 23.88,
@@ -13272,7 +13279,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 60
       },
       "secondRunnerUp": {
         "name": "Vasupalli Santosh Kumar",
@@ -13282,7 +13289,8 @@
         "marginToWinner": 93928,
         "marginToFirstRunnerUp": 29334,
         "age": 31
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=19"
     },
     {
       "year": 2019,
@@ -15780,7 +15788,7 @@
         "totalAssets": 273085819
       },
       "firstRunnerUp": {
-        "name": "Erli Anuradha",
+        "name": "Anuradha Erli",
         "party": "YSRCP",
         "votes": 63843,
         "voteShare": 38.64,
@@ -15800,7 +15808,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 37
       },
       "secondRunnerUp": {
         "name": "BBS Srinivas Rao",
@@ -15809,7 +15817,8 @@
         "voteShare": 1.08,
         "marginToWinner": 90085,
         "marginToFirstRunnerUp": 62059
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=25"
     },
     {
       "year": 2019,
@@ -16924,7 +16933,7 @@
         "totalLiabilities": 120000
       },
       "firstRunnerUp": {
-        "name": "Giddi Eswari",
+        "name": "Eswari Giddi",
         "party": "TDP",
         "votes": 48832,
         "voteShare": 30.3,
@@ -16944,7 +16953,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 54
       },
       "secondRunnerUp": {
         "name": "Vanthala Subba Rao",
@@ -16954,7 +16963,8 @@
         "marginToWinner": 52235,
         "marginToFirstRunnerUp": 32897,
         "age": 52
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=27"
     },
     {
       "year": 2019,
@@ -17637,7 +17647,7 @@
         "totalAssets": 639536271
       },
       "firstRunnerUp": {
-        "name": "Malasala Bharath Kumar",
+        "name": "Bharath Kumar Malasala",
         "party": "YSRCP",
         "votes": 49362,
         "voteShare": 28.57,
@@ -17657,7 +17667,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 37
       },
       "secondRunnerUp": {
         "name": "Illa Rama Gangadhara Rao",
@@ -17666,7 +17676,8 @@
         "voteShare": 1.1,
         "marginToWinner": 113231,
         "marginToFirstRunnerUp": 47467
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=28"
     },
     {
       "year": 2019,
@@ -19729,12 +19740,12 @@
       "marginWinnerToRunnerUp2": 117955,
       "marginRunnerUp1ToRunnerUp2": 74228,
       "winner": {
-        "name": "Vangalapudi Anitha",
+        "name": "Anitha Vangalapudi",
         "party": "TDP",
         "votes": 120042,
         "voteShare": 57.86,
         "localizedNames": {
-          "en": "Vangalapudi Anitha",
+          "en": "Anitha Vangalapudi",
           "hi": "वंगलपुडि अणिथ",
           "mr": "वंगलपुडि अणिथ",
           "ne": "वंगलपुडि अणिथ",
@@ -19763,10 +19774,10 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 45
       },
       "firstRunnerUp": {
-        "name": "Kambala Jogulu",
+        "name": "Jogulu Kambala",
         "party": "YSRCP",
         "votes": 76315,
         "voteShare": 36.78,
@@ -19786,7 +19797,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 58
       },
       "secondRunnerUp": {
         "name": "Dr. Boni Tata Rao",
@@ -19796,7 +19807,8 @@
         "marginToWinner": 117955,
         "marginToFirstRunnerUp": 74228,
         "age": 55
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=32"
     },
     {
       "year": 2019,
@@ -20473,7 +20485,7 @@
         "age": null
       },
       "firstRunnerUp": {
-        "name": "Petla Uma Sankara Ganesh",
+        "name": "Uma Sankara Ganesh Petla",
         "party": "YSRCP",
         "votes": 75173,
         "voteShare": 41.11,
@@ -20493,7 +20505,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 51
       },
       "secondRunnerUp": {
         "name": "Botta Nagaraju",
@@ -20503,7 +20515,8 @@
         "marginToWinner": 98605,
         "marginToFirstRunnerUp": 73929,
         "age": 35
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=32"
     },
     {
       "year": 2019,
@@ -21112,12 +21125,12 @@
       "marginWinnerToRunnerUp2": 95283,
       "marginRunnerUp1ToRunnerUp2": 80106,
       "winner": {
-        "name": "Yanamala Divya",
+        "name": "Divya Yanamala",
         "party": "TDP",
         "votes": 97206,
         "voteShare": 51.31,
         "localizedNames": {
-          "en": "Yanamala Divya",
+          "en": "Divya Yanamala",
           "hi": "यंअमल डिवय",
           "mr": "यंअमल डिवय",
           "ne": "यंअमल डिवय",
@@ -21146,7 +21159,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 40
       },
       "firstRunnerUp": {
         "name": "Dadisetti Ramalingeswara Rao",
@@ -21179,7 +21192,8 @@
         "marginToWinner": 95283,
         "marginToFirstRunnerUp": 80106,
         "age": 57
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=33"
     },
     {
       "year": 2019,
@@ -22564,8 +22578,10 @@
         "votes": 1495,
         "voteShare": 0.72,
         "marginToWinner": 132899,
-        "marginToFirstRunnerUp": 62620
-      }
+        "marginToFirstRunnerUp": 62620,
+        "age": 50
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=35"
     },
     {
       "year": 2019,
@@ -47083,7 +47099,7 @@
         "voteShare": 60.85
       },
       "firstRunnerUp": {
-        "name": "Simhadri Ramesh Babu",
+        "name": "Ramesh Babu Simhadri",
         "party": "YSRCP",
         "votes": 67026,
         "voteShare": 35.95,
@@ -47103,7 +47119,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 68
       },
       "secondRunnerUp": {
         "name": "Andee Srirama Murthy",
@@ -47112,7 +47128,8 @@
         "voteShare": 0.57,
         "marginToWinner": 112392,
         "marginToFirstRunnerUp": 65958
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=78"
     },
     {
       "year": 2019,
@@ -48658,7 +48675,7 @@
         "age": null
       },
       "firstRunnerUp": {
-        "name": "Shaik Asif",
+        "name": "Asif Shaik",
         "party": "YSRCP",
         "votes": 58637,
         "voteShare": 34.12,
@@ -48678,7 +48695,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 56
       },
       "secondRunnerUp": {
         "name": "Koteswara Rao Gummadidala",
@@ -48688,7 +48705,8 @@
         "marginToWinner": 101946,
         "marginToFirstRunnerUp": 54914,
         "age": 57
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=80"
     },
     {
       "year": 2019,
@@ -49829,7 +49847,7 @@
         "totalAssets": 167280052
       },
       "firstRunnerUp": {
-        "name": "Devineni Avinash",
+        "name": "Avinash Devineni",
         "party": "YSRCP",
         "votes": 69201,
         "voteShare": 35.32,
@@ -49849,7 +49867,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 36
       },
       "secondRunnerUp": {
         "name": "Dasharath Kunapareddy",
@@ -49859,7 +49877,8 @@
         "marginToWinner": 116076,
         "marginToFirstRunnerUp": 66436,
         "age": 27
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=83"
     },
     {
       "year": 2019,
@@ -53387,7 +53406,7 @@
         "totalLiabilities": 2279411
       },
       "firstRunnerUp": {
-        "name": "Mekathoti Sucharitha",
+        "name": "Sucharitha Mekathoti",
         "party": "YSRCP",
         "votes": 69979,
         "voteShare": 38.01,
@@ -53407,7 +53426,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 52
       },
       "secondRunnerUp": {
         "name": "Manichala Sushil Raja",
@@ -53416,7 +53435,8 @@
         "voteShare": 1.37,
         "marginToWinner": 107071,
         "marginToFirstRunnerUp": 67465
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=89"
     },
     {
       "year": 2019,
@@ -57627,13 +57647,15 @@
         "age": 64
       },
       "secondRunnerUp": {
-        "name": "Ganta Anjibabu",
+        "name": "Anjibabu Ganta",
         "party": "INC",
         "votes": 4193,
         "voteShare": 2.6,
         "marginToWinner": 86433,
-        "marginToFirstRunnerUp": 58665
-      }
+        "marginToFirstRunnerUp": 58665,
+        "age": 53
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=97"
     },
     {
       "year": 2019,
@@ -59035,7 +59057,7 @@
         "totalLiabilities": 118477630
       },
       "firstRunnerUp": {
-        "name": "Vidadala Rajini",
+        "name": "Rajini Vidadala",
         "party": "YSRCP",
         "votes": 64917,
         "voteShare": 34.44,
@@ -59055,7 +59077,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 34
       },
       "secondRunnerUp": {
         "name": "John Babu Rachakonda",
@@ -59065,7 +59087,8 @@
         "marginToWinner": 112348,
         "marginToFirstRunnerUp": 61198,
         "age": 51
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=99"
     },
     {
       "year": 2019,
@@ -60580,12 +60603,12 @@
       "marginWinnerToRunnerUp2": 101347,
       "marginRunnerUp1ToRunnerUp2": 81642,
       "winner": {
-        "name": "Chadalavada Aravinda Babu",
+        "name": "Aravinda Babu Chadalavada",
         "party": "TDP",
         "votes": 103167,
         "voteShare": 53.98,
         "localizedNames": {
-          "en": "Chadalavada Aravinda Babu",
+          "en": "Aravinda Babu Chadalavada",
           "hi": "चदलवद अरविणद बबु",
           "mr": "चदलवद अरविणद बबु",
           "ne": "चदलवद अरविणद बबु",
@@ -60614,7 +60637,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 64
       },
       "firstRunnerUp": {
         "name": "Gopireddy Srinivasa Reddy",
@@ -60640,13 +60663,15 @@
         "age": 55
       },
       "secondRunnerUp": {
-        "name": "Shaik Mahaboob Basha",
+        "name": "Mahaboob Basha Shaik",
         "party": "INC",
         "votes": 1820,
         "voteShare": 0.95,
         "marginToWinner": 101347,
-        "marginToFirstRunnerUp": 81642
-      }
+        "marginToFirstRunnerUp": 81642,
+        "age": 54
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=105"
     },
     {
       "year": 2019,
@@ -64157,7 +64182,7 @@
         "age": null
       },
       "firstRunnerUp": {
-        "name": "Guduri Erixion Babu",
+        "name": "Erixion Babu Guduri",
         "party": "TDP",
         "votes": 86541,
         "voteShare": 46.6,
@@ -64177,7 +64202,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 55
       },
       "secondRunnerUp": {
         "name": "Ajitha Rao Budhala",
@@ -64186,7 +64211,8 @@
         "voteShare": 1.18,
         "marginToWinner": 89549,
         "marginToFirstRunnerUp": 84349
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=111"
     },
     {
       "year": 2019,
@@ -66033,13 +66059,15 @@
         "age": null
       },
       "secondRunnerUp": {
-        "name": "Adusumalli Kishore Babu",
+        "name": "Kishore Babu Adusumalli",
         "party": "INC",
         "votes": 4072,
         "voteShare": 1.89,
         "marginToWinner": 112346,
-        "marginToFirstRunnerUp": 87456
-      }
+        "marginToFirstRunnerUp": 87456,
+        "age": 54
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=114"
     },
     {
       "year": 2019,
@@ -67419,7 +67447,7 @@
         "age": null
       },
       "firstRunnerUp": {
-        "name": "Merugu Nagarjuna",
+        "name": "Nagarjuna Merugu",
         "party": "YSRCP",
         "votes": 75372,
         "voteShare": 39.69,
@@ -67439,7 +67467,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 59
       },
       "secondRunnerUp": {
         "name": "Kaila Venkatarao",
@@ -67449,7 +67477,8 @@
         "marginToWinner": 102527,
         "marginToFirstRunnerUp": 72142,
         "age": 38
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=116"
     },
     {
       "year": 2019,
@@ -70938,12 +70967,12 @@
       "marginWinnerToRunnerUp2": 95584,
       "marginRunnerUp1ToRunnerUp2": 94611,
       "winner": {
-        "name": "Muthumula Ashok Reddy",
+        "name": "Ashok Reddy Muthumula",
         "party": "TDP",
         "votes": 98463,
         "voteShare": 47.6,
         "localizedNames": {
-          "en": "Muthumula Ashok Reddy",
+          "en": "Ashok Reddy Muthumula",
           "hi": "मुठुमुल अशोक रेडडय",
           "mr": "मुठुमुल अशोक रेडडय",
           "ne": "मुठुमुल अशोक रेडडय",
@@ -70972,7 +71001,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 55
       },
       "firstRunnerUp": {
         "name": "Kunduru Nagarjuna Reddy",
@@ -71004,7 +71033,8 @@
         "voteShare": 1.39,
         "marginToWinner": 95584,
         "marginToFirstRunnerUp": 94611
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=124"
     },
     {
       "year": 2019,
@@ -73750,12 +73780,12 @@
       "marginWinnerToRunnerUp2": 127420,
       "marginRunnerUp1ToRunnerUp2": 72837,
       "winner": {
-        "name": "Vemireddy Prashanthi Reddy",
+        "name": "Prashanthi Reddy Vemireddy",
         "party": "TDP",
         "votes": 130623,
         "voteShare": 60.68,
         "localizedNames": {
-          "en": "Vemireddy Prashanti Reddy",
+          "en": "Prashanthi Reddy Vemireddy",
           "hi": "वेमिरेडडय परशंटि रेडडय",
           "mr": "वेमिरेडडय परशंटि रेडडय",
           "ne": "वेमिरेडडय परशंटि रेडडय",
@@ -73784,7 +73814,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 58
       },
       "firstRunnerUp": {
         "name": "Nallapareddy Prasanna Kumar Reddy",
@@ -73817,7 +73847,8 @@
         "marginToWinner": 127420,
         "marginToFirstRunnerUp": 72837,
         "age": 42
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=129"
     },
     {
       "year": 2019,
@@ -75376,12 +75407,12 @@
       "marginWinnerToRunnerUp2": 101701,
       "marginRunnerUp1ToRunnerUp2": 85413,
       "winner": {
-        "name": "Somireddy Chandra Mohan Reddy",
+        "name": "Chandra Mohan Reddy Somireddy",
         "party": "TDP",
         "votes": 103278,
         "voteShare": 52.77,
         "localizedNames": {
-          "en": "Somireddy Chandra Mohan Reddy",
+          "en": "Chandra Mohan Reddy Somireddy",
           "hi": "सोमिरेडडय चंडर मोहं रेडडय",
           "mr": "सोमिरेडडय चंडर मोहं रेडडय",
           "ne": "सोमिरेडडय चंडर मोहं रेडडय",
@@ -75410,7 +75441,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 68
       },
       "firstRunnerUp": {
         "name": "Kakani Govardhan Reddy",
@@ -75443,7 +75474,8 @@
         "marginToWinner": 101701,
         "marginToFirstRunnerUp": 85413,
         "age": 58
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=133"
     },
     {
       "year": 2019,
@@ -76739,7 +76771,7 @@
         "totalLiabilities": 8341370
       },
       "firstRunnerUp": {
-        "name": "Sanjeevaiah Kiliveti",
+        "name": "Kiliveti Sanjeevaiah",
         "party": "YSRCP",
         "votes": 81933,
         "voteShare": 40.33,
@@ -76759,7 +76791,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 58
       },
       "secondRunnerUp": {
         "name": "Chandanamudi Shiva",
@@ -76768,7 +76800,8 @@
         "voteShare": 2.03,
         "marginToWinner": 106924,
         "marginToFirstRunnerUp": 77809
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=135"
     },
     {
       "year": 2019,
@@ -78158,13 +78191,15 @@
         "age": 66
       },
       "secondRunnerUp": {
-        "name": "Somu Anil Kumar Reddy",
+        "name": "Anil Kumar Reddy Somu",
         "party": "INC",
         "votes": 2512,
         "voteShare": 1.25,
         "marginToWinner": 99025,
-        "marginToFirstRunnerUp": 89404
-      }
+        "marginToFirstRunnerUp": 89404,
+        "age": 42
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=136"
     },
     {
       "year": 2019,
@@ -81037,13 +81072,15 @@
         "age": null
       },
       "secondRunnerUp": {
-        "name": "Gosala Devi",
+        "name": "Devi Gosala",
         "party": "INC",
         "votes": 2132,
         "voteShare": 1.39,
         "marginToWinner": 76462,
-        "marginToFirstRunnerUp": 65361
-      }
+        "marginToFirstRunnerUp": 65361,
+        "age": 41
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=141"
     },
     {
       "year": 2019,
@@ -83083,12 +83120,12 @@
       "marginWinnerToRunnerUp2": 92946,
       "marginRunnerUp1ToRunnerUp2": 67589,
       "winner": {
-        "name": "Putha Krishna Chaitanya Reddy",
+        "name": "Krishna Chaitanya Reddy Putha",
         "party": "TDP",
         "votes": 95207,
         "voteShare": 55.29,
         "localizedNames": {
-          "en": "Putha Krishna Chaitanya Reddy",
+          "en": "Krishna Chaitanya Reddy Putha",
           "hi": "पुथ करिशन चैतञ रेडडय",
           "mr": "पुथ करिशन चैतञ रेडडय",
           "ne": "पुथ करिशन चैतञ रेडडय",
@@ -83117,7 +83154,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 42
       },
       "firstRunnerUp": {
         "name": "Pochimareddy Ravindranath Reddy",
@@ -83150,7 +83187,8 @@
         "marginToWinner": 92946,
         "marginToFirstRunnerUp": 67589,
         "age": 53
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=146"
     },
     {
       "year": 2019,
@@ -87094,13 +87132,15 @@
         "age": null
       },
       "secondRunnerUp": {
-        "name": "Arthur Thoguru",
+        "name": "Thoguru Arthur",
         "party": "INC",
         "votes": 7949,
         "voteShare": 4.25,
         "marginToWinner": 84055,
-        "marginToFirstRunnerUp": 74263
-      }
+        "marginToFirstRunnerUp": 74263,
+        "age": 68
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=154"
     },
     {
       "year": 2019,
@@ -94204,13 +94244,15 @@
         "age": 59
       },
       "secondRunnerUp": {
-        "name": "Naveen Kishor Arakatla",
+        "name": "Arakatla Naveen Kishor",
         "party": "INC",
         "votes": 5772,
         "voteShare": 2.74,
         "marginToWinner": 94492,
-        "marginToFirstRunnerUp": 91661
-      }
+        "marginToFirstRunnerUp": 91661,
+        "age": 43
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=169"
     },
     {
       "year": 2019,

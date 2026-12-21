@@ -25,6 +25,9 @@ def column_name(words, candidate):
     hits=[]
     for x,y,_,_,text,*_ in words:
         if x<360 or text!=str(candidate['votes']):continue
+        # With zero postal ballots the general and total columns repeat the
+        # same count. Only the rightmost copy is the result for this row.
+        if any(w[0]>x and abs(w[1]-y)<=3 and w[4]==text for w in words):continue
         row=sorted(w for w in words if abs(w[1]-y)<=3)
         genders=[w for w in row if 140<w[0]<310 and w[4] in ('M','F','MALE','FEMALE')]
         if not genders:continue

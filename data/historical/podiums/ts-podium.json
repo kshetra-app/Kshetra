@@ -17536,7 +17536,7 @@
         ]
       },
       "secondRunnerUp": {
-        "name": "Juvvadi Narsinga Rao",
+        "name": "Narsinga Rao Juvvadi",
         "party": "INC",
         "votes": 39647,
         "voteShare": 21.6,
@@ -17549,8 +17549,10 @@
         "totalLiabilities": 24911203,
         "affidavitUrl": "https://www.myneta.info/Telangana2023/candidate.php?candidate_id=153",
         "criminalCases": 0,
-        "education": "Post Graduate"
-      }
+        "education": "Post Graduate",
+        "age": 61
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=10"
     },
     {
       "year": 2018,

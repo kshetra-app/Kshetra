@@ -9,6 +9,54 @@ function archived(state, number, year) {
   return rows[0];
 }
 
+test('Jind keeps the January by-election separate from the later 2019 general election', () => {
+  const rows = JSON.parse(readFileSync(new URL('../data/historical/podiums/hr-podium.json', import.meta.url), 'utf8'))['36']
+    .filter(row => row.year === 2019);
+  assert.equal(rows.length, 2);
+  const bye = rows.find(row => row.electionType === 'BYPOLL');
+  assert.equal(bye.resultDate, '2019-01-31');
+  assert.equal(bye.winner.votes, 50578);
+  assert.equal(bye.marginWinnerToRunnerUp1, 12930);
+  // The card says IND HAND. The candidate stood for Congress.
+  // https://indianexpress.com/article/india/inld-leaders-son-wins-jind-for-bjp-5563926/
+  assert.equal(bye.secondRunnerUp.party, 'INC');
+  assert.equal(rows.find(row => row.electionType !== 'BYPOLL').winner.votes, 58370);
+});
+
+test('Sonari preserves its 2019 number and keeps NOTA outside the podium', () => {
+  const row = archived('as', 93, 2019);
+  assert.equal(row.historicalConstituencyNumber, 106);
+  assert.equal(row.electionType, 'BYPOLL');
+  assert.equal(row.resultDate, undefined);
+  assert.equal(row.secondRunnerUp, null);
+  assert.equal(row.totalValidVotes, 66698 + 51268 + 4241);
+});
+
+test('Uncontested by-elections do not invent vote counts or margins', () => {
+  for (const [state, seat, year] of [['mn', 60, 2020], ['nl', 51, 2021], ['nl', 58, 2021]]) {
+    const row = archived(state, seat, year);
+    assert.equal(row.unopposed, true);
+    assert.equal(row.electionType, 'BYPOLL');
+    assert.equal(row.winner.votes, undefined);
+    assert.equal(row.marginWinnerToRunnerUp1, undefined);
+  }
+});
+
+test('Nerela 2008 includes postal ballots in the margins', () => {
+  const row = archived('dl', 1, 2008);
+  assert.equal(row.totalValidVotes, 109494);
+  assert.equal(row.firstRunnerUp.votes, 33827 + 3);
+  assert.equal(row.marginWinnerToRunnerUp1, 832);
+});
+
+test('Padampur 2024 uses the whole poll and retains third place', () => {
+  const row = archived('od', 1, 2024);
+  assert.equal(row.totalValidVotes, 211320);
+  assert.equal(row.winner.voteShare, 43.53);
+  assert.equal(row.secondRunnerUp.name, 'Tankadhar Sahu');
+  assert.equal(row.secondRunnerUp.votes, 30453);
+});
+
 test('Dimapur-I has only two candidates and a separate NOTA total', () => {
   const row = archived('nl', 1, 2023);
   assert.equal(row.secondRunnerUp, null);
