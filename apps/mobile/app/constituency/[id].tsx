@@ -492,6 +492,16 @@ export default function ConstituencyDetailScreen() {
     }
   }, [constituency, addRecent, stateCode, currentRepresentativeParty, viewingArchive]);
 
+  const archiveTitle = t('more.tiles.electionResults', { defaultValue: 'Election Results' });
+  const archiveOptions = useMemo(
+    () => ({
+      headerShown: true,
+      title: archiveTitle,
+      headerRight: () => <DiscoveryGuideButton sourceScreen="constituency_detail" topic="history" />,
+    }),
+    [archiveTitle],
+  );
+
   if (viewingArchive) {
     const matches = historicalContests.filter((contest) =>
       contest.year === Number(year) &&
@@ -499,11 +509,10 @@ export default function ConstituencyDetailScreen() {
       (contest.electionType === 'BYPOLL') === (contestType === 'by-election'),
     );
     const archived = matches.length === 1 ? matches[0] : undefined;
-    const archiveTitle = t('more.tiles.electionResults', { defaultValue: 'Election Results' });
     return (
       <ScrollView style={[styles.container, { backgroundColor: colors.background }]}
         contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24 }}>
-        <Stack.Screen options={{ headerShown: true, title: archiveTitle, headerRight: () => <DiscoveryGuideButton sourceScreen="constituency_detail" topic="history" /> }} />
+        <Stack.Screen options={archiveOptions} />
         {archived ? (
           <>
             <Text style={[styles.sectionTitle, { color: colors.text, marginBottom: 12 }]}>
