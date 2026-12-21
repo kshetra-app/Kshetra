@@ -78,6 +78,40 @@ def check_card(url, contest, cached=None):
             book.close()
     return []
 
+def verify_2018(folder, code, key, contest):
+    """ECI report 9899 contains multiple Assembly sheets, without ages."""
+    import hashlib, openpyxl
+    from urllib.parse import quote
+    archive = folder/'bye18.xlsx'
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != 'e3909784f40ce045f475dc199528632d8b2178b8a20505413c908f153eef77f0':
+        raise ValueError('Unexpected ECI workbook revision')
+    index = ['ML51','ML35','GJ72','JH71','KA21','MH285','KA183'].index(code+key)
+    book = openpyxl.load_workbook(archive, read_only=True, data_only=True)
+    try:
+        sheet = book.worksheets[index]
+        rows = list(sheet.values)
+        url = json.loads((folder/'bye18.json').read_bytes())['record_location']
+        if contest['resultSourceUrl'] != url+'#'+quote(sheet.title) or not sheet.title.startswith(key+'-'):
+            return False
+        n = rows[11][5]
+        people = sorted(rows[40:40+n],key=lambda p:p[3],reverse=True)
+        actual = [contest[k] for k in slots if contest.get(k)]
+        if len(actual)!=min(n,3) or contest['historicalConstituencyNumber']!=int(key):
+            return False
+        for candidate, record in zip(people,actual):
+            name = re.sub(r"""\s+(?:['"]E['"]|€)$""","",candidate[1].strip())
+            # South Tura spelling corroborated at https://indianexpress.com/article/north-east-india/meghalaya/meghalaya-bypolls-cm-wins-conrad-sangma-south-tura-udp-bags-ranikor-5327927/
+            if code=='ML' and key=='51' and name=='Charlotte W Momn (W)' and candidate[3]==5235:
+                name='Charlotte W Momin'
+            if norm(name)!=norm(record['name']) or record.get('votes','Nil')!=candidate[3]:
+                return False
+        if n==1:
+            return contest.get('unopposed') and rows[30][5]==people[0][3]=='Nil'
+        return (sum(p[3] for p in people)==rows[30][5] and rows[32][5]==contest['notaVotes']
+                and rows[30][5]+rows[32][5]==contest['totalValidVotes'])
+    finally:
+        book.close()
+
 def audit(folder, output):
     cards={}
     if '--cached-index-cards' in sys.argv:
@@ -115,8 +149,16 @@ def audit(folder, output):
                         continue
                     if c.get('electionType') == 'BYPOLL':
                         url=c.get('resultSourceUrl') or ''
-                        if '--check-cards' in sys.argv or url in cards:
+                        workbook = (y==2018 and '#' in url and (folder/'bye18.xlsx').exists()
+                                    and (folder/'bye18.json').exists() and url.split('#')[0] ==
+                                    json.loads((folder/'bye18.json').read_bytes())['record_location'])
+                        if '--check-cards' in sys.argv or url in cards or workbook:
                             try:
+                                if workbook:
+                                    if verify_2018(folder,code,key,c):
+                                        emit(*row,'Unopposed winner agrees' if c.get('unopposed') else 'By-election names and votes agree',url)
+                                        continue
+                                    raise ValueError('Workbook mismatch')
                                 if check_counting_page(url,c):
                                     emit(*row,'By-election names and votes agree',url)
                                     continue
