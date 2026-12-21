@@ -173,9 +173,9 @@ describe('CTO Directive 083 — Political Intelligence Vertical Slice', () => {
       expect(breakdown.isZeroTotal).toBe(false);
       expect(breakdown.statusNotice).toBe('Itemized amounts are unavailable here. See the original filing for details.');
       expect(breakdown.percentages).toBeNull();
-      expect(formatINR(record.totalAssets)).toBe('₹30.0 Cr');
+      expect(formatINR(record.totalAssets)).toBe('₹30.05 Cr');
       expect(formatINR(record.totalLiabilities)).toBe('₹1.9 Cr');
-      expect(formatINR(record.netWorth)).toBe('₹28.1 Cr');
+      expect(formatINR(record.netWorth)).toBe('₹28.15 Cr');
     });
 
     it('Case 2: Genuine affirmative zero assets or liabilities preserved without coercion', () => {
