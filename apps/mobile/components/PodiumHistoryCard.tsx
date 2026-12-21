@@ -152,7 +152,7 @@ export default function PodiumHistoryCard({ item, isLatest = false }: PodiumHist
 
         <View style={styles.candInfo}>
           <View style={styles.candNameRow}>
-            <Text style={[styles.candName, { color: colors.text }]} numberOfLines={1}>
+            <Text style={[styles.candName, { color: colors.text }]} android_hyphenationFrequency="none">
               {winnerName}
             </Text>
             <Ionicons name="trophy" size={13} color="#F59E0B" />
@@ -197,7 +197,7 @@ export default function PodiumHistoryCard({ item, isLatest = false }: PodiumHist
           />
 
           <View style={styles.candInfo}>
-            <Text style={[styles.candNameSecondary, { color: colors.text }]} numberOfLines={1}>
+            <Text style={[styles.candNameSecondary, { color: colors.text }]} android_hyphenationFrequency="none">
               {ru1Name}
             </Text>
             <View style={styles.partyRow}>
@@ -238,7 +238,7 @@ export default function PodiumHistoryCard({ item, isLatest = false }: PodiumHist
           />
 
           <View style={styles.candInfo}>
-            <Text style={[styles.candNameSecondary, { color: colors.text }]} numberOfLines={1}>
+            <Text style={[styles.candNameSecondary, { color: colors.text }]} android_hyphenationFrequency="none">
               {ru2Name}
             </Text>
             <View style={styles.partyRow}>

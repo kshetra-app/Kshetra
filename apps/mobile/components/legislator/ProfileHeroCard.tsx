@@ -34,6 +34,7 @@ interface Props {
   isCabinetMinister?: boolean;
   isChiefMinister?: boolean;
   isCurrentMember?: boolean;
+  electionLabel?: string;
   reservationType?: string;
   netWorth?: number | null;
   liabilities?: number | null;
@@ -62,6 +63,7 @@ export default function ProfileHeroCard({
   isCabinetMinister,
   isChiefMinister,
   isCurrentMember,
+  electionLabel,
   reservationType,
   netWorth,
   liabilities,
@@ -181,12 +183,12 @@ export default function ProfileHeroCard({
             )}
           </View>
 
-          <Text style={styles.fullNameNavy} numberOfLines={2}>{displayName}</Text>
+          <Text style={styles.fullNameNavy}>{displayName}</Text>
           {displayName !== fullName && (
             <Text style={styles.aliasNameNavy} numberOfLines={1}>{fullName}</Text>
           )}
           <Text style={styles.officeSubtitle}>
-            {rank === 'winner' || isCurrentMember ? houseLabel : (rank === 'ru1' ? translateScreenLabel("screenLabels.ProfileHeroCard.label1stRunnerUp") : translateScreenLabel("screenLabels.ProfileHeroCard.label2ndRunnerUp"))} · {constituency} ({localizedDistrict})
+            {electionLabel ?? (rank === 'winner' || isCurrentMember ? houseLabel : (rank === 'ru1' ? translateScreenLabel("screenLabels.ProfileHeroCard.label1stRunnerUp") : translateScreenLabel("screenLabels.ProfileHeroCard.label2ndRunnerUp")))} · {constituency} ({localizedDistrict})
           </Text>
         </View>
 

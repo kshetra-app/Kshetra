@@ -327,7 +327,7 @@ export default function ConstituencyDetailScreen() {
       ac_no: acNum,
       year: contest.year,
       election_type: contest.electionType,
-      result_source_url: contest.electionType === 'BYPOLL' ? contest.resultSourceUrl : undefined,
+      result_source_url: contest.resultSourceUrl,
       delimitation_id: contest.delimitationId,
       total_valid_votes: contest.totalValidVotes,
       winner: contest.winner?.name,
@@ -493,11 +493,12 @@ export default function ConstituencyDetailScreen() {
   }, [constituency, addRecent, stateCode, currentRepresentativeParty, viewingArchive]);
 
   if (viewingArchive) {
-    const archived = historicalContests.find((contest) =>
+    const matches = historicalContests.filter((contest) =>
       contest.year === Number(year) &&
-      contest.constituencyName?.trim() === recordedName &&
+      (!recordedName || contest.constituencyName?.trim().toLowerCase() === recordedName.trim().toLowerCase()) &&
       (contest.electionType === 'BYPOLL') === (contestType === 'by-election'),
     );
+    const archived = matches.length === 1 ? matches[0] : undefined;
     const archiveTitle = t('more.tiles.electionResults', { defaultValue: 'Election Results' });
     return (
       <ScrollView style={[styles.container, { backgroundColor: colors.background }]}
@@ -510,13 +511,6 @@ export default function ConstituencyDetailScreen() {
               {archived.electionType === 'BYPOLL' ? ' · ' + t('electionArchive.byElection', { defaultValue: 'By-election' }) : ''}
             </Text>
             <PodiumHistoryCard item={contestToItem(archived, stateCode, acNo)} />
-            {archived.electionType !== 'BYPOLL' && archived.resultSourceUrl && /^https:\/\//i.test(archived.resultSourceUrl) && (
-              <Pressable accessibilityRole="link" style={{ paddingVertical: 12 }} onPress={() => {
-                void Linking.openURL(archived.resultSourceUrl!).catch(() => Alert.alert(t('common.error')));
-              }}>
-                <Text style={{ color: colors.primary }}>{t('electionArchive.officialDocument', { defaultValue: 'Official result document' })} ↗</Text>
-              </Pressable>
-            )}
           </>
         ) : loadingHistory ? <ActivityIndicator color={colors.primary} /> : (
           <Text style={{ color: colors.textSecondary }}>{t('constituency.resultUnavailable', { defaultValue: 'This election result could not be loaded.' })}</Text>

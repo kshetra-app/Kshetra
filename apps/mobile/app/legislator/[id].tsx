@@ -361,6 +361,12 @@ export default function LegislatorProfileScreen() {
   const affidavitUrl = podiumDetail?.affidavitUrl || winnerAffidavit?.sourceUrl;
   const affidavitDocumentUrl = podiumDetail?.affidavitDocumentUrl;
   const resultSourceUrl = podiumContest?.resultSourceUrl;
+  const electionLabel = podiumContest && electionYear
+    ? [electionYear, podiumContest.electionType === 'BYPOLL' ? i18n.t('electionArchive.byElection') : null,
+        isWinner ? i18n.t('constituency.winner') : translateScreenLabel(parsedRank === 'ru1'
+          ? 'screenLabels.ProfileHeroCard.label1stRunnerUp' : 'screenLabels.ProfileHeroCard.label2ndRunnerUp'),
+      ].filter(Boolean).join(' · ')
+    : undefined;
   const photoSourceUrl = podiumDetail?.photoVerified ? podiumDetail.photoSourceUrl : undefined;
   const photoSourceYear = podiumDetail?.photoSourceYear;
   const constType = constituency?.type || '—';
@@ -422,6 +428,7 @@ export default function LegislatorProfileScreen() {
           age={age}
           termsServed={terms}
           isCurrentMember={isSamePersonAsSittingMLA}
+          electionLabel={electionLabel}
           rank={parsedRank}
           reservationType={constType.toLowerCase()}
           netWorth={
@@ -688,7 +695,7 @@ export default function LegislatorProfileScreen() {
                         ac_no: acNo,
                         year: contest.year,
                         election_type: contest.electionType,
-                        result_source_url: contest.electionType === 'BYPOLL' ? contest.resultSourceUrl : undefined,
+                        result_source_url: contest.resultSourceUrl,
                         delimitation_id: contest.delimitationId,
                         total_valid_votes: contest.totalValidVotes,
                         winner: contest.winner?.name,
@@ -755,7 +762,7 @@ export default function LegislatorProfileScreen() {
         imageUri={photoViewerUri}
         name={name}
         party={party}
-        subtitle={`${constName}${district ? `, ${district}` : ''} · MLA`}
+        subtitle={`${constName}${district ? `, ${district}` : ''} · ${electionLabel ?? (isSamePersonAsSittingMLA ? 'MLA' : '')}`}
         onClose={() => setPhotoViewerVisible(false)}
       />
       <ShareableCardModal
