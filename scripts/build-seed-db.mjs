@@ -131,7 +131,9 @@ function initSchema(db) {
       second_runner_up_total_liabilities REAL,
       localized_names_json TEXT,
       localized_parties_json TEXT,
-      UNIQUE(state_code, ac_no, year)
+      election_type TEXT NOT NULL DEFAULT 'GENERAL',
+      result_source_url TEXT,
+      UNIQUE(state_code, ac_no, year, election_type)
     );
 
     CREATE TABLE IF NOT EXISTS political_timeline (
@@ -522,17 +524,17 @@ async function importSeedData(db) {
 // ═════════════════════════════════════════════════════════════════════════
 
 function importHistoricalPodiumResults(db, manifest) {
-  const historicalDir = path.resolve(rootDir, 'data/historical');
+  const historicalDir = path.resolve(rootDir, 'data/historical/podiums');
   if (!fs.existsSync(historicalDir)) {
     console.log('  (no data/historical directory — skipping historical podium results)');
     return { total: 0 };
   }
 
-  const files = fs.readdirSync(historicalDir).filter((f) => /^[a-z]{2}-podium-results\.json$/i.test(f));
+  const files = fs.readdirSync(historicalDir).filter((f) => /^[a-z]{2}-podium\.json$/i.test(f));
   if (files.length === 0) return { total: 0 };
 
   const insertStmt = db.prepare(`
-    INSERT OR REPLACE INTO historical_results (
+    INSERT INTO historical_results (
       id, state_code, ac_no, constituency_name, year, delimitation_id, total_valid_votes,
       winner, party,
       winner_name, winner_party, winner_votes, winner_vote_share,
@@ -544,7 +546,7 @@ function importHistoricalPodiumResults(db, manifest) {
       margin_winner_to_runner_up_2, margin_runner_up_1_to_runner_up_2,
       second_runner_up_education, second_runner_up_profession, second_runner_up_criminal_cases,
       second_runner_up_total_assets, second_runner_up_total_liabilities,
-      localized_names_json, localized_parties_json
+      localized_names_json, localized_parties_json, election_type, result_source_url
     ) VALUES (
       ?, ?, ?, ?, ?, ?, ?,
       ?, ?,
@@ -557,7 +559,7 @@ function importHistoricalPodiumResults(db, manifest) {
       ?, ?,
       ?, ?, ?,
       ?, ?,
-      ?, ?
+      ?, ?, ?, ?
     )
   `);
 
@@ -635,7 +637,7 @@ function importHistoricalPodiumResults(db, manifest) {
         ru2.totalAssets ?? null,
         ru2.totalLiabilities ?? null,
         locNames,
-        locParties
+        locParties, c.electionType, c.resultSourceUrl ?? null
       );
       totalContests++;
     }
@@ -643,9 +645,17 @@ function importHistoricalPodiumResults(db, manifest) {
 
   for (const file of files) {
     try {
-      const contests = JSON.parse(fs.readFileSync(path.join(historicalDir, file), 'utf8'));
+      const archive = JSON.parse(fs.readFileSync(path.join(historicalDir, file), 'utf8'));
+      const stateCode = file.slice(0, 2).toUpperCase();
+      const contests = Object.entries(archive).flatMap(([seat, rows]) =>
+        rows.map(row => {
+          const electionType = row.electionType ?? 'GENERAL';
+          return { ...row, stateCode, acNo: seat, electionType,
+            id: `${stateCode}-AC-${seat}-${row.year}-${electionType}` };
+        })
+      );
       if (Array.isArray(contests) && contests.length > 0) {
-        const fileState = file.replace('-podium-results.json', '').toUpperCase();
+        const fileState = file.replace('-podium.json', '').toUpperCase();
         const state = contests[0].stateCode || (fileState === 'LOK_SABHA' ? 'IN' : fileState);
         insertMany(contests, state);
         if (manifest && manifest[state]) {
@@ -653,7 +663,7 @@ function importHistoricalPodiumResults(db, manifest) {
         }
       }
     } catch (e) {
-      console.error(`  ✗ Error loading ${file}:`, e.message);
+      throw new Error(`Error loading ${file}: ${e.message}`);
     }
   }
 
@@ -897,7 +907,8 @@ async function main() {
   }
 }
 
-main().catch(err => {
+export { initSchema, importHistoricalPodiumResults };
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(err => {
   console.error('❌ Build failed:', err);
   process.exit(1);
 });

@@ -264,7 +264,9 @@ async function initLocalSchema(db: SQLite.SQLiteDatabase): Promise<void> {
       second_runner_up_total_liabilities REAL,
       localized_names_json TEXT,
       localized_parties_json TEXT,
-      UNIQUE(state_code, ac_no, year)
+      election_type TEXT NOT NULL DEFAULT 'GENERAL',
+      result_source_url TEXT,
+      UNIQUE(state_code, ac_no, year, election_type)
     );
 
     CREATE TABLE IF NOT EXISTS political_timeline (

@@ -291,6 +291,8 @@ export async function fetchHistoricalPodiumForConstituency(
       if (rows && rows.length > 0) {
         const converted: HistoricalPodiumContest[] = rows.map((r: any) => sanitizeContestWithSeed(code, acNum, {
           year: r.year,
+          electionType: r.election_type,
+          resultSourceUrl: r.result_source_url ?? undefined,
           ...(r.delimitation_id != null && String(r.delimitation_id).trim() !== '' ? { delimitationId: String(r.delimitation_id) } : {}),
           totalValidVotes: r.total_valid_votes ?? undefined,
           constituencyName: r.constituency_name,
@@ -434,6 +436,8 @@ export function getHistoricalPodiumForConstituency(
       if (rows && rows.length > 0) {
         return rows.map((r: any) => sanitizeContestWithSeed(code, acNum, {
           year: r.year,
+          electionType: r.election_type,
+          resultSourceUrl: r.result_source_url ?? undefined,
           ...(r.delimitation_id != null && String(r.delimitation_id).trim() !== '' ? { delimitationId: String(r.delimitation_id) } : {}),
           totalValidVotes: r.total_valid_votes ?? undefined,
           constituencyName: r.constituency_name,
