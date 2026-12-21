@@ -607,6 +607,7 @@ function FullMapScreen() {
       const obj = getSelectedConstituencyObject(acNo, acName, distName);
       setSelectedPodium(null);
       setPodiumLoadingForAcNo(acNo);
+      setBottomSheetIndex(1);
       setSelected(obj);
       setSheetTab('mla');
     },
@@ -844,7 +845,7 @@ function FullMapScreen() {
 
         if (selectedRef.current?.acNo === acNo) {
           // Ensure bottom sheet popup remains open without force navigating away from the map
-          bottomSheetRef.current?.snapToIndex(0);
+          bottomSheetRef.current?.snapToIndex(1);
           if (clickLng != null && clickLat != null) {
             cameraRef.current?.setCamera({
               centerCoordinate: [clickLng, clickLat],
@@ -2129,7 +2130,8 @@ function FullMapScreen() {
       <BottomSheet
         key={stateCode + selected.acNo}
         ref={bottomSheetRef}
-        index={0}
+        index={1}
+        animateOnMount={false}
         enableDynamicSizing={false}
         snapPoints={snapPoints}
         style={{ zIndex: 5000 }}
