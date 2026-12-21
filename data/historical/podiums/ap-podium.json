@@ -43,7 +43,8 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": 42
+        "age": 42,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2372"
       },
       "firstRunnerUp": {
         "name": "Piriya Vijaya",
@@ -122,14 +123,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/c99626dfb7f458c2d1e1633de91c6623a0d23335.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2372",
-        "age": 37,
-        "education": "Graduate Professional",
-        "profession": "Practicing Doctor",
-        "criminalCases": 1,
-        "totalAssets": 17337500,
-        "totalLiabilities": 3342304
+        "age": 37
       },
       "firstRunnerUp": {
         "name": "Piriya Sairaj",
@@ -252,14 +246,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/c99626dfb7f458c2d1e1633de91c6623a0d23335.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2372",
-        "age": 32,
-        "education": "Graduate Professional",
-        "profession": "Practicing Doctor",
-        "criminalCases": 1,
-        "totalAssets": 17337500,
-        "totalLiabilities": 3342304
+        "age": 32
       },
       "firstRunnerUp": {
         "name": "Nartu Rama Rao",
@@ -760,7 +747,8 @@
         "votes": 1064,
         "voteShare": 0.63,
         "marginToWinner": 100496,
-        "marginToFirstRunnerUp": 60146
+        "marginToFirstRunnerUp": 60146,
+        "age": 63
       }
     },
     {
@@ -844,13 +832,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/333fe0d66346725ff299d67b721df244665a988b.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=130",
-        "age": 44,
-        "education": "Post Graduate",
-        "profession": "Running A Petrol Bank",
-        "criminalCases": 13,
-        "totalAssets": 435091395
+        "age": 44
       },
       "secondRunnerUp": {
         "name": "Kotha Purnachandra Rao",
@@ -1206,7 +1188,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 58
       },
       "secondRunnerUp": {
         "name": "Killi Krupa Rani",
@@ -1214,7 +1196,8 @@
         "votes": 2684,
         "voteShare": 1.41,
         "marginToWinner": 105239,
-        "marginToFirstRunnerUp": 70804
+        "marginToFirstRunnerUp": 70804,
+        "age": 60
       }
     },
     {
@@ -1260,12 +1243,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=384",
-        "age": 49,
-        "education": "Intermediate Year passed 1988, B.Sc Discontinued Year 1991, VS Krishna College Visakhapatna Andhra Pradesh 520001",
-        "profession": "MLA-APLA & Polictician & Farmer",
-        "criminalCases": 0,
-        "totalAssets": 171190758
+        "age": 49
       },
       "firstRunnerUp": {
         "name": "Perada Tilak",
@@ -1388,12 +1366,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=384",
-        "age": 43,
-        "education": "Intermediate Year passed 1988, B.Sc Discontinued Year 1991, VS Krishna College Visakhapatna Andhra Pradesh 520001",
-        "profession": "MLA-APLA & Polictician & Farmer",
-        "criminalCases": 0,
-        "totalAssets": 171190758
+        "age": 43
       },
       "firstRunnerUp": {
         "name": "Duvvada Srinivas",
@@ -1554,12 +1527,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=384",
-        "age": 40,
-        "education": "Intermediate Year passed 1988, B.Sc Discontinued Year 1991, VS Krishna College Visakhapatna Andhra Pradesh 520001",
-        "profession": "MLA-APLA & Polictician & Farmer",
-        "criminalCases": 0,
-        "totalAssets": 171190758
+        "age": 40
       },
       "secondRunnerUp": {
         "name": "Duvvada Srinivas",
@@ -3247,7 +3215,7 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=86",
-        "age": null,
+        "age": 55,
         "education": "B.E. (Civil) Gulbharga University, Karnataka State Passed in 1990",
         "profession": "Cultivation and Business",
         "criminalCases": 0,
@@ -3282,7 +3250,8 @@
         "votes": 9537,
         "voteShare": 6.01,
         "marginToWinner": 78466,
-        "marginToFirstRunnerUp": 43434
+        "marginToFirstRunnerUp": 43434,
+        "age": 47
       }
     },
     {
@@ -3366,12 +3335,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=86",
-        "age": 50,
-        "education": "B.E. (Civil) Gulbharga University, Karnataka State Passed in 1990",
-        "profession": "Cultivation and Business",
-        "criminalCases": 0,
-        "totalAssets": 117987628
+        "age": 50
       },
       "secondRunnerUp": {
         "name": "Pedada Ramamohana Rao",
@@ -3456,12 +3420,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=86",
-        "age": 46,
-        "education": "B.E. (Civil) Gulbharga University, Karnataka State Passed in 1990",
-        "profession": "Cultivation and Business",
-        "criminalCases": 0,
-        "totalAssets": 117987628
+        "age": 46
       },
       "firstRunnerUp": {
         "name": "Thammineni Seetharam",
@@ -3661,12 +3620,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=86",
-        "age": 40,
-        "education": "B.E. (Civil) Gulbharga University, Karnataka State Passed in 1990",
-        "profession": "Cultivation and Business",
-        "criminalCases": 0,
-        "totalAssets": 117987628
+        "age": 40
       }
     },
     {
@@ -3930,7 +3884,8 @@
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
         },
-        "age": null
+        "age": null,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=1033"
       },
       "firstRunnerUp": {
         "name": "Gorle.kiran Kumar",
@@ -3953,7 +3908,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 58
       },
       "secondRunnerUp": {
         "name": "Karimajji.malleswara Rao",
@@ -3961,7 +3916,8 @@
         "votes": 2452,
         "voteShare": 1.19,
         "marginToWinner": 110318,
-        "marginToFirstRunnerUp": 81229
+        "marginToFirstRunnerUp": 81229,
+        "age": 68
       }
     },
     {
@@ -4045,13 +4001,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/1e1bea9e30628d6ab9b3b553acccb6fc57624d6f.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=1089",
-        "age": 65,
-        "education": "Graduate Professional",
-        "profession": "Cultivation and Political",
-        "criminalCases": 10,
-        "totalAssets": 261239293
+        "age": 65
       },
       "secondRunnerUp": {
         "name": "Badana. Venkata Janardhana Rao",
@@ -4136,13 +4086,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/1e1bea9e30628d6ab9b3b553acccb6fc57624d6f.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=1089",
-        "age": 60,
-        "education": "Graduate Professional",
-        "profession": "Cultivation and Political",
-        "criminalCases": 10,
-        "totalAssets": 261239293
+        "age": 60
       },
       "firstRunnerUp": {
         "name": "Gorle Kirankumar",
@@ -4342,13 +4286,7 @@
           "as": "পরপ",
           "ne": "परप"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/1e1bea9e30628d6ab9b3b553acccb6fc57624d6f.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=1089",
-        "age": 55,
-        "education": "Graduate Professional",
-        "profession": "Cultivation and Political",
-        "criminalCases": 10,
-        "totalAssets": 261239293
+        "age": 55
       }
     },
     {
@@ -4735,13 +4673,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/9ba05aab18b5bb961a0422681fd2f640603fa487.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=153",
-        "age": 60,
-        "education": "10th Pass",
-        "profession": "Agriculture",
-        "criminalCases": 0,
-        "totalAssets": 52957730
+        "age": 60
       },
       "secondRunnerUp": {
         "name": "Dola Udayabhaskara Rao",
@@ -5805,7 +5737,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 59
       },
       "secondRunnerUp": {
         "name": "Chanti Babu Savara",
@@ -5813,7 +5745,8 @@
         "votes": 2041,
         "voteShare": 1.38,
         "marginToWinner": 73167,
-        "marginToFirstRunnerUp": 59876
+        "marginToFirstRunnerUp": 59876,
+        "age": 30
       }
     },
     {
@@ -5897,14 +5830,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/83c125463b9037bae479f7875c91edf67544fccf.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=1059",
-        "age": 39,
-        "education": "Post Graduate",
-        "profession": "Politician",
-        "criminalCases": 5,
-        "totalAssets": 8365810,
-        "totalLiabilities": 1260000
+        "age": 39
       },
       "secondRunnerUp": {
         "name": "Nota",
@@ -6027,14 +5953,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/83c125463b9037bae479f7875c91edf67544fccf.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=1059",
-        "age": 34,
-        "education": "Post Graduate",
-        "profession": "Politician",
-        "criminalCases": 5,
-        "totalAssets": 8365810,
-        "totalLiabilities": 1260000
+        "age": 34
       },
       "secondRunnerUp": {
         "name": "Pattika Kumar",
@@ -7714,7 +7633,8 @@
         "votes": 2239,
         "voteShare": 1.41,
         "marginToWinner": 77972,
-        "marginToFirstRunnerUp": 64239
+        "marginToFirstRunnerUp": 64239,
+        "age": 25
       }
     },
     {
@@ -8044,14 +7964,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/8179c9669261a0d5f1508cf9e9dc67265c8a6a49.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=138",
-        "age": 36,
-        "education": "Graduate",
-        "profession": "Social Service",
-        "criminalCases": 7,
-        "totalAssets": 12684771,
-        "totalLiabilities": 1856890
+        "age": 36
       },
       "secondRunnerUp": {
         "name": "Hanumantha Rao T.V.",
@@ -8327,7 +8240,9 @@
         "name": "R.v.s.k.k.ranga Rao @ Babynayana",
         "party": "TDP",
         "votes": 112366,
-        "voteShare": 59.45
+        "voteShare": 59.45,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=192",
+        "age": 43
       },
       "firstRunnerUp": {
         "name": "S. V. China Appala Naidu",
@@ -8358,7 +8273,8 @@
         "votes": 4782,
         "voteShare": 2.53,
         "marginToWinner": 107584,
-        "marginToFirstRunnerUp": 62936
+        "marginToFirstRunnerUp": 62936,
+        "age": 43
       }
     },
     {
@@ -9741,7 +9657,7 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=97",
-        "age": null,
+        "age": 41,
         "education": "Master of Science in Computer Science Ball State University USA.",
         "profession": "Social Service, Politics and Business",
         "criminalCases": 0,
@@ -9776,7 +9692,8 @@
         "votes": 1315,
         "voteShare": 0.74,
         "marginToWinner": 96736,
-        "marginToFirstRunnerUp": 71435
+        "marginToFirstRunnerUp": 71435,
+        "age": 54
       }
     },
     {
@@ -10468,7 +10385,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 52
       },
       "secondRunnerUp": {
         "name": "Saragada Ramesh Kumar",
@@ -10476,7 +10393,8 @@
         "votes": 1667,
         "voteShare": 0.88,
         "marginToWinner": 108248,
-        "marginToFirstRunnerUp": 68419
+        "marginToFirstRunnerUp": 68419,
+        "age": 51
       },
       "marginWinnerToRunnerUp2": 108248,
       "marginRunnerUp1ToRunnerUp2": 68419
@@ -10918,7 +10836,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 63
       },
       "secondRunnerUp": {
         "name": "Geetha Meesala",
@@ -10926,7 +10844,8 @@
         "votes": 2054,
         "voteShare": 1.09,
         "marginToWinner": 119187,
-        "marginToFirstRunnerUp": 58578
+        "marginToFirstRunnerUp": 58578,
+        "age": 50
       }
     },
     {
@@ -11721,14 +11640,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/5f42cc18d15644f1787735c70becde92afeb287c.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=467",
-        "age": 49,
-        "education": "12th Pass",
-        "profession": "Agriculture & Social Service",
-        "criminalCases": 2,
-        "totalAssets": 58120392,
-        "totalLiabilities": 7973000
+        "age": 49
       },
       "secondRunnerUp": {
         "name": "Nota",
@@ -11813,14 +11725,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/5f42cc18d15644f1787735c70becde92afeb287c.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=467",
-        "age": 44,
-        "education": "12th Pass",
-        "profession": "Agriculture & Social Service",
-        "criminalCases": 2,
-        "totalAssets": 58120392,
-        "totalLiabilities": 7973000
+        "age": 44
       },
       "firstRunnerUp": {
         "name": "Rongali Jagannadham",
@@ -11943,14 +11848,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/5f42cc18d15644f1787735c70becde92afeb287c.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=467",
-        "age": 39,
-        "education": "12th Pass",
-        "profession": "Agriculture & Social Service",
-        "criminalCases": 2,
-        "totalAssets": 58120392,
-        "totalLiabilities": 7973000
+        "age": 39
       },
       "firstRunnerUp": {
         "name": "Allu Kesava Venkata Joginaidu",
@@ -13020,7 +12918,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 57
       },
       "secondRunnerUp": {
         "name": "Vaddi Sirisha",
@@ -13028,7 +12926,8 @@
         "votes": 3508,
         "voteShare": 1.72,
         "marginToWinner": 128539,
-        "marginToFirstRunnerUp": 57662
+        "marginToFirstRunnerUp": 57662,
+        "age": 37
       }
     },
     {
@@ -13445,7 +13344,8 @@
         "votes": 3940,
         "voteShare": 2.83,
         "marginToWinner": 93928,
-        "marginToFirstRunnerUp": 29334
+        "marginToFirstRunnerUp": 29334,
+        "age": 31
       }
     },
     {
@@ -13900,7 +13800,8 @@
         "votes": 5311,
         "voteShare": 2.82,
         "marginToWinner": 103490,
-        "marginToFirstRunnerUp": 55956
+        "marginToFirstRunnerUp": 55956,
+        "age": 37
       }
     },
     {
@@ -14069,14 +13970,7 @@
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/a9934279432fdc8248db523519fd9ca8763cf78f.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2684",
-        "age": 52,
-        "education": "Graduate Professional",
-        "profession": "Business",
-        "criminalCases": 3,
-        "totalAssets": 1062335835,
-        "totalLiabilities": 74004748
+        "age": 52
       },
       "firstRunnerUp": {
         "name": "Chokkakula Venkata Rao",
@@ -14347,7 +14241,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 48
       },
       "secondRunnerUp": {
         "name": "ATHUKUMSETTI RAMA CHANDRA RAO",
@@ -14355,7 +14249,8 @@
         "votes": 1157,
         "voteShare": 0.77,
         "marginToWinner": 89648,
-        "marginToFirstRunnerUp": 54464
+        "marginToFirstRunnerUp": 54464,
+        "age": 50
       }
     },
     {
@@ -14401,14 +14296,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/b16e73c4c71261d5db6bb40901345fc1533657c0.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=469",
-        "age": 49,
-        "education": "Graduate",
-        "profession": "Business",
-        "criminalCases": 0,
-        "totalAssets": 396714941,
-        "totalLiabilities": 126735370
+        "age": 49
       },
       "firstRunnerUp": {
         "name": "Vijay Prasad Malla",
@@ -14531,14 +14419,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/b16e73c4c71261d5db6bb40901345fc1533657c0.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=469",
-        "age": 45,
-        "education": "Graduate",
-        "profession": "Business",
-        "criminalCases": 0,
-        "totalAssets": 396714941,
-        "totalLiabilities": 126735370
+        "age": 45
       },
       "firstRunnerUp": {
         "name": "Dadi Ratnakar",
@@ -14942,14 +14823,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/ad5453a511cbf7e5dbf9a7b91ab057f0a36e5a8b.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=454",
-        "age": 49,
-        "education": "Post Graduate",
-        "profession": "Civil Consultancy",
-        "criminalCases": 8,
-        "totalAssets": 343410812,
-        "totalLiabilities": 23422121
+        "age": 49
       }
     },
     {
@@ -14995,12 +14869,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=454",
-        "age": 44,
-        "education": "Master of Business Administration No 93548126, Sep 1995 Andhra University Visakhapatnam Andhra Pradesh; Master of Technology in Structural Engineering No 975848 Dec 1998, Andhra University Visakhapatnam Andhra Pradesh",
-        "profession": "Civil Consultancy",
-        "criminalCases": 0,
-        "totalAssets": 343410812
+        "age": 44
       },
       "firstRunnerUp": {
         "name": "Nagireddy Tippala",
@@ -15271,7 +15140,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 55
       },
       "secondRunnerUp": {
         "name": "Jagath Srinivas",
@@ -17157,7 +17026,8 @@
         "votes": 15935,
         "voteShare": 9.89,
         "marginToWinner": 52235,
-        "marginToFirstRunnerUp": 32897
+        "marginToFirstRunnerUp": 32897,
+        "age": 52
       }
     },
     {
@@ -18199,13 +18069,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/b9ce9b6d5ac759b8e32c3743322ddaf92b01ccbe.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=391",
-        "age": 52,
-        "education": "Post Graduate",
-        "profession": "Politician",
-        "criminalCases": 0,
-        "totalAssets": 639536271
+        "age": 52
       },
       "secondRunnerUp": {
         "name": "Dadi Veerabhadrarao",
@@ -18574,7 +18438,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 40
       },
       "secondRunnerUp": {
         "name": "Bhagat Piridi",
@@ -18582,7 +18446,8 @@
         "votes": 4224,
         "voteShare": 1.84,
         "marginToWinner": 145387,
-        "marginToFirstRunnerUp": 63517
+        "marginToFirstRunnerUp": 63517,
+        "age": 35
       }
     },
     {
@@ -18666,13 +18531,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/0fb7b5e5342a787b6239812ac08db612292edb06.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2677",
-        "age": 64,
-        "education": "Graduate",
-        "profession": "Politician",
-        "criminalCases": 15,
-        "totalAssets": 273085819
+        "age": 64
       },
       "secondRunnerUp": {
         "name": "Chintalapudi Venkata Ramaiah",
@@ -18757,13 +18616,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/0fb7b5e5342a787b6239812ac08db612292edb06.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2677",
-        "age": 54,
-        "education": "Graduate",
-        "profession": "Politician",
-        "criminalCases": 15,
-        "totalAssets": 273085819
+        "age": 54
       },
       "firstRunnerUp": {
         "name": "Gandi.Babji",
@@ -18886,12 +18739,7 @@
           "as": "পরপ",
           "ne": "परप"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2080",
-        "age": 46,
-        "education": "B.A (Bachalor of Arts) - Political Science from Madurai University , Madurai in the year Nov.2011",
-        "profession": "Self Politician",
-        "criminalCases": 0,
-        "totalAssets": 160760795
+        "age": 46
       },
       "firstRunnerUp": {
         "name": "Gandi Babji",
@@ -18968,13 +18816,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/0fb7b5e5342a787b6239812ac08db612292edb06.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2677",
-        "age": 49,
-        "education": "Graduate",
-        "profession": "Politician",
-        "criminalCases": 15,
-        "totalAssets": 273085819
+        "age": 49
       }
     },
     {
@@ -19398,12 +19240,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2080",
-        "age": 54,
-        "education": "B.A (Bachalor of Arts) - Political Science from Madurai University , Madurai in the year Nov.2011",
-        "profession": "Self Politician",
-        "criminalCases": 0,
-        "totalAssets": 160760795
+        "age": 54
       },
       "secondRunnerUp": {
         "name": "Sundarapu Vijay Kumar",
@@ -19442,14 +19279,7 @@
           "as": "জণপ",
           "ne": "जणप"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/f2c734f1f7c23cb1454faf54ff168281c49d8f01.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=211",
-        "age": 39,
-        "education": "Others",
-        "profession": "Business",
-        "criminalCases": 22,
-        "totalAssets": 73418989,
-        "totalLiabilities": 18934612
+        "age": 39
       }
     },
     {
@@ -19495,12 +19325,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2080",
-        "age": 49,
-        "education": "B.A (Bachalor of Arts) - Political Science from Madurai University , Madurai in the year Nov.2011",
-        "profession": "Self Politician",
-        "criminalCases": 0,
-        "totalAssets": 160760795
+        "age": 49
       },
       "firstRunnerUp": {
         "name": "Pragada Nageswara Rao",
@@ -20033,7 +19858,8 @@
         "votes": 2087,
         "voteShare": 1.01,
         "marginToWinner": 117955,
-        "marginToFirstRunnerUp": 74228
+        "marginToFirstRunnerUp": 74228,
+        "age": 55
       }
     },
     {
@@ -20202,14 +20028,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/b2d53202a8b0c0c19d507e4e276296ab3d5f910a.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=388",
-        "age": 33,
-        "education": "Post Graduate",
-        "profession": "Social Services (Politician)",
-        "criminalCases": 21,
-        "totalAssets": 14171085,
-        "totalLiabilities": 10777871
+        "age": 33
       },
       "firstRunnerUp": {
         "name": "Changala Venkata Rao",
@@ -20746,7 +20565,8 @@
         "votes": 1244,
         "voteShare": 0.68,
         "marginToWinner": 98605,
-        "marginToFirstRunnerUp": 73929
+        "marginToFirstRunnerUp": 73929,
+        "age": 35
       }
     },
     {
@@ -20830,14 +20650,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/e2c0aaad89cc3abfa71baece178a83f8c784919a.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=67",
-        "age": 62,
-        "education": "12th Pass",
-        "profession": "Politician",
-        "criminalCases": 27,
-        "totalAssets": 218232557,
-        "totalLiabilities": 28673579
+        "age": 62
       },
       "secondRunnerUp": {
         "name": "Nota",
@@ -21083,14 +20896,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/e2c0aaad89cc3abfa71baece178a83f8c784919a.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=67",
-        "age": 51,
-        "education": "12th Pass",
-        "profession": "Politician",
-        "criminalCases": 27,
-        "totalAssets": 218232557,
-        "totalLiabilities": 28673579
+        "age": 51
       },
       "secondRunnerUp": {
         "name": "Ruttala Yerrapatrudu",
@@ -21462,7 +21268,8 @@
         "votes": 1923,
         "voteShare": 1.02,
         "marginToWinner": 95283,
-        "marginToFirstRunnerUp": 80106
+        "marginToFirstRunnerUp": 80106,
+        "age": 57
       }
     },
     {
@@ -23509,7 +23316,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 55
       },
       "secondRunnerUp": {
         "name": "Melam Veeraswamy",
@@ -23517,7 +23324,8 @@
         "votes": 2365,
         "voteShare": 1.15,
         "marginToWinner": 132049,
-        "marginToFirstRunnerUp": 60009
+        "marginToFirstRunnerUp": 60009,
+        "age": 51
       }
     },
     {
@@ -23957,7 +23765,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 49
       },
       "secondRunnerUp": {
         "name": "Dorababu Tummala",
@@ -24674,7 +24482,8 @@
         "votes": 1300,
         "voteShare": 0.66,
         "marginToWinner": 104420,
-        "marginToFirstRunnerUp": 83570
+        "marginToFirstRunnerUp": 83570,
+        "age": 42
       }
     },
     {
@@ -24758,14 +24567,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/39de89b7bdb5aac6059cb4f864bfbbaff9af87e6.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2332",
-        "age": 53,
-        "education": "Graduate Professional",
-        "profession": "Business",
-        "criminalCases": 16,
-        "totalAssets": 35843539,
-        "totalLiabilities": 44767663
+        "age": 53
       },
       "secondRunnerUp": {
         "name": "Relangi Nageswara Rao",
@@ -24850,14 +24652,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/39de89b7bdb5aac6059cb4f864bfbbaff9af87e6.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2332",
-        "age": 48,
-        "education": "Graduate Professional",
-        "profession": "Business",
-        "criminalCases": 16,
-        "totalAssets": 35843539,
-        "totalLiabilities": 44767663
+        "age": 48
       },
       "firstRunnerUp": {
         "name": "Suryanaraayana Reddy Sathi",
@@ -25390,7 +25185,8 @@
         "votes": 2138,
         "voteShare": 1.21,
         "marginToWinner": 110876,
-        "marginToFirstRunnerUp": 54304
+        "marginToFirstRunnerUp": 54304,
+        "age": 47
       }
     },
     {
@@ -25814,7 +25610,8 @@
         "party": "YSRCP",
         "votes": 71361,
         "voteShare": 40.69,
-        "marginToWinner": 26291
+        "marginToWinner": 26291,
+        "age": 39
       },
       "secondRunnerUp": {
         "name": "Matha Rani Subrahmanyam",
@@ -25822,7 +25619,8 @@
         "votes": 1206,
         "voteShare": 0.69,
         "marginToWinner": 96446,
-        "marginToFirstRunnerUp": 70155
+        "marginToFirstRunnerUp": 70155,
+        "age": 33
       }
     },
     {
@@ -26516,7 +26314,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 51
       },
       "secondRunnerUp": {
         "name": "Bhimarao Vakapalli",
@@ -26524,7 +26322,8 @@
         "votes": 2782,
         "voteShare": 1.34,
         "marginToWinner": 115905,
-        "marginToFirstRunnerUp": 77169
+        "marginToFirstRunnerUp": 77169,
+        "age": 53
       }
     },
     {
@@ -26693,14 +26492,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/dea3519b202485dfe0a63fca0f412149d9ccc453.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=431",
-        "age": 42,
-        "education": "12th Pass",
-        "profession": "Business",
-        "criminalCases": 0,
-        "totalAssets": 396227824,
-        "totalLiabilities": 177424418
+        "age": 42
       },
       "firstRunnerUp": {
         "name": "Guthula Venkata Sai Srinivasa Rao",
@@ -27240,7 +27032,8 @@
         "votes": 1991,
         "voteShare": 1.12,
         "marginToWinner": 102031,
-        "marginToFirstRunnerUp": 63403
+        "marginToFirstRunnerUp": 63403,
+        "age": 41
       }
     },
     {
@@ -27324,14 +27117,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/059b98266ed9f4a5c6802581baa966e7a300e7c7.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=54",
-        "age": 50,
-        "education": "Post Graduate",
-        "profession": "Advocate, Agriculture and Aquaculture",
-        "criminalCases": 6,
-        "totalAssets": 57977837,
-        "totalLiabilities": 12608748
+        "age": 50
       },
       "secondRunnerUp": {
         "name": "Settibathula Rajababu",
@@ -27416,14 +27202,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/059b98266ed9f4a5c6802581baa966e7a300e7c7.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=54",
-        "age": 45,
-        "education": "Post Graduate",
-        "profession": "Advocate, Agriculture and Aquaculture",
-        "criminalCases": 6,
-        "totalAssets": 57977837,
-        "totalLiabilities": 12608748
+        "age": 45
       },
       "firstRunnerUp": {
         "name": "Babu Rao Golla",
@@ -27623,14 +27402,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/059b98266ed9f4a5c6802581baa966e7a300e7c7.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=54",
-        "age": 41,
-        "education": "Post Graduate",
-        "profession": "Advocate, Agriculture and Aquaculture",
-        "criminalCases": 6,
-        "totalAssets": 57977837,
-        "totalLiabilities": 12608748
+        "age": 41
       },
       "historicalConstituencyName": "Amalapuram(SC)",
       "historicalConstituencyNumber": 163,
@@ -27966,7 +27738,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 74
       },
       "secondRunnerUp": {
         "name": "Sarella Prasanna Kumar",
@@ -27974,7 +27746,8 @@
         "votes": 1435,
         "voteShare": 0.9,
         "marginToWinner": 94079,
-        "marginToFirstRunnerUp": 55068
+        "marginToFirstRunnerUp": 55068,
+        "age": 49
       }
     },
     {
@@ -29071,7 +28844,8 @@
         "party": "TDP",
         "votes": 134286,
         "voteShare": 61.7,
-        "age": 59
+        "age": 59,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=460"
       },
       "firstRunnerUp": {
         "name": "Chirla Jaggi Reddy",
@@ -29173,14 +28947,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/69e14d45c88112058fcc8274d81f278f574303d7.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=460",
-        "age": 54,
-        "education": "Graduate",
-        "profession": "Agriculture and Politician",
-        "criminalCases": 2,
-        "totalAssets": 140078091,
-        "totalLiabilities": 47088068
+        "age": 54
       },
       "secondRunnerUp": {
         "name": "Bandaru Srinivas Rao",
@@ -29303,14 +29070,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/69e14d45c88112058fcc8274d81f278f574303d7.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=460",
-        "age": 50,
-        "education": "Graduate",
-        "profession": "Agriculture and Politician",
-        "criminalCases": 2,
-        "totalAssets": 140078091,
-        "totalLiabilities": 47088068
+        "age": 50
       },
       "secondRunnerUp": {
         "name": "K.V. Satyanarayana Reddy",
@@ -29395,14 +29155,7 @@
           "as": "পরপ",
           "ne": "परप"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/69e14d45c88112058fcc8274d81f278f574303d7.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=460",
-        "age": 44,
-        "education": "Graduate",
-        "profession": "Agriculture and Politician",
-        "criminalCases": 2,
-        "totalAssets": 140078091,
-        "totalLiabilities": 47088068
+        "age": 44
       },
       "firstRunnerUp": {
         "name": "Chirla Jaggi Reddy",
@@ -29766,7 +29519,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 65
       },
       "secondRunnerUp": {
         "name": "Kamana Prabhakara Rao",
@@ -29774,7 +29527,8 @@
         "votes": 1484,
         "voteShare": 0.76,
         "marginToWinner": 114825,
-        "marginToFirstRunnerUp": 70390
+        "marginToFirstRunnerUp": 70390,
+        "age": 60
       }
     },
     {
@@ -29820,14 +29574,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/ea6aab76acc90f9e80fb1deae0b97741e79d30aa.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=261",
-        "age": 64,
-        "education": "Graduate",
-        "profession": "Business and Sitting M.L.A",
-        "criminalCases": 2,
-        "totalAssets": 693284933,
-        "totalLiabilities": 67290573
+        "age": 64
       },
       "firstRunnerUp": {
         "name": "Pilli Subhas Chandra Bose",
@@ -29950,14 +29697,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/ea6aab76acc90f9e80fb1deae0b97741e79d30aa.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=261",
-        "age": 59,
-        "education": "Graduate",
-        "profession": "Business and Sitting M.L.A",
-        "criminalCases": 2,
-        "totalAssets": 693284933,
-        "totalLiabilities": 67290573
+        "age": 59
       },
       "firstRunnerUp": {
         "name": "Girajala Venkata Swamy Naidu",
@@ -30080,14 +29820,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/ea6aab76acc90f9e80fb1deae0b97741e79d30aa.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=261",
-        "age": 54,
-        "education": "Graduate",
-        "profession": "Business and Sitting M.L.A",
-        "criminalCases": 2,
-        "totalAssets": 693284933,
-        "totalLiabilities": 67290573
+        "age": 54
       },
       "firstRunnerUp": {
         "name": "Chowdary Vvss",
@@ -30204,7 +29937,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 35
       },
       "secondRunnerUp": {
         "name": "Mundru Venkata Srinivas",
@@ -30630,7 +30363,7 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=259",
-        "age": null,
+        "age": 42,
         "education": "BE From Madras University, Year-2003",
         "profession": "Business",
         "criminalCases": 0,
@@ -31113,7 +30846,8 @@
         "votes": 2728,
         "voteShare": 1.35,
         "marginToWinner": 126332,
-        "marginToFirstRunnerUp": 62242
+        "marginToFirstRunnerUp": 62242,
+        "age": 61
       }
     },
     {
@@ -31236,14 +30970,7 @@
           "as": "জণপ",
           "ne": "जणप"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/db3e20d76a47d5e1fffea75b68a9c39e94e00f4f.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=405",
-        "age": 60,
-        "education": "Post Graduate",
-        "profession": "Social Service Politician",
-        "criminalCases": 14,
-        "totalAssets": 138226881,
-        "totalLiabilities": 19382439
+        "age": 60
       }
     },
     {
@@ -31665,14 +31392,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/c4b9feacf5710622c9aeebbd3d2b6ea1027d3320.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=102",
-        "age": 67,
-        "education": "8th Pass",
-        "profession": "Cultivation and Politics",
-        "criminalCases": 8,
-        "totalAssets": 12392969,
-        "totalLiabilities": 13575051
+        "age": 67
       },
       "secondRunnerUp": {
         "name": "Patamsetti Surya Chandra",
@@ -31757,14 +31477,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/c4b9feacf5710622c9aeebbd3d2b6ea1027d3320.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=102",
-        "age": 59,
-        "education": "8th Pass",
-        "profession": "Cultivation and Politics",
-        "criminalCases": 8,
-        "totalAssets": 12392969,
-        "totalLiabilities": 13575051
+        "age": 59
       },
       "firstRunnerUp": {
         "name": "Jyothula Chanti Babu @ Naga Veera Venkata Vishnu Satya Marthandarao",
@@ -31925,14 +31638,7 @@
           "as": "পরপ",
           "ne": "परप"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/c4b9feacf5710622c9aeebbd3d2b6ea1027d3320.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=102",
-        "age": 57,
-        "education": "8th Pass",
-        "profession": "Cultivation and Politics",
-        "criminalCases": 8,
-        "totalAssets": 12392969,
-        "totalLiabilities": 13575051
+        "age": 57
       },
       "secondRunnerUp": {
         "name": "Jyothula Naga Veera Venkata Vishnu Satya Marthandarao @ Chanti Babu",
@@ -32273,7 +31979,8 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": 30
+        "age": 30,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=276"
       },
       "firstRunnerUp": {
         "name": "Nagulapalli Dhanalakshmi",
@@ -32765,7 +32472,8 @@
         "votes": 1897,
         "voteShare": 1.19,
         "marginToWinner": 90846,
-        "marginToFirstRunnerUp": 56900
+        "marginToFirstRunnerUp": 56900,
+        "age": 40
       }
     },
     {
@@ -32849,14 +32557,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/b2d53202a8b0c0c19d507e4e276296ab3d5f910a.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=388",
-        "age": 39,
-        "education": "Post Graduate",
-        "profession": "Social Services (Politician)",
-        "criminalCases": 21,
-        "totalAssets": 14171085,
-        "totalLiabilities": 10777871
+        "age": 39
       },
       "secondRunnerUp": {
         "name": "Ravi Kumar Murthy Tamballapalli",
@@ -33485,7 +33186,8 @@
         "votes": 1691,
         "voteShare": 0.93,
         "marginToWinner": 101008,
-        "marginToFirstRunnerUp": 67704
+        "marginToFirstRunnerUp": 67704,
+        "age": 41
       }
     },
     {
@@ -33932,7 +33634,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 70
       },
       "secondRunnerUp": {
         "name": "Nekkanti Venkata Satyanarayana",
@@ -34024,14 +33726,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/b99edb026abc91c25184a7719b63ea41b7273593.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=89",
-        "age": 66,
-        "education": "Graduate",
-        "profession": "Political Service And Cultivation",
-        "criminalCases": 4,
-        "totalAssets": 142705249,
-        "totalLiabilities": 27270000
+        "age": 66
       },
       "secondRunnerUp": {
         "name": "Javvadi Vijay Venkatram",
@@ -34116,14 +33811,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/b99edb026abc91c25184a7719b63ea41b7273593.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=89",
-        "age": 61,
-        "education": "Graduate",
-        "profession": "Political Service And Cultivation",
-        "criminalCases": 4,
-        "totalAssets": 142705249,
-        "totalLiabilities": 27270000
+        "age": 61
       },
       "firstRunnerUp": {
         "name": "Mudunuri Prasada Raju",
@@ -34246,14 +33934,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/b99edb026abc91c25184a7719b63ea41b7273593.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=89",
-        "age": 55,
-        "education": "Graduate",
-        "profession": "Political Service And Cultivation",
-        "criminalCases": 4,
-        "totalAssets": 142705249,
-        "totalLiabilities": 27270000
+        "age": 55
       },
       "firstRunnerUp": {
         "name": "Karri Radha Krishna Reddy",
@@ -34716,14 +34397,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/0b175a909731e5e05ebf22bf03ac03daec68ac29.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=406",
-        "age": 49,
-        "education": "Doctorate",
-        "profession": "Agriculture, Aquaculture, Present Member of A.P. Legislative Assemble",
-        "criminalCases": 21,
-        "totalAssets": 95139310,
-        "totalLiabilities": 74135
+        "age": 49
       },
       "firstRunnerUp": {
         "name": "Dr. Satyanarayana Murty Chavatapalli @Dr.Babji",
@@ -34846,14 +34520,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/0b175a909731e5e05ebf22bf03ac03daec68ac29.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=406",
-        "age": 45,
-        "education": "Doctorate",
-        "profession": "Agriculture, Aquaculture, Present Member of A.P. Legislative Assemble",
-        "criminalCases": 21,
-        "totalAssets": 95139310,
-        "totalLiabilities": 74135
+        "age": 45
       },
       "firstRunnerUp": {
         "name": "Meka Seshu Babu",
@@ -36022,7 +35689,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 60
       },
       "secondRunnerUp": {
         "name": "Ankem Seetaramu",
@@ -36153,9 +35820,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2098",
-        "age": 64,
-        "criminalCases": 0
+        "age": 64
       }
     },
     {
@@ -36201,9 +35866,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2098",
-        "age": 59,
-        "criminalCases": 0
+        "age": 59
       },
       "firstRunnerUp": {
         "name": "Grandhi Srinivas",
@@ -36326,9 +35989,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2098",
-        "age": 54,
-        "criminalCases": 0
+        "age": 54
       },
       "firstRunnerUp": {
         "name": "Vegesna Suryanarayana Raju (Kanakaraju Suri)",
@@ -36738,7 +36399,8 @@
         "votes": 13260,
         "voteShare": 6.78,
         "marginToWinner": 103642,
-        "marginToFirstRunnerUp": 46865
+        "marginToFirstRunnerUp": 46865,
+        "age": 53
       }
     },
     {
@@ -37533,14 +37195,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/a39a09835e03c4951310b5a6d4243bcc2ea31a16.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2566",
-        "age": 45,
-        "education": "Post Graduate",
-        "profession": "Business",
-        "criminalCases": 8,
-        "totalAssets": 289887149,
-        "totalLiabilities": 12627286
+        "age": 45
       },
       "secondRunnerUp": {
         "name": "Pasupuleti Venkata Ramarao (Pvr)",
@@ -37625,14 +37280,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/a39a09835e03c4951310b5a6d4243bcc2ea31a16.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2566",
-        "age": 40,
-        "education": "Post Graduate",
-        "profession": "Business",
-        "criminalCases": 8,
-        "totalAssets": 289887149,
-        "totalLiabilities": 12627286
+        "age": 40
       },
       "firstRunnerUp": {
         "name": "Cheerla Radha Krishna",
@@ -38126,7 +37774,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 69
       },
       "secondRunnerUp": {
         "name": "Marneedi Sekhar",
@@ -39514,7 +39162,8 @@
         "votes": 1607,
         "voteShare": 0.83,
         "marginToWinner": 105680,
-        "marginToFirstRunnerUp": 79414
+        "marginToFirstRunnerUp": 79414,
+        "age": 62
       }
     },
     {
@@ -40223,7 +39872,8 @@
         "votes": 1770,
         "voteShare": 1.06,
         "marginToWinner": 109792,
-        "marginToFirstRunnerUp": 47404
+        "marginToFirstRunnerUp": 47404,
+        "age": 34
       }
     },
     {
@@ -40932,7 +40582,8 @@
         "votes": 2387,
         "voteShare": 1.13,
         "marginToWinner": 112033,
-        "marginToFirstRunnerUp": 85249
+        "marginToFirstRunnerUp": 85249,
+        "age": 59
       }
     },
     {
@@ -41016,14 +40667,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/f4f25e4aebdc7ce39de5073519b98e7d918ce70f.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=330",
-        "age": 49,
-        "education": "Post Graduate",
-        "profession": "Advocate",
-        "criminalCases": 10,
-        "totalAssets": 13348439,
-        "totalLiabilities": 4962197
+        "age": 49
       },
       "secondRunnerUp": {
         "name": "Sirra Bharatha Rao",
@@ -41108,14 +40752,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/f4f25e4aebdc7ce39de5073519b98e7d918ce70f.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=330",
-        "age": 44,
-        "education": "Post Graduate",
-        "profession": "Advocate",
-        "criminalCases": 10,
-        "totalAssets": 13348439,
-        "totalLiabilities": 4962197
+        "age": 44
       },
       "firstRunnerUp": {
         "name": "Talari Venkatrao",
@@ -41613,7 +41250,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 47
       },
       "secondRunnerUp": {
         "name": "Sariyam Ram Mohan",
@@ -41621,7 +41258,8 @@
         "votes": 3811,
         "voteShare": 1.74,
         "marginToWinner": 97642,
-        "marginToFirstRunnerUp": 89707
+        "marginToFirstRunnerUp": 89707,
+        "age": 44
       }
     },
     {
@@ -41744,14 +41382,7 @@
           "as": "জণপ",
           "ne": "जणप"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/3d0b0a409ef4d876296bf12090475c8cb41fb9a3.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=399",
-        "age": 30,
-        "education": "Graduate",
-        "profession": "Agriculture",
-        "criminalCases": 0,
-        "totalAssets": 5226664,
-        "totalLiabilities": 1157946
+        "age": 30
       }
     },
     {
@@ -42332,7 +41963,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 60
       },
       "secondRunnerUp": {
         "name": "Vunnamatla Eliza",
@@ -43758,7 +43389,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 73
       },
       "secondRunnerUp": {
         "name": "Krishna Mareedu",
@@ -45844,7 +45475,7 @@
           "ne": "भारतीय जनता पार्टी"
         },
         "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=323",
-        "age": null,
+        "age": 76,
         "education": "M.B.B.S 1972 , Rangaraya Medical College, Kakinada.",
         "profession": "Agricultural",
         "criminalCases": 0,
@@ -45879,7 +45510,8 @@
         "votes": 2480,
         "voteShare": 1.37,
         "marginToWinner": 106800,
-        "marginToFirstRunnerUp": 61527
+        "marginToFirstRunnerUp": 61527,
+        "age": 58
       }
     },
     {
@@ -46048,12 +45680,7 @@
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=323",
-        "age": 66,
-        "education": "M.B.B.S 1972 , Rangaraya Medical College, Kakinada.",
-        "profession": "Agricultural",
-        "criminalCases": 0,
-        "totalAssets": 105372000
+        "age": 66
       },
       "firstRunnerUp": {
         "name": "Uppala Ram Prasad",
@@ -46214,12 +45841,7 @@
           "as": "পরপ",
           "ne": "परप"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=323",
-        "age": 61,
-        "education": "M.B.B.S 1972 , Rangaraya Medical College, Kakinada.",
-        "profession": "Agricultural",
-        "criminalCases": 0,
-        "totalAssets": 105372000
+        "age": 61
       },
       "secondRunnerUp": {
         "name": "Yerneni Raja Rama Chandar",
@@ -46598,7 +46220,8 @@
         "votes": 1354,
         "voteShare": 0.9,
         "marginToWinner": 90040,
-        "marginToFirstRunnerUp": 51917
+        "marginToFirstRunnerUp": 51917,
+        "age": 38
       }
     },
     {
@@ -46682,14 +46305,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/ffd2d03c7c19d62ee15e3ea58e16c7a59d213276.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=351",
-        "age": 38,
-        "education": "Graduate Professional",
-        "profession": "Agriculture",
-        "criminalCases": 4,
-        "totalAssets": 62305639,
-        "totalLiabilities": 861594
+        "age": 38
       },
       "secondRunnerUp": {
         "name": "Ankem Lakshmi Srinivas",
@@ -47060,7 +46676,8 @@
         "votes": 1443,
         "voteShare": 0.88,
         "marginToWinner": 103601,
-        "marginToFirstRunnerUp": 53359
+        "marginToFirstRunnerUp": 53359,
+        "age": 46
       }
     },
     {
@@ -47144,14 +46761,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/b09f68e8b2032a58a65c5271ea530ad974d5e7e6.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=461",
-        "age": 46,
-        "education": "Graduate Professional",
-        "profession": "Business Naveena Rice Industries",
-        "criminalCases": 25,
-        "totalAssets": 107633827,
-        "totalLiabilities": 38792320
+        "age": 46
       },
       "secondRunnerUp": {
         "name": "Bandi Rama Krishna",
@@ -47236,14 +46846,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/b09f68e8b2032a58a65c5271ea530ad974d5e7e6.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=461",
-        "age": 41,
-        "education": "Graduate Professional",
-        "profession": "Business Naveena Rice Industries",
-        "criminalCases": 25,
-        "totalAssets": 107633827,
-        "totalLiabilities": 38792320
+        "age": 41
       },
       "firstRunnerUp": {
         "name": "Perni Venkatramaiah (Nani)",
@@ -47404,14 +47007,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/b09f68e8b2032a58a65c5271ea530ad974d5e7e6.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=461",
-        "age": 36,
-        "education": "Graduate Professional",
-        "profession": "Business Naveena Rice Industries",
-        "criminalCases": 25,
-        "totalAssets": 107633827,
-        "totalLiabilities": 38792320
+        "age": 36
       },
       "secondRunnerUp": {
         "name": "Vedavyas Buragadda",
@@ -47582,14 +47178,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/d76ecd0b7c58a49ddcd0396a485e53551240b5fe.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2662",
-        "age": 64,
-        "education": "Graduate",
-        "profession": "Agriculture",
-        "criminalCases": 0,
-        "totalAssets": 19356036,
-        "totalLiabilities": 5933974
+        "age": 64
       },
       "secondRunnerUp": {
         "name": "Muttamsetty Krishna Rao",
@@ -47674,14 +47263,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/d76ecd0b7c58a49ddcd0396a485e53551240b5fe.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2662",
-        "age": 58,
-        "education": "Graduate",
-        "profession": "Agriculture",
-        "criminalCases": 0,
-        "totalAssets": 19356036,
-        "totalLiabilities": 5933974
+        "age": 58
       },
       "firstRunnerUp": {
         "name": "Ramesh Babu Simhadri",
@@ -47842,14 +47424,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/d76ecd0b7c58a49ddcd0396a485e53551240b5fe.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2662",
-        "age": 53,
-        "education": "Graduate",
-        "profession": "Agriculture",
-        "criminalCases": 0,
-        "totalAssets": 19356036,
-        "totalLiabilities": 5933974
+        "age": 53
       },
       "secondRunnerUp": {
         "name": "Simhadri Ramesh",
@@ -48160,7 +47735,8 @@
         "party": "TDP",
         "votes": 94189,
         "voteShare": 57.13,
-        "age": 45
+        "age": 45,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=20"
       },
       "firstRunnerUp": {
         "name": "Anil Kumar Kaile",
@@ -48685,14 +48261,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/34e8396ff11397e5b3d2a7048b57b41f0ed955cf.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=355",
-        "age": 53,
-        "education": "12th Pass",
-        "profession": "Agriculture and Politician",
-        "criminalCases": 8,
-        "totalAssets": 200247782,
-        "totalLiabilities": 12641086
+        "age": 53
       },
       "firstRunnerUp": {
         "name": "Bode Prasad",
@@ -48730,14 +48299,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/67f8e64b5a397c5902d1b908a8a45dff6fa307f7.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=348",
-        "age": 51,
-        "education": "10th Pass",
-        "profession": "Business Builder",
-        "criminalCases": 22,
-        "totalAssets": 445908296,
-        "totalLiabilities": 11668385
+        "age": 51
       },
       "secondRunnerUp": {
         "name": "Karunakar Das Lanka",
@@ -48822,14 +48384,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/67f8e64b5a397c5902d1b908a8a45dff6fa307f7.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=348",
-        "age": 46,
-        "education": "10th Pass",
-        "profession": "Business Builder",
-        "criminalCases": 22,
-        "totalAssets": 445908296,
-        "totalLiabilities": 11668385
+        "age": 46
       },
       "firstRunnerUp": {
         "name": "Kukkala Vidyasagar",
@@ -49108,7 +48663,8 @@
         "votes": 3723,
         "voteShare": 2.17,
         "marginToWinner": 101946,
-        "marginToFirstRunnerUp": 54914
+        "marginToFirstRunnerUp": 54914,
+        "age": 57
       }
     },
     {
@@ -49821,7 +49377,8 @@
         "votes": 4887,
         "voteShare": 2.39,
         "marginToWinner": 125147,
-        "marginToFirstRunnerUp": 56261
+        "marginToFirstRunnerUp": 56261,
+        "age": 61
       }
     },
     {
@@ -49905,14 +49462,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/d75385ca479140cee0b8c62fc52ecf7522f2065a.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=116",
-        "age": 53,
-        "education": "8th Pass",
-        "profession": "Business",
-        "criminalCases": 17,
-        "totalAssets": 948083407,
-        "totalLiabilities": 311836870
+        "age": 53
       },
       "secondRunnerUp": {
         "name": "Chigurupati Baburao",
@@ -49997,14 +49547,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/d75385ca479140cee0b8c62fc52ecf7522f2065a.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=116",
-        "age": 48,
-        "education": "8th Pass",
-        "profession": "Business",
-        "criminalCases": 17,
-        "totalAssets": 948083407,
-        "totalLiabilities": 311836870
+        "age": 48
       },
       "firstRunnerUp": {
         "name": "Gowtham Reddy Punuru",
@@ -50289,7 +49832,8 @@
         "votes": 2765,
         "voteShare": 1.41,
         "marginToWinner": 116076,
-        "marginToFirstRunnerUp": 66436
+        "marginToFirstRunnerUp": 66436,
+        "age": 27
       }
     },
     {
@@ -50335,13 +49879,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/4fec60961c460f62586b9e99266ad4ed07155821.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=88",
-        "age": 62,
-        "education": "Post Graduate",
-        "profession": "Business",
-        "criminalCases": 16,
-        "totalAssets": 167280052
+        "age": 62
       },
       "firstRunnerUp": {
         "name": "Boppana Bhava Kumar",
@@ -50464,13 +50002,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/4fec60961c460f62586b9e99266ad4ed07155821.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=88",
-        "age": 57,
-        "education": "Post Graduate",
-        "profession": "Business",
-        "criminalCases": 16,
-        "totalAssets": 167280052
+        "age": 57
       },
       "firstRunnerUp": {
         "name": "Vangaveeti Radhakrishnan",
@@ -50670,13 +50202,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/4fec60961c460f62586b9e99266ad4ed07155821.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=88",
-        "age": 53,
-        "education": "Post Graduate",
-        "profession": "Business",
-        "criminalCases": 16,
-        "totalAssets": 167280052
+        "age": 53
       }
     },
     {
@@ -51001,7 +50527,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 39
       },
       "secondRunnerUp": {
         "name": "Kiran Borra",
@@ -51009,7 +50535,8 @@
         "votes": 4652,
         "voteShare": 1.92,
         "marginToWinner": 132686,
-        "marginToFirstRunnerUp": 89857
+        "marginToFirstRunnerUp": 89857,
+        "age": 54
       }
     },
     {
@@ -51718,7 +51245,8 @@
         "votes": 2148,
         "voteShare": 1.18,
         "marginToWinner": 100053,
-        "marginToFirstRunnerUp": 72658
+        "marginToFirstRunnerUp": 72658,
+        "age": 35
       }
     },
     {
@@ -51802,14 +51330,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/2b0a993543dd7ee4505261ce9c2f776e8b09b94e.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=343",
-        "age": 37,
-        "education": "Graduate Professional",
-        "profession": "House wife/Ex M.L.A",
-        "criminalCases": 21,
-        "totalAssets": 21432000,
-        "totalLiabilities": 1170334
+        "age": 37
       },
       "secondRunnerUp": {
         "name": "Batchalakoor Pushpa Raju",
@@ -52437,7 +51958,8 @@
         "votes": 2527,
         "voteShare": 1.36,
         "marginToWinner": 95952,
-        "marginToFirstRunnerUp": 79975
+        "marginToFirstRunnerUp": 79975,
+        "age": 55
       }
     },
     {
@@ -53934,14 +53456,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/7f981be0c968a2e9fa729577ef15eb1a4a8d4410.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=61",
-        "age": 56,
-        "education": "Post Graduate",
-        "profession": "Pension as Ex- MLA, And PArtner In Sri Venkateshwara Gas Company",
-        "criminalCases": 19,
-        "totalAssets": 53704471,
-        "totalLiabilities": 2279411
+        "age": 56
       },
       "secondRunnerUp": {
         "name": "Neelam Ravi Kiran",
@@ -54656,14 +54171,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/2f8907ddb4a58d5704e22757c2aed0466b39b2ab.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=47",
-        "age": 36,
-        "education": "Post Graduate",
-        "profession": "Social Service (Politician)",
-        "criminalCases": 33,
-        "totalAssets": 5421767034,
-        "totalLiabilities": 184923996
+        "age": 36
       },
       "secondRunnerUp": {
         "name": "Muppalla Nageswara Rao",
@@ -55926,7 +55434,8 @@
         "party": "TDP",
         "votes": 94922,
         "voteShare": 54.92,
-        "age": 58
+        "age": 58,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=296"
       },
       "firstRunnerUp": {
         "name": "Ashok Babu Varikuti",
@@ -56028,14 +55537,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/bdc013c6ec810a8669775a797834c357cea0cbbd.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=296",
-        "age": 53,
-        "education": "Graduate Professional",
-        "profession": "Advocate",
-        "criminalCases": 22,
-        "totalAssets": 47436554,
-        "totalLiabilities": 2013543
+        "age": 53
       },
       "secondRunnerUp": {
         "name": "Appikatla Bharat Bhushan",
@@ -56120,14 +55622,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/bdc013c6ec810a8669775a797834c357cea0cbbd.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=296",
-        "age": 48,
-        "education": "Graduate Professional",
-        "profession": "Advocate",
-        "criminalCases": 22,
-        "totalAssets": 47436554,
-        "totalLiabilities": 2013543
+        "age": 48
       },
       "firstRunnerUp": {
         "name": "Merugu. Nagarjuna",
@@ -56250,14 +55745,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/bdc013c6ec810a8669775a797834c357cea0cbbd.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=296",
-        "age": 43,
-        "education": "Graduate Professional",
-        "profession": "Advocate",
-        "criminalCases": 22,
-        "totalAssets": 47436554,
-        "totalLiabilities": 2013543
+        "age": 43
       },
       "firstRunnerUp": {
         "name": "Merugu Nagarjuna",
@@ -56640,7 +56128,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 52
       },
       "firstRunnerUp": {
         "name": "Evuru Ganesh",
@@ -56663,7 +56151,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 62
       },
       "secondRunnerUp": {
         "name": "Mopidevi Srinivas Rao",
@@ -57372,7 +56860,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 56
       },
       "secondRunnerUp": {
         "name": "Karumanchi Sunil Sundeep",
@@ -57380,7 +56868,8 @@
         "votes": 2188,
         "voteShare": 1.06,
         "marginToWinner": 121773,
-        "marginToFirstRunnerUp": 73661
+        "marginToFirstRunnerUp": 73661,
+        "age": 42
       }
     },
     {
@@ -57503,14 +56992,7 @@
           "as": "জণপ",
           "ne": "जणप"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/52d454c736f3b53f245793146c91638dc44b2a03.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=802",
-        "age": 54,
-        "education": "Post Graduate",
-        "profession": "Consultation, Social Service",
-        "criminalCases": 0,
-        "totalAssets": 228955604,
-        "totalLiabilities": 44441091
+        "age": 54
       }
     },
     {
@@ -57633,14 +57115,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/52d454c736f3b53f245793146c91638dc44b2a03.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=802",
-        "age": 49,
-        "education": "Post Graduate",
-        "profession": "Consultation, Social Service",
-        "criminalCases": 0,
-        "totalAssets": 228955604,
-        "totalLiabilities": 44441091
+        "age": 49
       }
     },
     {
@@ -57686,14 +57161,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/52d454c736f3b53f245793146c91638dc44b2a03.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=802",
-        "age": 44,
-        "education": "Post Graduate",
-        "profession": "Consultation, Social Service",
-        "criminalCases": 0,
-        "totalAssets": 228955604,
-        "totalLiabilities": 44441091
+        "age": 44
       },
       "firstRunnerUp": {
         "name": "Rajendra Prasad Alapati",
@@ -58072,7 +57540,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 55
       },
       "firstRunnerUp": {
         "name": "Kona Raghupathi",
@@ -58095,7 +57563,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 64
       },
       "secondRunnerUp": {
         "name": "Ganta Anjibabu",
@@ -59530,7 +58998,8 @@
         "votes": 3719,
         "voteShare": 1.97,
         "marginToWinner": 112348,
-        "marginToFirstRunnerUp": 61198
+        "marginToFirstRunnerUp": 61198,
+        "age": 51
       }
     },
     {
@@ -59776,14 +59245,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/dd84373d36eda25cceedf504282c21fb27bbb732.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=283",
-        "age": 59,
-        "education": "Graduate",
-        "profession": "Social Service(Politician) and Business",
-        "criminalCases": 10,
-        "totalAssets": 421628052,
-        "totalLiabilities": 41208201
+        "age": 59
       }
     },
     {
@@ -59829,14 +59291,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/dd84373d36eda25cceedf504282c21fb27bbb732.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=283",
-        "age": 54,
-        "education": "Graduate",
-        "profession": "Social Service(Politician) and Business",
-        "criminalCases": 10,
-        "totalAssets": 421628052,
-        "totalLiabilities": 41208201
+        "age": 54
       },
       "firstRunnerUp": {
         "name": "Chukkapalli Ramesh",
@@ -59962,7 +59417,7 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=287",
-        "age": null,
+        "age": 44,
         "education": "Secondary School Certificate, Sarada Niketan (O) High School",
         "profession": "Business",
         "criminalCases": 0,
@@ -60384,7 +59839,8 @@
         "party": "TDP",
         "votes": 111062,
         "voteShare": 56.84,
-        "age": 65
+        "age": 65,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=312"
       },
       "firstRunnerUp": {
         "name": "Kavati Siva Naga Manohar Naidu",
@@ -60486,14 +59942,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/c2c331e20554c975ad94a828bc0a5263dbed54d9.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=312",
-        "age": 60,
-        "education": "Graduate",
-        "profession": "Business",
-        "criminalCases": 20,
-        "totalAssets": 947882298,
-        "totalLiabilities": 407478809
+        "age": 60
       },
       "secondRunnerUp": {
         "name": "Nageswara Rao Gade",
@@ -60578,14 +60027,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/c2c331e20554c975ad94a828bc0a5263dbed54d9.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=312",
-        "age": 56,
-        "education": "Graduate",
-        "profession": "Business",
-        "criminalCases": 20,
-        "totalAssets": 947882298,
-        "totalLiabilities": 407478809
+        "age": 56
       },
       "firstRunnerUp": {
         "name": "Marri Rajasekhar",
@@ -60708,14 +60150,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/c2c331e20554c975ad94a828bc0a5263dbed54d9.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=312",
-        "age": 51,
-        "education": "Graduate",
-        "profession": "Business",
-        "criminalCases": 20,
-        "totalAssets": 947882298,
-        "totalLiabilities": 407478809
+        "age": 51
       },
       "firstRunnerUp": {
         "name": "Marri Rajasekhar",
@@ -61117,7 +60552,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 55
       },
       "secondRunnerUp": {
         "name": "Shaik Mahaboob Basha",
@@ -61209,14 +60644,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/a09b491937bb59d0151182d944e19a2d45bca4cb.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=46",
-        "age": 59,
-        "education": "Post Graduate",
-        "profession": "Medical Practioner",
-        "criminalCases": 22,
-        "totalAssets": 423135331,
-        "totalLiabilities": 252989590
+        "age": 59
       },
       "secondRunnerUp": {
         "name": "Jilani Syed.",
@@ -61803,7 +61231,8 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": 69
+        "age": 69,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=283"
       },
       "firstRunnerUp": {
         "name": "Ambati Rambabu",
@@ -62534,7 +61963,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 68
       },
       "secondRunnerUp": {
         "name": "Chenna Srinivas Rao",
@@ -63921,7 +63350,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 60
       },
       "firstRunnerUp": {
         "name": "Pinnelli Ramakrishna Reddy",
@@ -63952,7 +63381,8 @@
         "votes": 2427,
         "voteShare": 1.1,
         "marginToWinner": 119986,
-        "marginToFirstRunnerUp": 86668
+        "marginToFirstRunnerUp": 86668,
+        "age": 38
       }
     },
     {
@@ -65865,14 +65295,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/ed3e9309eb9c18fe7e3b5573bcce7b46fbcb55b8.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=373",
-        "age": 41,
-        "education": "Post Graduate",
-        "profession": "Business",
-        "criminalCases": 16,
-        "totalAssets": 2958024437,
-        "totalLiabilities": 68720591
+        "age": 41
       },
       "firstRunnerUp": {
         "name": "Daggubati Venkateswara Rao",
@@ -65995,14 +65418,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/ed3e9309eb9c18fe7e3b5573bcce7b46fbcb55b8.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=373",
-        "age": 37,
-        "education": "Post Graduate",
-        "profession": "Business",
-        "criminalCases": 16,
-        "totalAssets": 2958024437,
-        "totalLiabilities": 68720591
+        "age": 37
       },
       "firstRunnerUp": {
         "name": "Gottipati Bharath Kumar",
@@ -66504,14 +65920,16 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/221e95b76cba033d102c9bb2868133cdabb5146f.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=86",
-        "age": 55,
-        "education": "Graduate Professional",
-        "profession": "Cultivation and Business",
-        "criminalCases": 19,
-        "totalAssets": 117987628,
-        "totalLiabilities": 10163320
+        "age": 50,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=91",
+        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/298e3690b823c6e3333b8aa47e2aa1471c810761.jpg",
+        "photoSourceUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=91",
+        "photoVerified": true,
+        "photoSourceYear": 2024,
+        "totalAssets": 363345521,
+        "totalLiabilities": 7080426943.44,
+        "criminalCases": 8,
+        "education": "12th Pass"
       },
       "firstRunnerUp": {
         "name": "Panem Chinna Hanimi Reddy",
@@ -66588,14 +66006,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/221e95b76cba033d102c9bb2868133cdabb5146f.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=86",
-        "age": 45,
-        "education": "Graduate Professional",
-        "profession": "Cultivation and Business",
-        "criminalCases": 19,
-        "totalAssets": 117987628,
-        "totalLiabilities": 10163320
+        "age": 45
       },
       "firstRunnerUp": {
         "name": "Bachina Chenchu Garataiah",
@@ -66841,14 +66252,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/221e95b76cba033d102c9bb2868133cdabb5146f.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=86",
-        "age": 33,
-        "education": "Graduate Professional",
-        "profession": "Cultivation and Business",
-        "criminalCases": 19,
-        "totalAssets": 117987628,
-        "totalLiabilities": 10163320
+        "age": 33
       },
       "firstRunnerUp": {
         "name": "Karanam Bala Rama Krishna Murthy",
@@ -67250,7 +66654,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 44
       },
       "secondRunnerUp": {
         "name": "Amanchi Krishna Mohan",
@@ -67258,7 +66662,8 @@
         "votes": 41859,
         "voteShare": 24.58,
         "marginToWinner": 30841,
-        "marginToFirstRunnerUp": 9857
+        "marginToFirstRunnerUp": 9857,
+        "age": 49
       }
     },
     {
@@ -67960,7 +67365,8 @@
         "votes": 3230,
         "voteShare": 1.7,
         "marginToWinner": 102527,
-        "marginToFirstRunnerUp": 72142
+        "marginToFirstRunnerUp": 72142,
+        "age": 38
       }
     },
     {
@@ -68044,14 +67450,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/d5a684e1e4a7df0f24aa116b367308fc25dcdaed.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=466",
-        "age": 51,
-        "education": "Graduate Professional",
-        "profession": "Social Service/Politician",
-        "criminalCases": 8,
-        "totalAssets": 242761804,
-        "totalLiabilities": 122628829
+        "age": 51
       },
       "secondRunnerUp": {
         "name": "Anjaiah Jala",
@@ -68174,14 +67573,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/d5a684e1e4a7df0f24aa116b367308fc25dcdaed.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=466",
-        "age": 46,
-        "education": "Graduate Professional",
-        "profession": "Social Service/Politician",
-        "criminalCases": 8,
-        "totalAssets": 242761804,
-        "totalLiabilities": 122628829
+        "age": 46
       },
       "secondRunnerUp": {
         "name": "Anjaiah Jala",
@@ -68687,7 +68079,8 @@
         "votes": 2067,
         "voteShare": 0.99,
         "marginToWinner": 116733,
-        "marginToFirstRunnerUp": 82707
+        "marginToFirstRunnerUp": 82707,
+        "age": 38
       }
     },
     {
@@ -68771,14 +68164,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/628335a1700173c95bfa41eadffad635820df03b.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=369",
-        "age": 44,
-        "education": "Graduate Professional",
-        "profession": "Politician, Business",
-        "criminalCases": 16,
-        "totalAssets": 1144032575,
-        "totalLiabilities": 333565231
+        "age": 44
       },
       "secondRunnerUp": {
         "name": "Sk. Reyaz",
@@ -68863,14 +68249,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/628335a1700173c95bfa41eadffad635820df03b.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=369",
-        "age": 37,
-        "education": "Graduate Professional",
-        "profession": "Politician, Business",
-        "criminalCases": 16,
-        "totalAssets": 1144032575,
-        "totalLiabilities": 333565231
+        "age": 37
       },
       "firstRunnerUp": {
         "name": "Balineni Srinivasareddy (Vasu)",
@@ -69373,7 +68752,7 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=367",
-        "age": null,
+        "age": 47,
         "education": "SSC (10th class) From Z.P.H.School (B) Kandukur Year 1990-1991",
         "profession": "Business & Cultivation",
         "criminalCases": 0,
@@ -69408,7 +68787,8 @@
         "votes": 2300,
         "voteShare": 1.11,
         "marginToWinner": 106873,
-        "marginToFirstRunnerUp": 88315
+        "marginToFirstRunnerUp": 88315,
+        "age": 64
       }
     },
     {
@@ -70102,7 +69482,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 59
       },
       "secondRunnerUp": {
         "name": "Pasumarthi Sudhakara Rao",
@@ -70110,7 +69490,8 @@
         "votes": 1666,
         "voteShare": 0.78,
         "marginToWinner": 115008,
-        "marginToFirstRunnerUp": 90252
+        "marginToFirstRunnerUp": 90252,
+        "age": 41
       }
     },
     {
@@ -70823,7 +70204,8 @@
         "votes": 2088,
         "voteShare": 1.09,
         "marginToWinner": 96917,
-        "marginToFirstRunnerUp": 82938
+        "marginToFirstRunnerUp": 82938,
+        "age": 54
       }
     },
     {
@@ -70907,14 +70289,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/e4049d0ab600ebb8a3b5c3dce7c29fe579fd5c86.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2647",
-        "age": 49,
-        "education": "12th Pass",
-        "profession": "Politician",
-        "criminalCases": 9,
-        "totalAssets": 45362497,
-        "totalLiabilities": 40000000
+        "age": 49
       },
       "secondRunnerUp": {
         "name": "Emmadi Kasinadh",
@@ -71037,14 +70412,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/e4049d0ab600ebb8a3b5c3dce7c29fe579fd5c86.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2647",
-        "age": 44,
-        "education": "12th Pass",
-        "profession": "Politician",
-        "criminalCases": 9,
-        "totalAssets": 45362497,
-        "totalLiabilities": 40000000
+        "age": 44
       },
       "secondRunnerUp": {
         "name": "Yeluri. Rama Chandra Reddy",
@@ -71129,14 +70497,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/e4049d0ab600ebb8a3b5c3dce7c29fe579fd5c86.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2647",
-        "age": 38,
-        "education": "12th Pass",
-        "profession": "Politician",
-        "criminalCases": 9,
-        "totalAssets": 45362497,
-        "totalLiabilities": 40000000
+        "age": 38
       },
       "firstRunnerUp": {
         "name": "Kunduru Pedda Kondareddy",
@@ -71630,12 +70991,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=157",
-        "age": 50,
-        "education": "Board of Intermediate Education, Sri Vivekananda Junior College, Giddalur in the year 1985",
-        "profession": "Business",
-        "criminalCases": 0,
-        "totalAssets": 109267921
+        "age": 50
       },
       "secondRunnerUp": {
         "name": "Nota",
@@ -71720,12 +71076,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=157",
-        "age": 45,
-        "education": "Board of Intermediate Education, Sri Vivekananda Junior College, Giddalur in the year 1985",
-        "profession": "Business",
-        "criminalCases": 0,
-        "totalAssets": 109267921
+        "age": 45
       },
       "firstRunnerUp": {
         "name": "Anna Rambabu",
@@ -72258,7 +71609,8 @@
         "votes": 1838,
         "voteShare": 0.89,
         "marginToWinner": 105207,
-        "marginToFirstRunnerUp": 90603
+        "marginToFirstRunnerUp": 90603,
+        "age": 60
       }
     },
     {
@@ -72504,14 +71856,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/d41493f9b1276525b337129c734433e0f67693b2.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=326",
-        "age": 41,
-        "education": "Graduate Professional",
-        "profession": "Business and Politician",
-        "criminalCases": 5,
-        "totalAssets": 180088894,
-        "totalLiabilities": 68913536
+        "age": 41
       }
     },
     {
@@ -72557,14 +71902,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/d41493f9b1276525b337129c734433e0f67693b2.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=326",
-        "age": 36,
-        "education": "Graduate Professional",
-        "profession": "Business and Politician",
-        "criminalCases": 5,
-        "totalAssets": 180088894,
-        "totalLiabilities": 68913536
+        "age": 36
       },
       "firstRunnerUp": {
         "name": "Sunkara Madhu Sudhana Rao",
@@ -73938,14 +73276,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/5aa27d223f087958d8f1b7ce65ab31885397a190.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=172",
-        "age": 62,
-        "education": "Graduate Professional",
-        "profession": "Agriculturist",
-        "criminalCases": 3,
-        "totalAssets": 262739405,
-        "totalLiabilities": 2958891
+        "age": 62
       }
     },
     {
@@ -73991,14 +73322,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/5aa27d223f087958d8f1b7ce65ab31885397a190.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=172",
-        "age": 56,
-        "education": "Graduate Professional",
-        "profession": "Agriculturist",
-        "criminalCases": 3,
-        "totalAssets": 262739405,
-        "totalLiabilities": 2958891
+        "age": 56
       },
       "firstRunnerUp": {
         "name": "Kommi Lakshmaiah Naidu",
@@ -74400,7 +73724,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 62
       },
       "secondRunnerUp": {
         "name": "Kiran Kumar Reddy Narapareddy",
@@ -74408,7 +73732,8 @@
         "votes": 3203,
         "voteShare": 1.49,
         "marginToWinner": 127420,
-        "marginToFirstRunnerUp": 72837
+        "marginToFirstRunnerUp": 72837,
+        "age": 42
       }
     },
     {
@@ -75117,7 +74442,8 @@
         "votes": 2038,
         "voteShare": 1.17,
         "marginToWinner": 118513,
-        "marginToFirstRunnerUp": 46024
+        "marginToFirstRunnerUp": 46024,
+        "age": 62
       }
     },
     {
@@ -75201,9 +74527,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=240",
-        "age": 62,
-        "criminalCases": 0
+        "age": 62
       },
       "secondRunnerUp": {
         "name": "Keathamreddy Vinod Reddy",
@@ -75622,14 +74946,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/464995e627de599eb9de8950668fe2e664f06e86.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=11",
-        "age": 54,
-        "education": "12th Pass",
-        "profession": "Real Estate",
-        "criminalCases": 8,
-        "totalAssets": 24514331,
-        "totalLiabilities": 1690213
+        "age": 54
       },
       "firstRunnerUp": {
         "name": "Abdul Aziz Shaik",
@@ -75752,14 +75069,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/464995e627de599eb9de8950668fe2e664f06e86.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=11",
-        "age": 48,
-        "education": "12th Pass",
-        "profession": "Real Estate",
-        "criminalCases": 8,
-        "totalAssets": 24514331,
-        "totalLiabilities": 1690213
+        "age": 48
       },
       "firstRunnerUp": {
         "name": "Sannapureddy.Suresh Reddy",
@@ -76030,7 +75340,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 59
       },
       "secondRunnerUp": {
         "name": "Chandrasekhar Poola",
@@ -76038,7 +75348,8 @@
         "votes": 1577,
         "voteShare": 0.81,
         "marginToWinner": 101701,
-        "marginToFirstRunnerUp": 85413
+        "marginToFirstRunnerUp": 85413,
+        "age": 58
       }
     },
     {
@@ -76122,14 +75433,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/5d434f91c957fafc35fc1b0801d415a1cf03ba30.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=361",
-        "age": 63,
-        "education": "12th Pass",
-        "profession": "EX Agriculture minister for the state of Andhra pradesh",
-        "criminalCases": 15,
-        "totalAssets": 110313167,
-        "totalLiabilities": 3080000
+        "age": 63
       },
       "secondRunnerUp": {
         "name": "Nota",
@@ -76252,14 +75556,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/5d434f91c957fafc35fc1b0801d415a1cf03ba30.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=361",
-        "age": 58,
-        "education": "12th Pass",
-        "profession": "EX Agriculture minister for the state of Andhra pradesh",
-        "criminalCases": 15,
-        "totalAssets": 110313167,
-        "totalLiabilities": 3080000
+        "age": 58
       },
       "secondRunnerUp": {
         "name": "Kanimala Pattabhiramaiah",
@@ -76382,14 +75679,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/5d434f91c957fafc35fc1b0801d415a1cf03ba30.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=361",
-        "age": 53,
-        "education": "12th Pass",
-        "profession": "EX Agriculture minister for the state of Andhra pradesh",
-        "criminalCases": 15,
-        "totalAssets": 110313167,
-        "totalLiabilities": 3080000
+        "age": 53
       },
       "secondRunnerUp": {
         "name": "Venkata Sesha Reddy Chittoor",
@@ -76700,7 +75990,8 @@
         "party": "TDP",
         "votes": 102675,
         "voteShare": 52.77,
-        "age": 55
+        "age": 55,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=236"
       },
       "firstRunnerUp": {
         "name": "Meriga Muralidhar",
@@ -76802,12 +76093,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=236",
-        "age": 50,
-        "education": "Ph.D in Adult Education - 2021, Sri Venkateswara University",
-        "profession": "Social worker",
-        "criminalCases": 0,
-        "totalAssets": 66559534
+        "age": 50
       },
       "secondRunnerUp": {
         "name": "Nota",
@@ -76892,12 +76178,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=236",
-        "age": 44,
-        "education": "Ph.D in Adult Education - 2021, Sri Venkateswara University",
-        "profession": "Social worker",
-        "criminalCases": 0,
-        "totalAssets": 66559534
+        "age": 44
       },
       "firstRunnerUp": {
         "name": "Dr.Bathala Radha Jyothsna Latha",
@@ -78116,7 +77397,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 62
       },
       "firstRunnerUp": {
         "name": "Nedurumalli Ramkumar Reddy",
@@ -78139,7 +77420,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 59
       },
       "secondRunnerUp": {
         "name": "Panta Srinivasulu",
@@ -78193,14 +77474,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/5aa27d223f087958d8f1b7ce65ab31885397a190.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=172",
-        "age": 67,
-        "education": "Graduate Professional",
-        "profession": "Agriculturist",
-        "criminalCases": 3,
-        "totalAssets": 262739405,
-        "totalLiabilities": 2958891
+        "age": 67
       },
       "firstRunnerUp": {
         "name": "Kurugondla Ramakrishna",
@@ -78826,7 +78100,7 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=241",
-        "age": null,
+        "age": 52,
         "education": "Bachelor of Technology (B.Tech) from Nagarjuna University, Guntur. Year of course Completed:1993",
         "profession": "Software Consultant and entering into Politics",
         "criminalCases": 0,
@@ -78853,7 +78127,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 66
       },
       "secondRunnerUp": {
         "name": "Somu Anil Kumar Reddy",
@@ -79532,13 +78806,8 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/LokSabha2024/b9746b1891427152de976222ea45243eb2c915d2.jpg",
-        "affidavitUrl": "https://www.myneta.info/loksabha2024/candidate.php?candidate_id=1575",
         "age": 51,
-        "education": "Post Graduate",
-        "profession": "Advocate",
-        "criminalCases": 9,
-        "totalAssets": 3862830
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=187"
       },
       "firstRunnerUp": {
         "name": "Bojja Roshanna",
@@ -80246,7 +79515,7 @@
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
         "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=21",
-        "age": null,
+        "age": 64,
         "criminalCases": 0
       },
       "firstRunnerUp": {
@@ -80972,7 +80241,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 52
       },
       "secondRunnerUp": {
         "name": "Tumman Kalyal Afzal Ali Khan",
@@ -82394,7 +81663,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 52
       },
       "secondRunnerUp": {
         "name": "Shaik Allabakash",
@@ -82402,7 +81671,8 @@
         "votes": 5571,
         "voteShare": 2.79,
         "marginToWinner": 90354,
-        "marginToFirstRunnerUp": 87859
+        "marginToFirstRunnerUp": 87859,
+        "age": 60
       }
     },
     {
@@ -82648,14 +81918,7 @@
           "as": "জসপ",
           "ne": "जसप"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/349cd565e922691588b313ddd93722c0fddecd1d.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=87",
-        "age": 34,
-        "education": "12th Pass",
-        "profession": "Business and Agriculturist",
-        "criminalCases": 19,
-        "totalAssets": 34439937,
-        "totalLiabilities": 8712939
+        "age": 34
       }
     },
     {
@@ -83164,14 +82427,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/d722bef05f938ee8b33bbbad19835bd5221c23ba.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=178",
-        "age": 46,
-        "education": "Graduate",
-        "profession": "Engaged in Politics & Public Service",
-        "criminalCases": 20,
-        "totalAssets": 7576503781,
-        "totalLiabilities": 370485457
+        "age": 46
       },
       "firstRunnerUp": {
         "name": "Satish Reddy Singa Reddy",
@@ -83294,14 +82550,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/d722bef05f938ee8b33bbbad19835bd5221c23ba.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=178",
-        "age": 42,
-        "education": "Graduate",
-        "profession": "Engaged in Politics & Public Service",
-        "criminalCases": 20,
-        "totalAssets": 7576503781,
-        "totalLiabilities": 370485457
+        "age": 42
       },
       "firstRunnerUp": {
         "name": "Venkata Satish Kumar Reddy Singareddy",
@@ -83826,7 +83075,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 66
       },
       "secondRunnerUp": {
         "name": "Chinnarigandla Bala Chennaiah",
@@ -83834,7 +83083,8 @@
         "votes": 2261,
         "voteShare": 1.31,
         "marginToWinner": 92946,
-        "marginToFirstRunnerUp": 67589
+        "marginToFirstRunnerUp": 67589,
+        "age": 53
       }
     },
     {
@@ -84712,12 +83962,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2",
-        "age": 56,
-        "education": "MSc From Kanpur University Kanpur In 1980",
-        "profession": "Agriculturist",
-        "criminalCases": 0,
-        "totalAssets": 58018824
+        "age": 56
       },
       "firstRunnerUp": {
         "name": "Ramasubbareddy Ponnapureddy.",
@@ -85249,7 +84494,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 58
       },
       "secondRunnerUp": {
         "name": "Shaik Poola Mohammed Nazeer",
@@ -85928,7 +85173,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 60
       },
       "firstRunnerUp": {
         "name": "Settipalli Raghurami Reddy",
@@ -86752,12 +85997,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=167",
-        "age": 31,
-        "education": "BBM, IIP College , Hyderabad University, 2006-2009",
-        "profession": "Business & Cultivation",
-        "criminalCases": 0,
-        "totalAssets": 127565258
+        "age": 31
       },
       "secondRunnerUp": {
         "name": "Chakali Pullaiah",
@@ -87351,7 +86591,8 @@
         "party": "YSRCP",
         "votes": 75314,
         "voteShare": 45.76,
-        "marginToWinner": 6385
+        "marginToWinner": 6385,
+        "age": 60
       },
       "secondRunnerUp": {
         "name": "Ismail.a.s",
@@ -87359,7 +86600,8 @@
         "votes": 3429,
         "voteShare": 2.08,
         "marginToWinner": 78270,
-        "marginToFirstRunnerUp": 71885
+        "marginToFirstRunnerUp": 71885,
+        "age": 65
       }
     },
     {
@@ -88520,7 +87762,8 @@
         "votes": 9022,
         "voteShare": 5.05,
         "marginToWinner": 82668,
-        "marginToFirstRunnerUp": 63792
+        "marginToFirstRunnerUp": 63792,
+        "age": 49
       }
     },
     {
@@ -88604,14 +87847,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/f8e7567c1ac1cb85551ae5c9d301cf52632b8415.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=357",
-        "age": 43,
-        "education": "Post Graduate",
-        "profession": "Business",
-        "criminalCases": 0,
-        "totalAssets": 2782795321,
-        "totalLiabilities": 193824896
+        "age": 43
       },
       "secondRunnerUp": {
         "name": "Teetla Shadrack",
@@ -89307,14 +88543,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/a1b528df21aba7e817b0740f027b28a4c52c5b53.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=60",
-        "age": 49,
-        "education": "Graduate",
-        "profession": "Politician, Ex- M.L.A, 138 Panyam Assembly Constituency, A.P.",
-        "criminalCases": 0,
-        "totalAssets": 108408300,
-        "totalLiabilities": 1248500
+        "age": 49
       },
       "secondRunnerUp": {
         "name": "Chintha Suresh Babu",
@@ -89399,14 +88628,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/a1b528df21aba7e817b0740f027b28a4c52c5b53.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=60",
-        "age": 44,
-        "education": "Graduate",
-        "profession": "Politician, Ex- M.L.A, 138 Panyam Assembly Constituency, A.P.",
-        "criminalCases": 0,
-        "totalAssets": 108408300,
-        "totalLiabilities": 1248500
+        "age": 44
       },
       "firstRunnerUp": {
         "name": "Katasani Rama Bhupal Reddy",
@@ -89915,7 +89137,8 @@
         "party": "YSRCP",
         "votes": 90742,
         "voteShare": 43.51,
-        "marginToWinner": 12333
+        "marginToWinner": 12333,
+        "age": 41
       },
       "secondRunnerUp": {
         "name": "Gopavaram Gokul Krishna Reddy",
@@ -89923,7 +89146,8 @@
         "votes": 6418,
         "voteShare": 3.08,
         "marginToWinner": 96657,
-        "marginToFirstRunnerUp": 84324
+        "marginToFirstRunnerUp": 84324,
+        "age": 49
       }
     },
     {
@@ -90666,13 +89890,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/Karnataka2023/4a3af9cc97aebeae0abe7eee472df2fd92d53cdc.jpg",
-        "affidavitUrl": "https://www.myneta.info/Karnataka2023/candidate.php?candidate_id=8917",
-        "age": 59,
-        "education": "10th Pass",
-        "profession": "Business & Agriculture",
-        "criminalCases": 14,
-        "totalAssets": 2465142443
+        "age": 59
       },
       "secondRunnerUp": {
         "name": "Putluru Hari Prasad Reddy",
@@ -91012,7 +90230,8 @@
         "party": "YSRCP",
         "votes": 87474,
         "voteShare": 46.01,
-        "marginToWinner": 6049
+        "marginToWinner": 6049,
+        "age": 53
       },
       "secondRunnerUp": {
         "name": "Dr. Garlapati. Maddulety Swamy",
@@ -91020,7 +90239,8 @@
         "votes": 3988,
         "voteShare": 2.1,
         "marginToWinner": 89535,
-        "marginToFirstRunnerUp": 83486
+        "marginToFirstRunnerUp": 83486,
+        "age": 46
       }
     },
     {
@@ -91691,7 +90911,8 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": 50
+        "age": 50,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=126"
       },
       "firstRunnerUp": {
         "name": "Kangati Sreedevi",
@@ -91793,14 +91014,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/392c692242de5b8d948dc84f87a6184b84dff5c4.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=126",
-        "age": 45,
-        "education": "Post Graduate",
-        "profession": "Business",
-        "criminalCases": 0,
-        "totalAssets": 102935037,
-        "totalLiabilities": 13926800
+        "age": 45
       },
       "secondRunnerUp": {
         "name": "Boya Kranthi Naidu",
@@ -92495,14 +91709,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/7fc7526fc7d46e9de488596c31887bf64ef0b584.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=925",
-        "age": 60,
-        "education": "Doctorate",
-        "profession": "Retired IAS Officer & Social Worker",
-        "criminalCases": 7,
-        "totalAssets": 85430970,
-        "totalLiabilities": 3262172
+        "age": 60
       },
       "secondRunnerUp": {
         "name": "Arekanti Jeevan Raj",
@@ -93100,7 +92307,8 @@
         "party": "YSRCP",
         "votes": 87252,
         "voteShare": 42.96,
-        "marginToWinner": 15837
+        "marginToWinner": 15837,
+        "age": 51
       },
       "secondRunnerUp": {
         "name": "M.khasim Vali",
@@ -93108,7 +92316,8 @@
         "votes": 7831,
         "voteShare": 3.86,
         "marginToWinner": 95258,
-        "marginToFirstRunnerUp": 79421
+        "marginToFirstRunnerUp": 79421,
+        "age": 56
       }
     },
     {
@@ -93192,14 +92401,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/d494c94f25ec9ddc3d5573642948a7215a75ebf0.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=163",
-        "age": 42,
-        "education": "Graduate Professional",
-        "profession": "Doctor",
-        "criminalCases": 12,
-        "totalAssets": 64650653,
-        "totalLiabilities": 15416752
+        "age": 42
       },
       "secondRunnerUp": {
         "name": "K.R. Murahari Reddy",
@@ -93284,14 +92486,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/d494c94f25ec9ddc3d5573642948a7215a75ebf0.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=163",
-        "age": 32,
-        "education": "Graduate Professional",
-        "profession": "Doctor",
-        "criminalCases": 12,
-        "totalAssets": 64650653,
-        "totalLiabilities": 15416752
+        "age": 32
       },
       "firstRunnerUp": {
         "name": "K.Jagan Mohan Reddy",
@@ -93830,7 +93025,8 @@
         "votes": 4660,
         "voteShare": 2.64,
         "marginToWinner": 83002,
-        "marginToFirstRunnerUp": 70197
+        "marginToFirstRunnerUp": 70197,
+        "age": 44
       }
     },
     {
@@ -93876,13 +93072,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/andhrapradesh2024/e1b33f850dca02c6a7414cbf9fa8b5a996a09d75.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=175",
-        "age": 55,
-        "education": "10th Pass",
-        "profession": "Agriculturist",
-        "criminalCases": 3,
-        "totalAssets": 22964408
+        "age": 55
       },
       "firstRunnerUp": {
         "name": "Palakurthi Thikka Reddy",
@@ -94005,13 +93195,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/andhrapradesh2024/e1b33f850dca02c6a7414cbf9fa8b5a996a09d75.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=175",
-        "age": 49,
-        "education": "10th Pass",
-        "profession": "Agriculturist",
-        "criminalCases": 3,
-        "totalAssets": 22964408
+        "age": 49
       },
       "firstRunnerUp": {
         "name": "Palakurthi Thikkareddy",
@@ -94134,13 +93318,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/andhrapradesh2024/e1b33f850dca02c6a7414cbf9fa8b5a996a09d75.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=175",
-        "age": 45,
-        "education": "10th Pass",
-        "profession": "Agriculturist",
-        "criminalCases": 3,
-        "totalAssets": 22964408
+        "age": 45
       },
       "firstRunnerUp": {
         "name": "Dalavai Ramaiah",
@@ -94272,7 +93450,8 @@
         "party": "YSRCP",
         "votes": 71765,
         "voteShare": 40.74,
-        "marginToWinner": 18164
+        "marginToWinner": 18164,
+        "age": 61
       },
       "secondRunnerUp": {
         "name": "G. Ramesh Yadav",
@@ -94280,7 +93459,8 @@
         "votes": 7622,
         "voteShare": 4.33,
         "marginToWinner": 82307,
-        "marginToFirstRunnerUp": 64143
+        "marginToFirstRunnerUp": 64143,
+        "age": 43
       }
     },
     {
@@ -94974,7 +94154,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 59
       },
       "secondRunnerUp": {
         "name": "Naveen Kishor Arakatla",
@@ -95683,7 +94863,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 70
       },
       "secondRunnerUp": {
         "name": "M. B. Chinnapayya",
@@ -95775,14 +94955,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/25a4affdc6ffa98ca9cfb829381d087957d49059.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=242",
-        "age": 55,
-        "education": "Post Graduate",
-        "profession": "Agriculture",
-        "criminalCases": 7,
-        "totalAssets": 78506817,
-        "totalLiabilities": 13987780
+        "age": 55
       },
       "secondRunnerUp": {
         "name": "Nota",
@@ -95867,14 +95040,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/25a4affdc6ffa98ca9cfb829381d087957d49059.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=242",
-        "age": 49,
-        "education": "Post Graduate",
-        "profession": "Agriculture",
-        "criminalCases": 7,
-        "totalAssets": 78506817,
-        "totalLiabilities": 13987780
+        "age": 49
       },
       "firstRunnerUp": {
         "name": "Kapu Ramachandra Reddy",
@@ -96346,7 +95512,8 @@
         "party": "TDP",
         "votes": 102046,
         "voteShare": 52.46,
-        "age": 59
+        "age": 59,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=14"
       },
       "firstRunnerUp": {
         "name": "Y. Visweswara Reddy",
@@ -96410,14 +95577,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/c92820367f6e2574923724897c938b190d54c0de.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=14",
-        "age": 55,
-        "education": "Others",
-        "profession": "Member of Legislative Assembly",
-        "criminalCases": 2,
-        "totalAssets": 358738645,
-        "totalLiabilities": 87149637
+        "age": 55
       },
       "firstRunnerUp": {
         "name": "Y.Visweswara Reddy",
@@ -96578,14 +95738,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/c92820367f6e2574923724897c938b190d54c0de.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=14",
-        "age": 48,
-        "education": "Others",
-        "profession": "Member of Legislative Assembly",
-        "criminalCases": 2,
-        "totalAssets": 358738645,
-        "totalLiabilities": 87149637
+        "age": 48
       },
       "secondRunnerUp": {
         "name": "Vasikeri Siva Prasad",
@@ -96670,14 +95823,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/c92820367f6e2574923724897c938b190d54c0de.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=14",
-        "age": 44,
-        "education": "Others",
-        "profession": "Member of Legislative Assembly",
-        "criminalCases": 2,
-        "totalAssets": 358738645,
-        "totalLiabilities": 87149637
+        "age": 44
       },
       "firstRunnerUp": {
         "name": "Y Visweswara Reddy",
@@ -98189,7 +97335,8 @@
         "party": "TDP",
         "votes": 102957,
         "voteShare": 49.44,
-        "age": 34
+        "age": 34,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=35"
       },
       "firstRunnerUp": {
         "name": "M.veeranjaneyulu",
@@ -98291,14 +97438,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/b0c4aa5510f2e6a953556a844ddcaab263d7ad07.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=35",
-        "age": 29,
-        "education": "Post Graduate",
-        "profession": "Social Worker",
-        "criminalCases": 0,
-        "totalAssets": 10435704,
-        "totalLiabilities": 2259600
+        "age": 29
       },
       "secondRunnerUp": {
         "name": "Nota",
@@ -98896,7 +98036,8 @@
         "party": "YSRCP",
         "votes": 80311,
         "voteShare": 42.36,
-        "marginToWinner": 23023
+        "marginToWinner": 23023,
+        "age": 67
       },
       "secondRunnerUp": {
         "name": "C. Jaffer",
@@ -98904,7 +98045,8 @@
         "votes": 2838,
         "voteShare": 1.5,
         "marginToWinner": 100496,
-        "marginToFirstRunnerUp": 77473
+        "marginToFirstRunnerUp": 77473,
+        "age": 65
       }
     },
     {
@@ -99351,7 +98493,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 53
       },
       "secondRunnerUp": {
         "name": "P. Rambhupal Reddy",
@@ -100053,7 +99195,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 51
       },
       "secondRunnerUp": {
         "name": "Adi Andhra Sankaraiah",
@@ -100230,13 +99372,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/967f383031694048fb1e1b1419c384229fda1ba4.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=248",
-        "age": 43,
-        "education": "8th Pass",
-        "profession": "Agriculture",
-        "criminalCases": 6,
-        "totalAssets": 339848875
+        "age": 43
       },
       "firstRunnerUp": {
         "name": "Thopudurthy Prakash Reddy",
@@ -100359,13 +99495,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/967f383031694048fb1e1b1419c384229fda1ba4.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=248",
-        "age": 39,
-        "education": "8th Pass",
-        "profession": "Agriculture",
-        "criminalCases": 6,
-        "totalAssets": 339848875
+        "age": 39
       },
       "firstRunnerUp": {
         "name": "Thopudurthi Prakash Reddy",
@@ -100490,7 +99620,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 42
       },
       "firstRunnerUp": {
         "name": "Erra Lakkappa",
@@ -100767,14 +99897,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/LokSabha2024/9bda6be8191c3507657cbc1146928ceb16d39cdf.jpg",
-        "affidavitUrl": "https://www.myneta.info/loksabha2024/candidate.php?candidate_id=1881",
-        "age": 48,
-        "education": "Graduate Professional",
-        "profession": "Doctor,Shri Sai Krishna Charitable Trust Bangalore Managing Trust",
-        "criminalCases": 4,
-        "totalAssets": 334163156,
-        "totalLiabilities": 203520949
+        "age": 48
       }
     },
     {
@@ -100820,14 +99943,7 @@
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/LokSabha2024/9bda6be8191c3507657cbc1146928ceb16d39cdf.jpg",
-        "affidavitUrl": "https://www.myneta.info/loksabha2024/candidate.php?candidate_id=1881",
-        "age": 43,
-        "education": "Graduate Professional",
-        "profession": "Doctor,Shri Sai Krishna Charitable Trust Bangalore Managing Trust",
-        "criminalCases": 4,
-        "totalAssets": 334163156,
-        "totalLiabilities": 203520949
+        "age": 43
       },
       "firstRunnerUp": {
         "name": "K Eranna",
@@ -101211,7 +100327,7 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=71",
-        "age": null,
+        "age": 63,
         "education": "Bachelors Of Arts(B.A) , Nizam College, Osmaniya University, Hyderabad, 1981",
         "profession": "Movie Artiste",
         "criminalCases": 0,
@@ -101292,12 +100408,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=71",
-        "age": 58,
-        "education": "Bachelors Of Arts(B.A) , Nizam College, Osmaniya University, Hyderabad, 1981",
-        "profession": "Movie Artiste",
-        "criminalCases": 0,
-        "totalAssets": 4829680954
+        "age": 58
       },
       "firstRunnerUp": {
         "name": "Shaik Mohammed Iqbal",
@@ -101420,14 +100531,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/471919c8ce45081d709d85bd5bb0ccec05c02f4e.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=71",
-        "age": 53,
-        "education": "Graduate",
-        "profession": "Movie Artiste",
-        "criminalCases": 0,
-        "totalAssets": 4829680954,
-        "totalLiabilities": 138326856
+        "age": 53
       },
       "firstRunnerUp": {
         "name": "B.Naveen Nischal",
@@ -102053,14 +101157,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/LokSabha2024/e7eb809636a45d5128ca3413c80b3b0d6061e78e.jpg",
-        "affidavitUrl": "https://www.myneta.info/loksabha2024/candidate.php?candidate_id=5109",
-        "age": 60,
-        "education": "Graduate",
-        "profession": "Agriculturist & Pension from the Government",
-        "criminalCases": 10,
-        "totalAssets": 168959895,
-        "totalLiabilities": 19905210
+        "age": 60
       },
       "secondRunnerUp": {
         "name": "Peddi Reddy Gari Varalakshmi",
@@ -102145,14 +101242,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/LokSabha2024/e7eb809636a45d5128ca3413c80b3b0d6061e78e.jpg",
-        "affidavitUrl": "https://www.myneta.info/loksabha2024/candidate.php?candidate_id=5109",
-        "age": 55,
-        "education": "Graduate",
-        "profession": "Agriculturist & Pension from the Government",
-        "criminalCases": 10,
-        "totalAssets": 168959895,
-        "totalLiabilities": 19905210
+        "age": 55
       },
       "firstRunnerUp": {
         "name": "Malagundla Sankaranarayana",
@@ -102275,14 +101365,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/LokSabha2024/e7eb809636a45d5128ca3413c80b3b0d6061e78e.jpg",
-        "affidavitUrl": "https://www.myneta.info/loksabha2024/candidate.php?candidate_id=5109",
-        "age": 49,
-        "education": "Graduate",
-        "profession": "Agriculturist & Pension from the Government",
-        "criminalCases": 10,
-        "totalAssets": 168959895,
-        "totalLiabilities": 19905210
+        "age": 49
       },
       "firstRunnerUp": {
         "name": "K T Sreedhar",
@@ -103853,7 +102936,8 @@
         "votes": 3314,
         "voteShare": 1.58,
         "marginToWinner": 100296,
-        "marginToFirstRunnerUp": 94031
+        "marginToFirstRunnerUp": 94031,
+        "age": 40
       }
     },
     {
@@ -103937,14 +103021,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/0a57084ed40f8486fa2f112561333e7a7eea9b4b.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=125",
-        "age": 52,
-        "education": "Graduate Professional",
-        "profession": "Business",
-        "criminalCases": 24,
-        "totalAssets": 36979598,
-        "totalLiabilities": 7969385
+        "age": 52
       },
       "secondRunnerUp": {
         "name": "K. Vajra Bhaskarareddy",
@@ -104067,14 +103144,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/0a57084ed40f8486fa2f112561333e7a7eea9b4b.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=125",
-        "age": 46,
-        "education": "Graduate Professional",
-        "profession": "Business",
-        "criminalCases": 24,
-        "totalAssets": 36979598,
-        "totalLiabilities": 7969385
+        "age": 46
       },
       "secondRunnerUp": {
         "name": "V.Sriramulu Naik",
@@ -104159,14 +103229,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/0a57084ed40f8486fa2f112561333e7a7eea9b4b.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=125",
-        "age": 41,
-        "education": "Graduate Professional",
-        "profession": "Business",
-        "criminalCases": 24,
-        "totalAssets": 36979598,
-        "totalLiabilities": 7969385
+        "age": 41
       },
       "firstRunnerUp": {
         "name": "Battala Venkataramana",
@@ -104568,7 +103631,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 48
       },
       "secondRunnerUp": {
         "name": "MN Chandra Sekhar Reddy",
@@ -105270,7 +104333,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 60
       },
       "secondRunnerUp": {
         "name": "Balireddy Somashekar Reddy",
@@ -105278,7 +104341,8 @@
         "votes": 3403,
         "voteShare": 1.76,
         "marginToWinner": 102179,
-        "marginToFirstRunnerUp": 77098
+        "marginToFirstRunnerUp": 77098,
+        "age": 44
       }
     },
     {
@@ -105362,14 +104426,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/a0d77884125c3e8cab914c512e34c20ae693e078.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=160",
-        "age": 53,
-        "education": "Graduate",
-        "profession": "Agriculture",
-        "criminalCases": 19,
-        "totalAssets": 174157032,
-        "totalLiabilities": 92223950
+        "age": 53
       },
       "secondRunnerUp": {
         "name": "Khatib Syed Agha Mohiuddin",
@@ -105492,14 +104549,7 @@
           "as": "জসপ",
           "ne": "जसप"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/a0d77884125c3e8cab914c512e34c20ae693e078.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=160",
-        "age": 48,
-        "education": "Graduate",
-        "profession": "Agriculture",
-        "criminalCases": 19,
-        "totalAssets": 174157032,
-        "totalLiabilities": 92223950
+        "age": 48
       },
       "secondRunnerUp": {
         "name": "Doctor K.Iqbal Ahmmed Khan",
@@ -105661,14 +104711,7 @@
           "as": "পরপ",
           "ne": "परप"
         },
-        "photoUrl": "https://www.myneta.info/images_candidate/AndhraPradesh2024/fb865f2dca78a4df0aca0dd70c19feb22a894131.jpg",
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=440",
-        "age": 46,
-        "education": "Doctorate",
-        "profession": "Member of Legislative Assembly & Agriculturalist",
-        "criminalCases": 0,
-        "totalAssets": 2354014889,
-        "totalLiabilities": 532562859
+        "age": 46
       }
     },
     {
@@ -106642,7 +105685,8 @@
         "party": "YSRCP",
         "votes": 100793,
         "voteShare": 48.07,
-        "age": 71
+        "age": 71,
+        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=440"
       },
       "firstRunnerUp": {
         "name": "Challa Ramachandra Reddy",
@@ -106721,12 +105765,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=440",
-        "age": 66,
-        "education": "Ma, Phd, Sri Venkateswara University 1975",
-        "profession": "Member of Legislative Assembly & Agriculturalist",
-        "criminalCases": 0,
-        "totalAssets": 2354014889
+        "age": 66
       },
       "firstRunnerUp": {
         "name": "N.Anesha Reddy",
@@ -107351,7 +106390,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 52
       },
       "firstRunnerUp": {
         "name": "Chevireddy Mohit Reddy",
@@ -108053,7 +107092,8 @@
         "votes": 938,
         "voteShare": 0.48,
         "marginToWinner": 123169,
-        "marginToFirstRunnerUp": 61213
+        "marginToFirstRunnerUp": 61213,
+        "age": 46
       }
     },
     {
@@ -110099,7 +109139,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 47
       },
       "firstRunnerUp": {
         "name": "R.K. Roja",
@@ -110122,7 +109162,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 52
       },
       "secondRunnerUp": {
         "name": "Pochareddy Rakesh Reddy",
@@ -111276,7 +110316,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 54
       },
       "secondRunnerUp": {
         "name": "G Tikaraam",
@@ -111978,7 +111018,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 54
       },
       "secondRunnerUp": {
         "name": "M. S. Babu",
@@ -111986,7 +111026,8 @@
         "votes": 2820,
         "voteShare": 1.45,
         "marginToWinner": 99317,
-        "marginToFirstRunnerUp": 83683
+        "marginToFirstRunnerUp": 83683,
+        "age": 48
       }
     },
     {
@@ -112438,7 +111479,8 @@
         "votes": 4015,
         "voteShare": 1.7,
         "marginToWinner": 119217,
-        "marginToFirstRunnerUp": 99095
+        "marginToFirstRunnerUp": 99095,
+        "age": 35
       }
     },
     {
@@ -113139,7 +112181,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 35
       },
       "secondRunnerUp": {
         "name": "A. Govindha Rajulu",
@@ -113147,7 +112189,8 @@
         "votes": 2574,
         "voteShare": 1.27,
         "marginToWinner": 119355,
-        "marginToFirstRunnerUp": 71349
+        "marginToFirstRunnerUp": 71349,
+        "age": 51
       }
     },
     {

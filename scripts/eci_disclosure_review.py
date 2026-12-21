@@ -22,14 +22,17 @@ def audit(output):
                     if match and url.hostname in ('www.myneta.info','myneta.info') and len(ids)==1 and ids[0].isdigit():
                         key=match[1].lower()+'/'+ids[0]
                         status='Year mismatch' if person.get('affidavitElectionYear',int(match[2]))!=year else 'Check identity and figures'
-                    rows.append([file.name[:2].upper(),seat,year,item.get('electionType',''),person.get('name'),link,key,status])
+                    elif file.name=='ts-podium.json' and year==2009 and url.hostname in ('www.myneta.info','myneta.info') and url.path.lower()=='/ap09/candidate.php' and len(ids)==1 and ids[0].isdigit():
+                        key='ap09/'+ids[0]
+                        status='Check identity and figures'
+                    rows.append([file.name[:2].upper(),seat,year,item.get('electionType',''),person.get('name'),link,key,status,person.get('photoUrl') or '',bool(person.get('photoVerified'))])
     counts=Counter(r[6] for r in rows if r[6] and r[7]=='Check identity and figures')
     for r in rows:
         if r[7]=='Check identity and figures' and counts[r[6]]>1:r[7]='Shared filing needs review'
     print(Counter(r[7] for r in rows))
     with output.open('w',encoding='utf-8-sig',newline='') as stream:
         writer=csv.writer(stream)
-        writer.writerow(['State','Archive seat','Year','Type if labelled','Name','Filing','Reference','Review'])
+        writer.writerow(['State','Archive seat','Year','Type if labelled','Name','Filing','Reference','Review','Portrait URL','Marked verified'])
         for row in rows:
             writer.writerow(["'"+v if isinstance(v,str) and v.startswith(('=','+','-','@')) else v for v in row])
 
