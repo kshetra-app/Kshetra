@@ -5686,7 +5686,7 @@
       "marginRunnerUp1ToRunnerUp2": 59876,
       "winner": {
         "name": "Jayakrishna Nimmaka",
-        "party": "JSP",
+        "party": "JnP",
         "votes": 75208,
         "voteShare": 50.69,
         "localizedNames": {
@@ -5705,7 +5705,7 @@
           "or": "ଣିମମକ ଜଯ କରିଶନ"
         },
         "localizedParties": {
-          "en": "JSP",
+          "en": "JnP",
           "te": "జసప",
           "hi": "जसप",
           "kn": "ಜಸಪ",
@@ -5719,7 +5719,7 @@
           "as": "জসপ",
           "ne": "जसप"
         },
-        "age": null
+        "age": 45
       },
       "firstRunnerUp": {
         "name": "Viswasarayi Kalavathi",
@@ -5752,7 +5752,9 @@
         "marginToWinner": 73167,
         "marginToFirstRunnerUp": 59876,
         "age": 30
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=8",
+      "historicalConstituencyNumber": 10
     },
     {
       "year": 2019,
@@ -10275,7 +10277,7 @@
       "marginWinnerToRunnerUp1": 39829,
       "winner": {
         "name": "Lokam Naga Madhavi",
-        "party": "JSP",
+        "party": "JnP",
         "votes": 109915,
         "voteShare": 57.75,
         "localizedNames": {
@@ -10294,7 +10296,7 @@
           "or": "ଲୋକମ ନଗ ମଧଵି"
         },
         "localizedParties": {
-          "en": "JSP",
+          "en": "JnP",
           "te": "జసప",
           "hi": "जसप",
           "kn": "ಜಸಪ",
@@ -10308,7 +10310,7 @@
           "as": "জসপ",
           "ne": "जसप"
         },
-        "age": null
+        "age": 55
       },
       "firstRunnerUp": {
         "name": "Appalanaidu Baddukonda",
@@ -10343,7 +10345,9 @@
         "age": 51
       },
       "marginWinnerToRunnerUp2": 108248,
-      "marginRunnerUp1ToRunnerUp2": 68419
+      "marginRunnerUp1ToRunnerUp2": 68419,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=13",
+      "historicalConstituencyNumber": 17
     },
     {
       "year": 2019,
@@ -18322,7 +18326,7 @@
       "marginRunnerUp1ToRunnerUp2": 63517,
       "winner": {
         "name": "Panchakarla Ramesh Babu",
-        "party": "JSP",
+        "party": "JnP",
         "votes": 149611,
         "voteShare": 65.01,
         "localizedNames": {
@@ -18341,7 +18345,7 @@
           "or": "ପଂଚକରଲ ରମେଶ ବବୁ"
         },
         "localizedParties": {
-          "en": "JSP",
+          "en": "JnP",
           "te": "జసప",
           "hi": "जसप",
           "kn": "ಜಸಪ",
@@ -18356,7 +18360,7 @@
           "ne": "जसप"
         },
         "affidavitUrl": "https://www.myneta.info/AndhraPradesh2024/candidate.php?candidate_id=2080",
-        "age": null,
+        "age": 60,
         "education": "B.A (Bachalor of Arts) - Political Science from Madurai University , Madurai in the year Nov.2011",
         "profession": "Self Politician",
         "criminalCases": 0,
@@ -18393,7 +18397,9 @@
         "marginToWinner": 145387,
         "marginToFirstRunnerUp": 63517,
         "age": 35
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=29",
+      "historicalConstituencyNumber": 31
     },
     {
       "year": 2019,
@@ -23221,9 +23227,10 @@
       "marginRunnerUp1ToRunnerUp2": 60009,
       "winner": {
         "name": "Pantam Venkateswara Rao (pantam Nanaji)",
-        "party": "JSP",
+        "party": "JnP",
         "votes": 134414,
-        "voteShare": 65.11
+        "voteShare": 65.11,
+        "age": 61
       },
       "firstRunnerUp": {
         "name": "Kurasala Kannababu",
@@ -23256,7 +23263,9 @@
         "marginToWinner": 132049,
         "marginToFirstRunnerUp": 60009,
         "age": 51
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=36",
+      "historicalConstituencyNumber": 38
     },
     {
       "year": 2019,
@@ -27631,7 +27640,7 @@
       "marginRunnerUp1ToRunnerUp2": 55068,
       "winner": {
         "name": "Deva Varaprasad",
-        "party": "JSP",
+        "party": "JnP",
         "votes": 95514,
         "voteShare": 60.13,
         "localizedNames": {
@@ -27650,7 +27659,7 @@
           "or": "ଡେଵ ଵରପରସଡ"
         },
         "localizedParties": {
-          "en": "JSP",
+          "en": "JnP",
           "te": "జసప",
           "hi": "जसप",
           "kn": "ಜಸಪ",
@@ -27704,7 +27713,9 @@
         "marginToWinner": 94079,
         "marginToFirstRunnerUp": 55068,
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=44",
+      "historicalConstituencyNumber": 45
     },
     {
       "year": 2019,
@@ -41213,7 +41224,7 @@
       "marginRunnerUp1ToRunnerUp2": 89707,
       "winner": {
         "name": "Chirri Balaraju",
-        "party": "JSP",
+        "party": "JnP",
         "votes": 101453,
         "voteShare": 46.33,
         "localizedNames": {
@@ -41232,7 +41243,7 @@
           "or": "ଚିରରି ବଲରଜୁ"
         },
         "localizedParties": {
-          "en": "JSP",
+          "en": "JnP",
           "te": "జసప",
           "hi": "जसप",
           "kn": "ಜಸಪ",
@@ -41286,7 +41297,9 @@
         "marginToWinner": 97642,
         "marginToFirstRunnerUp": 89707,
         "age": 44
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=68",
+      "historicalConstituencyNumber": 67
     },
     {
       "year": 2019,
@@ -56862,7 +56875,7 @@
       "marginRunnerUp1ToRunnerUp2": 73661,
       "winner": {
         "name": "Nadendla Manohar",
-        "party": "JSP",
+        "party": "JnP",
         "votes": 123961,
         "voteShare": 60.18,
         "localizedNames": {
@@ -56881,7 +56894,7 @@
           "or": "ନଡେଣଡଲ ମଂଓହର"
         },
         "localizedParties": {
-          "en": "JSP",
+          "en": "JnP",
           "te": "జసప",
           "hi": "जसप",
           "kn": "ಜಸಪ",
@@ -56935,7 +56948,9 @@
         "marginToWinner": 121773,
         "marginToFirstRunnerUp": 73661,
         "age": 42
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=96",
+      "historicalConstituencyNumber": 91
     },
     {
       "year": 2019,
@@ -83839,8 +83854,8 @@
       "totalValidVotes": 203879,
       "constituencyName": "Jammalamadugu",
       "marginWinnerToRunnerUp1": 51641,
-      "marginWinnerToRunnerUp2": 122745,
-      "marginRunnerUp1ToRunnerUp2": 71104,
+      "marginWinnerToRunnerUp2": 123967,
+      "marginRunnerUp1ToRunnerUp2": 72326,
       "winner": {
         "name": "Mule Sudheer Reddy",
         "party": "YSRCP",
@@ -83917,44 +83932,17 @@
         "age": 57
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 2260,
-        "voteShare": 1.11,
-        "marginToWinner": 122745,
-        "marginToFirstRunnerUp": 71104,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "Arigela Chinnagari Vinay Kumar",
+        "party": "JnP",
+        "age": 30,
+        "votes": 1038,
+        "voteShare": 0.51,
+        "marginToWinner": 123967,
+        "marginToFirstRunnerUp": 72326
+      },
+      "notaVotes": 2260,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=47",
+      "historicalConstituencyNumber": 131
     },
     {
       "year": 2014,
@@ -93104,8 +93092,8 @@
       "totalValidVotes": 159345,
       "constituencyName": "Mantralayam",
       "marginWinnerToRunnerUp1": 23879,
-      "marginWinnerToRunnerUp2": 83980,
-      "marginRunnerUp1ToRunnerUp2": 60101,
+      "marginWinnerToRunnerUp2": 84984,
+      "marginRunnerUp1ToRunnerUp2": 61105,
       "winner": {
         "name": "Y. Balanagi Reddy",
         "party": "YSRCP",
@@ -93182,44 +93170,17 @@
         "age": 52
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 2916,
-        "voteShare": 1.83,
-        "marginToWinner": 83980,
-        "marginToFirstRunnerUp": 60101,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "SHIVA PRAKASH REDDY A.D.",
+        "party": "INC",
+        "age": 26,
+        "votes": 1912,
+        "voteShare": 1.2,
+        "marginToWinner": 84984,
+        "marginToFirstRunnerUp": 61105
+      },
+      "notaVotes": 2916,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=52",
+      "historicalConstituencyNumber": 145
     },
     {
       "year": 2014,

@@ -2642,7 +2642,7 @@
       },
       "secondRunnerUp": {
         "name": "Diwakar Rao Nadipelli",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 37989,
         "voteShare": 19.73,
         "marginToWinner": 67956,
@@ -2658,7 +2658,9 @@
         "profession": "Agriculture",
         "selfImmovableAssets": 49250000,
         "spouseImmovableAssets": 29000000
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=2",
+      "historicalConstituencyNumber": 4
     },
     {
       "year": 2018,
@@ -3308,7 +3310,7 @@
       "marginRunnerUp1ToRunnerUp2": 43773,
       "winner": {
         "name": "Kova Laxmi",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 83052,
         "voteShare": 44.97,
         "localizedNames": {
@@ -3406,7 +3408,9 @@
         "criminalCases": 0,
         "education": "SSC",
         "age": 40
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=2",
+      "historicalConstituencyNumber": 5
     },
     {
       "year": 2018,
@@ -4763,7 +4767,7 @@
       },
       "firstRunnerUp": {
         "name": "Johnson Naik Bhukya",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 54168,
         "voteShare": 31.09,
         "marginToWinner": 4702,
@@ -4854,7 +4858,9 @@
             "status": "convicted"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=3",
+      "historicalConstituencyNumber": 6
     },
     {
       "year": 2018,
@@ -6420,7 +6426,7 @@
       "marginRunnerUp1ToRunnerUp2": 21195,
       "winner": {
         "name": "Anil Jadhav",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 76792,
         "voteShare": 44.13,
         "localizedNames": {
@@ -7190,7 +7196,9 @@
         "profession": "Farmer (Agriculture)",
         "selfImmovableAssets": 2000000,
         "spouseImmovableAssets": 4200000
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=4",
+      "historicalConstituencyNumber": 8
     },
     {
       "year": 2018,
@@ -7984,7 +7992,7 @@
       },
       "firstRunnerUp": {
         "name": "Allola Indrakaran Reddy",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 55697,
         "voteShare": 28.28,
         "marginToWinner": 50703,
@@ -8033,7 +8041,9 @@
         "profession": "Business & Politics",
         "selfImmovableAssets": 48053375,
         "spouseImmovableAssets": 10507539
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=4",
+      "historicalConstituencyNumber": 9
     },
     {
       "year": 2018,
@@ -13546,7 +13556,7 @@
       },
       "firstRunnerUp": {
         "name": "Kalvakuntla Chandrashekar Rao",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 59911,
         "voteShare": 31.06,
         "marginToWinner": 6741,
@@ -14540,7 +14550,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=7",
+      "historicalConstituencyNumber": 16
     },
     {
       "year": 2018,
@@ -19120,7 +19132,7 @@
       },
       "firstRunnerUp": {
         "name": "Koppula Eshwar",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 69354,
         "voteShare": 38.17,
         "marginToWinner": 22039,
@@ -19181,7 +19193,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=11",
+      "historicalConstituencyNumber": 22
     },
     {
       "year": 2018,
@@ -20858,7 +20872,7 @@
       },
       "secondRunnerUp": {
         "name": "T.Nagarjun",
-        "party": "SWFB",
+        "party": "SMFB",
         "votes": 5457,
         "voteShare": 3.09,
         "marginToWinner": 83588,
@@ -20879,7 +20893,7 @@
           "or": "ଟ.ନଗରଜୁଣ"
         },
         "localizedParties": {
-          "en": "SWFB",
+          "en": "SMFB",
           "te": "సవఫ఼బ",
           "hi": "सवफ़ब",
           "kn": "ಸವಫ಼ಬ",
@@ -20892,8 +20906,11 @@
           "or": "ସଵଫ଼ବ",
           "as": "স঵ফ়ব",
           "ne": "सवफ़ब"
-        }
-      }
+        },
+        "age": 25
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIlawqC%2FG1KK5mTV5qUEOpwpQ8WobnEcYOGn4rifCt9HNhRfnJuU3TXESp2QA82LN7nAbaOSgxbJtcY%2FM%2BwPyV7jQc%2FsJlstXOmSTdEuWNQmi#page=13",
+      "historicalConstituencyNumber": 24
     },
     {
       "year": 2014,
@@ -21560,7 +21577,7 @@
       },
       "firstRunnerUp": {
         "name": "Dasari Manohar Reddy",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 63780,
         "voteShare": 30.67,
         "marginToWinner": 55108,
@@ -21635,7 +21652,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=13",
+      "historicalConstituencyNumber": 25
     },
     {
       "year": 2018,
@@ -22301,7 +22320,7 @@
       "marginRunnerUp1ToRunnerUp2": 48959,
       "winner": {
         "name": "Gangula Kamalakar",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 92179,
         "voteShare": 40.12,
         "localizedNames": {
@@ -23379,7 +23398,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=13",
+      "historicalConstituencyNumber": 26
     },
     {
       "year": 2018,
@@ -26560,7 +26581,7 @@
       },
       "firstRunnerUp": {
         "name": "Erupula Balakishan Rasamayi",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 64408,
         "voteShare": 34.66,
         "marginToWinner": 32365,
@@ -26586,7 +26607,8 @@
         "totalLiabilities": 10204394,
         "affidavitUrl": "https://www.myneta.info/Telangana2023/candidate.php?candidate_id=186",
         "criminalCases": 0,
-        "education": "Doctorate"
+        "education": "Doctorate",
+        "age": 58
       },
       "secondRunnerUp": {
         "name": "Arepally Mohan",
@@ -26626,7 +26648,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=15",
+      "historicalConstituencyNumber": 30
     },
     {
       "year": 2018,
@@ -26725,7 +26749,7 @@
       },
       "secondRunnerUp": {
         "name": "Prabhakar More",
-        "party": "SWFB",
+        "party": "SMFB",
         "votes": 13610,
         "voteShare": 7.87,
         "marginToWinner": 75387,
@@ -26746,7 +26770,7 @@
           "or": "ପରଭକର ମୋରେ"
         },
         "localizedParties": {
-          "en": "SWFB",
+          "en": "SMFB",
           "te": "సవఫ఼బ",
           "hi": "सवफ़ब",
           "kn": "ಸವಫ಼ಬ",
@@ -26759,8 +26783,11 @@
           "or": "ସଵଫ଼ବ",
           "as": "স঵ফ়ব",
           "ne": "सवफ़ब"
-        }
-      }
+        },
+        "age": 30
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIlawqC%2FG1KK5mTV5qUEOpwpQ8WobnEcYOGn4rifCt9HNhRfnJuU3TXESp2QA82LN7nAbaOSgxbJtcY%2FM%2BwPyV7jQc%2FsJlstXOmSTdEuWNQmi#page=17",
+      "historicalConstituencyNumber": 30
     },
     {
       "year": 2014,
@@ -27415,8 +27442,8 @@
       "totalValidVotes": 176675,
       "constituencyName": "Huzurabad",
       "marginWinnerToRunnerUp1": 43719,
-      "marginWinnerToRunnerUp2": 101973,
-      "marginRunnerUp1ToRunnerUp2": 58254,
+      "marginWinnerToRunnerUp2": 102180,
+      "marginRunnerUp1ToRunnerUp2": 58461,
       "winner": {
         "name": "Eatala Rajendar",
         "party": "TRS",
@@ -27513,43 +27540,17 @@
         "spouseImmovableAssets": 0
       },
       "secondRunnerUp": {
-        "name": "None of the Above",
-        "party": "NOTA",
-        "votes": 2867,
-        "voteShare": 1.62,
-        "marginToWinner": 101973,
-        "marginToFirstRunnerUp": 58254,
-        "localizedNames": {
-          "en": "None of the Above",
-          "hi": "णोणे ओफ़ ठे अबोवे",
-          "mr": "णोणे ओफ़ ठे अबोवे",
-          "ne": "णोणे ओफ़ ठे अबोवे",
-          "te": "ణోణే ఓఫ఼ ఠే అబోవే",
-          "kn": "ಣೋಣೇ ಓಫ಼ ಠೇ ಅಬೋವೇ",
-          "ta": "ணோணே ஓ஫஼ ஠ே அ஬ோவே",
-          "ml": "ണോണേ ഓഫ഼ ഠേ അബോവേ",
-          "bn": "ণোণে ওফ় ঠে অবো঵ে",
-          "as": "ণোণে ওফ় ঠে অবো঵ে",
-          "gu": "ણોણે ઓફ઼ ઠે અબોવે",
-          "pa": "ਣੋਣੇ ਓਫ਼ ਠੇ ਅਬੋਵੇ",
-          "or": "ଣୋଣେ ଓଫ଼ ଠେ ଅବୋଵେ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        }
-      }
+        "name": "BARIGE GATTAIAH YADAV",
+        "party": "IND",
+        "age": 43,
+        "votes": 2660,
+        "voteShare": 1.51,
+        "marginToWinner": 102180,
+        "marginToFirstRunnerUp": 58461
+      },
+      "notaVotes": 2867,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIlawqC%2FG1KK5mTV5qUEOpwpQ8WobnEcYOGn4rifCt9HNhRfnJuU3TXESp2QA82LN7nAbaOSgxbJtcY%2FM%2BwPyV7jQc%2FsJlstXOmSTdEuWNQmi#page=18",
+      "historicalConstituencyNumber": 31
     },
     {
       "year": 2014,
@@ -30309,7 +30310,7 @@
       },
       "firstRunnerUp": {
         "name": "Mahareddy Bhupal Reddy",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 84826,
         "voteShare": 43.72,
         "marginToWinner": 6547,
@@ -30390,7 +30391,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=18",
+      "historicalConstituencyNumber": 35
     },
     {
       "year": 2018,
@@ -39255,7 +39258,7 @@
       "marginRunnerUp1ToRunnerUp2": 36560,
       "winner": {
         "name": "Bandari Lakshma Reddy",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 132929,
         "voteShare": 48.33,
         "localizedNames": {
@@ -39340,7 +39343,9 @@
         "criminalCases": 9,
         "education": "Bachelor of Technology (Civil Engineering)",
         "age": 57
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=26",
+      "historicalConstituencyNumber": 47
     },
     {
       "year": 2018,
@@ -39912,7 +39917,7 @@
       },
       "firstRunnerUp": {
         "name": "Manchireddy Kishan Reddy",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 89806,
         "voteShare": 36.14,
         "marginToWinner": 36700,
@@ -40009,7 +40014,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=27",
+      "historicalConstituencyNumber": 48
     },
     {
       "year": 2018,
@@ -42694,7 +42701,7 @@
       "marginRunnerUp1ToRunnerUp2": 30632,
       "winner": {
         "name": "Arekapudi Gandhi",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 157332,
         "voteShare": 43.97,
         "localizedNames": {
@@ -42827,7 +42834,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=32",
+      "historicalConstituencyNumber": 52
     },
     {
       "year": 2018,
@@ -44913,7 +44922,7 @@
       },
       "firstRunnerUp": {
         "name": "Dr. Anand Methuku",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 73992,
         "voteShare": 42.46,
         "marginToWinner": 12893,
@@ -44945,7 +44954,9 @@
         "criminalCases": 1,
         "education": "Graduate Professional",
         "age": 41
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=33",
+      "historicalConstituencyNumber": 55
     },
     {
       "year": 2018,
@@ -45627,7 +45638,7 @@
       },
       "firstRunnerUp": {
         "name": "Pilot Rohith Reddy",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 78079,
         "voteShare": 44.56,
         "marginToWinner": 6583,
@@ -45653,7 +45664,8 @@
         "totalLiabilities": 26234882,
         "affidavitUrl": "https://www.myneta.info/Telangana2023/candidate.php?candidate_id=316",
         "criminalCases": 2,
-        "education": "Others"
+        "education": "Others",
+        "age": 39
       },
       "secondRunnerUp": {
         "name": "Nemuri Shanker Goud",
@@ -45674,7 +45686,9 @@
         "selfImmovableAssets": 30500000,
         "spouseImmovableAssets": 22450000,
         "affidavitDocumentUrl": "https://affidavit.eci.gov.in/show-profile/eyJpdiI6InFQd1U1c2NFb0h1TGovdXlVWjRuR2c9PSIsInZhbHVlIjoicTJvVE82aEhRQ3hKUXFuZy9aRlRRZz09IiwibWFjIjoiMTQwOWU1NTZlMTA5NDQwODIyNjAyNWI2NTkxZjEwYTI4MzUzNTdiMzJiZmNjYTBkMTkwNmU5MzM0OTEyOWYzOSIsInRhZyI6IiJ9/eyJpdiI6IlA0SW95N0szTmQ0N1dJN1VYQ2VVTHc9PSIsInZhbHVlIjoiQmNyQUZ0TU1kRmU0cXZydUIzQ0VMdz09IiwibWFjIjoiNjdhZGFiY2NiMTAxMmY0OTEyM2FlOTNiOTE4MWM2ZmM1OWM0YmJjMWE4YTYxNDhkMmZhMGQzNzZiY2RlM2RkYyIsInRhZyI6IiJ9/eyJpdiI6Im9BQ1N2WWxsbkcyOUlFN1FhU25HVEE9PSIsInZhbHVlIjoiMnlHcHVGam1ENVhyQjBEZ1ZySTBudz09IiwibWFjIjoiNjM4YTU4NzgwZmI4ODhiYjM5ZGMzOWQ2ZjAzMDRmYTE3OWE4YjYzODE2ZGViZmU3MDhjOTQ4NTgzODMwMTM0NCIsInRhZyI6IiJ9/eyJpdiI6Ik9iOHV6c1ZDaGRNRG9IdDZWQmc2VkE9PSIsInZhbHVlIjoiU2dqRStna1B1dVBiV1dzRXhObzJIdz09IiwibWFjIjoiMzY2MjkwODMzMjY4ZGJiODU4MGNmZmY5NGQ3NGFhMTViOWQ0NDdmMTBmMGFkNzI3YzkzNWE1ZjkzY2U4MTIxMyIsInRhZyI6IiJ9/eyJpdiI6IlVDRjlibnlCellrL0dKL24wYmUwd1E9PSIsInZhbHVlIjoibmltdUVvVGZ0SGd6ZWVoVXJhbitDQT09IiwibWFjIjoiYjlkOWZmODY1OGQ3MDJmZTQwNDQzNzIzMDYwZGM2MTkzM2M2NDE5OGVkYWM2OTcxMTNjZjM1ZWRiODU3OGY0NyIsInRhZyI6IiJ9"
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=34",
+      "historicalConstituencyNumber": 56
     },
     {
       "year": 2018,
@@ -47860,7 +47874,7 @@
       "marginRunnerUp1ToRunnerUp2": 31875,
       "winner": {
         "name": "Kaleru Venkatesh",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 74416,
         "voteShare": 50.8,
         "localizedNames": {
@@ -48022,7 +48036,9 @@
         "affidavitDocumentUrl": "https://affidavit.eci.gov.in/show-profile/eyJpdiI6IlJWdDkzWUVjVU1PNVhKSGxyMVhaY2c9PSIsInZhbHVlIjoiYlJaZTQrZlZEaGxWQVUzQkx5SGZzUT09IiwibWFjIjoiYjkyYzk1ZmYyZWViNjE0NDcwNzA5OWY5YjU0MTIwNzc1NDY0YjczNGIxYWEyYWViNWFhYzBiMWQ3NDU0ZTJkMiIsInRhZyI6IiJ9/eyJpdiI6IjE3NTg3cTJhM3lTeW9PajZOeDI5NHc9PSIsInZhbHVlIjoiTlFPRUlXUUxCOWU4RTlYaHk1NkxyUT09IiwibWFjIjoiMWM5ZTI3YmFiMTQyYTFlYTRkODBkMDVkZDk3NzVlYzM2OWYzNzk1NmQwYjVhN2E4ZTA4MGVjZWZmZjBkOTYxNCIsInRhZyI6IiJ9/eyJpdiI6IjZTZ0NVS3VndlNyaXdKZjhvWnNLZ0E9PSIsInZhbHVlIjoiSEd3RmV4NWR6ZGMyajRLOHByT08rUT09IiwibWFjIjoiYTg1OTc2NTNiMDZmZGZlNTc4ZWE1MDMyMTMyMTgyOTg4YzAzMWQ2MmUwYmNjOTgwM2M1OTI2Njc4OTE1ODc0MyIsInRhZyI6IiJ9/eyJpdiI6Imphem0vRTdPeU8xRFVPNVJ0Rk45S1E9PSIsInZhbHVlIjoiVnhQUHVyR2piYU9VcjB0WXhOd2JTZz09IiwibWFjIjoiNzJlMTRhZjQzMjZjYzcxNTZhMDkxNjRkZTcxOTFjMTBmYjA1NGRkNzQwMWNjYjlkYzI3MDQ4MWI3YTNjNDRjZiIsInRhZyI6IiJ9/eyJpdiI6IkY2TDNxOE83cG9JdU8rRVVOTHRzc2c9PSIsInZhbHVlIjoiVnArMXBSUi8xcXAvWS9WOVBsaTZKdz09IiwibWFjIjoiMGUyODBmNzg2M2RlYmZiY2ViZTNkNTEzMjRhNjJkNmU3ZGQ1MjQxMGFhZmI5ZTE5ZmE4OTg3MWI4MjQzN2Q3NiIsInRhZyI6IiJ9",
         "photoUrl": "https://suvidha.eci.gov.in/ac/public/uploads1/candprofile/E22/2023/AC/s29/DRRO-2023-20231108084828.jpg",
         "photoVerified": true
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=36",
+      "historicalConstituencyNumber": 59
     },
     {
       "year": 2018,
@@ -48634,7 +48650,7 @@
       "marginRunnerUp1ToRunnerUp2": 7264,
       "winner": {
         "name": "Danam Nagender",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 67368,
         "voteShare": 43.48,
         "localizedNames": {
@@ -48757,7 +48773,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=37",
+      "historicalConstituencyNumber": 60
     },
     {
       "year": 2018,
@@ -49512,7 +49530,7 @@
       "marginRunnerUp1ToRunnerUp2": 38346,
       "winner": {
         "name": "Maganti Gopinath",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 80549,
         "voteShare": 43.94,
         "localizedNames": {
@@ -49612,7 +49630,9 @@
         "criminalCases": 2,
         "education": "Intermediate",
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=38",
+      "historicalConstituencyNumber": 61
     },
     {
       "year": 2018,
@@ -50244,7 +50264,7 @@
       "marginRunnerUp1ToRunnerUp2": 8238,
       "winner": {
         "name": "Talasani Srinivas Yadav",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 72557,
         "voteShare": 56.57,
         "localizedNames": {
@@ -50339,7 +50359,9 @@
         "profession": "Author, Development Consultant, Researcher and Artist",
         "selfImmovableAssets": 334433500,
         "spouseImmovableAssets": 11000000
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=38",
+      "historicalConstituencyNumber": 62
     },
     {
       "year": 2018,
@@ -53395,7 +53417,7 @@
       },
       "firstRunnerUp": {
         "name": "Nandu Bilal",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 58725,
         "voteShare": 39.61,
         "marginToWinner": 21457,
@@ -53421,7 +53443,8 @@
         "totalLiabilities": 241056288,
         "affidavitUrl": "https://www.myneta.info/Telangana2023/candidate.php?candidate_id=146",
         "criminalCases": 1,
-        "education": "12th Pass"
+        "education": "12th Pass",
+        "age": 55
       },
       "secondRunnerUp": {
         "name": "Mogili Sunitha",
@@ -53439,7 +53462,9 @@
         "criminalCases": 6,
         "education": "Post Graduate",
         "age": 53
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=40",
+      "historicalConstituencyNumber": 65
     },
     {
       "year": 2018,
@@ -54964,7 +54989,7 @@
       },
       "firstRunnerUp": {
         "name": "Sitharam Reddy Muppi",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 18116,
         "voteShare": 11.78,
         "marginToWinner": 81660,
@@ -54990,7 +55015,8 @@
         "totalLiabilities": 0,
         "affidavitUrl": "https://www.myneta.info/Telangana2023/candidate.php?candidate_id=49",
         "criminalCases": 0,
-        "education": "10th Pass"
+        "education": "10th Pass",
+        "age": 54
       },
       "secondRunnerUp": {
         "name": "Kowdi Mahender",
@@ -55010,7 +55036,9 @@
         "profession": "Self Employed",
         "selfImmovableAssets": 7030500,
         "spouseImmovableAssets": 3458000
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=41",
+      "historicalConstituencyNumber": 67
     },
     {
       "year": 2018,
@@ -56446,7 +56474,7 @@
       },
       "firstRunnerUp": {
         "name": "Mir Inayath Ali Baqri",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 22426,
         "voteShare": 15.6,
         "marginToWinner": 67025,
@@ -56493,7 +56521,9 @@
         "criminalCases": 0,
         "education": "Post Graduate",
         "age": 36
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=43",
+      "historicalConstituencyNumber": 69
     },
     {
       "year": 2018,
@@ -58974,7 +59004,7 @@
       },
       "firstRunnerUp": {
         "name": "Patnam Narender Reddy",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 74897,
         "voteShare": 38.38,
         "marginToWinner": 32532,
@@ -59004,7 +59034,8 @@
         "totalAssets": 212431463,
         "totalLiabilities": 18049214,
         "criminalCases": 2,
-        "education": "Bachelor of Science (Agriculture)"
+        "education": "Bachelor of Science (Agriculture)",
+        "age": 53
       },
       "secondRunnerUp": {
         "name": "Bantu Ramesh",
@@ -59024,7 +59055,9 @@
         "profession": "Agriculture & Business",
         "selfImmovableAssets": 5200000,
         "spouseImmovableAssets": 1200000
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=44",
+      "historicalConstituencyNumber": 72
     },
     {
       "year": 2018,
@@ -59666,7 +59699,7 @@
       },
       "firstRunnerUp": {
         "name": "S.rajender Reddy",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 76757,
         "voteShare": 41.97,
         "marginToWinner": 7951,
@@ -59716,7 +59749,9 @@
         "criminalCases": 4,
         "education": "12th Pass",
         "age": 58
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=45",
+      "historicalConstituencyNumber": 73
     },
     {
       "year": 2018,
@@ -60212,7 +60247,7 @@
       },
       "firstRunnerUp": {
         "name": "V. Srinivas Goud",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 68489,
         "voteShare": 37.72,
         "marginToWinner": 18738,
@@ -60331,7 +60366,9 @@
         "profession": "Business",
         "selfImmovableAssets": 163576683,
         "spouseImmovableAssets": 0
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=45",
+      "historicalConstituencyNumber": 74
     },
     {
       "year": 2018,
@@ -65026,7 +65063,7 @@
       "marginRunnerUp1ToRunnerUp2": 67405,
       "winner": {
         "name": "Vijayudu",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 104060,
         "voteShare": 52.88,
         "localizedNames": {
@@ -65162,7 +65199,9 @@
         "profession": "SELF EMPLOYED",
         "selfImmovableAssets": 6900000,
         "spouseImmovableAssets": 6000000
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=48",
+      "historicalConstituencyNumber": 80
     },
     {
       "year": 2018,
@@ -65872,7 +65911,7 @@
       },
       "firstRunnerUp": {
         "name": "Marri Janardhan Reddy",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 81913,
         "voteShare": 44.37,
         "marginToWinner": 5248,
@@ -65929,7 +65968,9 @@
         "criminalCases": 4,
         "education": "10th Pass",
         "age": 50
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=48",
+      "historicalConstituencyNumber": 81
     },
     {
       "year": 2018,
@@ -66641,7 +66682,7 @@
       },
       "firstRunnerUp": {
         "name": "Guvvala Balaraju",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 66011,
         "voteShare": 33.74,
         "marginToWinner": 49326,
@@ -66701,7 +66742,9 @@
         "criminalCases": 3,
         "education": "10th Pass",
         "age": 54
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=49",
+      "historicalConstituencyNumber": 82
     },
     {
       "year": 2018,
@@ -68176,7 +68219,7 @@
       },
       "firstRunnerUp": {
         "name": "Anjaiah Yelganamoni",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 70689,
         "voteShare": 36.15,
         "marginToWinner": 7128,
@@ -68244,7 +68287,9 @@
           }
         ],
         "affidavitDocumentUrl": "https://affidavit.eci.gov.in/show-profile/eyJpdiI6Ilo2WE9XVGlmaU5yMkhXcmdwblFUWFE9PSIsInZhbHVlIjoibXZEdjUyZWlpSlMwRldmOVJRV0YzZz09IiwibWFjIjoiNjExNDk2ZGM1ZTQ3NjAyMDg3N2E4YmExZjUxMjBhMGRkZDVkNmNhYzJiNmQzMmVmZjMzMjk4YzM1M2IzOTgyNyIsInRhZyI6IiJ9/eyJpdiI6IjNXNXdaKzB6WTJ2eXZCUVRNUTJXREE9PSIsInZhbHVlIjoieE85ME4vS01LL3NvaWU1QnFBMGpZZz09IiwibWFjIjoiMzU0ODNhOWQwMzA4M2Q4YWU5ZGI4MTUyODliNTlkZjdjMzMxMTVkNmUzZmMxMWMxYThmMzgzMjdiNDk4NDYxMiIsInRhZyI6IiJ9/eyJpdiI6IjdRSG5oUFFGRVJxU0hORk1ZTzJOTkE9PSIsInZhbHVlIjoieUd0WHZoaTEzRW9RY2xyU3VhSThqUT09IiwibWFjIjoiMWE2ZTZmMTI2MzIxM2I4MDY2NGJhYzAwMzJmNGY3MGY4ZTY1ZDI3ZmVkYmU5ODBiOTNiNGNmNzBiYWZhZmNlYSIsInRhZyI6IiJ9/eyJpdiI6Imp3SVQ3Q1BTNkM2WXB4SUpiaERxNmc9PSIsInZhbHVlIjoiRUhLdVhOZDh5SjJMcWx3SnNucmR0dz09IiwibWFjIjoiYTE2ZGNhNjEzN2MwZjVhMDMxYjhlM2FlYTgwMzhiN2I2ZjdmZjcxMDI5ZjhkOWFlZTM2ZjZkMGY4NGUzNDQwNiIsInRhZyI6IiJ9/eyJpdiI6InB1WUVpT0pFRWFKKzcxRFNMWXhwaVE9PSIsInZhbHVlIjoia1UyTThnS1lKc09FNmU4M3U4WEVHQT09IiwibWFjIjoiZmZhOTE0MjZhZWJhYzQzZTE2YWNiMWFhMGQ5YmJmYmU0ZjEyNTlhYWU3YmMyMjk2MWI4OTI5NzNmYmFkMDY2MiIsInRhZyI6IiJ9"
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=50",
+      "historicalConstituencyNumber": 84
     },
     {
       "year": 2018,
@@ -68958,7 +69003,7 @@
       },
       "firstRunnerUp": {
         "name": "Beeram Harshavardhan Reddy",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 63678,
         "voteShare": 33.13,
         "marginToWinner": 29931,
@@ -69113,7 +69158,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=50",
+      "historicalConstituencyNumber": 85
     },
     {
       "year": 2018,
@@ -71470,7 +71517,7 @@
       },
       "firstRunnerUp": {
         "name": "Nallamothu Bhaskar Rao",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 65680,
         "voteShare": 33.9,
         "marginToWinner": 48782,
@@ -71532,7 +71579,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=52",
+      "historicalConstituencyNumber": 88
     },
     {
       "year": 2018,
@@ -73024,7 +73073,7 @@
       },
       "firstRunnerUp": {
         "name": "Bollam Mallaiah Yadav",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 67611,
         "voteShare": 32.35,
         "marginToWinner": 58172,
@@ -73113,7 +73162,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=53",
+      "historicalConstituencyNumber": 90
     },
     {
       "year": 2018,
@@ -74733,7 +74784,7 @@
       },
       "firstRunnerUp": {
         "name": "Kancharla Bhupal Reddy",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 53073,
         "voteShare": 26.01,
         "marginToWinner": 54332,
@@ -74852,7 +74903,9 @@
           }
         ],
         "affidavitDocumentUrl": "https://affidavit.eci.gov.in/show-profile/eyJpdiI6IngwMzErdEFLc2I5ckZnV2RDWVd3R0E9PSIsInZhbHVlIjoiQk5ua1NVVVF2bGJJZjYrbnV5U1ZyUT09IiwibWFjIjoiZGNmNjY3YTg0ZDk0MWE3YmJlMTE3MDJlNjJhNDAyZjk3Y2UwMDMwMjE0NDg5MDI2OWRjYzc4M2M5NmZkODk1NyIsInRhZyI6IiJ9/eyJpdiI6ImdIVERsQ2FDS2tIT3dxRU5QVmRiMUE9PSIsInZhbHVlIjoiQmhqeG13cUhwTEJjUXpYalBObm15dz09IiwibWFjIjoiZmRlZmQzMGQxZmFmN2EzZGQ0MjIzOGI0YTAxOWFmNzMyNmY5MmM3MTk0ZGViZWMxNmE5MDU2YmE2NmIzN2NiNSIsInRhZyI6IiJ9/eyJpdiI6IjRzWFlLbUJMM3FFdDhFSkJXSmNiSGc9PSIsInZhbHVlIjoibXZHUXNmR2FrMSthY2VHQVNvZ3Y4dz09IiwibWFjIjoiN2ViM2NmYWZlNTI1NDFiZmQ4NzA2ZDgzZWFkYjUyOTllODYyOWVlMGRmMzljOTNlNTk1MzMwOTNjYzE2NzViOCIsInRhZyI6IiJ9/eyJpdiI6ImI4aWZONDg0bGFkYitQTDlGM3NpQUE9PSIsInZhbHVlIjoiYWU1OHdSZ2QzTU9uMWNiamJIU1Mzdz09IiwibWFjIjoiOWZmNzAxY2I1NjJmZjYyZjk4YjIxMGZhZmNkNjgzODAxMjY1ZWM5NmMxM2NjM2MwYWJiYTE3M2Y1ZTBmMjZhNyIsInRhZyI6IiJ9/eyJpdiI6InlnejduSTlOQkdQZU5iZEJIdWpIWkE9PSIsInZhbHVlIjoiVWQxSWhTZS9QL0hDK3hWMGtSRXhhUT09IiwibWFjIjoiZTVjN2VjZjg4NjIzNzZkYWE1NzQ0Y2IwNTc4YTcxYzY2YjBjZTc5Y2I0OWUyZjgwOTcyZmUxMTRmNDQyM2VhYyIsInRhZyI6IiJ9"
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=55",
+      "historicalConstituencyNumber": 92
     },
     {
       "year": 2018,
@@ -76388,7 +76441,7 @@
       },
       "firstRunnerUp": {
         "name": "Pailla Shekar Reddy",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 76541,
         "voteShare": 39.04,
         "marginToWinner": 26201,
@@ -76454,7 +76507,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=57",
+      "historicalConstituencyNumber": 94
     },
     {
       "year": 2018,
@@ -77398,7 +77453,7 @@
       },
       "secondRunnerUp": {
         "name": "Dubba Ravi Kumar",
-        "party": "SWFB",
+        "party": "SMFB",
         "votes": 10383,
         "voteShare": 5.13,
         "marginToWinner": 83316,
@@ -77419,7 +77474,7 @@
           "or": "ଡୁବବ ରଵି କୁମର"
         },
         "localizedParties": {
-          "en": "SWFB",
+          "en": "SMFB",
           "te": "సవఫ఼బ",
           "hi": "सवफ़ब",
           "kn": "ಸವಫ಼ಬ",
@@ -77432,8 +77487,11 @@
           "or": "ସଵଫ଼ବ",
           "as": "স঵ফ়ব",
           "ne": "सवफ़ब"
-        }
-      }
+        },
+        "age": 29
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIlawqC%2FG1KK5mTV5qUEOpwpQ8WobnEcYOGn4rifCt9HNhRfnJuU3TXESp2QA82LN7nAbaOSgxbJtcY%2FM%2BwPyV7jQc%2FsJlstXOmSTdEuWNQmi#page=67",
+      "historicalConstituencyNumber": 95
     },
     {
       "year": 2014,
@@ -80222,7 +80280,7 @@
       "marginRunnerUp1ToRunnerUp2": 88933,
       "winner": {
         "name": "Kadiyam Srihari",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 101696,
         "voteShare": 47.13,
         "localizedNames": {
@@ -80316,7 +80374,9 @@
         "profession": "Doctor",
         "selfImmovableAssets": 38144000,
         "spouseImmovableAssets": 21457750
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=60",
+      "historicalConstituencyNumber": 99
     },
     {
       "year": 2018,
@@ -81200,7 +81260,7 @@
       },
       "secondRunnerUp": {
         "name": "L. Vijay",
-        "party": "SWFB",
+        "party": "SMFB",
         "votes": 3199,
         "voteShare": 1.61,
         "marginToWinner": 114305,
@@ -81221,7 +81281,7 @@
           "or": "ଲ. ଵିଜଯ"
         },
         "localizedParties": {
-          "en": "SWFB",
+          "en": "SMFB",
           "te": "సవఫ఼బ",
           "hi": "सवफ़ब",
           "kn": "ಸವಫ಼ಬ",
@@ -81234,8 +81294,11 @@
           "or": "ସଵଫ଼ବ",
           "as": "স঵ফ়ব",
           "ne": "सवफ़ब"
-        }
-      }
+        },
+        "age": 31
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIlawqC%2FG1KK5mTV5qUEOpwpQ8WobnEcYOGn4rifCt9HNhRfnJuU3TXESp2QA82LN7nAbaOSgxbJtcY%2FM%2BwPyV7jQc%2FsJlstXOmSTdEuWNQmi#page=70",
+      "historicalConstituencyNumber": 100
     },
     {
       "year": 2014,
@@ -82528,7 +82591,7 @@
       },
       "firstRunnerUp": {
         "name": "Banoth Shankar Naik",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 66473,
         "voteShare": 31.6,
         "marginToWinner": 50171,
@@ -82659,7 +82722,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=62",
+      "historicalConstituencyNumber": 102
     },
     {
       "year": 2018,
@@ -84065,7 +84130,7 @@
       },
       "firstRunnerUp": {
         "name": "Challa Dharma Reddy",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 64632,
         "voteShare": 34.25,
         "marginToWinner": 7941,
@@ -84091,7 +84156,8 @@
         "totalLiabilities": 38758806,
         "affidavitUrl": "https://www.myneta.info/Telangana2023/candidate.php?candidate_id=262",
         "criminalCases": 1,
-        "education": "Graduate"
+        "education": "Graduate",
+        "age": 55
       },
       "secondRunnerUp": {
         "name": "Kali Prasad Rao Pagadala",
@@ -84121,7 +84187,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=63",
+      "historicalConstituencyNumber": 104
     },
     {
       "year": 2018,
@@ -92062,7 +92130,7 @@
       },
       "firstRunnerUp": {
         "name": "Madanlal Banoth",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 60868,
         "voteShare": 35.93,
         "marginToWinner": 33045,
@@ -92138,7 +92206,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=70",
+      "historicalConstituencyNumber": 115
     },
     {
       "year": 2018,
@@ -93606,7 +93676,7 @@
       },
       "secondRunnerUp": {
         "name": "Vanama Venkateswara Rao",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 37555,
         "voteShare": 19.98,
         "marginToWinner": 42781,
@@ -93637,7 +93707,9 @@
             "status": "pending"
           }
         ]
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=72",
+      "historicalConstituencyNumber": 117
     },
     {
       "year": 2018,
@@ -95009,7 +95081,7 @@
       "marginRunnerUp1ToRunnerUp2": 41673,
       "winner": {
         "name": "Dr. Tellam Venkata Rao",
-        "party": "BRS",
+        "party": "BHRS",
         "votes": 53252,
         "voteShare": 45.08,
         "localizedNames": {
@@ -95146,7 +95218,9 @@
         "profession": "Political Party Organizer",
         "selfImmovableAssets": 300000,
         "spouseImmovableAssets": 0
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/full-statistical-reports/telangana/2023/Detailed_Results.pdf#page=73",
+      "historicalConstituencyNumber": 119
     },
     {
       "year": 2018,
