@@ -5,8 +5,8 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import {inventory} from './actions.mjs';
-import {authenticate} from './approval.mjs';
+import { inventory } from './actions.mjs';
+import { authenticate } from './approval.mjs';
 
 const self = fileURLToPath(import.meta.url);
 const root = process.cwd();
@@ -209,7 +209,20 @@ const escape = (v) =>
     .replaceAll('"', '&quot;');
 const remote = process.env.GITHUB_ACTIONS === 'true';
 const link = (p, title = p) =>
-  '<a href="' + escape(remote ? 'https://github.com/'+process.env.GITHUB_REPOSITORY+'/blob/'+process.env.GITHUB_SHA+'/'+p.split('/').map(encodeURIComponent).join('/') : pathToFileURL(path.resolve(p)).href) + '">' + escape(title) + '</a>';
+  '<a href="' +
+  escape(
+    remote
+      ? 'https://github.com/' +
+          process.env.GITHUB_REPOSITORY +
+          '/blob/' +
+          process.env.GITHUB_SHA +
+          '/' +
+          p.split('/').map(encodeURIComponent).join('/')
+      : pathToFileURL(path.resolve(p)).href,
+  ) +
+  '">' +
+  escape(title) +
+  '</a>';
 function render(c, s) {
   const e = escape,
     badge = (t) => '<span class="' + (t === 'Passed' ? 'ok' : 'warn') + '">' + e(t) + '</span>';
@@ -226,7 +239,23 @@ function render(c, s) {
         e(j.id) +
         '</summary><p>' +
         e(j.accept) +
-        '<details><summary>Control review · '+s.controls.filter(x=>x.journeys.includes(j.id)).length+' event bindings</summary>'+s.controls.filter(x=>x.journeys.includes(j.id)).map(x=>'<p>'+link(x.p,x.p.split('/').pop()+' · line '+x.line)+' '+e(x.tag+' '+x.event)+'<br>'+e(x.scenario)+'</p>').join('')+'</details>'+
+        '<details><summary>Control review · ' +
+        s.controls.filter((x) => x.journeys.includes(j.id)).length +
+        ' event bindings</summary>' +
+        s.controls
+          .filter((x) => x.journeys.includes(j.id))
+          .map(
+            (x) =>
+              '<p>' +
+              link(x.p, x.p.split('/').pop() + ' · line ' + x.line) +
+              ' ' +
+              e(x.tag + ' ' + x.event) +
+              '<br>' +
+              e(x.scenario) +
+              '</p>',
+          )
+          .join('') +
+        '</details>' +
         '</p><p>Responsible team · ' +
         e(j.owner) +
         '</p><small>' +
@@ -242,7 +271,8 @@ function render(c, s) {
     .join('');
   const rows = Object.entries(c.records)
     .map(([k, p]) => {
-      const items = !remote && ['defects', 'releases', 'acceptance', 'state'].includes(k) ? records(p) : [];
+      const items =
+        !remote && ['defects', 'releases', 'acceptance', 'state'].includes(k) ? records(p) : [];
       return (
         '<details><summary>' +
         e(k) +
@@ -282,6 +312,37 @@ function render(c, s) {
 }
 export function gapsFor(c, s, proof) {
   const gaps = [];
+  if (c.android) {
+    try {
+      const { file, sha256, apk } = proof.android;
+      const bytes = fs.readFileSync(local(file));
+      assert(hash(bytes) === sha256 && /^[a-f0-9]{64}$/.test(apk));
+      const report = JSON.parse(bytes);
+      const { results } = report;
+      assert(
+        report.passed === true &&
+          report.revision === s.revision &&
+          report.plan === hash(JSON.stringify(c.android)),
+      );
+      assert(
+        report.packageId === c.android.packageId &&
+          c.android.minimum >= 1 &&
+          results.length >= c.android.minimum,
+      );
+      assert(
+        new Set(results.map((r) => r.device)).size === results.length && c.android.probes.length,
+      );
+      for (const r of results) {
+        assert(!r.error && r.apk === apk && r.checks.length === c.android.probes.length);
+        c.android.probes.forEach(({ url, journey }, i) => {
+          const check = r.checks[i];
+          assert(check.passed === true && check.journey === journey && check.url === url);
+        });
+      }
+    } catch {
+      gaps.push('Android checks need matching device, build and revision evidence');
+    }
+  }
   if (!s.clean) gaps.push('A clean Git revision is required');
   if (!Object.keys(s.results).length || !Object.values(s.results).every(Boolean))
     gaps.push('Automated checks missing or unsuccessful');
@@ -320,6 +381,7 @@ function init(name) {
   assert(!fs.existsSync('delivery.json'), 'Existing configuration preserved');
   const setup = {
     project: name,
+    authorities: '',
     goal: '',
     records: Object.fromEntries(required.map((k) => [k, ''])),
     sources: {},
@@ -341,7 +403,7 @@ function main() {
   );
   const c = json('delivery.json'),
     screens = validate(c);
-  const controls=inventory(c);
+  const controls = inventory(c);
   console.log(c.project, screens, 'screens', c.journeys.length, 'journeys');
   if (cmd === 'validate') return;
   if (cmd === 'impact') {
@@ -390,17 +452,28 @@ function main() {
     ]),
   );
   const s = { revision, clean, screens, controls, time: new Date().toISOString(), results, status };
-  const bytes=cmd==='release'?fs.readFileSync(local(arg)):null;
-  const proof=bytes?JSON.parse(bytes):null;
-  s.gaps = gapsFor(c,s,proof);
+  const bytes = cmd === 'release' ? fs.readFileSync(local(arg)) : null;
+  const proof = bytes ? JSON.parse(bytes) : null;
+  s.gaps = gapsFor(c, s, proof);
   try {
     assert(bytes);
-    authenticate(c,bytes,json(local(arg+'.signatures.json')));
-  } catch {s.gaps.unshift('Founder and independent review signatures required');}
-  const missing=controls.filter(x=>!Array.isArray(proof?.controls?.[x.key])||!x.journeys.every(id=>proof.controls[x.key].includes(id)));
-  if(missing.length)s.gaps.push(missing.length+' control bindings need review in their linked journeys');
+    authenticate(c, bytes, json(local(arg + '.signatures.json')));
+  } catch {
+    s.gaps.unshift('Founder and independent review signatures required');
+  }
+  const missing = controls.filter(
+    (x) =>
+      !Array.isArray(proof?.controls?.[x.key]) ||
+      !x.journeys.every((id) => proof.controls[x.key].includes(id)),
+  );
+  if (missing.length)
+    s.gaps.push(missing.length + ' control bindings need review in their linked journeys');
   if (upstream && git('rev-parse', '@{upstream}') !== revision) {
-    s.gaps.unshift('Local revision differs from the tracked branch '+upstream+'. Verify publication before release.');
+    s.gaps.unshift(
+      'Local revision differs from the tracked branch ' +
+        upstream +
+        '. Verify publication before release.',
+    );
   }
   s.message =
     cmd === 'report'
@@ -409,8 +482,9 @@ function main() {
         ? 'Selected automated checks passed.'
         : 'Investigate missing or failed checks.';
   const template = {
-    project:c.project,
-    controls:Object.fromEntries(controls.map(x=>[x.key,[]])),
+    project: c.project,
+    ...(c.android ? { android: { file: '', sha256: '', apk: '' } } : {}),
+    controls: Object.fromEntries(controls.map((x) => [x.key, []])),
     revision,
     author: '',
     items: Object.fromEntries(
@@ -421,7 +495,7 @@ function main() {
     ),
   };
   const files = {
-    'control-review.json':JSON.stringify(controls,null,2),
+    'control-review.json': JSON.stringify(controls, null, 2),
     'evidence-template.json': JSON.stringify(template, null, 2),
     'snapshot.json': JSON.stringify(s, null, 2),
     'dashboard.html': render(c, s),

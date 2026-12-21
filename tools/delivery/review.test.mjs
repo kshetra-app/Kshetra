@@ -5,19 +5,36 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { createHash,generateKeyPairSync,sign } from 'node:crypto';
+import { createHash, generateKeyPairSync, sign } from 'node:crypto';
 import { gapsFor } from './review.mjs';
 
 const cli = fileURLToPath(new URL('./review.mjs', import.meta.url));
 test('a clean disposable repository can pass with a complete index and rejects changed evidence', (t) => {
-  const { cwd, execute, write,c,save } = fixture(t);
-  c.authorities='keys.json';save();
-  const keys=['REVIEWER','FOUNDER'].map(role=>{
-    const {privateKey,publicKey}=generateKeyPairSync('ed25519');
-    write(role+'.pem',publicKey.export({format:'pem',type:'spki'}));
-    return {privateKey,record:{role,keyId:role,identity:role,algorithm:'Ed25519',publicKeyFile:role+'.pem',status:'ACTIVE',validFrom:'2020-01-01'}};
+  const { cwd, execute, write, c, save } = fixture(t);
+  c.android = {
+    packageId: 'org.example',
+    minimum: 2,
+    probes: [{ journey: c.journeys[0].id, url: 'example://test', expect: ['Title'] }],
+  };
+  c.authorities = 'keys.json';
+  save();
+  const keys = ['REVIEWER', 'FOUNDER'].map((role) => {
+    const { privateKey, publicKey } = generateKeyPairSync('ed25519');
+    write(role + '.pem', publicKey.export({ format: 'pem', type: 'spki' }));
+    return {
+      privateKey,
+      record: {
+        role,
+        keyId: role,
+        identity: role,
+        algorithm: 'Ed25519',
+        publicKeyFile: role + '.pem',
+        status: 'ACTIVE',
+        validFrom: '2020-01-01',
+      },
+    };
   });
-  write('keys.json',JSON.stringify({authorities:keys.map(k=>k.record)}));
+  write('keys.json', JSON.stringify({ authorities: keys.map((k) => k.record) }));
   function git(...args) {
     const r = spawnSync('git', args, { cwd, encoding: 'utf8' });
     assert.equal(r.status, 0, r.stderr);
@@ -39,6 +56,21 @@ test('a clean disposable repository can pass with a complete index and rejects c
   assert.equal(execute('verify').status, 0);
   const index = JSON.parse(fs.readFileSync(path.join(cwd, '.delivery/evidence-template.json')));
   index.author = 'Builder';
+  const apk = 'a'.repeat(64);
+  const digest = (value) => createHash('sha256').update(value).digest('hex');
+  const deviceReport = JSON.stringify({
+    revision: index.revision,
+    plan: digest(JSON.stringify(c.android)),
+    passed: true,
+    packageId: c.android.packageId,
+    results: [1, 2].map((device) => ({
+      device,
+      apk,
+      checks: c.android.probes.map((p) => ({ ...p, passed: true })),
+    })),
+  });
+  write('.delivery/device.json', deviceReport);
+  index.android = { file: '.delivery/device.json', sha256: digest(deviceReport), apk };
   for (const [id, item] of Object.entries(index.items)) {
     const file = '.delivery/' + id + '.txt';
     write(file, id);
@@ -50,19 +82,27 @@ test('a clean disposable repository can pass with a complete index and rejects c
       sha256: createHash('sha256').update(id).digest('hex'),
     });
   }
-  index.items['independent-review'].reviewer='REVIEWER';
-  index.items['founder-acceptance'].reviewer='FOUNDER';
-  const bytes=Buffer.from(JSON.stringify(index));
-  write('.delivery/index.json',bytes);
-  const signatures=Object.fromEntries(['independent-review','founder-acceptance'].map((id,i)=>[id,{keyId:keys[i].record.keyId,signature:sign(null,bytes,keys[i].privateKey).toString('base64')}]));
+  index.items['independent-review'].reviewer = 'REVIEWER';
+  index.items['founder-acceptance'].reviewer = 'FOUNDER';
+  const bytes = Buffer.from(JSON.stringify(index));
+  write('.delivery/index.json', bytes);
+  const signatures = Object.fromEntries(
+    ['independent-review', 'founder-acceptance'].map((id, i) => [
+      id,
+      {
+        keyId: keys[i].record.keyId,
+        signature: sign(null, bytes, keys[i].privateKey).toString('base64'),
+      },
+    ]),
+  );
   const check = () => execute('release', '.delivery/index.json');
-  assert.notEqual(check().status,0);
-  write('.delivery/index.json.signatures.json',JSON.stringify(signatures));
+  assert.notEqual(check().status, 0);
+  write('.delivery/index.json.signatures.json', JSON.stringify(signatures));
   const r = check();
   assert.equal(r.status, 0, r.stderr);
-  write('.delivery/index.json',JSON.stringify(index,null,2));
-  assert.notEqual(check().status,0);
-  write('.delivery/index.json',bytes);
+  write('.delivery/index.json', JSON.stringify(index, null, 2));
+  assert.notEqual(check().status, 0);
+  write('.delivery/index.json', bytes);
   write('.delivery/ME.txt', 'altered');
   assert.notEqual(check().status, 0);
 });

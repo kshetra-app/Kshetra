@@ -4,8 +4,32 @@
     "packageId": "in.kshetra.app",
     "minimum": 2,
     "probes": [
-      {"journey":"HISTORY","url":"poligram://constituency/AR-AC-1?view=archived-election&year=2024&contestType=general","expect":["Lumla · 2024",{"source":"data/historical/podiums/ar-podium.json","fields":["1",0,"winner","name"]},{"source":"data/historical/podiums/ar-podium.json","fields":["1",0,"firstRunnerUp","name"]}]},
-      {"journey":"HISTORY","url":"poligram://constituency/SK-AC-31?view=archived-election&year=2024&contestType=general","expect":["Lachen Mangan · 2024",{"source":"data/historical/podiums/sk-podium.json","fields":["31",0,"winner","name"]}]}
+      {
+        "journey": "HISTORY",
+        "url": "poligram://constituency/AR-AC-1?view=archived-election&year=2024&contestType=general",
+        "expect": [
+          "Lumla · 2024",
+          {
+            "source": "data/historical/podiums/ar-podium.json",
+            "fields": ["1", 0, "winner", "name"]
+          },
+          {
+            "source": "data/historical/podiums/ar-podium.json",
+            "fields": ["1", 0, "firstRunnerUp", "name"]
+          }
+        ]
+      },
+      {
+        "journey": "HISTORY",
+        "url": "poligram://constituency/SK-AC-31?view=archived-election&year=2024&contestType=general",
+        "expect": [
+          "Lachen Mangan · 2024",
+          {
+            "source": "data/historical/podiums/sk-podium.json",
+            "fields": ["31", 0, "winner", "name"]
+          }
+        ]
+      }
     ]
   },
   "controls": "apps/mobile",
