@@ -316,8 +316,14 @@ function FullMapScreen() {
     }, 7500);
   }, [immersiveAnim, setIsScreenImmersive]);
 
-  const handleTouchActivity = useCallback(() => {
+  const touchOrigin = useRef<{ x: number; y: number } | null>(null);
+  const clearTouchOrigin = useCallback(() => { touchOrigin.current = null; }, []);
+  const handleTouchActivity = useCallback(({ nativeEvent }: import('react-native').GestureResponderEvent) => {
     if (selectedRef.current) return;
+    // Keep the map viewport stable through a tap, including minor finger movement.
+    const { pageX, pageY, touches } = nativeEvent;
+    const origin = touchOrigin.current ??= { x: pageX, y: pageY };
+    if (touches.length < 2 && Math.hypot(pageX - origin.x, pageY - origin.y) < 8) return;
     if (!useActiveStateStore.getState().isScreenImmersive) {
       Animated.timing(immersiveAnim, {
         toValue: 0,
@@ -1245,6 +1251,8 @@ function FullMapScreen() {
         style={styles.map}
         onTouchStart={handleTouchActivity}
         onTouchMove={handleTouchActivity}
+        onTouchEnd={clearTouchOrigin}
+        onTouchCancel={clearTouchOrigin}
         styleURL={MAP_STYLE}
         onPress={handleMapPress}
         onRegionDidChange={handleRegionDidChange}
