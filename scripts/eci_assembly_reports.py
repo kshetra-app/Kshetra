@@ -9,7 +9,9 @@ def get(url):
     if urlsplit(url).hostname!='www.eci.gov.in' or not url.startswith('https://'): raise ValueError('Unexpected URL')
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=25) as r:
         if urlsplit(r.url).hostname!='www.eci.gov.in':raise ValueError('redirect')
-        return r.read(30000000)
+        body=r.read(100000001)
+        if len(body)>100000000:raise ValueError('Report exceeds 100 MB')
+        return body
 def download(item):
     code,year,path=item
     key=f'{code}-{year}'
@@ -24,7 +26,16 @@ def download(item):
         elif old:
             doc=json.loads(get(base+'/api/old-site-statistical-report-data?docid='+old[1]))
             files=doc['results']['data'][0]['document_attach']
-            urls=[r['record_location'] for r in files if r['record_realname'].lower().endswith('.pdf') and ('detail' in r['record_realname'].lower() or len(files)==1)]
+            if key=='BR-2005':
+                # Both elections are required. Never overwrite February with October.
+                for month in ('feb','oct'):
+                    link,=[r['record_location'] for r in files if r['record_realname']==f'2005-{month}.pdf']
+                    body=get(link)
+                    if not body.startswith(b'%PDF') or b'%%EOF' not in body[-2048:]:raise ValueError('Incomplete Bihar report')
+                    (folder/f'{key}-{month}.pdf').write_bytes(body)
+                    (folder/f'{key}-{month}.json').write_text(json.dumps(dict(report=path,url=link,sha256=hashlib.sha256(body).hexdigest())))
+                return
+            urls=[r['record_location'] for r in files if r['record_realname'].lower().endswith('.pdf') and ('detail' in r['record_realname'].lower() or r['record_realname']=='10.DEAILED RESULTS.pdf' or len(files)==1)]
         elif year==2023 and code in ['TS','MP','RJ','MZ','CG']:
             urls=[base+'/all_files/full-statistical-reports/'+path.split('-')[0]+'/2023'+('_Including' if code=='RJ' else '')+'/Detailed_Results.pdf']
         else:raise ValueError('unrecognised report format')

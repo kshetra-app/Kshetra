@@ -28,7 +28,7 @@ def rotated(doc):
     seat=None
     for pg in doc:
         text=pg.get_text()
-        if 'rptDetailedResults' not in text:continue
+        if 'DETAILED RESULTS' not in text:continue
         for part in re.split(r'(?m)(?=^Constituency\s*$|^TOTAL:|^\. )',text):
             line=' '.join(part.split())
             m=re.match(r'Constituency\s*\.\s*(\d+)\.\s+(.+)',line)
@@ -57,9 +57,9 @@ def parse(path):
     results=[]
     seat=None
     with pymupdf.open(path) as doc:
-        if path.stem in ('HR-2005','JH-2005'):
+        if path.stem in ('HR-2005','JH-2005','BR-2005-feb','BR-2005-oct'):
             seats=rotated(doc)
-            expected=90 if path.stem=='HR-2005' else 81
+            expected={'HR':90,'JH':81,'BR':243}[path.stem[:2]]
             if sorted(x['no'] for x in seats)!=list(range(1,expected+1)):raise ValueError(path)
             return seats
         for page in doc:
@@ -110,7 +110,7 @@ def parse(path):
     return results
 if __name__=='__main__':
     for path in sorted(pathlib.Path(sys.argv[1]).glob('*.pdf')):
-        if not re.fullmatch(r'[A-Z]{2}-\d{4}',path.stem) or path.stem.startswith('LS-'):continue
+        if path.stem not in ('BR-2005-feb','BR-2005-oct') and not re.fullmatch(r'[A-Z]{2}-\d{4}',path.stem) or path.stem.startswith('LS-'):continue
         out=path.with_suffix('.rows')
 
         data=parse(path)

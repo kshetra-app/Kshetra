@@ -64,9 +64,9 @@ def check_card(url, contest):
 def audit(folder, output):
     index = defaultdict(list)
     for path in folder.glob('*.rows'):
-        code, year = path.stem.split('-')
+        if path.stem=='BR-2005':continue
         for seat in json.loads(path.read_text()):
-            index[code, int(year), norm(seat['name'])].append(seat)
+            index[path.stem, norm(seat['name'])].append(seat)
     counts = Counter()
     used = set()
     with output.open('w', newline='', encoding='utf-8-sig') as stream:
@@ -106,7 +106,9 @@ def audit(folder, output):
                         continue
                     state = 'LS' if code=='LOK-SABHA' else 'AP' if code == 'TS' and y <= 2014 else code
                     report = f'{state}-{y}'
-                    choices = index.get((state,y,norm(name)),[])
+                    if report=='BR-2005':
+                        report+='-'+{2:'feb',10:'oct'}.get(c.get('electionMonth'),'unknown')
+                    choices = index.get((report,norm(name)),[])
                     if len(choices)>1 and c.get('historicalConstituencyNumber'):
                         choices=[s for s in choices if str(s['no'])==str(c['historicalConstituencyNumber'])]
                     if len(choices) != 1:
