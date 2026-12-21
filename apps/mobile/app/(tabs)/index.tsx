@@ -309,6 +309,7 @@ function FullMapScreen() {
   }, [immersiveAnim, setIsScreenImmersive]);
 
   const handleTouchActivity = useCallback(() => {
+    if (selectedRef.current) return;
     if (!useActiveStateStore.getState().isScreenImmersive) {
       Animated.timing(immersiveAnim, {
         toValue: 0,
@@ -605,13 +606,22 @@ function FullMapScreen() {
       if (!Number.isInteger(acNo) || acNo < 1) return;
       tapLight();
       const obj = getSelectedConstituencyObject(acNo, acName, distName);
+      // Restore the tab bar before measuring the sheet. Otherwise the map
+      // resizes underneath it when the 7.5-second inactivity timer expires.
+      if (inactivityTimerRef.current) {
+        clearTimeout(inactivityTimerRef.current);
+        inactivityTimerRef.current = null;
+      }
+      immersiveAnim.stopAnimation();
+      immersiveAnim.setValue(1);
+      setIsScreenImmersive(false);
       setSelectedPodium(null);
       setPodiumLoadingForAcNo(acNo);
       setBottomSheetIndex(1);
       setSelected(obj);
       setSheetTab('mla');
     },
-    [getSelectedConstituencyObject],
+    [getSelectedConstituencyObject, immersiveAnim, setIsScreenImmersive],
   );
 
   // Mount the sheet only with its content. A delayed snap can reopen an
