@@ -1385,7 +1385,11 @@
         "criminalCases": 0,
         "age": 38,
         "education": "Others"
-      }
+      },
+      "historicalConstituencyName": "Chennur(SC)",
+      "historicalConstituencyNumber": 2,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=325",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -2078,7 +2082,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/ap09/candidate.php?candidate_id=168",
         "criminalCases": 0,
-        "age": 45,
+        "age": 44,
         "education": "10th Pass",
         "totalAssets": 201000,
         "totalLiabilities": 0
@@ -2126,7 +2130,11 @@
         "criminalCases": 0,
         "age": 35,
         "education": "12th Pass"
-      }
+      },
+      "historicalConstituencyName": "Bellampally(SC)",
+      "historicalConstituencyNumber": 3,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=325",
+      "electionType": "GENERAL"
     }
   ],
   "4": [
@@ -3729,7 +3737,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 37
       },
       "firstRunnerUp": {
         "name": "Pendram Gopi",
@@ -3817,7 +3826,11 @@
         "criminalCases": 2,
         "age": 34,
         "education": "Graduate"
-      }
+      },
+      "historicalConstituencyName": "Asifabad(ST)",
+      "historicalConstituencyNumber": 5,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=326",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -5155,7 +5168,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/ap09/candidate.php?candidate_id=199",
         "criminalCases": 0,
-        "age": 43,
+        "age": 45,
         "education": "Literate",
         "totalAssets": 3415000,
         "totalLiabilities": 0
@@ -5246,7 +5259,11 @@
         "education": "12th Pass",
         "totalAssets": 550000,
         "totalLiabilities": 0
-      }
+      },
+      "historicalConstituencyName": "Khanapur(ST)",
+      "historicalConstituencyNumber": 6,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=326",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -7610,7 +7627,11 @@
         "criminalCases": 0,
         "age": 33,
         "education": "Post Graduate"
-      }
+      },
+      "historicalConstituencyName": "Boath(ST)",
+      "historicalConstituencyNumber": 8,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=327",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -11494,7 +11515,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 42
       },
       "secondRunnerUp": {
         "name": "T.Aruna Tara",
@@ -11539,7 +11561,11 @@
         "criminalCases": 0,
         "age": 36,
         "education": "Post Graduate"
-      }
+      },
+      "historicalConstituencyName": "Jukkal(SC)",
+      "historicalConstituencyNumber": 13,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=328",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -19550,7 +19576,11 @@
         "education": "10th Pass",
         "totalAssets": 3813569,
         "totalLiabilities": 667211
-      }
+      },
+      "historicalConstituencyName": "Dharmapuri(SC)",
+      "historicalConstituencyNumber": 22,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=331",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -24641,7 +24671,7 @@
         "totalAssets": 1780000,
         "totalLiabilities": 90000,
         "criminalCases": 0,
-        "age": 34,
+        "age": 33,
         "education": "Graduate"
       },
       "secondRunnerUp": {
@@ -24680,8 +24710,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 36
+      },
+      "historicalConstituencyName": "Choppadandi(SC)",
+      "historicalConstituencyNumber": 27,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=333",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -26838,7 +26873,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 53
       },
       "firstRunnerUp": {
         "name": "Voraganti Anand",
@@ -26919,8 +26955,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 44
+      },
+      "historicalConstituencyName": "Manakondur(SC)",
+      "historicalConstituencyNumber": 30,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=335",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -31403,7 +31444,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 50
       },
       "firstRunnerUp": {
         "name": "P. Babu Mohan",
@@ -31491,7 +31533,11 @@
         "criminalCases": 0,
         "age": 42,
         "education": "Post Graduate"
-      }
+      },
+      "historicalConstituencyName": "Andole(SC)",
+      "historicalConstituencyNumber": 36,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=337",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -32962,7 +33008,11 @@
         "criminalCases": 0,
         "age": 28,
         "education": "Graduate Professional"
-      }
+      },
+      "historicalConstituencyName": "Zahirabad(SC)",
+      "historicalConstituencyNumber": 38,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=338",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -41102,7 +41152,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/ap09/candidate.php?candidate_id=1494",
         "criminalCases": 0,
-        "age": 48,
+        "age": 47,
         "education": "Graduate",
         "totalAssets": 29383368,
         "totalLiabilities": 85113544
@@ -41148,9 +41198,13 @@
         "totalAssets": 60221270,
         "totalLiabilities": 9534376,
         "criminalCases": 0,
-        "age": 49,
+        "age": 43,
         "education": "10th Pass"
-      }
+      },
+      "historicalConstituencyName": "Lal Bahadur Nagar",
+      "historicalConstituencyNumber": 49,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=343",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -43776,8 +43830,13 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
-      }
+        },
+        "age": 46
+      },
+      "historicalConstituencyName": "Chevella(SC)",
+      "historicalConstituencyNumber": 53,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=345",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -45076,8 +45135,13 @@
           "or": "ସ୍ୱାଧୀନ",
           "as": "নিৰ্দলীয়",
           "ne": "स्वतन्त्र"
-        }
-      }
+        },
+        "age": 44
+      },
+      "historicalConstituencyName": "Vikarabad",
+      "historicalConstituencyNumber": 55,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=358",
+      "electionType": "GENERAL"
     },
     {
       "year": 2009,
@@ -45121,7 +45185,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 44
       },
       "firstRunnerUp": {
         "name": "A.Chandra Shekar",
@@ -45163,7 +45228,7 @@
         "totalAssets": 6910000,
         "totalLiabilities": 800000,
         "criminalCases": 1,
-        "age": 50,
+        "age": 49,
         "education": "Not Given"
       },
       "secondRunnerUp": {
@@ -45202,8 +45267,13 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
-      }
+        },
+        "age": 39
+      },
+      "historicalConstituencyName": "Vicarabad(SC)",
+      "historicalConstituencyNumber": 55,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=346",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -51056,7 +51126,11 @@
         "profession": "Business & Politician",
         "selfImmovableAssets": 10570054,
         "spouseImmovableAssets": 18025060
-      }
+      },
+      "historicalConstituencyName": "Nampalli",
+      "historicalConstituencyNumber": 63,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIlawqC%2FG1KK5mTV5qUEOpwpQ8WobnEcYOGn4rifCt9HNhRfnJuU3TXESp2QA82LN7nAbaOSgxbJtcY%2FM%2BwPyV7jQc%2FsJlstXOmSTdEuWNQmi#page=44",
+      "electionType": "GENERAL"
     },
     {
       "year": 2014,
@@ -51203,7 +51277,11 @@
         "spouseImmovableAssets": 0,
         "totalAssets": 6396244,
         "totalLiabilities": 0
-      }
+      },
+      "historicalConstituencyName": "Nampalli",
+      "historicalConstituencyNumber": 63,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=364",
+      "electionType": "GENERAL"
     },
     {
       "year": 2009,
@@ -51247,7 +51325,8 @@
           "or": "ଅଲ୍ ଇଣ୍ଡିଆ ମଜଲିସ୍-ଏ-ଇତ୍ତେହାଦୁଲ୍ ମୁସଲିମିନ୍",
           "as": "অল ইণ্ডিয়া মজলিচ-ই-ইত্তেহাদুল মুছলিমিন",
           "ne": "अल इन्डिया मज्लिस-ए-इत्तेहादुल मुस्लिमीन"
-        }
+        },
+        "age": 55
       },
       "firstRunnerUp": {
         "name": "Mohd. Feroz Khan",
@@ -51284,7 +51363,8 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
+        },
+        "age": 36
       },
       "secondRunnerUp": {
         "name": "E. Vinod Kumar",
@@ -51322,8 +51402,13 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
-      }
+        },
+        "age": 48
+      },
+      "historicalConstituencyName": "Nampalli",
+      "historicalConstituencyNumber": 63,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=350",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -56615,7 +56700,8 @@
           "or": "ଅଲ୍ ଇଣ୍ଡିଆ ମଜଲିସ୍-ଏ-ଇତ୍ତେହାଦୁଲ୍ ମୁସଲିମିନ୍",
           "as": "অল ইণ্ডিয়া মজলিচ-ই-ইত্তেহাদুল মুছলিমিন",
           "ne": "अल इन्डिया मज्लिस-ए-इत्तेहादुल मुस्लिमीन"
-        }
+        },
+        "age": 39
       },
       "firstRunnerUp": {
         "name": "Mir Ahmed Ali",
@@ -56652,7 +56738,8 @@
           "or": "ଭାରତୀୟ କମ୍ୟୁନିଷ୍ଟ ପାର୍ଟି",
           "as": "ভাৰতীয় কমিউনিষ্ট পাৰ্টী",
           "ne": "भारतीय कम्युनिष्ट पार्टी"
-        }
+        },
+        "age": 28
       },
       "secondRunnerUp": {
         "name": "Syed Raza Hussain Azad",
@@ -56690,8 +56777,13 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
-      }
+        },
+        "age": 59
+      },
+      "historicalConstituencyName": "Bahdurpura",
+      "historicalConstituencyNumber": 69,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=352",
+      "electionType": "GENERAL"
     }
   ],
   "70": [
@@ -57168,7 +57260,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 51
       },
       "firstRunnerUp": {
         "name": "Talasani Srinivas Yadav",
@@ -57205,7 +57298,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 43
       },
       "secondRunnerUp": {
         "name": "Mekala Saranga Pani",
@@ -57243,8 +57337,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 43
+      },
+      "historicalConstituencyName": "Secundrabad",
+      "historicalConstituencyNumber": 70,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=353",
+      "electionType": "GENERAL"
     }
   ],
   "71": [
@@ -57565,8 +57664,13 @@
           "or": "ଭାରତୀୟ ଜନତା ପାର୍ଟି",
           "as": "ভাৰতীয় জনতা পাৰ্টী",
           "ne": "भारतीय जनता पार्टी"
-        }
-      }
+        },
+        "age": 40
+      },
+      "historicalConstituencyName": "Secunderabad Cantt.",
+      "historicalConstituencyNumber": 71,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIlawqC%2FG1KK5mTV5qUEOpwpQ8WobnEcYOGn4rifCt9HNhRfnJuU3TXESp2QA82LN7nAbaOSgxbJtcY%2FM%2BwPyV7jQc%2FsJlstXOmSTdEuWNQmi#page=51",
+      "electionType": "GENERAL"
     },
     {
       "year": 2014,
@@ -57660,7 +57764,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 46
       },
       "secondRunnerUp": {
         "name": "Gajjela Kantham",
@@ -57708,7 +57813,11 @@
         "profession": "Business",
         "selfImmovableAssets": 7000000,
         "spouseImmovableAssets": 600000
-      }
+      },
+      "historicalConstituencyName": "Secunderabad Cantt.",
+      "historicalConstituencyNumber": 71,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=369",
+      "electionType": "GENERAL"
     },
     {
       "year": 2009,
@@ -57752,7 +57861,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 61
       },
       "firstRunnerUp": {
         "name": "G. Sayanna",
@@ -57837,8 +57947,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 45
+      },
+      "historicalConstituencyName": "Secunderabad Cantt.(SC)",
+      "historicalConstituencyNumber": 71,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=353",
+      "electionType": "GENERAL"
     }
   ],
   "72": [
@@ -65336,9 +65451,13 @@
         "totalAssets": 1814917,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 37,
+        "age": 36,
         "education": "Post Graduate"
-      }
+      },
+      "historicalConstituencyName": "Alampur(SC)",
+      "historicalConstituencyNumber": 80,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=357",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -66884,7 +67003,11 @@
         "education": "Post Graduate",
         "totalAssets": 13395000,
         "totalLiabilities": 36491754
-      }
+      },
+      "historicalConstituencyName": "Achampet(SC)",
+      "historicalConstituencyNumber": 82,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=358",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -70062,8 +70185,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 42
+      },
+      "historicalConstituencyName": "Devarakonda(ST)",
+      "historicalConstituencyNumber": 86,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=359",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -71690,7 +71818,11 @@
         "criminalCases": 0,
         "age": 41,
         "education": "Graduate"
-      }
+      },
+      "historicalConstituencyName": "Miryalguda",
+      "historicalConstituencyNumber": 88,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=360",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -77320,7 +77452,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/ap09/candidate.php?candidate_id=528",
         "criminalCases": 0,
-        "age": 36,
+        "age": 37,
         "education": "10th Pass",
         "totalAssets": 1126000,
         "totalLiabilities": 0
@@ -77411,7 +77543,11 @@
         "criminalCases": 0,
         "age": 30,
         "education": "Not Given"
-      }
+      },
+      "historicalConstituencyName": "Nakrekal(SC)",
+      "historicalConstituencyNumber": 95,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=363",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -77958,7 +78094,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 42
       },
       "secondRunnerUp": {
         "name": "Palvai Rajani Kumari",
@@ -78005,7 +78142,11 @@
         "spouseImmovableAssets": 300000,
         "totalAssets": 11485000,
         "totalLiabilities": 5200000
-      }
+      },
+      "historicalConstituencyName": "Thungathurthy",
+      "historicalConstituencyNumber": 96,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=382",
+      "electionType": "GENERAL"
     },
     {
       "year": 2009,
@@ -78049,7 +78190,8 @@
           "or": "ତେଲୁଗୁ ଦେଶମ ପାର୍ଟି",
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
-        }
+        },
+        "age": 51
       },
       "firstRunnerUp": {
         "name": "Gudipati Narsaiah",
@@ -78086,7 +78228,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 36
       },
       "secondRunnerUp": {
         "name": "Jogunuri Sunder Rao",
@@ -78124,8 +78267,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 47
+      },
+      "historicalConstituencyName": "Thungathurthy(SC)",
+      "historicalConstituencyNumber": 96,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=364",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -79612,7 +79760,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 64
       },
       "firstRunnerUp": {
         "name": "Kommuri Pratap Reddy",
@@ -79649,7 +79798,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 47
       },
       "secondRunnerUp": {
         "name": "Jalli Siddaiah",
@@ -79687,8 +79837,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 56
+      },
+      "historicalConstituencyName": "Jangoan",
+      "historicalConstituencyNumber": 98,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=365",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -80381,7 +80536,7 @@
         "totalAssets": 4950000,
         "totalLiabilities": 0,
         "criminalCases": 6,
-        "age": 59,
+        "age": 58,
         "education": "Post Graduate"
       },
       "secondRunnerUp": {
@@ -80425,9 +80580,13 @@
         "totalAssets": 8041000,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 42,
+        "age": 41,
         "education": "Post Graduate"
-      }
+      },
+      "historicalConstituencyName": "Ghanpur (Station)(SC)",
+      "historicalConstituencyNumber": 99,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=365",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -81911,7 +82070,7 @@
         "totalAssets": 15746563,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 57,
+        "age": 54,
         "education": "Graduate"
       },
       "secondRunnerUp": {
@@ -81950,8 +82109,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 27
+      },
+      "historicalConstituencyName": "Dornakal(ST)",
+      "historicalConstituencyNumber": 101,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=366",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -82717,8 +82881,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 44
+      },
+      "historicalConstituencyName": "Mahabubabad(ST)",
+      "historicalConstituencyNumber": 102,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=366",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -86662,8 +86831,13 @@
           "or": "ମସପ",
           "as": "মসপ",
           "ne": "मसप"
-        }
-      }
+        },
+        "age": 48
+      },
+      "historicalConstituencyName": "Wardhanapet",
+      "historicalConstituencyNumber": 107,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=388",
+      "electionType": "GENERAL"
     },
     {
       "year": 2009,
@@ -86707,7 +86881,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 36
       },
       "firstRunnerUp": {
         "name": "Dr. Gunde Vijaya Rama Rao",
@@ -86744,7 +86919,8 @@
           "or": "ଭାରତ ରାଷ୍ଟ୍ର ସମିତି (ତେଲେଙ୍ଗାନା ରାଷ୍ଟ୍ର ସମିତି)",
           "as": "ভাৰত ৰাষ্ট্ৰ সমিতি (তেলেংগানা ৰাষ্ট্ৰ সমিতি)",
           "ne": "भारत राष्ट्र समिति (तेलङ्गाना राष्ट्र समिति)"
-        }
+        },
+        "age": 55
       },
       "secondRunnerUp": {
         "name": "Jannu Jakharaiah",
@@ -86782,8 +86958,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 54
+      },
+      "historicalConstituencyName": "Wardhanapet(SC)",
+      "historicalConstituencyNumber": 107,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=368",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -88315,7 +88496,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 43
       },
       "secondRunnerUp": {
         "name": "Khethavath Jayaram",
@@ -88353,8 +88535,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 34
+      },
+      "historicalConstituencyName": "Mulug(ST)",
+      "historicalConstituencyNumber": 109,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=369",
+      "electionType": "GENERAL"
     }
   ],
   "110": [
@@ -88899,7 +89086,11 @@
         "criminalCases": 2,
         "age": 35,
         "education": "Graduate Professional"
-      }
+      },
+      "historicalConstituencyName": "Pinapaka(ST)",
+      "historicalConstituencyNumber": 110,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=370",
+      "electionType": "GENERAL"
     }
   ],
   "111": [
@@ -89413,8 +89604,13 @@
           "or": "ସ୍ୱାଧୀନ",
           "as": "নিৰ্দলীয়",
           "ne": "स्वतन्त्र"
-        }
-      }
+        },
+        "age": 53
+      },
+      "historicalConstituencyName": "Yellandu(ST)",
+      "historicalConstituencyNumber": 111,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=370",
+      "electionType": "GENERAL"
     }
   ],
   "112": [
@@ -91337,7 +91533,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 48
       },
       "firstRunnerUp": {
         "name": "Kamala Raju Lingala",
@@ -91374,7 +91571,8 @@
           "or": "ଭାରତୀୟ କମ୍ୟୁନିଷ୍ଟ ପାର୍ଟି (ମାର୍କ୍ସବାଦୀ)",
           "as": "ভাৰতীয় কমিউনিষ্ট পাৰ্টী (মাৰ্ক্সবাদী)",
           "ne": "भारतीय कम्युनिष्ट पार्टी (मार्क्सवादी)"
-        }
+        },
+        "age": 37
       },
       "secondRunnerUp": {
         "name": "Manda Krishna Madiga",
@@ -91412,8 +91610,13 @@
           "or": "ଟପପପ",
           "as": "টপপপ",
           "ne": "टपपप"
-        }
-      }
+        },
+        "age": 44
+      },
+      "historicalConstituencyName": "Madira(SC)",
+      "historicalConstituencyNumber": 114,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=371",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -92195,7 +92398,11 @@
         "education": "12th Pass",
         "totalAssets": 4560000,
         "totalLiabilities": 390000
-      }
+      },
+      "historicalConstituencyName": "Wyra(ST)",
+      "historicalConstituencyNumber": 115,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=371",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -92887,7 +93094,7 @@
         "totalAssets": 7262008,
         "totalLiabilities": 0,
         "criminalCases": 0,
-        "age": 55,
+        "age": 64,
         "education": "Graduate"
       },
       "secondRunnerUp": {
@@ -92926,8 +93133,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 59
+      },
+      "historicalConstituencyName": "Sathupalli(SC)",
+      "historicalConstituencyNumber": 116,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=372",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -94378,7 +94590,7 @@
         },
         "affidavitUrl": "https://www.myneta.info/ap09/candidate.php?candidate_id=90",
         "criminalCases": 1,
-        "age": 39,
+        "age": 29,
         "education": "5th Pass",
         "totalAssets": 472150,
         "totalLiabilities": 0
@@ -94419,8 +94631,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 36
+      },
+      "historicalConstituencyName": "Aswaraopeta(ST)",
+      "historicalConstituencyNumber": 118,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=373",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -95096,7 +95313,8 @@
           "or": "ଭାରତୀୟ ଜାତୀୟ କଂଗ୍ରେସ",
           "as": "ভাৰতীয় জাতীয় কংগ্ৰেছ",
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
-        }
+        },
+        "age": 38
       },
       "firstRunnerUp": {
         "name": "Sunnam Rajaiah",
@@ -95133,7 +95351,8 @@
           "or": "ଭାରତୀୟ କମ୍ୟୁନିଷ୍ଟ ପାର୍ଟି (ମାର୍କ୍ସବାଦୀ)",
           "as": "ভাৰতীয় কমিউনিষ্ট পাৰ্টী (মাৰ্ক্সবাদী)",
           "ne": "भारतीय कम्युनिष्ट पार्टी (मार्क्सवादी)"
-        }
+        },
+        "age": 52
       },
       "secondRunnerUp": {
         "name": "Gundu Sarath Babu",
@@ -95171,8 +95390,13 @@
           "or": "ପରପ",
           "as": "পরপ",
           "ne": "परप"
-        }
-      }
+        },
+        "age": 28
+      },
+      "historicalConstituencyName": "Bhadrachelam(ST)",
+      "historicalConstituencyNumber": 119,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=373",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,

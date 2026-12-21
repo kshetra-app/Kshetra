@@ -5731,7 +5731,11 @@
           "ne": "परप"
         },
         "age": 43
-      }
+      },
+      "historicalConstituencyName": "Rajam(SC)",
+      "historicalConstituencyNumber": 128,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=376",
+      "electionType": "GENERAL"
     }
   ],
   "10": [
@@ -6193,7 +6197,11 @@
           "ne": "परप"
         },
         "age": 44
-      }
+      },
+      "historicalConstituencyName": "Palakonda(ST)",
+      "historicalConstituencyNumber": 129,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=376",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -6902,7 +6910,11 @@
           "ne": "भारतीय कम्युनिष्ट पार्टी (मार्क्सवादी)"
         },
         "age": 45
-      }
+      },
+      "historicalConstituencyName": "Kurupam(ST)",
+      "historicalConstituencyNumber": 130,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=376",
+      "electionType": "GENERAL"
     }
   ],
   "12": [
@@ -7359,7 +7371,11 @@
           "ne": "परप"
         },
         "age": 28
-      }
+      },
+      "historicalConstituencyName": "Parvathipuram(SC)",
+      "historicalConstituencyNumber": 131,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=376",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -8075,7 +8091,11 @@
           "ne": "परप"
         },
         "age": 45
-      }
+      },
+      "historicalConstituencyName": "Salur(ST)",
+      "historicalConstituencyNumber": 132,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=377",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -9009,7 +9029,7 @@
           "as": "তেলেগু দেশম পাৰ্টী",
           "ne": "तेलुगु देशम पार्टी"
         },
-        "age": null
+        "age": 71
       },
       "firstRunnerUp": {
         "name": "Botcha Satyanarayana",
@@ -9032,7 +9052,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 66
       },
       "secondRunnerUp": {
         "name": "Aadinarayana Jammu",
@@ -9040,8 +9060,13 @@
         "votes": 4087,
         "voteShare": 2.36,
         "marginToWinner": 84138,
-        "marginToFirstRunnerUp": 72167
-      }
+        "marginToFirstRunnerUp": 72167,
+        "age": 52
+      },
+      "historicalConstituencyName": "Cheepurupalle",
+      "historicalConstituencyNumber": 15,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=12",
+      "electionType": "GENERAL"
     },
     {
       "year": 2019,
@@ -9410,7 +9435,11 @@
           "ne": "परप"
         },
         "age": 35
-      }
+      },
+      "historicalConstituencyName": "Cheepurupalle",
+      "historicalConstituencyNumber": 134,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=378",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -12658,7 +12687,11 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 50
-      }
+      },
+      "historicalConstituencyName": "Bhimli",
+      "historicalConstituencyNumber": 139,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=379",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -17035,7 +17068,11 @@
           "ne": "स्वतन्त्र"
         },
         "age": 50
-      }
+      },
+      "historicalConstituencyName": "Araku valley(ST)",
+      "historicalConstituencyNumber": 147,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=383",
+      "electionType": "GENERAL"
     }
   ],
   "29": [
@@ -17490,7 +17527,11 @@
           "ne": "परप"
         },
         "age": 33
-      }
+      },
+      "historicalConstituencyName": "Paderu(ST)",
+      "historicalConstituencyNumber": 148,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=383",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -20369,7 +20410,11 @@
           "ne": "परप"
         },
         "age": 52
-      }
+      },
+      "historicalConstituencyName": "Payakaraopet(SC)",
+      "historicalConstituencyNumber": 152,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=384",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -22496,7 +22541,11 @@
           "ne": "परप"
         },
         "age": 38
-      }
+      },
+      "historicalConstituencyName": "Prathipadu",
+      "historicalConstituencyNumber": 155,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=385",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -27582,7 +27631,11 @@
         "criminalCases": 6,
         "totalAssets": 57977837,
         "totalLiabilities": 12608748
-      }
+      },
+      "historicalConstituencyName": "Amalapuram(SC)",
+      "historicalConstituencyNumber": 163,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=390",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -28291,7 +28344,11 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "age": 39
-      }
+      },
+      "historicalConstituencyName": "Razole(SC)",
+      "historicalConstituencyNumber": 164,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=390",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -28993,7 +29050,11 @@
           "ne": "परप"
         },
         "age": 38
-      }
+      },
+      "historicalConstituencyName": "Gannavaram(SC)",
+      "historicalConstituencyNumber": 165,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=390",
+      "electionType": "GENERAL"
     }
   ],
   "47": [
@@ -31429,7 +31490,11 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 50
-      }
+      },
+      "historicalConstituencyName": "Rajamundry Rural",
+      "historicalConstituencyNumber": 170,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=392",
+      "electionType": "GENERAL"
     }
   ],
   "52": [
@@ -32611,7 +32676,11 @@
           "ne": "परप"
         },
         "age": 56
-      }
+      },
+      "historicalConstituencyName": "Rampachodavaram(ST)",
+      "historicalConstituencyNumber": 172,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=393",
+      "electionType": "GENERAL"
     }
   ],
   "54": [
@@ -33073,7 +33142,11 @@
           "ne": "परप"
         },
         "age": 57
-      }
+      },
+      "historicalConstituencyName": "Kovvur(SC)",
+      "historicalConstituencyNumber": 173,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=394",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -34981,7 +35054,11 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "age": 67
-      }
+      },
+      "historicalConstituencyName": "Palacole",
+      "historicalConstituencyNumber": 176,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=395",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -41239,7 +41316,11 @@
           "ne": "परप"
         },
         "age": 58
-      }
+      },
+      "historicalConstituencyName": "Gopalapuram(SC)",
+      "historicalConstituencyNumber": 185,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=399",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -41917,7 +41998,11 @@
           "ne": "परप"
         },
         "age": 42
-      }
+      },
+      "historicalConstituencyName": "Polavaram(ST)",
+      "historicalConstituencyNumber": 186,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=399",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -42625,7 +42710,11 @@
           "ne": "परप"
         },
         "age": 40
-      }
+      },
+      "historicalConstituencyName": "Chintalapudi(SC)",
+      "historicalConstituencyNumber": 187,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=399",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -43334,7 +43423,11 @@
           "ne": "परप"
         },
         "age": 42
-      }
+      },
+      "historicalConstituencyName": "Tiruvuru(SC)",
+      "historicalConstituencyNumber": 188,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=400",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -44499,7 +44592,11 @@
           "ne": "भारतीय कम्युनिष्ट पार्टी"
         },
         "age": 40
-      }
+      },
+      "historicalConstituencyName": "Gannavaram",
+      "historicalConstituencyNumber": 71,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=23",
+      "electionType": "GENERAL"
     },
     {
       "year": 2014,
@@ -44745,7 +44842,11 @@
           "ne": "परप"
         },
         "age": 34
-      }
+      },
+      "historicalConstituencyName": "Gannavaram",
+      "historicalConstituencyNumber": 190,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=401",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -48447,7 +48548,11 @@
           "ne": "परप"
         },
         "age": 49
-      }
+      },
+      "historicalConstituencyName": "Pamarru(SC)",
+      "historicalConstituencyNumber": 196,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=403",
+      "electionType": "GENERAL"
     }
   ],
   "78": [
@@ -49373,7 +49478,11 @@
           "ne": "भारतीय कम्युनिष्ट पार्टी"
         },
         "age": 58
-      }
+      },
+      "historicalConstituencyName": "Vijaywada West",
+      "historicalConstituencyNumber": 198,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=404",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -51986,7 +52095,11 @@
           "ne": "परप"
         },
         "age": 59
-      }
+      },
+      "historicalConstituencyName": "Nandigama(SC)",
+      "historicalConstituencyNumber": 202,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=406",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -54114,7 +54227,11 @@
           "ne": "परप"
         },
         "age": 41
-      }
+      },
+      "historicalConstituencyName": "Tadikonda(SC)",
+      "historicalConstituencyNumber": 205,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=408",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -55534,7 +55651,11 @@
           "ne": "परप"
         },
         "age": 36
-      }
+      },
+      "historicalConstituencyName": "Ponnur",
+      "historicalConstituencyNumber": 207,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=408",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -56214,7 +56335,11 @@
           "ne": "परप"
         },
         "age": 53
-      }
+      },
+      "historicalConstituencyName": "Vemuru(SC)",
+      "historicalConstituencyNumber": 208,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=409",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -58679,7 +58804,7 @@
           "as": "ৱাইএছআৰ কংগ্ৰেছ পাৰ্টী",
           "ne": "वाईएसआर काङ्ग्रेस पार्टी"
         },
-        "age": null
+        "age": 47
       },
       "secondRunnerUp": {
         "name": "Korivi Vinaya Kumar",
@@ -58687,8 +58812,13 @@
         "votes": 3491,
         "voteShare": 1.58,
         "marginToWinner": 125174,
-        "marginToFirstRunnerUp": 83159
-      }
+        "marginToFirstRunnerUp": 83159,
+        "age": 62
+      },
+      "historicalConstituencyName": "Prathipadu",
+      "historicalConstituencyNumber": 93,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/10-Detailed-Results.pdf#page=98",
+      "electionType": "GENERAL"
     },
     {
       "year": 2019,
@@ -59057,7 +59187,11 @@
           "ne": "परप"
         },
         "age": 46
-      }
+      },
+      "historicalConstituencyName": "Prathipadu(SC)",
+      "historicalConstituencyNumber": 212,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=411",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -62072,7 +62206,11 @@
           "ne": "परप"
         },
         "age": 44
-      }
+      },
+      "historicalConstituencyName": "Sattenpalli",
+      "historicalConstituencyNumber": 217,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=413",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -63478,7 +63616,11 @@
           "ne": "परप"
         },
         "age": 43
-      }
+      },
+      "historicalConstituencyName": "Guruzala",
+      "historicalConstituencyNumber": 219,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=414",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -64882,7 +65024,11 @@
           "ne": "परप"
         },
         "age": 31
-      }
+      },
+      "historicalConstituencyName": "Yerragondapalem(SC)",
+      "historicalConstituencyNumber": 221,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=416",
+      "electionType": "GENERAL"
     }
   ],
   "103": [
@@ -68198,7 +68344,11 @@
           "ne": "परप"
         },
         "age": 36
-      }
+      },
+      "historicalConstituencyName": "Santhanuthalapadu(SC)",
+      "historicalConstituencyNumber": 226,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=418",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -70330,7 +70480,11 @@
           "ne": "परप"
         },
         "age": 41
-      }
+      },
+      "historicalConstituencyName": "Kondapi(SC)",
+      "historicalConstituencyNumber": 229,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=420",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -76944,7 +77098,11 @@
           "ne": "परप"
         },
         "age": 42
-      }
+      },
+      "historicalConstituencyName": "Gudur(SC)",
+      "historicalConstituencyNumber": 239,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=424",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -77653,7 +77811,11 @@
           "ne": "परप"
         },
         "age": 36
-      }
+      },
+      "historicalConstituencyName": "Sullurpeta(SC)",
+      "historicalConstituencyNumber": 240,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=425",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -79778,7 +79940,11 @@
           "ne": "परप"
         },
         "age": 53
-      }
+      },
+      "historicalConstituencyName": "Badvel(SC)",
+      "historicalConstituencyNumber": 243,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=426",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -81893,7 +82059,11 @@
           "ne": "परप"
         },
         "age": 49
-      }
+      },
+      "historicalConstituencyName": "Kodur(SC)",
+      "historicalConstituencyNumber": 246,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=427",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -88007,7 +88177,11 @@
           "ne": "परप"
         },
         "age": 54
-      }
+      },
+      "historicalConstituencyName": "Nandikotkur(SC)",
+      "historicalConstituencyNumber": 255,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=431",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -92614,7 +92788,11 @@
           "ne": "परप"
         },
         "age": 39
-      }
+      },
+      "historicalConstituencyName": "Kodumur(SC)",
+      "historicalConstituencyNumber": 262,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=435",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -97736,7 +97914,11 @@
           "ne": "परप"
         },
         "age": 41
-      }
+      },
+      "historicalConstituencyName": "Tadpatri",
+      "historicalConstituencyNumber": 270,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=437",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -98402,7 +98584,11 @@
           "ne": "परप"
         },
         "age": 59
-      }
+      },
+      "historicalConstituencyName": "Singanamala(SC)",
+      "historicalConstituencyNumber": 271,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=438",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -100719,7 +100905,11 @@
           "ne": "परप"
         },
         "age": 64
-      }
+      },
+      "historicalConstituencyName": "Madakasira(SC)",
+      "historicalConstituencyNumber": 275,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=440",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -109354,7 +109544,11 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 48
-      }
+      },
+      "historicalConstituencyName": "Satyavedu",
+      "historicalConstituencyNumber": 169,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=61",
+      "electionType": "GENERAL"
     },
     {
       "year": 2014,
@@ -109600,7 +109794,11 @@
           "ne": "परप"
         },
         "age": 58
-      }
+      },
+      "historicalConstituencyName": "Satyavedu(SC)",
+      "historicalConstituencyNumber": 288,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=446",
+      "electionType": "GENERAL"
     },
     {
       "year": 2004,
@@ -111004,7 +111202,11 @@
           "ne": "परप"
         },
         "age": 30
-      }
+      },
+      "historicalConstituencyName": "Gangadhara nellore(SC)",
+      "historicalConstituencyNumber": 290,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=446",
+      "electionType": "GENERAL"
     }
   ],
   "172": [
@@ -112154,7 +112356,11 @@
           "ne": "परप"
         },
         "age": 42
-      }
+      },
+      "historicalConstituencyName": "Puthalapattu(SC)",
+      "historicalConstituencyNumber": 292,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=447",
+      "electionType": "GENERAL"
     }
   ],
   "174": [
