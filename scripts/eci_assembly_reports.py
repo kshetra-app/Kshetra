@@ -5,10 +5,12 @@ base='https://www.eci.gov.in/eci-backend/public'
 codes='AP AR AS BR CG DL GA GJ HR HP JK JH KA KL MP MH MN ML MZ NL OD PB PY RJ SK TN TS TR UP UK WB'.split()
 folder=pathlib.Path(sys.argv[1])
 folder.mkdir(exist_ok=True,parents=True)
+kerala_report='https://www.ceo.kerala.gov.in/pdf/GE-2021/statistical_report.pdf'
 def get(url):
-    if urlsplit(url).hostname!='www.eci.gov.in' or not url.startswith('https://'): raise ValueError('Unexpected URL')
+    host='www.ceo.kerala.gov.in' if url==kerala_report else 'www.eci.gov.in'
+    if urlsplit(url).hostname!=host or not url.startswith('https://'): raise ValueError('Unexpected URL')
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=25) as r:
-        if urlsplit(r.url).hostname!='www.eci.gov.in':raise ValueError('redirect')
+        if urlsplit(r.url).hostname!=host or urlsplit(r.url).scheme!='https':raise ValueError('redirect')
         body=r.read(100000001)
         if len(body)>100000000:raise ValueError('Report exceeds 100 MB')
         return body
@@ -20,7 +22,9 @@ def download(item):
     try:
         old=re.search('/files/file/([0-9]+)',path)
         new=re.search('statistical-report/ae/[0-9]+/([0-9]+)',path)
-        if new:
+        if key=='KL-2021':
+            urls=[kerala_report]
+        elif new:
             doc=json.loads(get(base+'/api/election-result?category_id='+new[1]))
             urls=[r['pdf_zip_url'] for r in doc['results'] if 'detail' in r['title'].lower() and 'result' in r['title'].lower()]
         elif old:
@@ -55,6 +59,7 @@ if __name__=='__main__':
         if not code:continue
         for path,y in re.findall('href="([^"]+)"[^>]*>\\s*(1999|20[012][0-9])',row):
             items.setdefault((code,int(y)),(code,int(y),path))
+    items[('KL',2021)]=('KL',2021,kerala_report)
     print(len(items),len(set(c for c,y in items)),flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         list(pool.map(download,sorted(items.values(),key=lambda x:x[1],reverse=True)))

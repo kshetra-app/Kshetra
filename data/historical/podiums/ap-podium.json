@@ -165,7 +165,7 @@
       },
       "secondRunnerUp": {
         "name": "Dasari Raju",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 11123,
         "voteShare": 6.45,
         "marginToWinner": 68869,
@@ -186,7 +186,7 @@
           "or": "ଦସରି ରଜୁ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -201,7 +201,9 @@
           "ne": "जणप"
         },
         "age": 42
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=1",
+      "historicalConstituencyNumber": 1
     },
     {
       "year": 2014,
@@ -324,7 +326,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 56
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=395",
+      "historicalConstituencyNumber": 120
     },
     {
       "year": 2009,
@@ -836,7 +840,7 @@
       },
       "secondRunnerUp": {
         "name": "Kotha Purnachandra Rao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 6133,
         "voteShare": 4.07,
         "marginToWinner": 70470,
@@ -857,7 +861,7 @@
           "or": "କୋଥ ପୁରନଚଂଡର ରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -872,7 +876,9 @@
           "ne": "जणप"
         },
         "age": 47
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=1",
+      "historicalConstituencyNumber": 2
     },
     {
       "year": 2014,
@@ -995,7 +1001,9 @@
           "ne": "जसप"
         },
         "age": 82
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=396",
+      "historicalConstituencyNumber": 121
     },
     {
       "year": 2009,
@@ -1206,8 +1214,8 @@
       "totalValidVotes": 176583,
       "constituencyName": "Tekkali",
       "marginWinnerToRunnerUp1": 8545,
-      "marginWinnerToRunnerUp2": 84723,
-      "marginRunnerUp1ToRunnerUp2": 76178,
+      "marginWinnerToRunnerUp2": 84852,
+      "marginRunnerUp1ToRunnerUp2": 76307,
       "winner": {
         "name": "Atchannaidu Kinjarapu",
         "party": "TDP",
@@ -1284,44 +1292,17 @@
         "age": 45
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 2935,
-        "voteShare": 1.66,
-        "marginToWinner": 84723,
-        "marginToFirstRunnerUp": 76178,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "Kaniti Kiran Kumar",
+        "party": "JnP",
+        "age": 37,
+        "votes": 2806,
+        "voteShare": 1.59,
+        "marginToWinner": 84852,
+        "marginToFirstRunnerUp": 76307
+      },
+      "notaVotes": 2935,
+      "historicalConstituencyNumber": 3,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=1"
     },
     {
       "year": 2014,
@@ -1996,7 +1977,7 @@
       },
       "secondRunnerUp": {
         "name": "Gedela Gyana Sagar",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 5508,
         "voteShare": 3.61,
         "marginToWinner": 71433,
@@ -2017,7 +1998,7 @@
           "or": "ଗେଡେଲ ଜ୍ଞଂଅ ସଗର"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -2032,7 +2013,9 @@
           "ne": "जणप"
         },
         "age": 27
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=1",
+      "historicalConstituencyNumber": 4
     },
     {
       "year": 2014,
@@ -2155,7 +2138,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 44
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=397",
+      "historicalConstituencyNumber": 123
     },
     {
       "year": 2009,
@@ -2669,7 +2654,7 @@
       },
       "secondRunnerUp": {
         "name": "Korada Sarveswara Rao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 7557,
         "voteShare": 4.26,
         "marginToWinner": 76527,
@@ -2690,7 +2675,7 @@
           "or": "କୋରଦ ସରଵେସଵର ରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -2705,7 +2690,9 @@
           "ne": "जणप"
         },
         "age": 39
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=2",
+      "historicalConstituencyNumber": 5
     },
     {
       "year": 2014,
@@ -3339,7 +3326,7 @@
       },
       "secondRunnerUp": {
         "name": "Pedada Ramamohana Rao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 3280,
         "voteShare": 2.19,
         "marginToWinner": 74617,
@@ -3360,7 +3347,7 @@
           "or": "ପେଦଦ ରମମୋହଂଅ ରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -3375,7 +3362,9 @@
           "ne": "जणप"
         },
         "age": 31
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=2",
+      "historicalConstituencyNumber": 6
     },
     {
       "year": 2014,
@@ -4005,7 +3994,7 @@
       },
       "secondRunnerUp": {
         "name": "Badana. Venkata Janardhana Rao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 5068,
         "voteShare": 2.59,
         "marginToWinner": 94604,
@@ -4026,7 +4015,7 @@
           "or": "ବଦନ. ଵେଣକତ ଜଂଅରଧନ ରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -4041,7 +4030,9 @@
           "ne": "जणप"
         },
         "age": 45
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=2",
+      "historicalConstituencyNumber": 7
     },
     {
       "year": 2014,
@@ -4836,7 +4827,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=398",
+      "historicalConstituencyNumber": 127
     },
     {
       "year": 2009,
@@ -5381,7 +5374,7 @@
       },
       "secondRunnerUp": {
         "name": "Mutcha Srinivasa Rao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 4987,
         "voteShare": 3.07,
         "marginToWinner": 78574,
@@ -5402,7 +5395,7 @@
           "or": "ମୁଟଚ ସରିଣିଵସ ରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -5417,7 +5410,9 @@
           "ne": "जणप"
         },
         "age": 39
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=3",
+      "historicalConstituencyNumber": 9
     },
     {
       "year": 2014,
@@ -5540,7 +5535,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 44
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=398",
+      "historicalConstituencyNumber": 128
     },
     {
       "year": 2009,
@@ -5755,8 +5752,8 @@
       "totalValidVotes": 136712,
       "constituencyName": "Palakonda",
       "marginWinnerToRunnerUp1": 17980,
-      "marginWinnerToRunnerUp2": 68506,
-      "marginRunnerUp1ToRunnerUp2": 50526,
+      "marginWinnerToRunnerUp2": 68711,
+      "marginRunnerUp1ToRunnerUp2": 50731,
       "winner": {
         "name": "Viswasarayi Kalavathi",
         "party": "YSRCP",
@@ -5833,44 +5830,17 @@
         "age": 39
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 3548,
-        "voteShare": 2.6,
-        "marginToWinner": 68506,
-        "marginToFirstRunnerUp": 50526,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "DVG SANKARA RAO",
+        "party": "CPI",
+        "age": 50,
+        "votes": 3343,
+        "voteShare": 2.45,
+        "marginToWinner": 68711,
+        "marginToFirstRunnerUp": 50731
+      },
+      "notaVotes": 3548,
+      "historicalConstituencyNumber": 10,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=3"
     },
     {
       "year": 2014,
@@ -6706,7 +6676,9 @@
           "ne": "स्वतन्त्र"
         },
         "age": 50
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=399",
+      "historicalConstituencyNumber": 130
     },
     {
       "year": 2009,
@@ -7008,7 +6980,7 @@
       },
       "secondRunnerUp": {
         "name": "Gongada Gowri Sankara Rao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 6609,
         "voteShare": 4.7,
         "marginToWinner": 68695,
@@ -7029,7 +7001,7 @@
           "or": "ଗୋଙଦ ଗୋଵରି ସଂକର ରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -7044,7 +7016,9 @@
           "ne": "जणप"
         },
         "age": 31
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=3",
+      "historicalConstituencyNumber": 12
     },
     {
       "year": 2014,
@@ -7167,7 +7141,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 41
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=400",
+      "historicalConstituencyNumber": 131
     },
     {
       "year": 2009,
@@ -7643,8 +7619,8 @@
       "totalValidVotes": 151713,
       "constituencyName": "Salur",
       "marginWinnerToRunnerUp1": 20029,
-      "marginWinnerToRunnerUp2": 73556,
-      "marginRunnerUp1ToRunnerUp2": 53527,
+      "marginWinnerToRunnerUp2": 75122,
+      "marginRunnerUp1ToRunnerUp2": 55093,
       "winner": {
         "name": "Peedika. Rajanna Dora",
         "party": "YSRCP",
@@ -7721,44 +7697,17 @@
         "age": 64
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 4874,
-        "voteShare": 3.21,
-        "marginToWinner": 73556,
-        "marginToFirstRunnerUp": 53527,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "BONELA. GOVINDAMMA",
+        "party": "JnP",
+        "age": 38,
+        "votes": 3308,
+        "voteShare": 2.18,
+        "marginToWinner": 75122,
+        "marginToFirstRunnerUp": 55093
+      },
+      "notaVotes": 4874,
+      "historicalConstituencyNumber": 13,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=3"
     },
     {
       "year": 2014,
@@ -7881,7 +7830,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 41
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=400",
+      "historicalConstituencyNumber": 132
     },
     {
       "year": 2009,
@@ -8362,7 +8313,7 @@
       },
       "secondRunnerUp": {
         "name": "Appalaswamy.Girada",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 4233,
         "voteShare": 2.43,
         "marginToWinner": 80722,
@@ -8383,7 +8334,7 @@
           "or": "ଅପପଲସଵମଯ.ଗିରଦ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -8398,7 +8349,9 @@
           "ne": "जणप"
         },
         "age": 73
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=4",
+      "historicalConstituencyNumber": 14
     },
     {
       "year": 2014,
@@ -8521,7 +8474,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 61
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=400",
+      "historicalConstituencyNumber": 133
     },
     {
       "year": 2009,
@@ -9702,8 +9657,8 @@
       "totalValidVotes": 172331,
       "constituencyName": "Gajapathinagaram",
       "marginWinnerToRunnerUp1": 27011,
-      "marginWinnerToRunnerUp2": 88632,
-      "marginRunnerUp1ToRunnerUp2": 61621,
+      "marginWinnerToRunnerUp2": 89349,
+      "marginRunnerUp1ToRunnerUp2": 62338,
       "winner": {
         "name": "Appalanarasayya Botcha",
         "party": "YSRCP",
@@ -9780,44 +9735,17 @@
         "age": 52
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 4638,
-        "voteShare": 2.69,
-        "marginToWinner": 88632,
-        "marginToFirstRunnerUp": 61621,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "RAJEEV KUMAR TALACHUTLA",
+        "party": "JnP",
+        "age": 31,
+        "votes": 3921,
+        "voteShare": 2.28,
+        "marginToWinner": 89349,
+        "marginToFirstRunnerUp": 62338
+      },
+      "notaVotes": 4638,
+      "historicalConstituencyNumber": 16,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=4"
     },
     {
       "year": 2014,
@@ -9940,7 +9868,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 50
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=401",
+      "historicalConstituencyNumber": 135
     },
     {
       "year": 2009,
@@ -10484,7 +10414,7 @@
       },
       "secondRunnerUp": {
         "name": "Naga Madhavi Lokam",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 7633,
         "voteShare": 4.3,
         "marginToWinner": 86625,
@@ -10505,7 +10435,7 @@
           "or": "ନଗ ମଧଵି ଲୋକମ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -10520,7 +10450,9 @@
           "ne": "जणप"
         },
         "age": 50
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=4",
+      "historicalConstituencyNumber": 17
     },
     {
       "year": 2014,
@@ -10933,7 +10865,7 @@
       },
       "secondRunnerUp": {
         "name": "Palavalasa Yasasvi",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 7190,
         "voteShare": 4.37,
         "marginToWinner": 71659,
@@ -10954,7 +10886,7 @@
           "or": "ପଲଵଲସ ଯସସଵି"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -10969,7 +10901,9 @@
           "ne": "जणप"
         },
         "age": 47
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=5",
+      "historicalConstituencyNumber": 18
     },
     {
       "year": 2014,
@@ -11092,7 +11026,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 57
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=402",
+      "historicalConstituencyNumber": 137
     },
     {
       "year": 2009,
@@ -11565,8 +11501,8 @@
       "totalValidVotes": 183901,
       "constituencyName": "Srungavarapukota",
       "marginWinnerToRunnerUp1": 11365,
-      "marginWinnerToRunnerUp2": 87815,
-      "marginRunnerUp1ToRunnerUp2": 76450,
+      "marginWinnerToRunnerUp2": 88306,
+      "marginRunnerUp1ToRunnerUp2": 76941,
       "winner": {
         "name": "Kadubandi Srinivasa Rao",
         "party": "YSRCP",
@@ -11643,44 +11579,17 @@
         "age": 49
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 3636,
-        "voteShare": 1.98,
-        "marginToWinner": 87815,
-        "marginToFirstRunnerUp": 76450,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "Kameswara Rao Palipudi",
+        "party": "CPI",
+        "age": 68,
+        "votes": 3145,
+        "voteShare": 1.71,
+        "marginToWinner": 88306,
+        "marginToFirstRunnerUp": 76941
+      },
+      "notaVotes": 3636,
+      "historicalConstituencyNumber": 19,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=5"
     },
     {
       "year": 2014,
@@ -13015,7 +12924,7 @@
       },
       "secondRunnerUp": {
         "name": "Tatarao Kona",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 17873,
         "voteShare": 10.28,
         "marginToWinner": 69200,
@@ -13036,7 +12945,7 @@
           "or": "ତତରଓ କୋନ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -13051,7 +12960,9 @@
           "ne": "जणप"
         },
         "age": 53
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=6",
+      "historicalConstituencyNumber": 21
     },
     {
       "year": 2014,
@@ -13174,7 +13085,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 28
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=403",
+      "historicalConstituencyNumber": 140
     },
     {
       "year": 2009,
@@ -13433,7 +13346,7 @@
       },
       "secondRunnerUp": {
         "name": "Giridhar Gampala",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 18119,
         "voteShare": 14.41,
         "marginToWinner": 34053,
@@ -13454,7 +13367,7 @@
           "or": "ଗିରିଧର ଗମପଲ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -13469,7 +13382,9 @@
           "ne": "जणप"
         },
         "age": 47
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=6",
+      "historicalConstituencyNumber": 22
     },
     {
       "year": 2014,
@@ -13592,7 +13507,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 53
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=404",
+      "historicalConstituencyNumber": 141
     },
     {
       "year": 2009,
@@ -13889,7 +13806,7 @@
       },
       "secondRunnerUp": {
         "name": "Pasupuleti Usha Kiran",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 19139,
         "voteShare": 10.82,
         "marginToWinner": 48213,
@@ -13910,7 +13827,7 @@
           "or": "ପସୁପୁଲେଟି ଉଶ କିରଂ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -13925,7 +13842,9 @@
           "ne": "जणप"
         },
         "age": 43
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=7",
+      "historicalConstituencyNumber": 23
     },
     {
       "year": 2014,
@@ -14048,7 +13967,9 @@
           "ne": "लसप"
         },
         "age": 48
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=405",
+      "historicalConstituencyNumber": 142
     },
     {
       "year": 2009,
@@ -14497,7 +14418,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 42
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=405",
+      "historicalConstituencyNumber": 143
     },
     {
       "year": 2009,
@@ -14750,7 +14673,7 @@
       },
       "firstRunnerUp": {
         "name": "Pawan Kalyan Konidala",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 58539,
         "voteShare": 29.37,
         "marginToWinner": 16753,
@@ -14770,7 +14693,7 @@
           "or": "ପଵଂ କଲଯଂ କୋଣିଦଲ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -14824,7 +14747,9 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=7",
+      "historicalConstituencyNumber": 25
     },
     {
       "year": 2014,
@@ -15236,7 +15161,7 @@
       },
       "secondRunnerUp": {
         "name": "P.V.S.N.Raju",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 5300,
         "voteShare": 3.03,
         "marginToWinner": 88915,
@@ -15257,7 +15182,7 @@
           "or": "ପ.ଵ.ସ.ଣ.ରଜୁ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -15272,7 +15197,9 @@
           "ne": "जणप"
         },
         "age": 47
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=8",
+      "historicalConstituencyNumber": 26
     },
     {
       "year": 2014,
@@ -15395,7 +15322,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=406",
+      "historicalConstituencyNumber": 145
     },
     {
       "year": 2009,
@@ -18535,7 +18464,7 @@
       },
       "secondRunnerUp": {
         "name": "Chintalapudi Venkata Ramaiah",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 19626,
         "voteShare": 9.79,
         "marginToWinner": 80133,
@@ -18556,7 +18485,7 @@
           "or": "ଚିଣତଲପୁଡି ଵେଣକତ ରମୈଅହ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -18571,7 +18500,9 @@
           "ne": "जणप"
         },
         "age": 59
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=9",
+      "historicalConstituencyNumber": 31
     },
     {
       "year": 2014,
@@ -18694,7 +18625,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 53
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=409",
+      "historicalConstituencyNumber": 150
     },
     {
       "year": 2009,
@@ -19244,7 +19177,7 @@
       },
       "secondRunnerUp": {
         "name": "Sundarapu Vijay Kumar",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 19774,
         "voteShare": 11.72,
         "marginToWinner": 52160,
@@ -19265,7 +19198,7 @@
           "or": "ସୁଣଦରପୁ ଵିଜଯ କୁମର"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -19280,7 +19213,9 @@
           "ne": "जणप"
         },
         "age": 39
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=10",
+      "historicalConstituencyNumber": 32
     },
     {
       "year": 2014,
@@ -19403,7 +19338,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 44
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=409",
+      "historicalConstituencyNumber": 151
     },
     {
       "year": 2009,
@@ -20575,8 +20512,8 @@
       "totalValidVotes": 174330,
       "constituencyName": "Narsipatnam",
       "marginWinnerToRunnerUp1": 23366,
-      "marginWinnerToRunnerUp2": 88053,
-      "marginRunnerUp1ToRunnerUp2": 64687,
+      "marginWinnerToRunnerUp2": 92391,
+      "marginRunnerUp1ToRunnerUp2": 69025,
       "winner": {
         "name": "Uma Sankara Ganesh Petla",
         "party": "YSRCP",
@@ -20653,44 +20590,17 @@
         "age": 62
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 5765,
-        "voteShare": 3.31,
-        "marginToWinner": 88053,
-        "marginToFirstRunnerUp": 64687,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "GADE SRINIVASARAO",
+        "party": "BJP",
+        "age": 43,
+        "votes": 1427,
+        "voteShare": 0.82,
+        "marginToWinner": 92391,
+        "marginToFirstRunnerUp": 69025
+      },
+      "notaVotes": 5765,
+      "historicalConstituencyNumber": 34,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=10"
     },
     {
       "year": 2014,
@@ -21357,7 +21267,7 @@
       },
       "secondRunnerUp": {
         "name": "Venkata Krishnamraju Sri Raja Vatsavayi (Ashokbabu)",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 6413,
         "voteShare": 3.62,
         "marginToWinner": 86046,
@@ -21378,7 +21288,7 @@
           "or": "ଵେଣକତ କରିଶନମରଜୁ ସରି ରଜ ଵଟସଵଯି (ଅଶୋକବବୁ)"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -21393,7 +21303,9 @@
           "ne": "जणप"
         },
         "age": 65
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=11",
+      "historicalConstituencyNumber": 35
     },
     {
       "year": 2014,
@@ -22741,7 +22653,7 @@
       },
       "secondRunnerUp": {
         "name": "Makineedi Seshu Kumari",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 28011,
         "voteShare": 15,
         "marginToWinner": 55448,
@@ -22762,7 +22674,7 @@
           "or": "ମକିଣୀଡି ସେଶୁ କୁମରି"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -22777,7 +22689,9 @@
           "ne": "जणप"
         },
         "age": 54
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=11",
+      "historicalConstituencyNumber": 37
     },
     {
       "year": 2014,
@@ -23413,7 +23327,7 @@
       },
       "secondRunnerUp": {
         "name": "Pantam Venkateswara Rao (Nanaji)",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 39247,
         "voteShare": 21.27,
         "marginToWinner": 34821,
@@ -23434,7 +23348,7 @@
           "or": "ପଂତମ ଵେଣକଟେସଵର ରଓ (ନନଜି)"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -23449,7 +23363,9 @@
           "ne": "जणप"
         },
         "age": 56
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=12",
+      "historicalConstituencyNumber": 38
     },
     {
       "year": 2014,
@@ -23572,7 +23488,9 @@
           "ne": "स्वतन्त्र"
         },
         "age": 46
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=412",
+      "historicalConstituencyNumber": 157
     },
     {
       "year": 2009,
@@ -23861,7 +23779,7 @@
       },
       "secondRunnerUp": {
         "name": "Tummala Ramaswamy (Babu)",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 25816,
         "voteShare": 15.85,
         "marginToWinner": 41577,
@@ -23882,7 +23800,7 @@
           "or": "ଟୁମମଲ ରମସଵମଯ (ବବୁ)"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -23897,7 +23815,9 @@
           "ne": "जणप"
         },
         "age": 50
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=12",
+      "historicalConstituencyNumber": 39
     },
     {
       "year": 2014,
@@ -24020,7 +23940,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=413",
+      "historicalConstituencyNumber": 158
     },
     {
       "year": 2009,
@@ -24571,7 +24493,7 @@
       },
       "secondRunnerUp": {
         "name": "Relangi Nageswara Rao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 12842,
         "voteShare": 6.88,
         "marginToWinner": 98929,
@@ -24592,7 +24514,7 @@
           "or": "ରେଲଂଗି ନଗେସଵର ରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -24607,7 +24529,9 @@
           "ne": "जणप"
         },
         "age": 53
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=12",
+      "historicalConstituencyNumber": 40
     },
     {
       "year": 2014,
@@ -24730,7 +24654,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 41
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=413",
+      "historicalConstituencyNumber": 159
     },
     {
       "year": 2009,
@@ -25274,7 +25200,7 @@
       },
       "secondRunnerUp": {
         "name": "Mootha Sasidher",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 30188,
         "voteShare": 17.59,
         "marginToWinner": 43702,
@@ -25295,7 +25221,7 @@
           "or": "ମୂଥ ସସିଢେର"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -25310,7 +25236,9 @@
           "ne": "जणप"
         },
         "age": 50
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=13",
+      "historicalConstituencyNumber": 41
     },
     {
       "year": 2014,
@@ -25433,7 +25361,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 47
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=414",
+      "historicalConstituencyNumber": 160
     },
     {
       "year": 2009,
@@ -25708,7 +25638,7 @@
       },
       "secondRunnerUp": {
         "name": "Polisetti Chandra Sekhar",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 18529,
         "voteShare": 10.97,
         "marginToWinner": 56836,
@@ -25729,7 +25659,7 @@
           "or": "ପୋଲିସେଟଟି ଚଂଡର ସେଖର"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -25744,7 +25674,9 @@
           "ne": "जणप"
         },
         "age": 48
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=13",
+      "historicalConstituencyNumber": 42
     },
     {
       "year": 2014,
@@ -25867,7 +25799,9 @@
           "ne": "जसप"
         },
         "age": 56
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=415",
+      "historicalConstituencyNumber": 161
     },
     {
       "year": 2009,
@@ -26411,7 +26345,7 @@
       },
       "secondRunnerUp": {
         "name": "Pithani Bala Krishna",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 33334,
         "voteShare": 17.36,
         "marginToWinner": 45188,
@@ -26432,7 +26366,7 @@
           "or": "ପିଥଣି ବଲ କରିଶନ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -26447,7 +26381,9 @@
           "ne": "जणप"
         },
         "age": 55
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=14",
+      "historicalConstituencyNumber": 43
     },
     {
       "year": 2014,
@@ -27121,7 +27057,7 @@
       },
       "secondRunnerUp": {
         "name": "Settibathula Rajababu",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 45200,
         "voteShare": 26.69,
         "marginToWinner": 26803,
@@ -27142,7 +27078,7 @@
           "or": "ସେଟଟିବଠୁଲ ରଜବବୁ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -27157,7 +27093,9 @@
           "ne": "जणप"
         },
         "age": 56
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=14",
+      "historicalConstituencyNumber": 44
     },
     {
       "year": 2014,
@@ -27280,7 +27218,9 @@
           "ne": "स्वतन्त्र"
         },
         "age": 51
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=416",
+      "historicalConstituencyNumber": 163
     },
     {
       "year": 2009,
@@ -27760,7 +27700,7 @@
       "marginRunnerUp1ToRunnerUp2": 3647,
       "winner": {
         "name": "Rapaka Vara Prasada Rao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 50053,
         "voteShare": 33.46,
         "localizedNames": {
@@ -27779,7 +27719,7 @@
           "or": "ରପକ ଵର ପରସଦ ରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -27871,7 +27811,9 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "age": 69
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=14",
+      "historicalConstituencyNumber": 45
     },
     {
       "year": 2014,
@@ -28951,7 +28893,7 @@
       },
       "secondRunnerUp": {
         "name": "Bandaru Srinivas Rao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 35833,
         "voteShare": 17.57,
         "marginToWinner": 46812,
@@ -28972,7 +28914,7 @@
           "or": "ବଂଦରୁ ସରିଣିଵସ ରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -28987,7 +28929,9 @@
           "ne": "जणप"
         },
         "age": 52
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=15",
+      "historicalConstituencyNumber": 47
     },
     {
       "year": 2014,
@@ -29616,7 +29560,7 @@
       },
       "secondRunnerUp": {
         "name": "Leela Krishna Vegulla",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 35173,
         "voteShare": 18.87,
         "marginToWinner": 42856,
@@ -29637,7 +29581,7 @@
           "or": "ଲୀଲ କରିଶନ ଵେଗୁଲଲ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -29652,7 +29596,9 @@
           "ne": "जणप"
         },
         "age": 46
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=15",
+      "historicalConstituencyNumber": 48
     },
     {
       "year": 2014,
@@ -29775,7 +29721,9 @@
           "ne": "बहुजन समाज पार्टी"
         },
         "age": 53
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=418",
+      "historicalConstituencyNumber": 167
     },
     {
       "year": 2009,
@@ -30033,7 +29981,7 @@
       },
       "secondRunnerUp": {
         "name": "Rayapureddy Prasad(Chinna)",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 20847,
         "voteShare": 11.79,
         "marginToWinner": 69833,
@@ -30054,7 +30002,7 @@
           "or": "ରଯପୁରେଡଡଯ ପରସଡ(ଚିଣନ)"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -30069,7 +30017,9 @@
           "ne": "जणप"
         },
         "age": 51
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=15",
+      "historicalConstituencyNumber": 49
     },
     {
       "year": 2014,
@@ -30486,7 +30436,7 @@
       },
       "secondRunnerUp": {
         "name": "Anusri Satyanarayana",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 23096,
         "voteShare": 13.78,
         "marginToWinner": 60606,
@@ -30507,7 +30457,7 @@
           "or": "ଅଣୁସରି ସଟଯଂଅରଯଂଅ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -30522,7 +30472,9 @@
           "ne": "जणप"
         },
         "age": 51
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=16",
+      "historicalConstituencyNumber": 50
     },
     {
       "year": 2014,
@@ -30645,7 +30597,9 @@
           "ne": "जसप"
         },
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=419",
+      "historicalConstituencyNumber": 169
     },
     {
       "year": 2009,
@@ -31396,7 +31350,7 @@
       },
       "secondRunnerUp": {
         "name": "Patamsetti Surya Chandra",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 10649,
         "voteShare": 5.88,
         "marginToWinner": 82847,
@@ -31417,7 +31371,7 @@
           "or": "ପତମସେଟଟି ସୁରଯ ଚଂଡର"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -31432,7 +31386,9 @@
           "ne": "जणप"
         },
         "age": 43
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=16",
+      "historicalConstituencyNumber": 52
     },
     {
       "year": 2014,
@@ -32260,7 +32216,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=421",
+      "historicalConstituencyNumber": 172
     },
     {
       "year": 2009,
@@ -32720,7 +32678,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 59
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=422",
+      "historicalConstituencyNumber": 173
     },
     {
       "year": 2009,
@@ -33275,7 +33235,7 @@
       },
       "secondRunnerUp": {
         "name": "Atikala Naga Venkata Kusumanjali Ramya Sri",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 23073,
         "voteShare": 13.73,
         "marginToWinner": 57928,
@@ -33296,7 +33256,7 @@
           "or": "ଅଟିକଲ ନଗ ଵେଣକତ କୁସୁମଂଜଲି ରମଯ ସରି"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -33311,7 +33271,9 @@
           "ne": "जणप"
         },
         "age": 29
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=18",
+      "historicalConstituencyNumber": 55
     },
     {
       "year": 2014,
@@ -33434,7 +33396,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 57
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=422",
+      "historicalConstituencyNumber": 174
     },
     {
       "year": 2009,
@@ -33730,7 +33694,7 @@
       },
       "secondRunnerUp": {
         "name": "Javvadi Vijay Venkatram",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 13993,
         "voteShare": 10.09,
         "marginToWinner": 52501,
@@ -33751,7 +33715,7 @@
           "or": "ଜଵଵଡି ଵିଜଯ ଵେଣକତ୍ରମ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -33766,7 +33730,9 @@
           "ne": "जणप"
         },
         "age": 54
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=18",
+      "historicalConstituencyNumber": 56
     },
     {
       "year": 2014,
@@ -33889,7 +33855,9 @@
           "ne": "भारतीय कम्युनिष्ट पार्टी (मार्क्सवादी)"
         },
         "age": 38
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=423",
+      "historicalConstituencyNumber": 175
     },
     {
       "year": 2009,
@@ -35076,7 +35044,7 @@
       },
       "firstRunnerUp": {
         "name": "Bommidi. Nayaker",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 49120,
         "voteShare": 35.97,
         "marginToWinner": 6436,
@@ -35096,7 +35064,7 @@
           "or": "ବୋମମିଡି. ନଯକେର"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -35150,7 +35118,9 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "age": 45
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=19",
+      "historicalConstituencyNumber": 58
     },
     {
       "year": 2014,
@@ -35273,7 +35243,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 54
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=424",
+      "historicalConstituencyNumber": 177
     },
     {
       "year": 2009,
@@ -35747,7 +35719,7 @@
       },
       "firstRunnerUp": {
         "name": "Pawan Kalyan Konidala",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 62285,
         "voteShare": 32.43,
         "marginToWinner": 8357,
@@ -35767,7 +35739,7 @@
           "or": "ପଵଂ କଲଯଂ କୋଣିଦଲ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -35821,7 +35793,9 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "age": 64
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=19",
+      "historicalConstituencyNumber": 59
     },
     {
       "year": 2014,
@@ -35944,7 +35918,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 48
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=424",
+      "historicalConstituencyNumber": 178
     },
     {
       "year": 2009,
@@ -36647,7 +36623,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 48
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=425",
+      "historicalConstituencyNumber": 179
     },
     {
       "year": 2009,
@@ -37199,7 +37177,7 @@
       },
       "secondRunnerUp": {
         "name": "Pasupuleti Venkata Ramarao (Pvr)",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 31961,
         "voteShare": 16.96,
         "marginToWinner": 44014,
@@ -37220,7 +37198,7 @@
           "or": "ପସୁପୁଲେଟି ଵେଣକତ ରମରଓ (ପଵର)"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -37235,7 +37213,9 @@
           "ne": "जणप"
         },
         "age": 45
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=20",
+      "historicalConstituencyNumber": 61
     },
     {
       "year": 2014,
@@ -37870,7 +37850,7 @@
       },
       "secondRunnerUp": {
         "name": "Bolisetti Srinivas",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 36197,
         "voteShare": 21.58,
         "marginToWinner": 34544,
@@ -37891,7 +37871,7 @@
           "or": "ବୋଲିସେଟଟି ସରିଣିଵସ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -37906,7 +37886,9 @@
           "ne": "जणप"
         },
         "age": 59
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=20",
+      "historicalConstituencyNumber": 62
     },
     {
       "year": 2014,
@@ -38029,7 +38011,9 @@
           "ne": "स्वतन्त्र"
         },
         "age": 58
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=426",
+      "historicalConstituencyNumber": 181
     },
     {
       "year": 2009,
@@ -38541,7 +38525,7 @@
       },
       "secondRunnerUp": {
         "name": "Nowdu Venkata Ramana (Ramana Babu)",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 10721,
         "voteShare": 6.17,
         "marginToWinner": 83900,
@@ -38562,7 +38546,7 @@
           "or": "ଣୋଵଡୁ ଵେଣକତ ରମଂଅ (ରମଂଅ ବବୁ)"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -38577,7 +38561,9 @@
           "ne": "जणप"
         },
         "age": 51
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=21",
+      "historicalConstituencyNumber": 63
     },
     {
       "year": 2014,
@@ -38700,7 +38686,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 58
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=426",
+      "historicalConstituencyNumber": 182
     },
     {
       "year": 2009,
@@ -39251,7 +39239,7 @@
       },
       "secondRunnerUp": {
         "name": "Ghantasala Venkata Lakshmi",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 6016,
         "voteShare": 3.22,
         "marginToWinner": 90126,
@@ -39272,7 +39260,7 @@
           "or": "ଘଂତସଲ ଵେଣକତ ଲକ୍ଷମି"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -39287,7 +39275,9 @@
           "ne": "जणप"
         },
         "age": 36
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=21",
+      "historicalConstituencyNumber": 64
     },
     {
       "year": 2014,
@@ -39410,7 +39400,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 46
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=427",
+      "historicalConstituencyNumber": 183
     },
     {
       "year": 2009,
@@ -39961,7 +39953,7 @@
       },
       "secondRunnerUp": {
         "name": "Appala Naidu Reddy",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 16681,
         "voteShare": 10.33,
         "marginToWinner": 55566,
@@ -39982,7 +39974,7 @@
           "or": "ଅପପଲ ନିଡୁ ରେଡଡଯ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -39997,7 +39989,9 @@
           "ne": "जणप"
         },
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=21",
+      "historicalConstituencyNumber": 65
     },
     {
       "year": 2014,
@@ -40120,7 +40114,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 66
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=427",
+      "historicalConstituencyNumber": 184
     },
     {
       "year": 2009,
@@ -40830,7 +40826,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 40
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=428",
+      "historicalConstituencyNumber": 185
     },
     {
       "year": 2009,
@@ -41347,7 +41345,7 @@
       },
       "secondRunnerUp": {
         "name": "Chirri Balaraju",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 13378,
         "voteShare": 6.27,
         "marginToWinner": 97145,
@@ -41368,7 +41366,7 @@
           "or": "ଚିରରି ବଲରଜୁ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -41383,7 +41381,9 @@
           "ne": "जणप"
         },
         "age": 30
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=22",
+      "historicalConstituencyNumber": 67
     },
     {
       "year": 2014,
@@ -42059,7 +42059,7 @@
       },
       "secondRunnerUp": {
         "name": "Meka Eswariah",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 11739,
         "voteShare": 5.43,
         "marginToWinner": 104016,
@@ -42080,7 +42080,7 @@
           "or": "ମେକ ଏସଵରିଅହ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -42095,7 +42095,9 @@
           "ne": "जणप"
         },
         "age": 56
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=22",
+      "historicalConstituencyNumber": 68
     },
     {
       "year": 2014,
@@ -42931,7 +42933,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 28
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=429",
+      "historicalConstituencyNumber": 188
     },
     {
       "year": 2009,
@@ -43485,7 +43489,7 @@
       },
       "secondRunnerUp": {
         "name": "Basava Vaykunta Venkata Bhaskara Rao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 5464,
         "voteShare": 2.72,
         "marginToWinner": 96486,
@@ -43506,7 +43510,7 @@
           "or": "ବସଵ ଵଯକୁଣତ ଵେଣକତ ଭସକର ରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -43521,7 +43525,9 @@
           "ne": "जणप"
         },
         "age": 62
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=23",
+      "historicalConstituencyNumber": 70
     },
     {
       "year": 2014,
@@ -43644,7 +43650,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 54
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=430",
+      "historicalConstituencyNumber": 189
     },
     {
       "year": 2009,
@@ -44812,8 +44820,8 @@
       "totalValidVotes": 167902,
       "constituencyName": "Gudivada",
       "marginWinnerToRunnerUp1": 19479,
-      "marginWinnerToRunnerUp2": 86548,
-      "marginRunnerUp1ToRunnerUp2": 67069,
+      "marginWinnerToRunnerUp2": 88432,
+      "marginRunnerUp1ToRunnerUp2": 68953,
       "winner": {
         "name": "Kodali Sri Venkateswara Rao (Nani)",
         "party": "YSRCP",
@@ -44890,44 +44898,17 @@
         "age": 31
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 3285,
-        "voteShare": 1.96,
-        "marginToWinner": 86548,
-        "marginToFirstRunnerUp": 67069,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "DATTATREYULU SISTLA",
+        "party": "INC",
+        "age": 62,
+        "votes": 1401,
+        "voteShare": 0.83,
+        "marginToWinner": 88432,
+        "marginToFirstRunnerUp": 68953
+      },
+      "notaVotes": 3285,
+      "historicalConstituencyNumber": 72,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=24"
     },
     {
       "year": 2014,
@@ -45050,7 +45031,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 58
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=431",
+      "historicalConstituencyNumber": 191
     },
     {
       "year": 2009,
@@ -45599,7 +45582,7 @@
       },
       "secondRunnerUp": {
         "name": "B.V.Rao (Busanaboyina Venkateswara Rao)",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 10738,
         "voteShare": 6.25,
         "marginToWinner": 71390,
@@ -45620,7 +45603,7 @@
           "or": "ବ.ଵ.ରଓ (ବୁସଂଅବୋଯିନ ଵେଣକଟେସଵର ରଓ)"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -45635,7 +45618,9 @@
           "ne": "जणप"
         },
         "age": 28
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=24",
+      "historicalConstituencyNumber": 73
     },
     {
       "year": 2014,
@@ -45758,7 +45743,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 54
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=432",
+      "historicalConstituencyNumber": 192
     },
     {
       "year": 2009,
@@ -46309,7 +46296,7 @@
       },
       "secondRunnerUp": {
         "name": "Ankem Lakshmi Srinivas",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 25733,
         "voteShare": 17.64,
         "marginToWinner": 36187,
@@ -46330,7 +46317,7 @@
           "or": "ଅଣକେମ ଲକ୍ଷମି ସରିଣିଵସ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -46345,7 +46332,9 @@
           "ne": "जणप"
         },
         "age": 53
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=24",
+      "historicalConstituencyNumber": 74
     },
     {
       "year": 2014,
@@ -46765,7 +46754,7 @@
       },
       "secondRunnerUp": {
         "name": "Bandi Rama Krishna",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 18807,
         "voteShare": 12.61,
         "marginToWinner": 47334,
@@ -46786,7 +46775,7 @@
           "or": "ବଂଡି ରମ କରିଶନ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -46801,7 +46790,9 @@
           "ne": "जणप"
         },
         "age": 54
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=25",
+      "historicalConstituencyNumber": 75
     },
     {
       "year": 2014,
@@ -47182,7 +47173,7 @@
       },
       "secondRunnerUp": {
         "name": "Muttamsetty Krishna Rao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 28554,
         "voteShare": 15.49,
         "marginToWinner": 49891,
@@ -47203,7 +47194,7 @@
           "or": "ମୁଟତମସେଟଟଯ କରିଶନ ରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -47218,7 +47209,9 @@
           "ne": "जणप"
         },
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=25",
+      "historicalConstituencyNumber": 76
     },
     {
       "year": 2014,
@@ -49625,7 +49618,9 @@
           "ne": "भारतीय कम्युनिष्ट पार्टी (मार्क्सवादी)"
         },
         "age": 51
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=436",
+      "historicalConstituencyNumber": 199
     },
     {
       "year": 2009,
@@ -49921,7 +49916,7 @@
       },
       "secondRunnerUp": {
         "name": "Battina Ramu",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 30137,
         "voteShare": 16.12,
         "marginToWinner": 52853,
@@ -49942,7 +49937,7 @@
           "or": "ବଟଟିନ ରମୁ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -49957,7 +49952,9 @@
           "ne": "जणप"
         },
         "age": 44
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=27",
+      "historicalConstituencyNumber": 81
     },
     {
       "year": 2014,
@@ -50080,7 +50077,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 60
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=436",
+      "historicalConstituencyNumber": 200
     },
     {
       "year": 2009,
@@ -50624,7 +50623,7 @@
       },
       "secondRunnerUp": {
         "name": "Akkala Rama Mohanrao (Gandhi)",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 8716,
         "voteShare": 3.75,
         "marginToWinner": 106224,
@@ -50645,7 +50644,7 @@
           "or": "ଅକକଲ ରମ ମୋହଂରଓ (ଗଂଢି)"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -50660,7 +50659,9 @@
           "ne": "जणप"
         },
         "age": 47
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=27",
+      "historicalConstituencyNumber": 82
     },
     {
       "year": 2014,
@@ -50783,7 +50784,9 @@
           "ne": "स्वतन्त्र"
         },
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=437",
+      "historicalConstituencyNumber": 201
     },
     {
       "year": 2009,
@@ -50906,7 +50909,9 @@
           "ne": "परप"
         },
         "age": 33
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIvXifVSR6bL%2Faz%2FvH%2BtX8Id%2FpjLM6HWRWLfxeXoBA3sANJ0Zo%2FXq6hz9KC53TSdBdW2EFCY2aStlDig9AgNJkfw%3D#page=406",
+      "historicalConstituencyNumber": 201
     },
     {
       "year": 2004,
@@ -51493,7 +51498,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 47
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=438",
+      "historicalConstituencyNumber": 202
     },
     {
       "year": 2009,
@@ -52047,7 +52054,7 @@
       },
       "secondRunnerUp": {
         "name": "Venkata Ramana Kumar Dharanikota",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 1316,
         "voteShare": 0.75,
         "marginToWinner": 86649,
@@ -52068,7 +52075,7 @@
           "or": "ଵେଣକତ ରମଂଅ କୁମର ଧରଂଇକୋତ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -52083,7 +52090,9 @@
           "ne": "जणप"
         },
         "age": 54
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=28",
+      "historicalConstituencyNumber": 84
     },
     {
       "year": 2014,
@@ -52206,7 +52215,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 48
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=438",
+      "historicalConstituencyNumber": 203
     },
     {
       "year": 2009,
@@ -52751,7 +52762,7 @@
       },
       "secondRunnerUp": {
         "name": "Putti Samrajyam",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 7198,
         "voteShare": 3.64,
         "marginToWinner": 92379,
@@ -52772,7 +52783,7 @@
           "or": "ପୁଟଟି ସମରଜଯମ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -52787,7 +52798,9 @@
           "ne": "जणप"
         },
         "age": 45
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=29",
+      "historicalConstituencyNumber": 85
     },
     {
       "year": 2014,
@@ -54334,7 +54347,9 @@
           "ne": "भारतीय कम्युनिष्ट पार्टी (मार्क्सवादी)"
         },
         "age": 60
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=440",
+      "historicalConstituencyNumber": 206
     },
     {
       "year": 2009,
@@ -55541,7 +55556,7 @@
       },
       "secondRunnerUp": {
         "name": "Appikatla Bharat Bhushan",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 13038,
         "voteShare": 7.6,
         "marginToWinner": 68633,
@@ -55562,7 +55577,7 @@
           "or": "ଅପପିକଟଲ ଭରଟ ଭୁଶଂ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -55577,7 +55592,9 @@
           "ne": "जणप"
         },
         "age": 64
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=30",
+      "historicalConstituencyNumber": 89
     },
     {
       "year": 2014,
@@ -56247,7 +56264,7 @@
       },
       "secondRunnerUp": {
         "name": "Kamatham Sambasivarao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 11761,
         "voteShare": 6.32,
         "marginToWinner": 78214,
@@ -56268,7 +56285,7 @@
           "or": "କମଥମ ସମବସିଵରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -56283,7 +56300,9 @@
           "ne": "जणप"
         },
         "age": 54
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=31",
+      "historicalConstituencyNumber": 90
     },
     {
       "year": 2014,
@@ -56406,7 +56425,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 45
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=442",
+      "historicalConstituencyNumber": 209
     },
     {
       "year": 2009,
@@ -56957,7 +56978,7 @@
       },
       "secondRunnerUp": {
         "name": "Nadendla Manohar",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 29905,
         "voteShare": 14.53,
         "marginToWinner": 64590,
@@ -56978,7 +56999,7 @@
           "or": "ନଡେଣଡଲ ମଂଓହର"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -56993,7 +57014,9 @@
           "ne": "जणप"
         },
         "age": 54
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=31",
+      "historicalConstituencyNumber": 91
     },
     {
       "year": 2014,
@@ -57116,7 +57139,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=442",
+      "historicalConstituencyNumber": 210
     },
     {
       "year": 2009,
@@ -57659,7 +57684,7 @@
       },
       "secondRunnerUp": {
         "name": "Lakshmi Narasimha Ikkurthi",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 4006,
         "voteShare": 2.61,
         "marginToWinner": 75830,
@@ -57680,7 +57705,7 @@
           "or": "ଲକ୍ଷମି ନରସିମହ ଇକକୁରଠି"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -57695,7 +57720,9 @@
           "ne": "जणप"
         },
         "age": 35
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=31",
+      "historicalConstituencyNumber": 92
     },
     {
       "year": 2014,
@@ -57818,7 +57845,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 48
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=443",
+      "historicalConstituencyNumber": 211
     },
     {
       "year": 2009,
@@ -59087,7 +59116,7 @@
       },
       "secondRunnerUp": {
         "name": "Dr. Thota Chandra Shekhar",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 27869,
         "voteShare": 15.96,
         "marginToWinner": 43995,
@@ -59108,7 +59137,7 @@
           "or": "ଡର. ଠୋତ ଚଂଡର ଶେଖର"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -59123,7 +59152,9 @@
           "ne": "जणप"
         },
         "age": 57
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=32",
+      "historicalConstituencyNumber": 94
     },
     {
       "year": 2014,
@@ -59246,7 +59277,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 59
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=444",
+      "historicalConstituencyNumber": 213
     },
     {
       "year": 2009,
@@ -59540,7 +59573,7 @@
       },
       "secondRunnerUp": {
         "name": "Zia Ur Rahman Shaik",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 21508,
         "voteShare": 13.32,
         "marginToWinner": 55539,
@@ -59561,7 +59594,7 @@
           "or": "zଇଅ ଉର ରଃମଂ ଶୈକ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -59576,7 +59609,9 @@
           "ne": "जणप"
         },
         "age": 51
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=33",
+      "historicalConstituencyNumber": 95
     },
     {
       "year": 2014,
@@ -59699,7 +59734,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=445",
+      "historicalConstituencyNumber": 214
     },
     {
       "year": 2009,
@@ -59946,7 +59983,7 @@
       },
       "secondRunnerUp": {
         "name": "Nageswara Rao Gade",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 2958,
         "voteShare": 1.57,
         "marginToWinner": 91472,
@@ -59967,7 +60004,7 @@
           "or": "ନଗେସଵର ରଓ ଗଡେ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -59982,7 +60019,9 @@
           "ne": "जणप"
         },
         "age": 38
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=34",
+      "historicalConstituencyNumber": 96
     },
     {
       "year": 2014,
@@ -60105,7 +60144,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 57
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=445",
+      "historicalConstituencyNumber": 215
     },
     {
       "year": 2009,
@@ -60648,7 +60689,7 @@
       },
       "secondRunnerUp": {
         "name": "Jilani Syed.",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 8746,
         "voteShare": 4.78,
         "marginToWinner": 92248,
@@ -60669,7 +60710,7 @@
           "or": "ଜିଲଂଇ ସଯେଡ."
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -60684,7 +60725,9 @@
           "ne": "जणप"
         },
         "age": 57
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=34",
+      "historicalConstituencyNumber": 97
     },
     {
       "year": 2014,
@@ -60807,7 +60850,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 45
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=446",
+      "historicalConstituencyNumber": 216
     },
     {
       "year": 2009,
@@ -62059,7 +62104,7 @@
       },
       "secondRunnerUp": {
         "name": "Chenna Srinivasarao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 4637,
         "voteShare": 2.07,
         "marginToWinner": 116066,
@@ -62080,7 +62125,7 @@
           "or": "ଚେଣନ ସରିଣିଵସରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -62095,7 +62140,9 @@
           "ne": "जणप"
         },
         "age": 42
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=35",
+      "historicalConstituencyNumber": 99
     },
     {
       "year": 2014,
@@ -62218,7 +62265,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 48
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=447",
+      "historicalConstituencyNumber": 218
     },
     {
       "year": 2009,
@@ -63470,7 +63519,7 @@
       },
       "secondRunnerUp": {
         "name": "Mulla Srinivasa Rao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 5331,
         "voteShare": 2.52,
         "marginToWinner": 105075,
@@ -63491,7 +63540,7 @@
           "or": "ମୁଲଲ ସରିଣିଵସ ରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -63506,7 +63555,9 @@
           "ne": "जणप"
         },
         "age": 43
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=36",
+      "historicalConstituencyNumber": 101
     },
     {
       "year": 2014,
@@ -63629,7 +63680,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 43
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=449",
+      "historicalConstituencyNumber": 220
     },
     {
       "year": 2009,
@@ -64093,8 +64146,8 @@
       "totalValidVotes": 176447,
       "constituencyName": "Yerragondapalem",
       "marginWinnerToRunnerUp1": 31632,
-      "marginWinnerToRunnerUp2": 96411,
-      "marginRunnerUp1ToRunnerUp2": 64779,
+      "marginWinnerToRunnerUp2": 96466,
+      "marginRunnerUp1ToRunnerUp2": 64834,
       "winner": {
         "name": "Audimulapu Suresh",
         "party": "YSRCP",
@@ -64171,44 +64224,17 @@
         "age": 46
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 2997,
-        "voteShare": 1.7,
-        "marginToWinner": 96411,
-        "marginToFirstRunnerUp": 64779,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "Gowtham Raj Pakanati",
+        "party": "JnP",
+        "age": 26,
+        "votes": 2942,
+        "voteShare": 1.67,
+        "marginToWinner": 96466,
+        "marginToFirstRunnerUp": 64834
+      },
+      "notaVotes": 2997,
+      "historicalConstituencyNumber": 102,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=37"
     },
     {
       "year": 2014,
@@ -64626,7 +64652,7 @@
       },
       "secondRunnerUp": {
         "name": "Botuku Ramesh Babu",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 3828,
         "voteShare": 1.96,
         "marginToWinner": 108086,
@@ -64647,7 +64673,7 @@
           "or": "ବୋଟୁକୁ ରମେଶ ବବୁ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -64662,7 +64688,9 @@
           "ne": "जणप"
         },
         "age": 48
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=37",
+      "historicalConstituencyNumber": 103
     },
     {
       "year": 2014,
@@ -65496,7 +65524,9 @@
           "ne": "बहुजन समाज पार्टी"
         },
         "age": 39
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=450",
+      "historicalConstituencyNumber": 223
     },
     {
       "year": 2009,
@@ -66048,7 +66078,7 @@
       },
       "secondRunnerUp": {
         "name": "Kancharla Srikrishna",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 4375,
         "voteShare": 2.11,
         "marginToWinner": 101170,
@@ -66069,7 +66099,7 @@
           "or": "କଂଚରଲ ସରିକରିଶନ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -66084,7 +66114,9 @@
           "ne": "जणप"
         },
         "age": 44
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=38",
+      "historicalConstituencyNumber": 105
     },
     {
       "year": 2014,
@@ -66207,7 +66239,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 38
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=451",
+      "historicalConstituencyNumber": 224
     },
     {
       "year": 2009,
@@ -68168,7 +68202,7 @@
       },
       "secondRunnerUp": {
         "name": "Sk. Reyaz",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 10304,
         "voteShare": 5.31,
         "marginToWinner": 90718,
@@ -68189,7 +68223,7 @@
           "or": "ସକ. ରେଯz"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -68204,7 +68238,9 @@
           "ne": "जणप"
         },
         "age": 42
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=39",
+      "historicalConstituencyNumber": 108
     },
     {
       "year": 2014,
@@ -68327,7 +68363,9 @@
           "ne": "लसप"
         },
         "age": 37
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=453",
+      "historicalConstituencyNumber": 227
     },
     {
       "year": 2009,
@@ -68876,7 +68914,7 @@
       },
       "secondRunnerUp": {
         "name": "Puli Mallikarjuna Rao",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 2322,
         "voteShare": 1.19,
         "marginToWinner": 98953,
@@ -68897,7 +68935,7 @@
           "or": "ପୁଲି ମଲଲିକରଜୁନ ରଓ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -68912,7 +68950,9 @@
           "ne": "जणप"
         },
         "age": 43
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=39",
+      "historicalConstituencyNumber": 109
     },
     {
       "year": 2014,
@@ -69738,7 +69778,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 33
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=454",
+      "historicalConstituencyNumber": 229
     },
     {
       "year": 2009,
@@ -70293,7 +70335,7 @@
       },
       "secondRunnerUp": {
         "name": "Emmadi Kasinadh",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 5503,
         "voteShare": 3.1,
         "marginToWinner": 87177,
@@ -70314,7 +70356,7 @@
           "or": "ଏମମଡି କସିନଢ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -70329,7 +70371,9 @@
           "ne": "जणप"
         },
         "age": 48
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=40",
+      "historicalConstituencyNumber": 111
     },
     {
       "year": 2014,
@@ -70916,8 +70960,8 @@
       "totalValidVotes": 196036,
       "constituencyName": "Giddalur",
       "marginWinnerToRunnerUp1": 81035,
-      "marginWinnerToRunnerUp2": 129488,
-      "marginRunnerUp1ToRunnerUp2": 48453,
+      "marginWinnerToRunnerUp2": 129983,
+      "marginRunnerUp1ToRunnerUp2": 48948,
       "winner": {
         "name": "Anna Rambabu",
         "party": "YSRCP",
@@ -70994,44 +71038,17 @@
         "age": 50
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 3623,
-        "voteShare": 1.85,
-        "marginToWinner": 129488,
-        "marginToFirstRunnerUp": 48453,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "Byraboina Chandra Sekhar",
+        "party": "JnP",
+        "age": 48,
+        "votes": 3128,
+        "voteShare": 1.6,
+        "marginToWinner": 129983,
+        "marginToFirstRunnerUp": 48948
+      },
+      "notaVotes": 3623,
+      "historicalConstituencyNumber": 112,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=40"
     },
     {
       "year": 2014,
@@ -71154,7 +71171,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 38
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=456",
+      "historicalConstituencyNumber": 231
     },
     {
       "year": 2009,
@@ -71857,7 +71876,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 41
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=456",
+      "historicalConstituencyNumber": 232
     },
     {
       "year": 2009,
@@ -72407,7 +72428,7 @@
       },
       "secondRunnerUp": {
         "name": "Pasupuleti Sudhakar",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 10647,
         "voteShare": 5.46,
         "marginToWinner": 85181,
@@ -72428,7 +72449,7 @@
           "or": "ପସୁପୁଲେଟି ସୁଧକର"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -72443,7 +72464,9 @@
           "ne": "जणप"
         },
         "age": 51
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=41",
+      "historicalConstituencyNumber": 114
     },
     {
       "year": 2014,
@@ -72566,7 +72589,9 @@
           "ne": "बहुजन समाज पार्टी"
         },
         "age": 34
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=457",
+      "historicalConstituencyNumber": 233
     },
     {
       "year": 2009,
@@ -73277,7 +73302,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 62
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=458",
+      "historicalConstituencyNumber": 234
     },
     {
       "year": 2009,
@@ -73821,7 +73848,7 @@
       },
       "secondRunnerUp": {
         "name": "Thelapalli Raghavaiah",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 5292,
         "voteShare": 2.57,
         "marginToWinner": 110947,
@@ -73842,7 +73869,7 @@
           "or": "ଠେଲପଲଲି ରଘଵୈଅହ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -73857,7 +73884,9 @@
           "ne": "जणप"
         },
         "age": 66
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=42",
+      "historicalConstituencyNumber": 116
     },
     {
       "year": 2014,
@@ -73980,7 +74009,9 @@
           "ne": "भारतीय कम्युनिष्ट पार्टी (मार्क्सवादी)"
         },
         "age": 56
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=458",
+      "historicalConstituencyNumber": 235
     },
     {
       "year": 2009,
@@ -74531,7 +74562,7 @@
       },
       "secondRunnerUp": {
         "name": "Keathamreddy Vinod Reddy",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 5503,
         "voteShare": 3.47,
         "marginToWinner": 69537,
@@ -74552,7 +74583,7 @@
           "or": "କେଅଥମରେଡଡଯ ଵିଣୋଡ ରେଡଡଯ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -74567,7 +74598,9 @@
           "ne": "जणप"
         },
         "age": 37
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=42",
+      "historicalConstituencyNumber": 117
     },
     {
       "year": 2014,
@@ -74988,7 +75021,7 @@
       },
       "secondRunnerUp": {
         "name": "Chennareddy Manukranth",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 9002,
         "voteShare": 5.42,
         "marginToWinner": 76722,
@@ -75009,7 +75042,7 @@
           "or": "ଚେଣନରେଡଡଯ ମଂଉକରଂଠ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -75024,7 +75057,9 @@
           "ne": "जणप"
         },
         "age": 39
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=42",
+      "historicalConstituencyNumber": 118
     },
     {
       "year": 2014,
@@ -75147,7 +75182,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 59
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=459",
+      "historicalConstituencyNumber": 237
     },
     {
       "year": 2009,
@@ -75358,8 +75395,8 @@
       "totalValidVotes": 189392,
       "constituencyName": "Sarvepalli",
       "marginWinnerToRunnerUp1": 13973,
-      "marginWinnerToRunnerUp2": 94490,
-      "marginRunnerUp1ToRunnerUp2": 80517,
+      "marginWinnerToRunnerUp2": 95359,
+      "marginRunnerUp1ToRunnerUp2": 81386,
       "winner": {
         "name": "Kakani Govardhan Reddy",
         "party": "YSRCP",
@@ -75436,44 +75473,17 @@
         "age": 63
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 2782,
-        "voteShare": 1.47,
-        "marginToWinner": 94490,
-        "marginToFirstRunnerUp": 80517,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "SUNKARA HEMALATHA",
+        "party": "JnP",
+        "age": 54,
+        "votes": 1913,
+        "voteShare": 1.01,
+        "marginToWinner": 95359,
+        "marginToFirstRunnerUp": 81386
+      },
+      "notaVotes": 2782,
+      "historicalConstituencyNumber": 119,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=43"
     },
     {
       "year": 2014,
@@ -76018,8 +76028,8 @@
       "totalValidVotes": 184230,
       "constituencyName": "Gudur",
       "marginWinnerToRunnerUp1": 45458,
-      "marginWinnerToRunnerUp2": 106874,
-      "marginRunnerUp1ToRunnerUp2": 61416,
+      "marginWinnerToRunnerUp2": 107147,
+      "marginRunnerUp1ToRunnerUp2": 61689,
       "winner": {
         "name": "Velagapalli Varaprasad Rao",
         "party": "YSRCP",
@@ -76096,44 +76106,17 @@
         "age": 50
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 2885,
-        "voteShare": 1.57,
-        "marginToWinner": 106874,
-        "marginToFirstRunnerUp": 61416,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "Pattapu Ravi",
+        "party": "BSP",
+        "age": 61,
+        "votes": 2612,
+        "voteShare": 1.42,
+        "marginToWinner": 107147,
+        "marginToFirstRunnerUp": 61689
+      },
+      "notaVotes": 2885,
+      "historicalConstituencyNumber": 120,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=43"
     },
     {
       "year": 2014,
@@ -76256,7 +76239,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 61
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=461",
+      "historicalConstituencyNumber": 239
     },
     {
       "year": 2009,
@@ -76810,7 +76795,7 @@
       },
       "secondRunnerUp": {
         "name": "Uyyala Praveen",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 5513,
         "voteShare": 2.86,
         "marginToWinner": 114114,
@@ -76831,7 +76816,7 @@
           "or": "ଉଯଯଲ ପରଵୀଣ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -76846,7 +76831,9 @@
           "ne": "जणप"
         },
         "age": 33
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=43",
+      "historicalConstituencyNumber": 121
     },
     {
       "year": 2014,
@@ -76969,7 +76956,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 44
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=461",
+      "historicalConstituencyNumber": 240
     },
     {
       "year": 2009,
@@ -77437,8 +77426,8 @@
       "totalValidVotes": 190714,
       "constituencyName": "Venkatagiri",
       "marginWinnerToRunnerUp1": 38720,
-      "marginWinnerToRunnerUp2": 105098,
-      "marginRunnerUp1ToRunnerUp2": 66378,
+      "marginWinnerToRunnerUp2": 106951,
+      "marginRunnerUp1ToRunnerUp2": 68231,
       "winner": {
         "name": "Anam Ramanarayana Reddy",
         "party": "YSRCP",
@@ -77515,44 +77504,17 @@
         "age": 57
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 4106,
-        "voteShare": 2.15,
-        "marginToWinner": 105098,
-        "marginToFirstRunnerUp": 66378,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "PALLIPATI RAJA",
+        "party": "BSP",
+        "age": 32,
+        "votes": 2253,
+        "voteShare": 1.18,
+        "marginToWinner": 106951,
+        "marginToFirstRunnerUp": 68231
+      },
+      "notaVotes": 4106,
+      "historicalConstituencyNumber": 122,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=44"
     },
     {
       "year": 2014,
@@ -77675,7 +77637,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=462",
+      "historicalConstituencyNumber": 241
     },
     {
       "year": 2009,
@@ -78382,7 +78346,9 @@
           "ne": "राष्ट्रवादी काङ्ग्रेस पार्टी"
         },
         "age": 38
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=462",
+      "historicalConstituencyNumber": 242
     },
     {
       "year": 2009,
@@ -79086,7 +79052,9 @@
           "ne": "भारतीय कम्युनिष्ट पार्टी"
         },
         "age": 44
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=463",
+      "historicalConstituencyNumber": 243
     },
     {
       "year": 2009,
@@ -79794,7 +79762,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 50
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=464",
+      "historicalConstituencyNumber": 244
     },
     {
       "year": 2009,
@@ -80337,7 +80307,7 @@
       },
       "secondRunnerUp": {
         "name": "Sunkara Sreenivas",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 5385,
         "voteShare": 3.23,
         "marginToWinner": 99437,
@@ -80358,7 +80328,7 @@
           "or": "ସୁଣକର ସରୀଣିଵସ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -80373,7 +80343,9 @@
           "ne": "जणप"
         },
         "age": 53
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=45",
+      "historicalConstituencyNumber": 126
     },
     {
       "year": 2014,
@@ -80496,7 +80468,9 @@
           "ne": "भारतीय जनता पार्टी"
         },
         "age": 74
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=464",
+      "historicalConstituencyNumber": 245
     },
     {
       "year": 2009,
@@ -81046,7 +81020,7 @@
       },
       "secondRunnerUp": {
         "name": "Bonasi Venkata Subbaiah",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 9964,
         "voteShare": 7.29,
         "marginToWinner": 68348,
@@ -81067,7 +81041,7 @@
           "or": "ବୋନସି ଵେଣକତ ସୁବବୈଅହ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -81082,7 +81056,9 @@
           "ne": "जणप"
         },
         "age": 59
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=45",
+      "historicalConstituencyNumber": 127
     },
     {
       "year": 2014,
@@ -81205,7 +81181,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 54
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=465",
+      "historicalConstituencyNumber": 246
     },
     {
       "year": 2009,
@@ -81919,7 +81897,9 @@
           "ne": "जसप"
         },
         "age": 34
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=466",
+      "historicalConstituencyNumber": 247
     },
     {
       "year": 2009,
@@ -82390,8 +82370,8 @@
       "totalValidVotes": 180127,
       "constituencyName": "Pulivendla",
       "marginWinnerToRunnerUp1": 90110,
-      "marginWinnerToRunnerUp2": 130196,
-      "marginRunnerUp1ToRunnerUp2": 40086,
+      "marginWinnerToRunnerUp2": 131096,
+      "marginRunnerUp1ToRunnerUp2": 40986,
       "winner": {
         "name": "Y S Jagan Mohan Reddy",
         "party": "YSRCP",
@@ -82468,44 +82448,17 @@
         "age": 52
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 2160,
-        "voteShare": 1.2,
-        "marginToWinner": 130196,
-        "marginToFirstRunnerUp": 40086,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "PEDABALLI SUSHMA",
+        "party": "BJP",
+        "age": 31,
+        "votes": 1260,
+        "voteShare": 0.7,
+        "marginToWinner": 131096,
+        "marginToFirstRunnerUp": 40986
+      },
+      "notaVotes": 2160,
+      "historicalConstituencyNumber": 129,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=46"
     },
     {
       "year": 2014,
@@ -82628,7 +82581,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 45
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=466",
+      "historicalConstituencyNumber": 248
     },
     {
       "year": 2009,
@@ -83331,7 +83286,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 43
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=467",
+      "historicalConstituencyNumber": 249
     },
     {
       "year": 2009,
@@ -84749,7 +84706,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 50
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=468",
+      "historicalConstituencyNumber": 251
     },
     {
       "year": 2009,
@@ -85451,7 +85410,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 43
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=469",
+      "historicalConstituencyNumber": 252
     },
     {
       "year": 2009,
@@ -86160,7 +86121,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 42
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=469",
+      "historicalConstituencyNumber": 253
     },
     {
       "year": 2009,
@@ -86689,7 +86652,7 @@
       },
       "secondRunnerUp": {
         "name": "Sannapureddy Sujala",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 1982,
         "voteShare": 1.3,
         "marginToWinner": 90254,
@@ -86710,7 +86673,7 @@
           "or": "ସଂନପୁରେଡଡଯ ସୁଜଲ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -86725,7 +86688,9 @@
           "ne": "जणप"
         },
         "age": 42
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=49",
+      "historicalConstituencyNumber": 135
     },
     {
       "year": 2014,
@@ -86848,7 +86813,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 34
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=470",
+      "historicalConstituencyNumber": 254
     },
     {
       "year": 2009,
@@ -87137,7 +87104,7 @@
       },
       "secondRunnerUp": {
         "name": "Annapureddy Bala Venkat",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 3313,
         "voteShare": 1.92,
         "marginToWinner": 99252,
@@ -87158,7 +87125,7 @@
           "or": "ଅଣନପୁରେଡଡଯ ବଲ ଵେଣକଟ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -87173,7 +87140,9 @@
           "ne": "जणप"
         },
         "age": 31
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=49",
+      "historicalConstituencyNumber": 136
     },
     {
       "year": 2014,
@@ -87296,7 +87265,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 63
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=470",
+      "historicalConstituencyNumber": 255
     },
     {
       "year": 2009,
@@ -88547,7 +88518,7 @@
       },
       "secondRunnerUp": {
         "name": "Chintha Suresh Babu",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 5104,
         "voteShare": 2.37,
         "marginToWinner": 117372,
@@ -88568,7 +88539,7 @@
           "or": "ଚିଣଥ ସୁରେଶ ବବୁ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -88583,7 +88554,9 @@
           "ne": "जणप"
         },
         "age": 51
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=50",
+      "historicalConstituencyNumber": 138
     },
     {
       "year": 2014,
@@ -88706,7 +88679,9 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "age": 63
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=472",
+      "historicalConstituencyNumber": 257
     },
     {
       "year": 2009,
@@ -89235,7 +89210,7 @@
       },
       "secondRunnerUp": {
         "name": "Sajjala Sreedhar Reddy",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 6004,
         "voteShare": 3.04,
         "marginToWinner": 102864,
@@ -89256,7 +89231,7 @@
           "or": "ସଜଜଲ ସରୀଧର ରେଡଡଯ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -89271,7 +89246,9 @@
           "ne": "जणप"
         },
         "age": 43
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=50",
+      "historicalConstituencyNumber": 139
     },
     {
       "year": 2014,
@@ -90487,7 +90464,9 @@
           "ne": "भारतीय कम्युनिष्ट पार्टी"
         },
         "age": 50
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=473",
+      "historicalConstituencyNumber": 260
     },
     {
       "year": 2009,
@@ -91177,7 +91156,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 46
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=474",
+      "historicalConstituencyNumber": 261
     },
     {
       "year": 2009,
@@ -91872,7 +91853,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 38
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=474",
+      "historicalConstituencyNumber": 262
     },
     {
       "year": 2009,
@@ -92564,7 +92547,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 52
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=475",
+      "historicalConstituencyNumber": 263
     },
     {
       "year": 2009,
@@ -93548,7 +93533,7 @@
       },
       "secondRunnerUp": {
         "name": "N. Mallappa",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 11898,
         "voteShare": 7.56,
         "marginToWinner": 62211,
@@ -93569,7 +93554,7 @@
           "or": "ଣ. ମଲଲପପ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -93584,7 +93569,9 @@
           "ne": "जणप"
         },
         "age": 45
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=53",
+      "historicalConstituencyNumber": 146
     },
     {
       "year": 2014,
@@ -94250,7 +94237,7 @@
       },
       "secondRunnerUp": {
         "name": "S Venkappa",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 3539,
         "voteShare": 1.87,
         "marginToWinner": 103562,
@@ -94271,7 +94258,7 @@
           "or": "ସ ଵେଣକପପ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -94286,7 +94273,9 @@
           "ne": "जणप"
         },
         "age": 33
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=53",
+      "historicalConstituencyNumber": 147
     },
     {
       "year": 2014,
@@ -94880,8 +94869,8 @@
       "totalValidVotes": 216112,
       "constituencyName": "Rayadurg",
       "marginWinnerToRunnerUp1": 14049,
-      "marginWinnerToRunnerUp2": 105160,
-      "marginRunnerUp1ToRunnerUp2": 91111,
+      "marginWinnerToRunnerUp2": 106598,
+      "marginRunnerUp1ToRunnerUp2": 92549,
       "winner": {
         "name": "Kapu Ramachandra Reddy",
         "party": "YSRCP",
@@ -94958,44 +94947,17 @@
         "age": 55
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 3883,
-        "voteShare": 1.8,
-        "marginToWinner": 105160,
-        "marginToFirstRunnerUp": 91111,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "MANJUNATH GOWD",
+        "party": "JnP",
+        "age": 35,
+        "votes": 2445,
+        "voteShare": 1.13,
+        "marginToWinner": 106598,
+        "marginToFirstRunnerUp": 92549
+      },
+      "notaVotes": 3883,
+      "historicalConstituencyNumber": 148,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=53"
     },
     {
       "year": 2014,
@@ -95118,7 +95080,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 38
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=477",
+      "historicalConstituencyNumber": 267
     },
     {
       "year": 2009,
@@ -96323,7 +96287,7 @@
       },
       "secondRunnerUp": {
         "name": "Kotrike Madhusudan",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 19878,
         "voteShare": 10.4,
         "marginToWinner": 87044,
@@ -96344,7 +96308,7 @@
           "or": "କୋତ୍ରିକେ ମଢୁସୁଦଣ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -96359,7 +96323,9 @@
           "ne": "जणप"
         },
         "age": 51
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=54",
+      "historicalConstituencyNumber": 150
     },
     {
       "year": 2014,
@@ -96482,7 +96448,9 @@
           "ne": "भारतीय जनता पार्टी"
         },
         "age": 55
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=478",
+      "historicalConstituencyNumber": 269
     },
     {
       "year": 2009,
@@ -96778,7 +96746,7 @@
       },
       "secondRunnerUp": {
         "name": "Kadiri.Sreekanth Reddy",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 2642,
         "voteShare": 1.41,
         "marginToWinner": 90269,
@@ -96799,7 +96767,7 @@
           "or": "କଡିରି.ସରୀକଂଠ ରେଡଡଯ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -96814,7 +96782,9 @@
           "ne": "जणप"
         },
         "age": 28
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=54",
+      "historicalConstituencyNumber": 151
     },
     {
       "year": 2014,
@@ -97363,8 +97333,8 @@
       "totalValidVotes": 197466,
       "constituencyName": "Singanamala",
       "marginWinnerToRunnerUp1": 46242,
-      "marginWinnerToRunnerUp2": 115704,
-      "marginRunnerUp1ToRunnerUp2": 69462,
+      "marginWinnerToRunnerUp2": 116660,
+      "marginRunnerUp1ToRunnerUp2": 70418,
       "winner": {
         "name": "Padmavathy Jonnalagadda",
         "party": "YSRCP",
@@ -97441,44 +97411,17 @@
         "age": 29
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 2340,
-        "voteShare": 1.19,
-        "marginToWinner": 115704,
-        "marginToFirstRunnerUp": 69462,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "Dr. Sake. Sailajanath",
+        "party": "INC",
+        "age": 54,
+        "votes": 1384,
+        "voteShare": 0.7,
+        "marginToWinner": 116660,
+        "marginToFirstRunnerUp": 70418
+      },
+      "notaVotes": 2340,
+      "historicalConstituencyNumber": 152,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=55"
     },
     {
       "year": 2014,
@@ -97601,7 +97544,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 50
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=479",
+      "historicalConstituencyNumber": 271
     },
     {
       "year": 2009,
@@ -98134,7 +98079,7 @@
       },
       "secondRunnerUp": {
         "name": "T. C. Varun",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 10920,
         "voteShare": 6.61,
         "marginToWinner": 77784,
@@ -98155,7 +98100,7 @@
           "or": "ଟ. c. ଵରୁଣ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -98170,7 +98115,9 @@
           "ne": "जणप"
         },
         "age": 32
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=55",
+      "historicalConstituencyNumber": 153
     },
     {
       "year": 2014,
@@ -98293,7 +98240,9 @@
           "ne": "भारतीय कम्युनिष्ट पार्टी (मार्क्सवादी)"
         },
         "age": 47
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=480",
+      "historicalConstituencyNumber": 272
     },
     {
       "year": 2009,
@@ -98748,7 +98697,9 @@
           "ne": "भारतीय कम्युनिष्ट पार्टी"
         },
         "age": 48
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=481",
+      "historicalConstituencyNumber": 273
     },
     {
       "year": 2009,
@@ -99212,8 +99163,8 @@
       "totalValidVotes": 202180,
       "constituencyName": "Raptadu",
       "marginWinnerToRunnerUp1": 25575,
-      "marginWinnerToRunnerUp2": 109400,
-      "marginRunnerUp1ToRunnerUp2": 83825,
+      "marginWinnerToRunnerUp2": 109577,
+      "marginRunnerUp1ToRunnerUp2": 84002,
       "winner": {
         "name": "Thopudurthi Prakash Reddy",
         "party": "YSRCP",
@@ -99290,44 +99241,17 @@
         "age": 28
       },
       "secondRunnerUp": {
-        "name": "Nota",
-        "party": "NOTA",
-        "votes": 1801,
-        "voteShare": 0.89,
-        "marginToWinner": 109400,
-        "marginToFirstRunnerUp": 83825,
-        "localizedNames": {
-          "en": "Nota",
-          "hi": "णोत",
-          "mr": "णोत",
-          "ne": "णोत",
-          "te": "ణోత",
-          "kn": "ಣೋತ",
-          "ta": "ணோத",
-          "ml": "ണോത",
-          "bn": "ণোত",
-          "as": "ণোত",
-          "gu": "ણોત",
-          "pa": "ਣੋਤ",
-          "or": "ଣୋତ"
-        },
-        "localizedParties": {
-          "en": "None of the Above (NOTA)",
-          "te": "నోటా (ఎవరికీ ఓటు లేదు)",
-          "hi": "इनमें से कोई नहीं (नोटा)",
-          "kn": "ಯಾರೂ ಅಲ್ಲ (ನೋಟಾ)",
-          "mr": "नोटा (वरीलपैकी कोणीही नाही)",
-          "ta": "நோட்டா (யாருமில்லை)",
-          "ml": "നോട്ട (ആരുമല്ല)",
-          "bn": "নোটা (কাউকেই পছন্দ নয়)",
-          "gu": "નોટા (કોઈપણ નહીં)",
-          "pa": "ਨੋਟਾ (ਕੋਈ ਵੀ ਨਹੀਂ)",
-          "or": "ନୋଟା (କେହି ନୁହେଁ)",
-          "as": "ন’টা (কোনোটিই নহয়)",
-          "ne": "नोटा (माथिका कुनै पनि होइन)"
-        },
-        "age": null
-      }
+        "name": "Sake Pavan Kumar",
+        "party": "JnP",
+        "age": 27,
+        "votes": 1624,
+        "voteShare": 0.8,
+        "marginToWinner": 109577,
+        "marginToFirstRunnerUp": 84002
+      },
+      "notaVotes": 1801,
+      "historicalConstituencyNumber": 155,
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=56"
     },
     {
       "year": 2014,
@@ -99450,7 +99374,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 45
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=481",
+      "historicalConstituencyNumber": 274
     },
     {
       "year": 2009,
@@ -100450,7 +100376,7 @@
       },
       "secondRunnerUp": {
         "name": "Akula Umesh",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 4305,
         "voteShare": 2.42,
         "marginToWinner": 87399,
@@ -100471,7 +100397,7 @@
           "or": "ଅକୁଲ ଉମେଶ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -100486,7 +100412,9 @@
           "ne": "जणप"
         },
         "age": 32
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=56",
+      "historicalConstituencyNumber": 157
     },
     {
       "year": 2014,
@@ -101161,7 +101089,7 @@
       },
       "secondRunnerUp": {
         "name": "Peddi Reddy Gari Varalakshmi",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 3492,
         "voteShare": 1.85,
         "marginToWinner": 93115,
@@ -101182,7 +101110,7 @@
           "or": "ପେଡଡି ରେଡଡଯ ଗରି ଵରଲକ୍ଷମି"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -101197,7 +101125,9 @@
           "ne": "जणप"
         },
         "age": 30
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=56",
+      "historicalConstituencyNumber": 158
     },
     {
       "year": 2014,
@@ -101320,7 +101250,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 57
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=482",
+      "historicalConstituencyNumber": 277
     },
     {
       "year": 2009,
@@ -101865,7 +101797,7 @@
       },
       "secondRunnerUp": {
         "name": "Patti Chalapathi",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 2286,
         "voteShare": 1.33,
         "marginToWinner": 94948,
@@ -101886,7 +101818,7 @@
           "or": "ପଟଟି ଚଲପଠି"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -101901,7 +101833,9 @@
           "ne": "जणप"
         },
         "age": 72
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=57",
+      "historicalConstituencyNumber": 159
     },
     {
       "year": 2014,
@@ -102024,7 +101958,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 34
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=483",
+      "historicalConstituencyNumber": 278
     },
     {
       "year": 2009,
@@ -102315,7 +102251,7 @@
       },
       "secondRunnerUp": {
         "name": "Chilakam Madhusudhana Reddy",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 6668,
         "voteShare": 3.17,
         "marginToWinner": 100241,
@@ -102336,7 +102272,7 @@
           "or": "ଚିଲକମ ମଢୁସୁଧନ ରେଡଡଯ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -102351,7 +102287,9 @@
           "ne": "जणप"
         },
         "age": 46
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=57",
+      "historicalConstituencyNumber": 160
     },
     {
       "year": 2014,
@@ -102474,7 +102412,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 37
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=483",
+      "historicalConstituencyNumber": 279
     },
     {
       "year": 2009,
@@ -103184,7 +103124,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 39
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=484",
+      "historicalConstituencyNumber": 280
     },
     {
       "year": 2009,
@@ -103727,7 +103669,7 @@
       },
       "secondRunnerUp": {
         "name": "Malipeddi Prabhakar Reddy",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 5018,
         "voteShare": 2.83,
         "marginToWinner": 100426,
@@ -103748,7 +103690,7 @@
           "or": "ମଲିପେଡଡି ପରଭକର ରେଡଡଯ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -103763,7 +103705,9 @@
           "ne": "जणप"
         },
         "age": 47
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=58",
+      "historicalConstituencyNumber": 162
     },
     {
       "year": 2014,
@@ -104589,7 +104533,9 @@
           "ne": "तेलुगु देशम पार्टी"
         },
         "age": 46
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=485",
+      "historicalConstituencyNumber": 282
     },
     {
       "year": 2009,
@@ -105132,7 +105078,7 @@
       },
       "secondRunnerUp": {
         "name": "Gangarapu Swathi",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 14601,
         "voteShare": 8.12,
         "marginToWinner": 77465,
@@ -105153,7 +105099,7 @@
           "or": "ଗଂଗରପୁ ସଵଠି"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -105168,7 +105114,9 @@
           "ne": "जणप"
         },
         "age": 45
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=59",
+      "historicalConstituencyNumber": 164
     },
     {
       "year": 2014,
@@ -105291,7 +105239,9 @@
           "ne": "जसप"
         },
         "age": 49
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=486",
+      "historicalConstituencyNumber": 283
     },
     {
       "year": 2009,
@@ -105807,7 +105757,7 @@
       },
       "secondRunnerUp": {
         "name": "Bode Ramachandra Yadav",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 16452,
         "voteShare": 8.4,
         "marginToWinner": 90979,
@@ -105828,7 +105778,7 @@
           "or": "ବୋଡେ ରମଚଂଡର ଯଦଵ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -105843,7 +105793,9 @@
           "ne": "जणप"
         },
         "age": 37
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=59",
+      "historicalConstituencyNumber": 165
     },
     {
       "year": 2014,
@@ -105966,7 +105918,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 56
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=486",
+      "historicalConstituencyNumber": 284
     },
     {
       "year": 2009,
@@ -106509,7 +106463,7 @@
       },
       "secondRunnerUp": {
         "name": "Shitti Surendra",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 4531,
         "voteShare": 1.99,
         "marginToWinner": 123259,
@@ -106530,7 +106484,7 @@
           "or": "ଶିଟଟି ସୁରେଣଡର"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -106545,7 +106499,9 @@
           "ne": "जणप"
         },
         "age": 56
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=59",
+      "historicalConstituencyNumber": 166
     },
     {
       "year": 2014,
@@ -106668,7 +106624,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 53
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=487",
+      "historicalConstituencyNumber": 285
     },
     {
       "year": 2009,
@@ -107181,7 +107139,7 @@
       },
       "secondRunnerUp": {
         "name": "Chadalawada Krishnamurthy",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 12315,
         "voteShare": 6.83,
         "marginToWinner": 68229,
@@ -107202,7 +107160,7 @@
           "or": "ଚଦଲଵଦ କରିଶନମୁରଠଯ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -107217,7 +107175,9 @@
           "ne": "जणप"
         },
         "age": 68
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=60",
+      "historicalConstituencyNumber": 167
     },
     {
       "year": 2014,
@@ -107340,7 +107300,9 @@
           "ne": "जसप"
         },
         "age": 44
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=487",
+      "historicalConstituencyNumber": 286
     },
     {
       "year": 2009,
@@ -107840,7 +107802,7 @@
       },
       "secondRunnerUp": {
         "name": "Vinitha Nagaram",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 5274,
         "voteShare": 2.69,
         "marginToWinner": 104267,
@@ -107861,7 +107823,7 @@
           "or": "ଵିଣିଥ ନଗରମ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -107876,7 +107838,9 @@
           "ne": "जणप"
         },
         "age": 26
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=61",
+      "historicalConstituencyNumber": 168
     },
     {
       "year": 2014,
@@ -107999,7 +107963,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 64
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=488",
+      "historicalConstituencyNumber": 287
     },
     {
       "year": 2009,
@@ -109960,7 +109926,7 @@
       },
       "secondRunnerUp": {
         "name": "Dr. Ugandhar .P",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 3364,
         "voteShare": 1.95,
         "marginToWinner": 99674,
@@ -109981,7 +109947,7 @@
           "or": "ଡର. ଉଗଂଧର .ପ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -109996,7 +109962,9 @@
           "ne": "जणप"
         },
         "age": 43
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=62",
+      "historicalConstituencyNumber": 171
     },
     {
       "year": 2014,
@@ -110412,7 +110380,7 @@
       },
       "secondRunnerUp": {
         "name": "N. Dayaram",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 4204,
         "voteShare": 2.77,
         "marginToWinner": 87002,
@@ -110433,7 +110401,7 @@
           "or": "ଣ. ଦଯରମ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -110448,7 +110416,9 @@
           "ne": "जणप"
         },
         "age": 65
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=62",
+      "historicalConstituencyNumber": 172
     },
     {
       "year": 2014,
@@ -110571,7 +110541,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 35
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=491",
+      "historicalConstituencyNumber": 291
     },
     {
       "year": 2009,
@@ -111568,7 +111540,7 @@
       },
       "secondRunnerUp": {
         "name": "Srikant Naidu",
-        "party": "JNP",
+        "party": "JnP",
         "votes": 4254,
         "voteShare": 1.94,
         "marginToWinner": 114987,
@@ -111589,7 +111561,7 @@
           "or": "ସରିକଂଟ ନିଡୁ"
         },
         "localizedParties": {
-          "en": "JNP",
+          "en": "JnP",
           "te": "జణప",
           "hi": "जणप",
           "kn": "ಜಣಪ",
@@ -111604,7 +111576,9 @@
           "ne": "जणप"
         },
         "age": 41
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIjkM4TLXEJLQ10%2BGIIc4RmjnVK3UKogicPhC5AEr%2F3OFVBsk83H3434X38XCm0KVQUudAQcW7fo0cOOnBNB0boasB3lZGv0SU89xPlVapZJ9#page=63",
+      "historicalConstituencyNumber": 174
     },
     {
       "year": 2014,
@@ -112437,7 +112411,9 @@
           "ne": "भारतीय राष्ट्रिय काङ्ग्रेस"
         },
         "age": 64
-      }
+      },
+      "resultSourceUrl": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzVx8fLfn2ReU7TfrqYobgIrl3IRQFiBjHkbR2IxFuNrxNUBMSRoUGxICFIC7aD7t%2BN5dqkMQ%2FUkvfKN6hG3XlTtWle5AnEcBWT7kkbFvgOBc%3D#page=492",
+      "historicalConstituencyNumber": 294
     },
     {
       "year": 2009,

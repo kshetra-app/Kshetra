@@ -137,6 +137,10 @@ def audit(folder, output):
                             if field=='age' and official.get(field) is None:
                                 continue
                             if (norm(candidate.get(field)) != norm(official[field]) if field=='name' else candidate.get(field)!=official[field]):
+                                if field=='name' and '--check-wrapped' in sys.argv:
+                                    from eci_wrapped_names import confirmed
+                                    if confirmed(folder,report,seat,official,candidate.get('name') or ''):
+                                        continue
                                 diffs.append(k+'.'+field)
                         if seat['total'] and (candidate.get('voteShare') is None or abs(candidate['voteShare']-100*official['votes']/seat['total'])>.00501):
                             diffs.append(k+'.share')
